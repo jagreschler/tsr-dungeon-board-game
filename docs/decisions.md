@@ -1367,3 +1367,13 @@ it does not place the reference-image button. B, L, D, and G do
 nothing until the debug listeners are wired, and the same keys show
 the overlay or the Goblins card when they are. Those behavior tests
 stay. The source-text tests are gone.
+
+## 2026-12-04 — Outline tests check closeness to the traced box, not frozen snapshots
+
+Chamber and room wall outlines are still hand-traced polygons. A snapshot
+of every point fails when a coordinate moves, even when the outline still
+sits on the board and still matches its traced box. Those 92 snapshots
+are gone. Each outline still has to have at least three points, stay
+inside the 2200×1702 reference image, and stay within 40 pixels of that
+space's traced box. An intentional retrace no longer needs a snapshot
+update.

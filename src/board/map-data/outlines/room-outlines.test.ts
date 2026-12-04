@@ -71,14 +71,6 @@ describe("room outlines", () => {
     );
   });
 
-  it.each(
-    roomBoxes.map((room) => {
-      return { identifier: room.identifier };
-    }),
-  )("$identifier outline matches the reference tracing", ({ identifier }) => {
-    expect(roomOutlines[identifier]).toMatchSnapshot();
-  });
-
   it("keeps every room outline on the board image and close to its traced box", () => {
     for (const room of roomBoxes) {
       const outline = roomOutlines[room.identifier];
