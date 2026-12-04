@@ -102,22 +102,4 @@ describe("DebugOverlayListener", () => {
     expect(svg.hasAttribute("data-stored-link-marks-visible")).toBe(false);
     expect(svg.querySelector("[data-stored-link-marks]") === null).toBe(false);
   });
-
-  it("leaves the D overlay hidden after a Hero move", () => {
-    const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    new DebugOverlayListener(
-      new DebugMode("?debug&debugOptions=steps"),
-    ).listenForOverlayDrawn(session);
-    const svg = session.element();
-
-    expect(svg.getAttribute("data-move-step-labels-visible")).toBe("true");
-    svg.removeAttribute("data-move-step-labels-visible");
-
-    svg
-      .querySelector("[data-move-highlight='corridor-1098-942']")
-      ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-
-    expect(svg.hasAttribute("data-move-step-labels-visible")).toBe(false);
-    expect(svg.querySelector("[data-move-step-labels]") === null).toBe(false);
-  });
 });

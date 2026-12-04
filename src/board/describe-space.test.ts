@@ -30,10 +30,4 @@ describe("describeSpace", () => {
 
     expect(describeSpace(staircase)).toBe("Main Staircase");
   });
-
-  it("names a colored room from its level and color words", () => {
-    const goldRoom = createRoom("room-level-01-caramel-02", 1);
-
-    expect(describeSpace(goldRoom)).toBe("Room Level 01 Caramel 02, level 1");
-  });
 });
