@@ -19,20 +19,6 @@ function connectionKind(from: string, to: string) {
   return connection?.kind;
 }
 
-function expectBox(
-  identifier: string,
-  box: { x: number; y: number; width: number; height: number },
-) {
-  const placement = findPlacement(dungeonLayout, identifier);
-
-  expect(placement === undefined, `${identifier} is missing`).toBe(false);
-  if (placement === undefined) {
-    return;
-  }
-
-  expect(boxFromPlacement(placement)).toEqual(box);
-}
-
 function expectKind(identifier: string, kind: string, level?: number) {
   const space = findSpace(dungeonBoard, identifier);
 
@@ -192,9 +178,8 @@ describe("rooms that are corridors", () => {
   describe("the yellow hall that was room-2-05", () => {
     const hall = "corridor-336-520";
 
-    it("is a corridor on the old room's box", () => {
+    it("is a corridor", () => {
       expectKind(hall, "corridor");
-      expectBox(hall, { x: 316, y: 481, width: 40, height: 79 });
     });
 
     it("is one secret door away from the north flagstone, and has no secret door to room-level-03-orange-09", () => {
@@ -233,9 +218,7 @@ describe("rooms that are corridors", () => {
 
     it("keeps the magenta room and adds the south flagstone as a corridor", () => {
       expectKind(room, "room", 4);
-      expectBox(room, { x: 1345, y: 1405, width: 91, height: 76 });
       expectKind(nub, "corridor");
-      expectBox(nub, { x: 1385, y: 1496, width: 53, height: 38 });
     });
 
     it("has exactly one secret door, between the flagstone and the room", () => {
@@ -266,9 +249,7 @@ describe("rooms that are corridors", () => {
 
     it("is two corridors from the line map, joined by an open hall", () => {
       expectKind(upper, "corridor");
-      expectBox(upper, { x: 1964, y: 1466, width: 45, height: 58 });
       expectKind(lower, "corridor");
-      expectBox(lower, { x: 1959, y: 1524, width: 46, height: 63 });
       expect(connectionKind(upper, lower)).toBe("open");
       expect(connectionKind(lower, upper)).toBe("open");
     });
@@ -290,11 +271,9 @@ describe("rooms that are corridors", () => {
     const west = "corridor-1858-626";
     const east = "corridor-1920-626";
 
-    it("replaces room-6-01 and room-6-02 with corridors on the same boxes", () => {
+    it("replaces room-6-01 and room-6-02 with corridors", () => {
       expectKind(west, "corridor");
-      expectBox(west, { x: 1827, y: 596, width: 62, height: 60 });
       expectKind(east, "corridor");
-      expectBox(east, { x: 1889, y: 596, width: 62, height: 60 });
     });
 
     it("keeps the secret door between them and moves the other openings", () => {

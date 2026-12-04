@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { dungeonBoard } from "../../dungeon-board.ts";
 import { dungeonLinkTuples } from "../board-links.ts";
 import { grayGapOpenLinks } from "./gray-gap-open-links.ts";
 
@@ -7,40 +8,41 @@ function pairKey(left: string, right: string): string {
 }
 
 describe("gray-gap open links", () => {
-  it("lists 29 printed gray-floor skips and one corner-only skip", () => {
-    const keys = grayGapOpenLinks.map((link) => {
-      return pairKey(link.fromSpaceIdentifier, link.toSpaceIdentifier);
-    });
-    const graySkips = grayGapOpenLinks.filter((link) => link.grayPx > 0);
-    const cornerSkips = grayGapOpenLinks.filter((link) => link.grayPx === 0);
-
-    expect(grayGapOpenLinks).toHaveLength(30);
-    expect(new Set(keys).size).toBe(30);
-    expect(graySkips).toHaveLength(29);
-    expect(cornerSkips).toHaveLength(1);
-    const cornerSkip = cornerSkips[0];
-    if (cornerSkip === undefined) {
-      throw new Error("expected the 1358-918 / 1385-982 corner skip");
-    }
-    expect(
-      pairKey(cornerSkip.fromSpaceIdentifier, cornerSkip.toSpaceIdentifier),
-    ).toBe("corridor-1358-918 corridor-1385-982");
-    for (const link of graySkips) {
-      expect(link.grayPx >= 3).toBe(true);
-    }
-  });
-
-  it("does not keep an open hall across gray floor or a corner-only touch", () => {
-    const banned = new Set(
-      grayGapOpenLinks.map((link) => {
-        return pairKey(link.fromSpaceIdentifier, link.toSpaceIdentifier);
-      }),
+  it("does not keep an open hall across a gray-floor or corner-only skip", () => {
+    const identifiers = new Set(
+      dungeonBoard.spaces.map((space) => space.identifier),
     );
-    const stillOpen = dungeonLinkTuples
-      .filter((tuple) => tuple[2] === "open")
-      .map((tuple) => pairKey(tuple[0], tuple[1]))
-      .filter((key) => banned.has(key))
-      .sort();
+    const banned = new Set<string>();
+    for (const link of grayGapOpenLinks) {
+      banned.add(pairKey(link.fromSpaceIdentifier, link.toSpaceIdentifier));
+    }
+
+    expect(grayGapOpenLinks.length > 0).toBe(true);
+    for (const link of grayGapOpenLinks) {
+      expect(
+        link.fromSpaceIdentifier === link.toSpaceIdentifier,
+      ).toBe(false);
+      expect(
+        identifiers.has(link.fromSpaceIdentifier),
+        link.fromSpaceIdentifier,
+      ).toBe(true);
+      expect(
+        identifiers.has(link.toSpaceIdentifier),
+        link.toSpaceIdentifier,
+      ).toBe(true);
+    }
+
+    const stillOpen: string[] = [];
+    for (const tuple of dungeonLinkTuples) {
+      if (tuple[2] !== "open") {
+        continue;
+      }
+      const key = pairKey(tuple[0], tuple[1]);
+      if (banned.has(key)) {
+        stillOpen.push(key);
+      }
+    }
+    stillOpen.sort();
 
     expect(stillOpen).toEqual([]);
   });

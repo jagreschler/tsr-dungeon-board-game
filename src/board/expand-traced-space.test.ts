@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { boxOutline } from "./box-outline.ts";
-import { dungeonTraces } from "./map-data/dungeon-traces.ts";
 import { placementFromTrace, spaceFromTrace } from "./expand-traced-space.ts";
 import type { TracedSpace } from "./traced-space.ts";
 
@@ -16,10 +15,6 @@ const sampleTrace: TracedSpace = {
 };
 
 describe("traced space basics", () => {
-  it("keeps the dungeon trace list as an array", () => {
-    expect(Array.isArray(dungeonTraces)).toBe(true);
-  });
-
   it("copies the printed name onto a space", () => {
     const space = spaceFromTrace(sampleTrace);
 

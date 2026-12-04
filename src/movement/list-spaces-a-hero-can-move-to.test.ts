@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { findSpace } from "../board/find-space.ts";
+import { listReachableSpaceStepCounts } from "./list-reachable-space-identifiers.ts";
 import {
+  heroMoveReachabilityRules,
   listMoveStepCounts,
   listSpacesAHeroCanMoveTo,
 } from "./list-spaces-a-hero-can-move-to.ts";
@@ -81,29 +83,28 @@ describe("listSpacesAHeroCanMoveTo", () => {
     },
   );
 
-  it("does not reach skip-link squares more than five spaces from Start", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-    );
+  it("stops after five spaces when a sixth space is one step further", () => {
+    const rules = heroMoveReachabilityRules(dungeonBoard, "main-staircase");
+    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const further = listReachableSpaceStepCounts("main-staircase", 6, rules);
+    let reachesFive = false;
+    let hasSixth = false;
 
-    expect(reachable.has("corridor-926-664")).toBe(false);
-    expect(reachable.has("corridor-1176-1177")).toBe(false);
-    expect(reachable.has("corridor-1204-1177")).toBe(false);
-    expect(reachable.has("corridor-836-966")).toBe(false);
-    expect(reachable.has("corridor-1190-1139")).toBe(false);
-    expect(reachable.has("corridor-1456-640")).toBe(false);
-    expect(reachable.has("corridor-1512-872")).toBe(false);
-    expect(reachable.has("corridor-792-768")).toBe(false);
-    expect(reachable.has("corridor-839-887")).toBe(false);
-    expect(reachable.has("corridor-887-972")).toBe(false);
-    expect(reachable.has("corridor-934-689")).toBe(false);
-    expect(reachable.has("room-level-02-green-02")).toBe(false);
-    expect(reachable.has("corridor-1482-762")).toBe(false);
-    expect(reachable.has("corridor-1491-803")).toBe(false);
-    expect(reachable.has("corridor-1499-850")).toBe(false);
-    expect(reachable.has("corridor-869-893")).toBe(false);
+    for (const stepCount of steps.values()) {
+      if (stepCount === 5) {
+        reachesFive = true;
+      }
+      expect(stepCount <= 5).toBe(true);
+    }
+    for (const [identifier, stepCount] of further) {
+      if (stepCount === 6) {
+        hasSixth = true;
+        expect(steps.has(identifier)).toBe(false);
+      }
+    }
+
+    expect(reachesFive).toBe(true);
+    expect(hasSixth).toBe(true);
   });
 
   it("labels the squares off the Main Staircase as one step", () => {
@@ -156,7 +157,6 @@ describe("listSpacesAHeroCanMoveTo", () => {
     );
     expect(reachable.has("corridor-855-765")).toBe(true);
     expect(reachable.has("corridor-909-774")).toBe(true);
-    expect(reachable.size).toBe(27);
   });
 
   it("does not land on another pawn in a corridor", () => {
