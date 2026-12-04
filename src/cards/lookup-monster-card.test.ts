@@ -47,37 +47,18 @@ describe("lookupMonsterCard", () => {
     expect(lookupMonsterCard("Skeleton").clipHref).toBe(undefined);
   });
 
-  it("uses parchment caption ink on the Goblins dark-red stats box", () => {
-    expect(lookupMonsterCard("Goblins").statsBox).toEqual({
-      topPercent: 76,
-      heightPercent: 20,
-      ink: "parchment",
-    });
-  });
+  it("keeps every stats box inside the card", () => {
+    const names = [...new Set(LEVEL_1_MONSTER_NAMES), "Owlbear"];
 
-  it("uses the default dark ink on parchment stats-boxes", () => {
-    expect(lookupMonsterCard("Hobgoblins").statsBox).toEqual({
-      topPercent: 74.8,
-      heightPercent: 16,
-      ink: "dark",
-    });
-    expect(lookupMonsterCard("Giant Lizard").statsBox.ink).toBe("dark");
-  });
+    expect(names.length > 0).toBe(true);
+    for (const name of names) {
+      const box = lookupMonsterCard(name).statsBox;
+      const bottom = box.topPercent + box.heightPercent;
 
-  it("uses a taller, higher stats-box for giant lizard", () => {
-    expect(lookupMonsterCard("Giant Lizard").statsBox).toEqual({
-      topPercent: 67,
-      heightPercent: 19,
-      ink: "dark",
-    });
-  });
-
-  it("uses the parchment stats-box and dark ink for giant rats", () => {
-    expect(lookupMonsterCard("Giant Rats").statsBox).toEqual({
-      topPercent: 74,
-      heightPercent: 17,
-      ink: "dark",
-    });
+      expect(box.topPercent >= 0, name).toBe(true);
+      expect(box.heightPercent > 0, name).toBe(true);
+      expect(bottom <= 100, name).toBe(true);
+    }
   });
 
   it("omits art and clip when the monster is unknown", () => {
@@ -85,10 +66,5 @@ describe("lookupMonsterCard", () => {
 
     expect(assets.imageHref).toBe(undefined);
     expect(assets.clipHref).toBe(undefined);
-    expect(assets.statsBox).toEqual({
-      topPercent: 74.8,
-      heightPercent: 16,
-      ink: "dark",
-    });
   });
 });

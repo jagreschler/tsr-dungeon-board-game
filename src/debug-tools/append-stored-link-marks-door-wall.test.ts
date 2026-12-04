@@ -1,20 +1,18 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { centerOfBox } from "../board/board-grid.ts";
+import { boxOutline } from "../board/box-outline.ts";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { dungeonLinkTuples } from "../board/map-data/board-links.ts";
+import { findPlacement } from "../board/find-placement.ts";
+import { boxFromPlacement } from "../board/placement-box.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
+import { storedDoorMarkInkGaps } from "./stored-door-mark-ink-gaps.ts";
 import {
   REFERENCE_BOARD_IMAGE_PATH,
   readReferenceBoardLuminance,
 } from "./read-reference-board-luminance.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
-
-/**
- * No gray crossing is allowlisted. If the print does not show a door
- * clearly, name that pair in the failure and leave it failing.
- */
-const doorAndSecretLinksPendingADataFix: readonly [string, string][] = [];
 
 const STROKE_RADIUS_IN_PIXELS = 2.5;
 const DASH_ON_IN_PIXELS = 14;
@@ -26,29 +24,52 @@ function pairKey(left: string, right: string): string {
   return [left, right].sort().join(" ");
 }
 
-const pendingDataFixKeys = new Set(
-  doorAndSecretLinksPendingADataFix.map((pair) => pairKey(pair[0], pair[1])),
-);
-
 const hasReferenceBoard = existsSync(REFERENCE_BOARD_IMAGE_PATH);
 
 describe("stored door marks stop on the shared wall", () => {
-  it("lists each pending data-fix pair once, and only stored door links", () => {
-    const storedKeys = new Set(
-      dungeonLinkTuples
-        .filter((tuple) => tuple[2] === "door" || tuple[2] === "secretDoor")
-        .map((tuple) => pairKey(tuple[0], tuple[1])),
-    );
+  it("ends each door and secret stroke on a shared wall", () => {
+    const parent = document.createElementNS(SVG_NAMESPACE, "g");
+    const marks = appendStoredLinkMarks(parent, dungeonBoard, dungeonLayout);
+    const lines = [...marks.querySelectorAll("[data-stored-link-mark]")];
+    const offTheWall: string[] = [];
+    let checked = 0;
 
-    expect(doorAndSecretLinksPendingADataFix).toHaveLength(
-      pendingDataFixKeys.size,
-    );
-    expect(pendingDataFixKeys.size).toBe(0);
-    for (const key of pendingDataFixKeys) {
-      expect(storedKeys.has(key), `${key} should be a stored door or secret`).toBe(
-        true,
+    for (const line of lines) {
+      const kind = line.getAttribute("data-link-kind");
+      if (kind !== "door" && kind !== "secretDoor") {
+        continue;
+      }
+
+      const fromIdentifier = line.getAttribute("data-from-space-identifier");
+      const toIdentifier = line.getAttribute("data-to-space-identifier");
+      if (fromIdentifier === null || toIdentifier === null) {
+        continue;
+      }
+
+      const start = {
+        x: Number(line.getAttribute("x1")),
+        y: Number(line.getAttribute("y1")),
+      };
+      const end = {
+        x: Number(line.getAttribute("x2")),
+        y: Number(line.getAttribute("y2")),
+      };
+      const inkGap = storedDoorMarkInkGaps.get(
+        pairKey(fromIdentifier, toIdentifier),
       );
+      const onTheWall =
+        inkGap !== undefined
+          ? samePoint(start, inkGap.start) && samePoint(end, inkGap.end)
+          : stopsOnSharedWall(start, end, fromIdentifier, toIdentifier);
+
+      checked += 1;
+      if (onTheWall === false) {
+        offTheWall.push(`${fromIdentifier} ${toIdentifier}`);
+      }
     }
+
+    expect(checked > 0).toBe(true);
+    expect(offTheWall, offTheWall.join("\n")).toEqual([]);
   });
 
   it.skipIf(hasReferenceBoard === false)(
@@ -74,10 +95,6 @@ describe("stored door marks stop on the shared wall", () => {
         }
 
         const key = pairKey(fromIdentifier, toIdentifier);
-        if (pendingDataFixKeys.has(key)) {
-          continue;
-        }
-
         const startX = Number(line.getAttribute("x1"));
         const startY = Number(line.getAttribute("y1"));
         const endX = Number(line.getAttribute("x2"));
@@ -101,6 +118,115 @@ describe("stored door marks stop on the shared wall", () => {
     },
   );
 });
+
+function samePoint(
+  left: { x: number; y: number },
+  right: { x: number; y: number },
+): boolean {
+  return left.x === right.x && left.y === right.y;
+}
+
+function stopsOnSharedWall(
+  start: { x: number; y: number },
+  end: { x: number; y: number },
+  fromIdentifier: string,
+  toIdentifier: string,
+): boolean {
+  const fromOutline = wallOutline(fromIdentifier);
+  const toOutline = wallOutline(toIdentifier);
+  const fromCenter = centerOf(fromIdentifier);
+  const toCenter = centerOf(toIdentifier);
+
+  for (const point of [start, end]) {
+    const fromWall = distanceToOutline(point, fromOutline);
+    const toWall = distanceToOutline(point, toOutline);
+    const wall = fromWall < toWall ? fromWall : toWall;
+    const fromCenterDistance = Math.hypot(
+      point.x - fromCenter.x,
+      point.y - fromCenter.y,
+    );
+    const toCenterDistance = Math.hypot(
+      point.x - toCenter.x,
+      point.y - toCenter.y,
+    );
+    const center =
+      fromCenterDistance < toCenterDistance
+        ? fromCenterDistance
+        : toCenterDistance;
+    if (wall < center) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function centerOf(identifier: string): { x: number; y: number } {
+  const placement = findPlacement(dungeonLayout, identifier);
+  if (placement === undefined) {
+    return { x: 0, y: 0 };
+  }
+  return centerOfBox(boxFromPlacement(placement));
+}
+
+function wallOutline(identifier: string): { x: number; y: number }[] {
+  const placement = findPlacement(dungeonLayout, identifier);
+  if (placement === undefined) {
+    return [];
+  }
+  if (placement.outline.length >= 2) {
+    return placement.outline;
+  }
+  return boxOutline(
+    placement.x,
+    placement.y,
+    placement.width,
+    placement.height,
+  );
+}
+
+function distanceToOutline(
+  point: { x: number; y: number },
+  outline: readonly { x: number; y: number }[],
+): number {
+  let best = Number.POSITIVE_INFINITY;
+
+  for (let index = 0; index < outline.length; index += 1) {
+    const start = outline[index];
+    const end = outline[(index + 1) % outline.length];
+    if (start === undefined || end === undefined) {
+      continue;
+    }
+
+    const distance = distanceToSegment(point, start, end);
+    if (distance < best) {
+      best = distance;
+    }
+  }
+
+  return best;
+}
+
+function distanceToSegment(
+  point: { x: number; y: number },
+  start: { x: number; y: number },
+  end: { x: number; y: number },
+): number {
+  const spanX = end.x - start.x;
+  const spanY = end.y - start.y;
+  const spanLengthSquared = spanX * spanX + spanY * spanY;
+  if (spanLengthSquared === 0) {
+    return Math.hypot(point.x - start.x, point.y - start.y);
+  }
+
+  const along =
+    ((point.x - start.x) * spanX + (point.y - start.y) * spanY) /
+    spanLengthSquared;
+  const clamped = Math.max(0, Math.min(1, along));
+  const closestX = start.x + clamped * spanX;
+  const closestY = start.y + clamped * spanY;
+  return Math.hypot(point.x - closestX, point.y - closestY);
+}
 
 function countAbyssPixelsOnStroke(
   board: ReturnType<typeof readReferenceBoardLuminance>,

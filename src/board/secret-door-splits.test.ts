@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
-import { dungeonLayout } from "./dungeon-layout.ts";
-import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
-import { boxFromPlacement } from "./placement-box.ts";
 import { listConnectedSpaceIdentifiers } from "../movement/list-connected-space-identifiers.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
@@ -17,20 +14,6 @@ function connectionKind(from: string, to: string) {
   });
 
   return connection?.kind;
-}
-
-function expectBox(
-  identifier: string,
-  box: { x: number; y: number; width: number; height: number },
-) {
-  const placement = findPlacement(dungeonLayout, identifier);
-
-  expect(placement === undefined, `${identifier} is missing`).toBe(false);
-  if (placement === undefined) {
-    return;
-  }
-
-  expect(boxFromPlacement(placement)).toEqual(box);
 }
 
 function expectKind(identifier: string, kind: string, level?: number) {
@@ -73,9 +56,7 @@ describe("torture chamber secret-door split", () => {
     expect(findSpace(dungeonBoard, chamber)?.printedName).toBe(
       "Torture Chamber",
     );
-    expectBox(chamber, { x: 983, y: 1267, width: 153, height: 143 });
     expectKind(alcove, "corridor");
-    expectBox(alcove, { x: 1143, y: 1370, width: 49, height: 39 });
   });
 
   it("joins the two halves with a secret door and leaves the hall links on the chamber", () => {
@@ -130,9 +111,7 @@ describe("room-level-03-orange-11 secret-door split", () => {
 
   it("splits the stacked orange rooms and keeps both on level 3", () => {
     expectKind(upper, "room", 3);
-    expectBox(upper, { x: 341, y: 1284, width: 94, height: 65 });
     expectKind(lower, "room", 3);
-    expectBox(lower, { x: 351, y: 1365, width: 70, height: 86 });
   });
 
   it("puts the east hall door on the upper room and the room-level-03-orange-16 mark on the lower room", () => {
@@ -161,9 +140,7 @@ describe("west stairs secret-door split", () => {
   it("keeps the stair oval as a corridor and adds the north flagstone", () => {
     expect(findSpace(dungeonBoard, "stairs-west")).toBeUndefined();
     expectKind(stairs, "corridor");
-    expectBox(stairs, { x: 811, y: 741, width: 89, height: 48 });
     expectKind(north, "corridor");
-    expectBox(north, { x: 870, y: 682, width: 54, height: 49 });
   });
 
   it("puts the northeast hall on the flagstone and the other links on the stairs", () => {

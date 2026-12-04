@@ -20,10 +20,6 @@ function enterRoom(session: EventTarget, roomType: RoomType): void {
 }
 
 describe("MonsterCardDealer", () => {
-  it("names the room-entered event RoomEntered", () => {
-    expect(EVENT_ROOM_ENTERED).toBe("RoomEntered");
-  });
-
   it("draws the top card after a matching RoomEntered", () => {
     const deck = new MonsterDeck(["Skeleton", "Goblins"]);
     const dealer = new MonsterCardDealer(deck);

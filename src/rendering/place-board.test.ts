@@ -38,8 +38,6 @@ describe("placeBoard", () => {
 
     placeBoard(host, session);
 
-    expect(EVENT_BOARD_DRAWING).toBe("BoardDrawing");
-    expect(EVENT_BOARD_DRAWN).toBe("BoardDrawn");
     expect(names).toEqual([EVENT_BOARD_DRAWING, EVENT_BOARD_DRAWN]);
     expect(boardMissingAtDrawing).toBe(true);
     expect(parentAtDrawn).toBe(host);

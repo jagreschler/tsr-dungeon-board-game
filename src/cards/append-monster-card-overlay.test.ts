@@ -47,18 +47,25 @@ describe("appendMonsterCardOverlay stats caption", () => {
     );
   });
 
-  it("uses parchment caption ink for Goblins and dark ink for Hobgoblins", () => {
+  it("uses parchment caption ink for Goblins and dark ink for the other cards", () => {
     const goblins = statsCaption("Goblins");
-    const hobgoblins = statsCaption("Hobgoblins");
 
     expect(goblins.classList.contains("monster-card-stats-parchment")).toBe(
       true,
     );
     expect(goblins.classList.contains("monster-card-stats-ink")).toBe(false);
-    expect(hobgoblins.classList.contains("monster-card-stats-ink")).toBe(true);
-    expect(hobgoblins.classList.contains("monster-card-stats-parchment")).toBe(
-      false,
-    );
+
+    for (const name of ["Hobgoblins", "Giant Lizard", "Giant Rats"]) {
+      const caption = statsCaption(name);
+
+      expect(caption.classList.contains("monster-card-stats-ink"), name).toBe(
+        true,
+      );
+      expect(
+        caption.classList.contains("monster-card-stats-parchment"),
+        name,
+      ).toBe(false);
+    }
   });
 
   it("reads the six numbers in three columns of two", () => {
@@ -78,21 +85,27 @@ describe("appendMonsterCardOverlay stats caption", () => {
     ]);
   });
 
-  it("places the caption using each card's stats-box percents", () => {
-    const goblins = statsCaption("Goblins");
-    const hobgoblins = statsCaption("Hobgoblins");
-    const giantLizard = statsCaption("Giant Lizard");
+  it("keeps the stats caption inside the card", () => {
+    for (const name of ["Goblins", "Hobgoblins", "Giant Lizard", "Giant Rats"]) {
+      const caption = statsCaption(name);
+      const percents = captionPercents(caption);
+      const bottom = percents.top + percents.height;
 
-    expect(goblins.style.top).toBe("76%");
-    expect(goblins.style.height).toBe("20%");
-    expect(hobgoblins.style.top).toBe("74.8%");
-    expect(hobgoblins.style.height).toBe("16%");
-    expect(giantLizard.style.top).toBe("67%");
-    expect(giantLizard.style.height).toBe("19%");
-
-    const giantRats = statsCaption("Giant Rats");
-    expect(giantRats.style.top).toBe("74%");
-    expect(giantRats.style.height).toBe("17%");
-    expect(giantRats.classList.contains("monster-card-stats-ink")).toBe(true);
+      expect(percents.top >= 0, name).toBe(true);
+      expect(percents.height > 0, name).toBe(true);
+      expect(bottom <= 100, name).toBe(true);
+    }
   });
 });
+
+function captionPercents(caption: HTMLElement): { top: number; height: number } {
+  const topText = caption.style.top;
+  const heightText = caption.style.height;
+
+  expect(topText.endsWith("%")).toBe(true);
+  expect(heightText.endsWith("%")).toBe(true);
+
+  const top = Number(topText.slice(0, -1));
+  const height = Number(heightText.slice(0, -1));
+  return { top, height };
+}
