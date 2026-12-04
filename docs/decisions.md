@@ -1351,3 +1351,7 @@ Review fixes: generic JIRA branch names, "user" instead of "player", and no visu
 ## 2026-11-21 — Gitflow reference in the branch rules
 
 The Branches section of `AGENTS.md` now links to Atlassian's Gitflow workflow and states the short version of it. Agents need that so they follow Jason's release process: features merge back into `develop`, a release takes only fixes and then merges into both `main` and `develop` with a version tag, hotfixes are the only branches cut from `main`, and `main` only holds stable tagged releases. This repo has no `develop` yet, so branches still come off `main` until one exists.
+
+## 2026-12-04 — One feature note per feature
+
+`docs/features/` is an index plus one short note per feature. A single long page would mix the board, movement, cards, and debug tools, and it would be hard to update one of them without touching the others. Each note says what the player can do, the main files, and how the pieces connect (the board events, `OverlayDrawn`, `RoomEntered`, and the card events). The first notes are the board map, hero movement, monster cards, and debug tools. Edit a note by hand in the same change that changes that feature. This log stays the history of why. The notes stay a map of the code.

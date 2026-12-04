@@ -1,0 +1,18 @@
+# Hero movement
+
+The Hero starts on the Main Staircase. Spaces the Hero can reach glow green. A click on a glow moves the piece there, and the glow is drawn again from the new space.
+
+A move is at most five spaces. Each corridor, room, or chamber counts as one. A door is the link between two spaces, so it does not add a step. A secret door blocks the step until the party has found it. Entering a room or a chamber ends the move. The Main Staircase can be walked through. Another pawn blocks a landing, except on the start space or in a chamber.
+
+The search itself only needs a start space, a step limit, and rules for neighbors, blocked spaces, and spaces that end the walk. The Dungeon rules are passed in. `DungeonSession` holds the board, the Hero, and the glow. After it draws the piece and the glow it publishes `OverlayDrawn`, with the SVG and the step counts. If the landing space is a level 1 room, it publishes `RoomEntered` with `roomType: "monster"`. The card code listens for that. The session does not draw the card itself.
+
+## Files
+
+- `src/pieces/hero-piece.ts` is the Hero on `main-staircase`.
+- `src/pieces/piece.ts` is the small record: who, what kind, and which space.
+- `src/movement/list-spaces-a-hero-can-move-to.ts` applies the five-space rules.
+- `src/movement/list-neighbor-spaces-a-hero-can-step-to.ts` walks open halls and doors, and found secret doors.
+- `src/movement/list-reachable-space-identifiers.ts` is the step search.
+- `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
+- `src/rendering/generate-hero-piece.ts` draws the token.
+- `src/dungeon-session.ts` is the live game: click, move, redraw, publish.
