@@ -1377,3 +1377,9 @@ are gone. Each outline still has to have at least three points, stay
 inside the 2200×1702 reference image, and stay within 40 pixels of that
 space's traced box. An intentional retrace no longer needs a snapshot
 update.
+
+## 2026-12-04 — One test per rule
+
+A second test that checks the same rule fails twice when that rule
+breaks and makes it unclear which check matters. Each rule keeps one
+behavior test, so the copies are gone.

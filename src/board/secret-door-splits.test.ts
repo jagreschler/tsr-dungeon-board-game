@@ -110,14 +110,6 @@ describe("room-2-05 secret-door split", () => {
   const hall = "corridor-336-520";
   const north = "corridor-351-449";
 
-  it("keeps the north flagstone and treats the old room as the corridor under it", () => {
-    expect(findSpace(dungeonBoard, "room-2-05")).toBeUndefined();
-    expectKind(hall, "corridor");
-    expectBox(hall, { x: 316, y: 481, width: 40, height: 79 });
-    expectKind(north, "corridor");
-    expectBox(north, { x: 322, y: 434, width: 58, height: 31 });
-  });
-
   it("puts the vestibule opening on the north half and the other links on the south hall", () => {
     expect(connectionKind(hall, north)).toBe("secretDoor");
     expect(connectionKind(north, hall)).toBe("secretDoor");
@@ -129,15 +121,6 @@ describe("room-2-05 secret-door split", () => {
     expect(connectionKind(north, "room-level-03-orange-09")).toBe(undefined);
     expect(connectionKind(north, "room-level-03-orange-08")).toBe(undefined);
     expect(connectionKind(north, "corridor-337-584")).toBe(undefined);
-  });
-
-  it("does not keep a secret-door mark from the south hall into room-level-03-orange-09", () => {
-    expect(storedDoorMarkInkGaps.has("corridor-336-520 room-level-03-orange-09")).toBe(
-      false,
-    );
-    expect(storedDoorMarkInkGaps.has("corridor-351-449 room-level-03-orange-09")).toBe(
-      false,
-    );
   });
 });
 

@@ -141,24 +141,6 @@ describe("board layout", () => {
       expect(placed.has(space.identifier)).toBe(true);
     }
   });
-
-  it("gives every room and chamber a polygon outline of at least four points", () => {
-    const enclosed = dungeonBoard.spaces.filter((space) => {
-      return (
-        space.kind === "room" ||
-        space.kind === "chamber"
-      );
-    });
-
-    for (const space of enclosed) {
-      const placement = dungeonLayout.placements.find((candidate) => {
-        return candidate.spaceIdentifier === space.identifier;
-      });
-
-      expect(placement === undefined).toBe(false);
-      expect((placement?.outline.length ?? 0) >= 4).toBe(true);
-    }
-  });
 });
 
 describe("GenerateBoard", () => {

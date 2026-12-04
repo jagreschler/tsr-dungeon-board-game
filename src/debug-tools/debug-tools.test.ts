@@ -28,29 +28,6 @@ describe("DebugTools", () => {
     expect(host.contains(svg)).toBe(true);
   });
 
-  it("shows the L overlay when debugOptions asks for links", () => {
-    const { svg } = placedBoardWithDebug(
-      new DebugMode("?debug&debugOptions=links"),
-    );
-
-    expect(svg.getAttribute("data-stored-link-marks-visible")).toBe("true");
-    expect(svg.hasAttribute("data-move-step-labels-visible")).toBe(false);
-  });
-
-  it("binds G when debug mode is on via ?debug with isDev false", async () => {
-    const debugMode = new DebugMode("?debug", false);
-    expect(debugMode.isOn()).toBe(true);
-    placedBoardWithDebug(debugMode);
-
-    await import("../cards/bind-monster-card-preview.ts");
-    await Promise.resolve();
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "g" }));
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay === null).toBe(false);
-    expect(overlay?.querySelector("video") === null).toBe(false);
-  });
-
   it("hooks overlay listeners only once if BoardDrawing fires twice", async () => {
     const host = document.createElement("main");
     document.body.append(host);

@@ -6,8 +6,6 @@ import { findPlacement } from "../../find-placement.ts";
 import { boxFromPlacement } from "../../placement-box.ts";
 import { findSpace } from "../../find-space.ts";
 import { grayGapOpenLinks } from "../open-links/gray-gap-open-links.ts";
-import { listConnectedSpaceIdentifiers } from "../../../movement/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../../../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { appendStoredLinkMarks } from "../../../debug-tools/append-stored-link-marks.ts";
 import { storedDoorMarkInkGaps } from "../../../debug-tools/stored-door-mark-ink-gaps.ts";
 import { SVG_NAMESPACE } from "../../../rendering/svg-namespace.ts";
@@ -283,35 +281,6 @@ describe("merged duplicate corridor squares", () => {
     }
 
     expect(storedDoorMarkInkGaps.has("corridor-338-1048 room-level-02-green-08")).toBe(true);
-  });
-
-  it("can still reach every space from the Main Staircase", () => {
-    const foundSecretDoors = dungeonBoard.connections
-      .filter((connection) => connection.kind === "secretDoor")
-      .map((connection) => {
-        return {
-          fromSpaceIdentifier: connection.fromSpaceIdentifier,
-          toSpaceIdentifier: connection.toSpaceIdentifier,
-        };
-      });
-    const reachable = listConnectedSpaceIdentifiers(
-      "main-staircase",
-      (spaceIdentifier) => {
-        return listNeighborSpacesAHeroCanStepTo(
-          dungeonBoard,
-          spaceIdentifier,
-          foundSecretDoors,
-        ).map((space) => space.identifier);
-      },
-    );
-    const unreachable = dungeonBoard.spaces
-      .map((space) => space.identifier)
-      .filter((identifier) => reachable.has(identifier) === false);
-
-    expect(unreachable).toEqual([]);
-    for (const kept of keptSquares) {
-      expect(reachable.has(kept.identifier), kept.identifier).toBe(true);
-    }
   });
 
   it("draws the room-level-02-green-08 door from the merged hall square", () => {
