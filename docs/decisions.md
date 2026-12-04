@@ -1391,3 +1391,7 @@ A test that locks a stored count, a pixel box, or a copied list fails when that 
 ## 2026-12-04 — Preview keys share one table test
 
 G, H, R, and Shift+L each open a monster card while debug is on, so one table presses those keys and checks the card a player sees. Plain L stays its own case because that key does not open a card, and another case checks that nothing opens when debug is off.
+
+## 2026-12-04 — Level 2 rooms still draw no monster
+
+The old no-draw check clicked a Level 3 room the hero could not enter, so it passed without playing the rule. The hero now walks from corridor-336-520 into room-level-02-green-01, and that room still draws nothing because only the Level 1 deck exists.

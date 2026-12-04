@@ -121,7 +121,7 @@ describe("DungeonSession", () => {
     ).toBeNull();
   });
 
-  it("does not draw in a corridor or a Level 2 room", () => {
+  it("does not draw in a corridor", () => {
     const session = new DungeonSession(
       dungeonBoard,
       dungeonLayout,
@@ -135,16 +135,27 @@ describe("DungeonSession", () => {
     expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
       true,
     );
+  });
 
-    const level2 = new DungeonSession(
+  it("does not draw when the Hero enters a Level 2 room", () => {
+    const session = new DungeonSession(
       dungeonBoard,
       dungeonLayout,
-      createPiece("hero", "hero", "corridor-638-260"),
+      createPiece("hero", "hero", "corridor-336-520"),
       { monsterDeck: new MonsterDeck(["Goblins"]) },
     );
-    const level2Svg = level2.element();
-    document.body.append(level2Svg);
-    clickHighlight(level2Svg, "room-level-03-orange-02");
+    const svg = session.element();
+    document.body.append(svg);
+
+    clickHighlight(svg, "room-level-02-green-01");
+
+    const token = svg.querySelector("[data-piece-kind='hero']");
+    expect(token === null).toBe(false);
+    if (token !== null) {
+      expect(token.getAttribute("data-space-identifier")).toBe(
+        "room-level-02-green-01",
+      );
+    }
     expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
       true,
     );
