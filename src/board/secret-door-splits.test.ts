@@ -114,7 +114,7 @@ describe("room-level-03-orange-11 secret-door split", () => {
     expectKind(lower, "room", 3);
   });
 
-  it("puts the east hall door on the upper room and the room-level-03-orange-16 mark on the lower room", () => {
+  it("puts the east hall door on the upper room and keeps the solid wall to room-level-03-orange-16 unmarked", () => {
     expect(connectionKind(upper, lower)).toBe("secretDoor");
     expect(connectionKind(lower, upper)).toBe("secretDoor");
     expect(connectionKind(upper, "corridor-464-1279")).toBe("door");
@@ -122,7 +122,7 @@ describe("room-level-03-orange-11 secret-door split", () => {
     expect(connectionKind(upper, "room-level-03-orange-16")).toBe(undefined);
     expect(connectionKind(lower, "room-level-03-orange-16")).toBe(undefined);
     expect(storedDoorMarkInkGaps.has("room-level-03-orange-11 room-level-03-orange-16")).toBe(false);
-    expect(storedDoorMarkInkGaps.has("room-level-03-orange-13 room-level-03-orange-16")).toBe(true);
+    expect(storedDoorMarkInkGaps.has("room-level-03-orange-13 room-level-03-orange-16")).toBe(false);
   });
 
   it("reaches both orange rooms from Start once the secret door is found", () => {

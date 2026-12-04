@@ -1395,3 +1395,7 @@ G, H, R, and Shift+L each open a monster card while debug is on, so one table pr
 ## 2026-12-04 — Level 2 rooms still draw no monster
 
 The old no-draw check clicked a Level 3 room the hero could not enter, so it passed without playing the rule. The hero now walks from corridor-336-520 into room-level-02-green-01, and that room still draws nothing because only the Level 1 deck exists.
+
+## 2026-12-04 — Door marks name a real link
+
+Every stored door mark must sit on a real link, and a secret door counts. Leftover marks were never drawn, and they hid stale data after a rename or a removed link. Thirty-four of them are gone.
