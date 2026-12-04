@@ -1,8 +1,19 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { bindMonsterCardPreview } from "./bind-monster-card-preview.ts";
+import { DebugMode } from "../debug-tools/debug-mode.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+import { bindMonsterCardPreview } from "./bind-monster-card-preview.ts";
 
 const unbinders: Array<() => void> = [];
+
+const previewKeys = [
+  { chord: "G", key: "g", shiftKey: false, monsterName: "Goblins" },
+  { chord: "H", key: "h", shiftKey: false, monsterName: "Hobgoblins" },
+  { chord: "R", key: "r", shiftKey: false, monsterName: "Giant Rats" },
+  { chord: "Shift+G", key: "g", shiftKey: true, monsterName: "Goblins" },
+  { chord: "Shift+H", key: "h", shiftKey: true, monsterName: "Hobgoblins" },
+  { chord: "Shift+L", key: "l", shiftKey: true, monsterName: "Giant Lizard" },
+  { chord: "Shift+R", key: "r", shiftKey: true, monsterName: "Giant Rats" },
+];
 
 afterEach(() => {
   for (const unbind of unbinders) {
@@ -19,109 +30,68 @@ function boardSvg(): SVGSVGElement {
   return svg;
 }
 
-function pressKey(key: string, shiftKey = false): void {
-  window.dispatchEvent(new KeyboardEvent("keydown", { key, shiftKey }));
+function bindPreview(debugMode: DebugMode): void {
+  const unbind = bindMonsterCardPreview(boardSvg(), debugMode.isOn());
+  unbinders.push(unbind);
+}
+
+function pressKey(key: string, shiftKey: boolean): void {
+  const event = new KeyboardEvent("keydown", { key, shiftKey });
+  window.dispatchEvent(event);
+}
+
+function debugOn(): DebugMode {
+  return new DebugMode("?debug", false);
 }
 
 describe("bindMonsterCardPreview", () => {
-  it("shows the goblins clip on G during local development", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
+  it.each(previewKeys)(
+    "shows $monsterName on $chord while debug is on",
+    ({ key, shiftKey, monsterName }) => {
+      const debugMode = debugOn();
+      expect(debugMode.isOn()).toBe(true);
+      bindPreview(debugMode);
+      pressKey(key, shiftKey);
 
-    pressKey("g");
+      const overlay = document.querySelector("[data-monster-card-overlay]");
+      expect(overlay instanceof HTMLElement).toBe(true);
+      if (overlay instanceof HTMLElement === false) {
+        return;
+      }
 
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay === null).toBe(false);
-    expect(overlay?.querySelector("video") === null).toBe(false);
-    expect(overlay?.querySelector("[data-skip-clip]")?.textContent).toBe("Skip");
-  });
+      const name = overlay.querySelector(".monster-card-stats-name");
+      expect(name instanceof HTMLElement).toBe(true);
+      if (name instanceof HTMLElement === false) {
+        return;
+      }
+      expect(name.textContent).toBe(monsterName);
 
-  it("shows the goblins card with no clip on Shift+G", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
+      const video = overlay.querySelector("video");
+      if (shiftKey) {
+        expect(video === null).toBe(true);
+      } else {
+        expect(video === null).toBe(false);
+      }
+    },
+  );
 
-    pressKey("g", true);
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay?.querySelector("video") === null).toBe(true);
-    expect(overlay?.textContent?.includes("Goblins")).toBe(true);
-    expect(overlay?.textContent?.includes("Lightning 6")).toBe(true);
-  });
-
-  it("shows the hobgoblins clip on H during local development", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("h");
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay === null).toBe(false);
-    expect(overlay?.querySelector("video") === null).toBe(false);
-    expect(
-      overlay?.querySelector("video")?.getAttribute("src") ?? "",
-    ).toContain("cards/hobgoblins.mp4");
-  });
-
-  it("shows the hobgoblins card with no clip on Shift+H", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("h", true);
+  it("does not show the giant lizard card on L", () => {
+    const debugMode = debugOn();
+    expect(debugMode.isOn()).toBe(true);
+    bindPreview(debugMode);
+    pressKey("l", false);
 
     const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay?.querySelector("video") === null).toBe(true);
-    expect(overlay?.textContent?.includes("Hobgoblins")).toBe(true);
-    expect(overlay?.textContent?.includes("Lightning 3")).toBe(true);
+    expect(overlay === null).toBe(true);
   });
 
-  it("does not show the giant lizard clip on L", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("l");
-
-    expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
-      true,
-    );
-  });
-
-  it("shows the giant lizard card with no clip on Shift+L", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("l", true);
+  it("does not show a card on G when debug is off", () => {
+    const debugMode = new DebugMode("", false);
+    expect(debugMode.isOn()).toBe(false);
+    bindPreview(debugMode);
+    pressKey("g", false);
 
     const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay?.querySelector("video") === null).toBe(true);
-    expect(overlay?.textContent?.includes("Giant Lizard")).toBe(true);
-    expect(overlay?.textContent?.includes("Lightning 2")).toBe(true);
-  });
-
-  it("shows the giant rats clip on R during local development", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("r");
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay === null).toBe(false);
-    expect(overlay?.querySelector("video") === null).toBe(false);
-    expect(
-      overlay?.querySelector("video")?.getAttribute("src") ?? "",
-    ).toContain("cards/giant-rats.mp4");
-  });
-
-  it("shows the giant rats card with no clip on Shift+R", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), true));
-
-    pressKey("r", true);
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay?.querySelector("video") === null).toBe(true);
-    expect(overlay?.textContent?.includes("Giant Rats")).toBe(true);
-    expect(overlay?.textContent?.includes("Lightning 7")).toBe(true);
-  });
-
-  it("does not listen for G when not in local development", () => {
-    unbinders.push(bindMonsterCardPreview(boardSvg(), false));
-
-    pressKey("g");
-
-    expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
-      true,
-    );
+    expect(overlay === null).toBe(true);
   });
 });

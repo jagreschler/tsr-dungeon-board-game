@@ -1387,3 +1387,7 @@ behavior test, so the copies are gone.
 ## 2026-12-04 — Tests check rules, not copies of stored data
 
 A test that locks a stored count, a pixel box, or a copied list fails when that number moves, even when the board still follows the rule. The checks that stay ask what a player would notice: a corridor still links to a space, a stats caption still sits on the card, and a hero still stops after five spaces. Exact copies of stored data are gone.
+
+## 2026-12-04 — Preview keys share one table test
+
+G, H, R, and Shift+L each open a monster card while debug is on, so one table presses those keys and checks the card a player sees. Plain L stays its own case because that key does not open a card, and another case checks that nothing opens when debug is off.
