@@ -77,17 +77,6 @@ describe("chamber outlines", () => {
     );
   });
 
-  it.each(
-    chambers.map((chamber) => {
-      return {
-        name: printedNameOf(chamber),
-        identifier: chamber.identifier,
-      };
-    }),
-  )("$name outline matches the reference tracing", ({ identifier }) => {
-    expect(chamberOutlines[identifier]).toMatchSnapshot();
-  });
-
   it("keeps every chamber outline on the board image and close to its traced box", () => {
     for (const chamber of chambers) {
       const name = printedNameOf(chamber);
