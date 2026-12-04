@@ -1,6 +1,8 @@
 # Feature notes
 
-Each feature in this folder gets one short Markdown file, a few lines long.
-It says what the feature does and which files it touches.
-Update the note by hand in the same PR that changes the feature.
-These notes are never auto-refreshed.
+One short file per feature. It says what the player can do, which files do the work, and how those pieces connect. Edit it by hand in the same change that updates the feature.
+
+- [Board map](board-map.md) — the 1981 board as spaces, links, doors, and one SVG.
+- [Hero movement](hero-movement.md) — the Hero, the five-space glow, and a click that moves.
+- [Monster cards](monster-cards.md) — a Level 1 draw, lookup by card name, and the card picture.
+- [Debug tools](debug-tools.md) — `DebugMode`, `isDev`, and the dev-only map and card previews.

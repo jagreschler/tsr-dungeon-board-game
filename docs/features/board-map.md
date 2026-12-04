@@ -1,0 +1,18 @@
+# Board map
+
+The player sees one picture of the 1981 board. Colored rooms, cream chambers, gold corridors, and the Main Staircase circle sit on a stone floor. An ordinary door is a dark dot on the wall between two spaces. A secret door is a link in the data and stays off the picture. Hovering a space shows its name, and a numbered room adds its level.
+
+The board is a list of spaces plus a list of links. A space is a room, a chamber, a corridor, or the Main Staircase. Only a room has a level, 1 through 6. The Main Staircase is the start, and it is safe. A link is one connection with a kind: an open hall, an ordinary door, or a secret door. `buildBoard` stores that link in both directions.
+
+The traced numbers live under `src/board/map-data/`. `dungeon-traces.ts` gathers the spaces. `board-links.ts` gathers the open halls, doors, and secret doors. `dungeonBoard` turns those into the graph. `dungeonLayout` holds where each space sits.
+
+`placeBoard` says the board is about to be drawn (`BoardDrawing`), asks the session for the SVG, puts it on the page, then says the board is drawn (`BoardDrawn`). `GenerateBoard` paints the floor, each space (`appendSpaceShape`), and the ordinary door dots (`appendDoorMarkers`).
+
+## Files
+
+- `src/board/space.ts` builds a room or any other space.
+- `src/board/connection.ts` is one link and its kind.
+- `src/board/build-board.ts` makes the graph and writes both directions.
+- `src/board/dungeon-board.ts` and `src/board/dungeon-layout.ts` are the live map.
+- `src/rendering/generate-board.ts` draws the SVG.
+- `src/rendering/place-board.ts` mounts it and publishes the board events.
