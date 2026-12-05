@@ -1,6 +1,6 @@
 # Board map
 
-The player sees one picture of the 1981 board. Colored rooms, cream chambers, gold corridors, and the Main Staircase circle sit on a stone floor. An ordinary door is a dark dot on the wall between two spaces. A secret door is a link in the data and stays off the picture. Hovering a space shows its name, and a numbered room adds its level.
+The player sees one picture of the 1981 board. Colored rooms, cream chambers, gold corridors, and the Main Staircase circle sit on a stone floor. An ordinary door is a dark dot on the wall between two spaces. A secret door is a link in the data and stays off the picture. Hovering a space shows its name. A numbered room also names the color stored in its id (caramel, green, orange, purple, red, or blue) and its level. A corridor shows neither. Long chamber names wrap and shrink so they stay inside the room walls.
 
 The board is a list of spaces plus a list of links. A space is a room, a chamber, a corridor, or the Main Staircase. Only a room has a level, 1 through 6. The Main Staircase is the start, and it is safe. A link is one connection with a kind: an open hall, an ordinary door, or a secret door. `buildBoard` stores that link in both directions.
 
@@ -16,3 +16,5 @@ The traced numbers live under `src/board/map-data/`. `dungeon-traces.ts` gathers
 - `src/board/dungeon-board.ts` and `src/board/dungeon-layout.ts` are the live map.
 - `src/rendering/generate-board.ts` draws the SVG.
 - `src/rendering/place-board.ts` mounts it and publishes the board events.
+- `src/board/describe-space.ts` is the hover text.
+- `src/rendering/append-chamber-label.ts` writes a chamber name inside its walls.
