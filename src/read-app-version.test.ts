@@ -14,4 +14,19 @@ describe("readAppVersion", () => {
   it("returns the version string from package.json", () => {
     expect(readAppVersion()).toBe(version);
   });
+
+  it("returns the release version when the build set one", () => {
+    const previous = process.env.RELEASE_VERSION;
+    process.env.RELEASE_VERSION = "0.63.0";
+    try {
+      const releaseVersion = readAppVersion();
+      expect(releaseVersion).toBe("0.63.0");
+    } finally {
+      if (previous === undefined) {
+        delete process.env.RELEASE_VERSION;
+      } else {
+        process.env.RELEASE_VERSION = previous;
+      }
+    }
+  });
 });

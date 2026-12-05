@@ -31,7 +31,14 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
+        run: |
+          set -euo pipefail
+          subject="$(git log -1 --pretty=%s)"
+          version="$(node --experimental-strip-types scripts/release-version.ts "$subject")"
+          if [ -n "$version" ]; then
+            export RELEASE_VERSION="$version"
+          fi
+          npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
