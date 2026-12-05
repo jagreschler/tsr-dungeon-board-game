@@ -7,3 +7,4 @@
 - Room color tooltips — `src/board/describe-space.ts` — `src/board/describe-space.test.ts`
 - Chamber labels — `src/rendering/append-chamber-label.ts` — `src/rendering/long-chamber-label.test.ts`
 - Release tags — `.github/workflows/tag-version.yml`, `.github/workflows/pages.yml`, `scripts/release-version.ts`, `appVersion.ts` — `scripts/release-version.test.ts`, `scripts/pull-request-number.test.ts`
+- Secret doors — `src/secret-doors/player-secret-doors.ts`, `src/turns/turn.ts` — `src/secret-doors/elf-finds-secret-door-on-four.test.ts`

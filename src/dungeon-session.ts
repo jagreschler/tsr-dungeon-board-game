@@ -16,10 +16,24 @@ import {
 import { GenerateBoard } from "./rendering/generate-board.ts";
 import { GenerateHeroPiece } from "./rendering/generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./rendering/generate-move-highlights.ts";
-import type { FoundSecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import { SVG_NAMESPACE } from "./rendering/svg-namespace.ts";
+import type { CharacterClass } from "./secret-doors/character-class.ts";
+import { FairDie, type Die } from "./secret-doors/die.ts";
+import type { DoorStore } from "./secret-doors/found-secret-door-save.ts";
+import { PlayerSecretDoors } from "./secret-doors/player-secret-doors.ts";
+import {
+  searchSecretDoor,
+  unfoundSecretDoorsBeside,
+} from "./secret-doors/secret-door-search.ts";
+import {
+  EVENT_SECRET_DOOR_FOUND,
+  EVENT_SECRET_DOOR_SEARCH_FAILED,
+  type SecretDoorRolledDetail,
+} from "./secret-doors/secret-door-events.ts";
+import { Turn } from "./turns/turn.ts";
 
 export const EVENT_OVERLAY_DRAWN = "OverlayDrawn";
 
@@ -29,13 +43,20 @@ export type OverlayDrawnDetail = {
   board: Board;
   layout: BoardLayout;
   stepCounts: ReadonlyMap<string, number>;
+  playerIdentifier: string;
+  secretDoorsToSearch: readonly SecretDoor[];
+  foundSecretDoors: readonly SecretDoor[];
+  turnHasEnded: boolean;
 };
 
 export class DungeonSession extends EventTarget {
   private piece: Piece;
   private overlay: SVGGElement | undefined;
   private readonly monsterDeck: MonsterDeck;
-  private readonly foundSecretDoors: readonly FoundSecretDoor[];
+  private readonly characterClass: CharacterClass;
+  private readonly die: Die;
+  private readonly secretDoors: PlayerSecretDoors;
+  private readonly turn: Turn;
 
   constructor(
     private readonly board: Board,
@@ -43,12 +64,25 @@ export class DungeonSession extends EventTarget {
     piece: Piece,
     options: {
       monsterDeck?: MonsterDeck;
-      foundSecretDoors?: readonly FoundSecretDoor[];
+      foundSecretDoors?: readonly SecretDoor[];
+      characterClass?: CharacterClass;
+      die?: Die;
+      doorStore?: DoorStore;
     } = {},
   ) {
     super();
     this.monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
-    this.foundSecretDoors = options.foundSecretDoors ?? [];
+    this.characterClass = options.characterClass ?? "hero";
+    this.die = options.die ?? new FairDie();
+    this.secretDoors = PlayerSecretDoors.open(piece.identifier, {
+      doorStore: options.doorStore,
+      foundSecretDoors: options.foundSecretDoors,
+    });
+    this.turn = new Turn(this);
+    this.secretDoors.listen(this);
+    if (this.secretDoors.hasSearchedThisTurn()) {
+      this.turn.end();
+    }
     this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
   }
 
@@ -73,11 +107,13 @@ export class DungeonSession extends EventTarget {
       return;
     }
 
-    const stepCounts = listMoveStepCounts(
-      this.board,
-      this.piece.spaceIdentifier,
-      this.foundSecretDoors,
-    );
+    const stepCounts = this.turn.hasEnded()
+      ? new Map<string, number>()
+      : listMoveStepCounts(
+          this.board,
+          this.piece.spaceIdentifier,
+          this.secretDoors.usable(),
+        );
     const highlights = new GenerateMoveHighlights(
       this.board,
       this.layout,
@@ -114,6 +150,14 @@ export class DungeonSession extends EventTarget {
           board: this.board,
           layout: this.layout,
           stepCounts,
+          playerIdentifier: this.piece.identifier,
+          secretDoorsToSearch: unfoundSecretDoorsBeside(
+            this.board,
+            this.secretDoors,
+            this.piece.spaceIdentifier,
+          ),
+          foundSecretDoors: this.secretDoors.known(),
+          turnHasEnded: this.turn.hasEnded(),
         },
       }),
     );
@@ -132,8 +176,49 @@ export class DungeonSession extends EventTarget {
     }
 
     this.piece = placePieceOnSpace(this.piece, spaceIdentifier);
+    const beside = unfoundSecretDoorsBeside(
+      this.board,
+      this.secretDoors,
+      spaceIdentifier,
+    );
+    if (beside.length > 0) {
+      this.turn.end();
+    }
     this.drawOverlay();
     this.publishMonsterRoomIfNeeded(spaceIdentifier);
+  }
+
+  searchForSecretDoor(door: SecretDoor): void {
+    const result = searchSecretDoor({
+      board: this.board,
+      characterClass: this.characterClass,
+      die: this.die,
+      doors: this.secretDoors,
+      spaceIdentifier: this.piece.spaceIdentifier,
+      door,
+    });
+    if (result === undefined) {
+      return;
+    }
+
+    this.turn.end();
+    const detail: SecretDoorRolledDetail = {
+      playerIdentifier: this.piece.identifier,
+      roll: result.roll,
+      fromSpaceIdentifier: result.door.fromSpaceIdentifier,
+      toSpaceIdentifier: result.door.toSpaceIdentifier,
+    };
+    this.dispatchEvent(
+      new CustomEvent<SecretDoorRolledDetail>(secretDoorEventName(result.found), {
+        detail,
+      }),
+    );
+    this.drawOverlay();
+  }
+
+  beginNextTurn(): void {
+    this.turn.begin();
+    this.drawOverlay();
   }
 
   private publishMonsterRoomIfNeeded(spaceIdentifier: string): void {
@@ -148,6 +233,13 @@ export class DungeonSession extends EventTarget {
       }),
     );
   }
+}
+
+function secretDoorEventName(found: boolean): string {
+  if (found) {
+    return EVENT_SECRET_DOOR_FOUND;
+  }
+  return EVENT_SECRET_DOOR_SEARCH_FAILED;
 }
 
 function overlayHost(svg: SVGSVGElement): HTMLElement {

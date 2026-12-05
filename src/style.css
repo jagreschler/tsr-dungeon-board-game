@@ -273,6 +273,59 @@ body {
   text-align: center;
 }
 
+.secret-door-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(96vw, 40rem);
+  color: var(--parchment);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.secret-door-search:empty {
+  display: none;
+}
+
+.turn-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(96vw, 40rem);
+}
+
+.turn-panel:empty {
+  display: none;
+}
+
+.secret-door-search button,
+.turn-panel button {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 1.05rem;
+  color: #140e0b;
+  background: #f3e2c4;
+  border: 1px solid #cbb892;
+  border-radius: 0.2rem;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+
+.secret-door-search p,
+.secret-door-search ul {
+  margin: 0;
+}
+
+.secret-door-search ul {
+  padding: 0;
+  list-style: none;
+}
+
+.secret-door-search [data-secret-door-roll] {
+  font-weight: 700;
+}
+
 .app-version {
   position: fixed;
   right: 0.75rem;

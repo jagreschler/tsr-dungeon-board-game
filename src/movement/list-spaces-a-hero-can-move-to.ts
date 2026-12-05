@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
-import type { FoundSecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   listReachableSpaceStepCounts,
@@ -12,7 +12,7 @@ export const SPACES_A_HERO_MAY_MOVE = 5;
 export function listSpacesAHeroCanMoveTo(
   board: Board,
   fromSpaceIdentifier: string,
-  foundSecretDoors: readonly FoundSecretDoor[] = [],
+  foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
 ): Set<string> {
   return new Set(
@@ -28,7 +28,7 @@ export function listSpacesAHeroCanMoveTo(
 export function listMoveStepCounts(
   board: Board,
   fromSpaceIdentifier: string,
-  foundSecretDoors: readonly FoundSecretDoor[] = [],
+  foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
 ): Map<string, number> {
   return listReachableSpaceStepCounts(
@@ -46,7 +46,7 @@ export function listMoveStepCounts(
 export function heroMoveReachabilityRules(
   board: Board,
   movingFromSpaceIdentifier: string,
-  foundSecretDoors: readonly FoundSecretDoor[] = [],
+  foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
 ): SpaceReachabilityRules {
   return {

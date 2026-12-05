@@ -3,7 +3,7 @@ import type { Connection } from "../board/connection.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
 
-export type FoundSecretDoor = {
+export type SecretDoor = {
   fromSpaceIdentifier: string;
   toSpaceIdentifier: string;
 };
@@ -11,7 +11,7 @@ export type FoundSecretDoor = {
 export function listNeighborSpacesAHeroCanStepTo(
   board: Board,
   spaceIdentifier: string,
-  foundSecretDoors: readonly FoundSecretDoor[],
+  foundSecretDoors: readonly SecretDoor[],
 ): Space[] {
   const neighbors: Space[] = [];
 
@@ -34,7 +34,7 @@ export function listNeighborSpacesAHeroCanStepTo(
 
 function heroMayStepAlong(
   connection: Connection,
-  foundSecretDoors: readonly FoundSecretDoor[],
+  foundSecretDoors: readonly SecretDoor[],
 ): boolean {
   if (connection.kind === "secretDoor") {
     return partyHasFoundSecretDoor(foundSecretDoors, connection);
@@ -44,7 +44,7 @@ function heroMayStepAlong(
 }
 
 function partyHasFoundSecretDoor(
-  foundSecretDoors: readonly FoundSecretDoor[],
+  foundSecretDoors: readonly SecretDoor[],
   connection: Connection,
 ): boolean {
   return foundSecretDoors.some((found) => {

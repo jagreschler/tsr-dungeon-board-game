@@ -1,0 +1,58 @@
+import { buildBoard } from "../board/build-board.ts";
+import type { Board } from "../board/board.ts";
+import { createConnection } from "../board/connection.ts";
+import { createSpace } from "../board/space.ts";
+import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { Die } from "./die.ts";
+import type { DoorStore } from "./found-secret-door-save.ts";
+
+export const SECRET_DOOR: SecretDoor = {
+  fromSpaceIdentifier: "hall",
+  toSpaceIdentifier: "nook",
+};
+
+export class FixedDie implements Die {
+  constructor(private readonly face: number) {}
+
+  roll(): number {
+    return this.face;
+  }
+}
+
+export class MemoryDoorStore implements DoorStore {
+  private readonly values = new Map<string, string>();
+
+  getItem(key: string): string | null {
+    const value = this.values.get(key);
+    if (value === undefined) {
+      return null;
+    }
+    return value;
+  }
+
+  setItem(key: string, value: string): void {
+    this.values.set(key, value);
+  }
+}
+
+export function hallAndNook(): Board {
+  return buildBoard(
+    [createSpace("hall", "corridor"), createSpace("nook", "corridor")],
+    [createConnection("hall", "nook", "secretDoor")],
+  );
+}
+
+export function canStepIntoNook(
+  board: Board,
+  foundSecretDoors: readonly SecretDoor[],
+): boolean {
+  const neighbors = listNeighborSpacesAHeroCanStepTo(
+    board,
+    "hall",
+    foundSecretDoors,
+  );
+  return neighbors.some((space) => {
+    return space.identifier === "nook";
+  });
+}

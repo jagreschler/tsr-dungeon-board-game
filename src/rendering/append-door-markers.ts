@@ -73,7 +73,7 @@ function appendDoorMarker(
   svg.append(marker);
 }
 
-function pointForDoor(
+export function pointForDoor(
   board: Board,
   fromIdentifier: string,
   toIdentifier: string,
