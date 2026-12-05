@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { MONSTER_ATTACK_SERIOUS_WOUND } from "../combat/monster-attack-result.ts";
+import { monsterAttackWords } from "../combat/monster-attack-words.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { monsterCombatValues } from "./monster-combat-values.ts";
 import {
@@ -106,6 +108,22 @@ describe("MonsterCardOverlay", () => {
       false,
     );
     expect(revealedEvents).toEqual([EVENT_CARD_REVEALED]);
+  });
+
+  it("shows the hero's miss and a serious wound together", () => {
+    const assets = lookupMonsterCard("Goblins");
+    const values = monsterCombatValues("Goblins");
+    const wound = monsterAttackWords(MONSTER_ATTACK_SERIOUS_WOUND);
+    const overlay = goblinsOverlay();
+    overlay.show({ ...assets, clipHref: undefined }, values);
+    const sentence = `You missed (3). ${wound} (3)`;
+    overlay.showResult(sentence);
+
+    const result = document.querySelector("[data-fight-result]");
+    const text = result?.textContent ?? "";
+    expect(text.includes("You missed")).toBe(true);
+    expect(text.includes("Serious wound (3)")).toBe(true);
+    expect(result?.hasAttribute("hidden")).toBe(false);
   });
 
   it("shows the card when the muted clip ends", () => {

@@ -2,8 +2,11 @@ import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { MonsterDeck } from "../cards/monster-deck.ts";
-import { EVENT_SPACE_LEFT } from "../movement/space-left.ts";
+import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../movement/space-left.ts";
 import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
+import { monsterAttackDetail } from "./monster-attack-detail.ts";
+import { monsterAttackWords } from "./monster-attack-words.ts";
+import { EVENT_MONSTER_ATTACKED } from "./monster-attack.ts";
 import { monsterFightDetail } from "./monster-fight-detail.ts";
 import {
   EVENT_MONSTER_KILLED,
@@ -21,10 +24,15 @@ export function mountMonsterFight(input: {
   const dealer = new MonsterCardDealer(input.deck);
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, input.fight);
+  showHeroMiss(overlay, input.fight, input.session);
   dealer.listenForRoomEntered(input.session, "monster");
   dealer.listenForMonsterKilled(input.fight);
   dealer.listenForSpaceLeft(input.session);
-  input.session.addEventListener(EVENT_SPACE_LEFT, () => {
+  input.session.addEventListener(EVENT_SPACE_LEFT, (event) => {
+    const detail = spaceLeftDetail(event);
+    if (detail !== undefined && detail.cause === "monsterAttack") {
+      return;
+    }
     overlay.dismiss();
   });
   input.session.addEventListener(EVENT_TURN_BEGAN, () => {
@@ -40,8 +48,27 @@ function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void 
   fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
     overlay.showResult(resultLabel("Killed", event));
   });
+}
+
+function showHeroMiss(
+  overlay: MonsterCardOverlay,
+  fight: EventTarget,
+  session: EventTarget,
+): void {
+  let monsterLine = "";
+  session.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
+    const detail = monsterAttackDetail(event);
+    if (detail === undefined) {
+      return;
+    }
+    const words = monsterAttackWords(detail.result);
+    monsterLine = `${words} (${detail.total})`;
+  });
   fight.addEventListener(EVENT_MONSTER_MISSED, (event) => {
-    overlay.showResult(resultLabel("Missed", event));
+    const heroLine = resultLabel("You missed", event);
+    const label =
+      monsterLine.length === 0 ? heroLine : `${heroLine}. ${monsterLine}`;
+    overlay.showResult(label);
   });
 }
 

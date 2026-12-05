@@ -1459,3 +1459,9 @@ The session now only runs the rules. `moveTo` places the piece, publishes `Space
 `PlayOverlay` owns the board SVG, the overlay group, the glow, the hero token, and the highlight click, which calls `moveTo`. Its constructor takes the session, the board, the layout, the deck, and the fight. `placeBoard` reads those four from the session and passes them in, because the live game has one of each. Tests pass the board, layout, deck, and fight they already hold. A roll test passes the same fight into the session, since the turn and the cleared room listen to that fight. The first frame is drawn by reading `play()` inside `element()`, and later frames are drawn when `PlayChanged` fires. The overlay then publishes `OverlayDrawn` with the same detail as before, including the SVG. Debug marks, found-door marks, the turn button, and the search panel still hear `OverlayDrawn`, and they still run after the glow is replaced.
 
 `OverlayDrawn` stays the display event. The name means the overlay was drawn. The session publishes `PlayChanged` because that is the rules change, and the view reads `play()` for the snapshot. `main.ts` still only opens the session and places the board.
+
+## 2026-12-05 — A miss rolls the 1981 monster attack
+
+A missed fight rolls 2d6 on the Monster Attack Table. 2 kills the hero: the same pawn goes back to Start and forgets every secret door it found. 3 is a serious wound: back to Start, and found doors stay. 4–6 is a light wound: the hero retreats to the nearest empty corridor, fewest steps and then space id, and loses its next turn. 7–8 stunned and 9–12 missed leave the hero in the room with the same card, so the next turn can fight again or leave. A kill, a serious wound, or a light wound puts the card on the bottom and leaves the room uncleared.
+
+Treasure drops are not applied yet. `MonsterAttacked` carries the roll and the result so treasure can listen later. A killed hero keeps the same pawn for now.

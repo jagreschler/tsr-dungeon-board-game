@@ -37,6 +37,15 @@ export function missingFaces(numberToBeat: number): readonly [number, number] {
   return [firstFace, secondFace];
 }
 
+export function attackFaces(total: number): readonly [number, number] {
+  const firstFace = Math.min(6, Math.max(1, total - 1));
+  const secondFace = total - firstFace;
+  if (total < 2 || firstFace > 6 || secondFace < 1 || secondFace > 6) {
+    throw new Error("cannot roll this total on 2d6");
+  }
+  return [firstFace, secondFace];
+}
+
 export function numberForClass(
   monsterName: string,
   characterClass: CharacterClass,
