@@ -2,14 +2,13 @@ import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { MonsterDeck } from "../cards/monster-deck.ts";
-import { EVENT_SPACE_LEFT } from "../movement/space-left.ts";
+import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../movement/space-left.ts";
 import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
+import { monsterAttackDetail } from "./monster-attack-detail.ts";
+import { monsterAttackLabel } from "./monster-attack-words.ts";
+import { EVENT_MONSTER_ATTACKED } from "./monster-attack.ts";
 import { monsterFightDetail } from "./monster-fight-detail.ts";
-import {
-  EVENT_MONSTER_KILLED,
-  EVENT_MONSTER_MISSED,
-  type MonsterFight,
-} from "./monster-fight.ts";
+import { EVENT_MONSTER_KILLED, type MonsterFight } from "./monster-fight.ts";
 
 export function mountMonsterFight(input: {
   session: EventTarget;
@@ -21,10 +20,15 @@ export function mountMonsterFight(input: {
   const dealer = new MonsterCardDealer(input.deck);
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, input.fight);
+  showMonsterAttack(overlay, input.session);
   dealer.listenForRoomEntered(input.session, "monster");
   dealer.listenForMonsterKilled(input.fight);
   dealer.listenForSpaceLeft(input.session);
-  input.session.addEventListener(EVENT_SPACE_LEFT, () => {
+  input.session.addEventListener(EVENT_SPACE_LEFT, (event) => {
+    const detail = spaceLeftDetail(event);
+    if (detail !== undefined && detail.cause === "monsterAttack") {
+      return;
+    }
     overlay.dismiss();
   });
   input.session.addEventListener(EVENT_TURN_BEGAN, () => {
@@ -40,8 +44,16 @@ function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void 
   fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
     overlay.showResult(resultLabel("Killed", event));
   });
-  fight.addEventListener(EVENT_MONSTER_MISSED, (event) => {
-    overlay.showResult(resultLabel("Missed", event));
+}
+
+function showMonsterAttack(overlay: MonsterCardOverlay, session: EventTarget): void {
+  session.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
+    const detail = monsterAttackDetail(event);
+    if (detail === undefined) {
+      return;
+    }
+    const label = monsterAttackLabel(detail);
+    overlay.showResult(label);
   });
 }
 

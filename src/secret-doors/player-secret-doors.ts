@@ -82,6 +82,12 @@ export class PlayerSecretDoors {
     this.write();
   }
 
+  forget(): void {
+    this.usableDoors.length = 0;
+    this.doorsFoundThisTurn.length = 0;
+    this.write();
+  }
+
   hasFound(door: SecretDoor): boolean {
     if (listHasDoor(this.usableDoors, door)) {
       return true;

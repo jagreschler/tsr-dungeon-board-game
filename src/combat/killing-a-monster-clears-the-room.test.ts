@@ -12,7 +12,7 @@ import {
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "./monster-fight-fixture.ts";
+} from "../test-support/monster-fight-fixture.ts";
 
 const characterClass: CharacterClass = "hero";
 const goldRoom = "room-level-01-caramel-09";

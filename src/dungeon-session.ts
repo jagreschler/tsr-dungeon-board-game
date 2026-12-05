@@ -6,19 +6,31 @@ import {
   type RoomEnteredDetail,
 } from "./board/room-type.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
+import { startSpaceIdentifier } from "./board/start-space-identifier.ts";
 import {
   MonsterDeck,
   shuffledLevel1MonsterDeck,
 } from "./cards/monster-deck.ts";
 import { ClearedRooms } from "./combat/cleared-rooms.ts";
+import { monsterAttackDetail } from "./combat/monster-attack-detail.ts";
+import {
+  reactionToMonsterAttack,
+  type MonsterAttackReaction,
+} from "./combat/monster-attack-reaction.ts";
+import {
+  EVENT_MONSTER_ATTACKED,
+  MonsterAttack,
+} from "./combat/monster-attack.ts";
 import {
   listenForResolvedFight,
   MonsterFight,
 } from "./combat/monster-fight.ts";
+import { nearestEmptyCorridorIdentifier } from "./combat/nearest-empty-corridor.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
 import {
   EVENT_SPACE_LEFT,
+  type SpaceLeftCause,
   type SpaceLeftDetail,
 } from "./movement/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
@@ -91,6 +103,11 @@ export class DungeonSession extends EventTarget {
     listenForResolvedFight(this.fight, () => {
       this.finishTurnAfterFight();
     });
+    const monsterAttack = new MonsterAttack(this.die);
+    monsterAttack.listenForMonsterMissed(this.fight, this);
+    this.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
+      this.onMonsterAttacked(event);
+    });
     this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
   }
 
@@ -118,10 +135,13 @@ export class DungeonSession extends EventTarget {
     };
   }
 
-  moveTo(spaceIdentifier: string): void {
+  moveTo(spaceIdentifier: string, cause: SpaceLeftCause = "step"): void {
     const previousSpaceIdentifier = this.piece.spaceIdentifier;
     this.piece = placePieceOnSpace(this.piece, spaceIdentifier);
-    const left: SpaceLeftDetail = { spaceIdentifier: previousSpaceIdentifier };
+    const left: SpaceLeftDetail = {
+      spaceIdentifier: previousSpaceIdentifier,
+      cause,
+    };
     this.dispatchEvent(
       new CustomEvent<SpaceLeftDetail>(EVENT_SPACE_LEFT, { detail: left }),
     );
@@ -195,6 +215,48 @@ export class DungeonSession extends EventTarget {
   private finishTurnAfterFight(): void {
     this.turn.end();
     this.publishPlay();
+  }
+
+  private onMonsterAttacked(event: Event): void {
+    const detail = monsterAttackDetail(event);
+    if (detail === undefined) {
+      return;
+    }
+    const reaction = reactionToMonsterAttack(detail.result);
+    if (reaction.forgetsSecretDoors) {
+      this.secretDoors.forget();
+    }
+    if (reaction.skipsNextTurn) {
+      this.turn.skipNextTurn();
+    }
+    const destination = this.findSpaceAfterMonsterAttack(
+      reaction,
+      detail.spaceIdentifier,
+    );
+    if (destination === undefined) {
+      return;
+    }
+    this.moveTo(destination, "monsterAttack");
+  }
+
+  private findSpaceAfterMonsterAttack(
+    reaction: MonsterAttackReaction,
+    roomIdentifier: string,
+  ): string | undefined {
+    if (reaction.goesToStart) {
+      return startSpaceIdentifier(this.board);
+    }
+    if (reaction.retreatsToCorridor === false) {
+      return undefined;
+    }
+    const occupied = [this.piece.spaceIdentifier];
+    return nearestEmptyCorridorIdentifier(
+      this.board,
+      roomIdentifier,
+      this.secretDoors.usable(),
+      occupied,
+      this.clearedRooms.spaceIdentifiers(),
+    );
   }
 }
 

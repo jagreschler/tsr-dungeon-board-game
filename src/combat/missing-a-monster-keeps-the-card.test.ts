@@ -8,11 +8,12 @@ import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import {
+  attackFaces,
   missingFaces,
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "./monster-fight-fixture.ts";
+} from "../test-support/monster-fight-fixture.ts";
 
 const characterClass: CharacterClass = "hero";
 const goldRoom = "room-level-01-caramel-09";
@@ -33,9 +34,14 @@ describe("missing a monster", () => {
   it("leaves the room uncleared and keeps the same card in play", () => {
     const names = twoMonsterNames(characterClass);
     const deck = new MonsterDeck([names.fought, names.next]);
-    const die = new ScriptedDie(
-      missingFaces(numberForClass(names.fought, characterClass)),
-    );
+    const heroMiss = missingFaces(numberForClass(names.fought, characterClass));
+    const monsterMiss = attackFaces(9);
+    const die = new ScriptedDie([
+      heroMiss[0],
+      heroMiss[1],
+      monsterMiss[0],
+      monsterMiss[1],
+    ]);
     const fight = new MonsterFight(characterClass, die);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: deck,
@@ -61,7 +67,9 @@ describe("missing a monster", () => {
     );
 
     const result = document.querySelector("[data-fight-result]");
-    expect(result?.textContent?.startsWith("Missed")).toBe(true);
+    const resultText = result?.textContent ?? "";
+    expect(resultText.includes("You missed")).toBe(true);
+    expect(resultText.includes("The monster missed you")).toBe(true);
     expect(document.body.textContent?.includes(names.next)).toBe(false);
 
     session.beginNextTurn();
