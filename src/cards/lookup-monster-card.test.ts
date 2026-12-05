@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LEVEL_1_MONSTER_NAMES } from "./monster-deck.ts";
 import { lookupMonsterCard, monsterSlug } from "./lookup-monster-card.ts";
+import { MONSTER_CARD_NAMES } from "./monster-card-names.ts";
+import { LEVEL_1_MONSTER_NAMES } from "./monster-deck.ts";
 
 describe("lookupMonsterCard", () => {
   it("gives the same monster the same art on any level", () => {
@@ -34,17 +35,15 @@ describe("lookupMonsterCard", () => {
     expect(lizard.clipHref ?? "").toContain("cards/giant-lizard.mp4");
   });
 
-  it("plays a clip only for the monsters that have one", () => {
-    expect(lookupMonsterCard("Hobgoblins").clipHref ?? "").toContain(
-      "cards/hobgoblins.mp4",
-    );
-    expect(lookupMonsterCard("Giant Rats").clipHref ?? "").toContain(
-      "cards/giant-rats.mp4",
-    );
-    expect(lookupMonsterCard("Skeleton").imageHref ?? "").toContain(
-      "cards/skeleton.jpg",
-    );
-    expect(lookupMonsterCard("Skeleton").clipHref).toBe(undefined);
+  it("gives every 1981 monster card an encounter clip", () => {
+    expect(MONSTER_CARD_NAMES.length > 0).toBe(true);
+    for (const name of MONSTER_CARD_NAMES) {
+      const fileName = `${monsterSlug(name)}.mp4`;
+      const clipHref = lookupMonsterCard(name).clipHref ?? "";
+
+      expect(clipHref.endsWith(`cards/${fileName}`), name).toBe(true);
+      expect(existsSync(resolve("public/cards", fileName)), name).toBe(true);
+    }
   });
 
   it("keeps every stats box inside the card", () => {

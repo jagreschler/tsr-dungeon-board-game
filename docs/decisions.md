@@ -1414,6 +1414,12 @@ The job reads the pull request number from the merge commit subject (`(#63)` or 
 
 The Pages build on that same push runs the same script. When it prints a version, that string is passed into the Vite build in `readAppVersion`, and the corner badge shows it. Local dev, and a commit with no pull request number, keep the `package.json` version.
 
+## 2026-12-04 — Every 1981 monster card has an encounter clip
+
+The first four clips were opted in with a `hasClip` flag on the card catalog. Skeleton was in that catalog with the flag off, and the other monster pictures in `public/cards/` had no clip at all. The new clips use the same names as those pictures (`skeleton.mp4`, `troll.mp4`, and the rest), with no level in the file name.
+
+Lookup no longer stores which cards have a clip. The 1981 monster names live in one list. For each name, the picture is `cards/<slug>.jpg` and the clip is `cards/<slug>.mp4`, where the slug is the card name in lowercase with spaces turned into hyphens. A name that is not in the list still has no picture and no clip. Level 2 and above still do not draw a card. Only the files and the lookup are in place for those monsters.
+
 ## 2026-12-05 — Secret doors are found per player, on the next turn
 
 The 1981 rules say a secret door is found by the player who ended a turn beside it and rolled, and it then works as a normal door for that player only. The old movement list already took a list of found secret doors and refused the step until one was in the list. That list is now one player's memory, not the whole party's. A successful roll is stored as found this turn, and it is added to the usable list only when the next turn begins, so the same turn cannot walk through it.

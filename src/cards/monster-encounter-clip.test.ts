@@ -1,0 +1,43 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { dungeonBoard } from "../board/dungeon-board.ts";
+import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { heroPiece } from "../pieces/hero-piece.ts";
+import { monsterSlug } from "./lookup-monster-card.ts";
+import { MonsterDeck } from "./monster-deck.ts";
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe("monster encounter clip", () => {
+  it("plays the drawn monster's encounter clip", () => {
+    const session = new DungeonSession(
+      dungeonBoard,
+      dungeonLayout,
+      heroPiece,
+      { monsterDeck: new MonsterDeck(["Skeleton"]) },
+    );
+    const svg = session.element();
+    document.body.append(svg);
+    const highlight = svg.querySelector(
+      "[data-move-highlight='room-level-01-caramel-09']",
+    );
+    expect(highlight instanceof Element).toBe(true);
+    if (highlight instanceof Element) {
+      highlight.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
+
+    const clip = document.querySelector("[data-encounter-clip]");
+    const fileName = `${monsterSlug("Skeleton")}.mp4`;
+
+    expect(clip instanceof HTMLVideoElement).toBe(true);
+    if (clip instanceof HTMLVideoElement) {
+      expect(clip.muted).toBe(true);
+      expect(clip.getAttribute("src") ?? "").toContain(`cards/${fileName}`);
+    }
+    expect(
+      document.querySelector("[data-card-step]")?.hasAttribute("hidden"),
+    ).toBe(true);
+  });
+});
