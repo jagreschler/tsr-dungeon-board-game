@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
+import { FairDie } from "./die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { createPiece } from "../pieces/piece.ts";
 import type { Die } from "./die.ts";
 import { SecretDoorSearchPanel } from "./secret-door-search-panel.ts";
@@ -37,7 +41,13 @@ describe("secret door search panel", () => {
     document.body.append(panel);
     const view = new SecretDoorSearchPanel(panel, session);
     view.listen();
-    const svg = session.element();
+    const svg = drawPlayOverlay(
+      session,
+      dungeonBoard,
+      dungeonLayout,
+      new MonsterDeck([]),
+      new MonsterFight("hero", new FairDie()),
+    );
 
     const search = panel.querySelector("[data-search-secret-door]");
     expect(search === null).toBe(false);

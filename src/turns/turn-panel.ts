@@ -1,6 +1,6 @@
-import type { OverlayDrawnDetail } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN } from "../dungeon-session.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
+import type { OverlayDrawnDetail } from "../rendering/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
 
 export function mountTurnPanel(
   app: HTMLElement,

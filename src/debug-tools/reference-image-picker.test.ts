@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
 import {
@@ -136,7 +140,13 @@ describe("ReferenceImagePicker", () => {
 
 function boardSvg(): SVGSVGElement {
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-  return session.element();
+  return drawPlayOverlay(
+    session,
+    dungeonBoard,
+    dungeonLayout,
+    new MonsterDeck([]),
+    new MonsterFight("hero", new FairDie()),
+  );
 }
 
 function placedPicker(imageFile: ReferenceImageFile): SVGSVGElement {

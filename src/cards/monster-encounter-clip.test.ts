@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { monsterSlug } from "./lookup-monster-card.ts";
 import { MonsterDeck } from "./monster-deck.ts";
 
@@ -12,13 +15,18 @@ afterEach(() => {
 
 describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
-    const session = new DungeonSession(
+    const monsterDeck = new MonsterDeck(["Skeleton"]);
+    const fight = new MonsterFight("hero", new FairDie());
+    const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
+      monsterDeck,
+    });
+    const svg = drawPlayOverlay(
+      session,
       dungeonBoard,
       dungeonLayout,
-      heroPiece,
-      { monsterDeck: new MonsterDeck(["Skeleton"]) },
+      monsterDeck,
+      fight,
     );
-    const svg = session.element();
     document.body.append(svg);
     const highlight = svg.querySelector(
       "[data-move-highlight='room-level-01-caramel-09']",

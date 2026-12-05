@@ -1449,3 +1449,13 @@ A miss does not use the Monster Attack Table yet. The turn ends, and the same ca
 A cleared room is walked through like a corridor. It does not stop movement, and entering it draws no card.
 
 Killing the monster and walking out both return the card that is in that room. One method does both, and it publishes `MonsterCardReturned` either way. The overlay does not close on that event. It closes when the hero leaves the space, and when the next turn starts, so a kill result stays up until one of those.
+
+## 2026-12-05 — DungeonSession keeps the rules, PlayOverlay draws
+
+`DungeonSession` had grown past the rules. The same class placed the piece, ended the turn, and also built the SVG, the glow, the hero token, and the click handler. A change to a move had to be made in the same file as a change to how the glow is painted.
+
+The session now only runs the rules. `moveTo` places the piece, publishes `SpaceLeft`, ends the turn when the landing is beside an unfound secret door, and publishes `RoomEntered` for an uncleared Level 1 room. `searchForSecretDoor` and `beginNextTurn` stay on the session. When that state changes, a private `publishPlay` publishes `PlayChanged` with no detail. `play()` returns the piece, the step counts, the doors to search, the found doors, the player, and whether the turn has ended. The board, the layout, the monster deck, and the fight do not change during a game, so they stay on the session and are passed into the overlay once.
+
+`PlayOverlay` owns the board SVG, the overlay group, the glow, the hero token, and the highlight click, which calls `moveTo`. Its constructor takes the session, the board, the layout, the deck, and the fight. `placeBoard` reads those four from the session and passes them in, because the live game has one of each. Tests pass the board, layout, deck, and fight they already hold. A roll test passes the same fight into the session, since the turn and the cleared room listen to that fight. The first frame is drawn by reading `play()` inside `element()`, and later frames are drawn when `PlayChanged` fires. The overlay then publishes `OverlayDrawn` with the same detail as before, including the SVG. Debug marks, found-door marks, the turn button, and the search panel still hear `OverlayDrawn`, and they still run after the glow is replaced.
+
+`OverlayDrawn` stays the display event. The name means the overlay was drawn. The session publishes `PlayChanged` because that is the rules change, and the view reads `play()` for the snapshot. `main.ts` still only opens the session and places the board.
