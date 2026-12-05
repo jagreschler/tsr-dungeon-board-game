@@ -3,7 +3,6 @@ import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { monsterCombatValues } from "./monster-combat-values.ts";
 import {
   EVENT_CARD_REVEALED,
-  EVENT_OVERLAY_CLOSED,
   MonsterCardOverlay,
 } from "./monster-card-overlay.ts";
 
@@ -18,9 +17,6 @@ function goblinsOverlay(): MonsterCardOverlay {
   const overlay = new MonsterCardOverlay(document.body);
   overlay.addEventListener(EVENT_CARD_REVEALED, () => {
     revealedEvents.push(EVENT_CARD_REVEALED);
-  });
-  overlay.addEventListener(EVENT_OVERLAY_CLOSED, () => {
-    revealedEvents.push(EVENT_OVERLAY_CLOSED);
   });
   return overlay;
 }
@@ -70,9 +66,10 @@ describe("MonsterCardOverlay", () => {
     expect(text.includes("Superhero 2")).toBe(true);
     expect(text.includes("Hero 4")).toBe(true);
     expect(text.includes("Elf 3")).toBe(true);
-    expect(overlay?.querySelector("[data-close-card]")?.textContent).toBe(
-      "Close",
+    expect(overlay?.querySelector("[data-roll-attack]")?.textContent).toBe(
+      "Roll",
     );
+    expect(overlay?.querySelector("[data-close-card]") === null).toBe(true);
     expect(revealedEvents).toEqual([EVENT_CARD_REVEALED]);
   });
 
@@ -96,22 +93,19 @@ describe("MonsterCardOverlay", () => {
     expect(revealedEvents).toEqual([EVENT_CARD_REVEALED]);
   });
 
-  it("removes the overlay when Close is pressed", () => {
+  it("keeps the card up when Roll is clicked before a fight", () => {
     const assets = lookupMonsterCard("Goblins");
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show({ ...assets, clipHref: undefined }, values);
 
-    document.querySelector("[data-close-card]")?.dispatchEvent(
+    document.querySelector("[data-roll-attack]")?.dispatchEvent(
       new MouseEvent("click", { bubbles: true }),
     );
 
     expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
-      true,
+      false,
     );
-    expect(revealedEvents).toEqual([
-      EVENT_CARD_REVEALED,
-      EVENT_OVERLAY_CLOSED,
-    ]);
+    expect(revealedEvents).toEqual([EVENT_CARD_REVEALED]);
   });
 
   it("shows the card when the muted clip ends", () => {

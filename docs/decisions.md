@@ -1439,3 +1439,13 @@ Ending a turn and starting the next one are not secret-door ideas. `src/turns/tu
 ## 2026-12-05 — A missed search is saved with the doors
 
 A failed search used to leave the save unchanged, because only found doors were stored. Reloading then offered another roll on the same turn. The save now stores that this player already searched. Loading that flag ends the turn, and the next turn clears it. The player's record writes the whole search at once: they have searched, and a door they found waits until the next turn. The session publishes the roll and ends the turn. It does not record the search itself.
+
+## 2026-12-05 — A Level 1 fight is 2d6 against the class number
+
+The 1981 card prints a number for each class. The hero rolls 2d6 and kills the monster when the total meets or beats that number. The fight is mandatory: the card overlay has Roll, and it cannot be closed without rolling. The fight ends the turn whether the hero hits or misses, so leftover movement is lost.
+
+A miss does not use the Monster Attack Table yet. The turn ends, and the same card stays in that room. On the hero's next turn they may roll again or walk out. Walking out puts the card on the bottom and leaves the room uncleared, so a later entry draws a new card. A kill puts the card on the bottom and clears the room. There is no treasure draw yet. `MonsterKilled` and `RoomCleared` are published for later treasure and grave markers.
+
+A cleared room is walked through like a corridor. It does not stop movement, and entering it draws no card.
+
+Killing the monster and walking out both return the card that is in that room. One method does both, and it publishes `MonsterCardReturned` either way. The overlay does not close on that event. It closes when the hero leaves the space, and when the next turn starts, so a kill result stays up until one of those.

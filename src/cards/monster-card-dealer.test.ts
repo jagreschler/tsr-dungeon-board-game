@@ -4,18 +4,22 @@ import {
   type RoomEnteredDetail,
   type RoomType,
 } from "../board/room-type.ts";
-import { EVENT_OVERLAY_CLOSED } from "./monster-card-overlay.ts";
+import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
 import { MonsterDeck } from "./monster-deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
+  EVENT_MONSTER_CARD_REPLAYED,
   MonsterCardDealer,
 } from "./monster-card-dealer.ts";
 
-function enterRoom(session: EventTarget, roomType: RoomType): void {
+function enterRoom(
+  session: EventTarget,
+  roomType: RoomType,
+  spaceIdentifier: string,
+): void {
+  const detail: RoomEnteredDetail = { roomType, spaceIdentifier };
   session.dispatchEvent(
-    new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, {
-      detail: { roomType },
-    }),
+    new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, { detail }),
   );
 }
 
@@ -32,9 +36,11 @@ describe("MonsterCardDealer", () => {
       }
     });
 
-    enterRoom(session, "monster");
+    enterRoom(session, "monster", "gold-room");
 
     expect(drawn).toEqual(["Skeleton"]);
+    const card = dealer.cardInPlay();
+    expect(card?.spaceIdentifier).toBe("gold-room");
   });
 
   it("does not draw when the room type does not match", () => {
@@ -49,24 +55,36 @@ describe("MonsterCardDealer", () => {
       }
     });
 
-    enterRoom(session, "chamber");
+    enterRoom(session, "chamber", "gold-room");
 
     expect(drawn).toEqual([]);
     expect(deck.takeTopCard()).toBe("Skeleton");
   });
 
-  it("puts the unfought card on the bottom when the overlay closes", () => {
+  it("replays the card in play on the next turn without drawing again", () => {
     const deck = new MonsterDeck(["Skeleton", "Goblins"]);
     const dealer = new MonsterCardDealer(deck);
     const session = new EventTarget();
-    const overlay = new EventTarget();
+    const drawn: string[] = [];
+    const replayed: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
-    dealer.listenForOverlayClosed(overlay);
+    dealer.listenForTurnBegan(session);
+    dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
+      if (event instanceof CustomEvent) {
+        drawn.push(event.detail.monsterName);
+      }
+    });
+    dealer.addEventListener(EVENT_MONSTER_CARD_REPLAYED, (event) => {
+      if (event instanceof CustomEvent) {
+        replayed.push(event.detail.monsterName);
+      }
+    });
 
-    enterRoom(session, "monster");
-    overlay.dispatchEvent(new CustomEvent(EVENT_OVERLAY_CLOSED));
+    enterRoom(session, "monster", "gold-room");
+    session.dispatchEvent(new CustomEvent(EVENT_TURN_BEGAN));
 
+    expect(drawn).toEqual(["Skeleton"]);
+    expect(replayed).toEqual(["Skeleton"]);
     expect(deck.takeTopCard()).toBe("Goblins");
-    expect(deck.takeTopCard()).toBe("Skeleton");
   });
 });
