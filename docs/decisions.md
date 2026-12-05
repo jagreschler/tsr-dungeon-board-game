@@ -1403,3 +1403,13 @@ Every stored door mark must sit on a real link, and a secret door counts. Leftov
 ## 2026-12-04 — Room tooltips name the printed color
 
 A numbered room's hover text is now the room number, the color word stored in its id, and the level, as in "Room 14, orange, level 3", so the picture can be checked against the 1981 board. Corridors, chambers, and the Main Staircase still show no color and no level. Long chamber names wrap and shrink to the wall outline, so Torture Chamber, Queen's Treasure Room, King's Library, and Wizard's Laboratory stay inside their rooms.
+
+## 2026-12-04 — Version and tag every merge by PR number
+
+Every merge to main is tagged `v<major>.<pull request>.0`. The major is the major already in `package.json`. The minor is that pull request's number. The patch is 0. With major 0, pull request 63 is `v0.63.0`.
+
+The tag holds the version. The workflow does not commit a version bump back to main. That commit would be a second change on main that never went through a pull request, and the next merge would have to fight it. `package.json` stays the place to change the major. The release tag is the record of what shipped for that merge.
+
+The job reads the pull request number from the merge commit subject (`(#63)` or `Merge pull request #63`). It uses the built-in `GITHUB_TOKEN` with `contents: write` to create the tag and a GitHub Release with auto-generated notes. A tag created with that token does not start the separate "release on tag" workflow, so this job creates the release itself. `contents: write` is enough to push the tag and open the release. No repository or Pages setting has to change.
+
+The Pages build on that same push runs the same script. When it prints a version, that string is passed into the Vite build in `readAppVersion`, and the corner badge shows it. Local dev, and a commit with no pull request number, keep the `package.json` version.
