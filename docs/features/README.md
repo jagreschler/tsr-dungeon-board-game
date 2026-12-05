@@ -6,6 +6,7 @@ One short file per feature. It says what the player can do, which files do the w
 - [Hero movement](hero-movement.md) — the Hero, the five-space glow, and a click that moves.
 - [Monster cards](monster-cards.md) — a Level 1 draw, lookup by card name, and the encounter clip.
 - [Monster fight](monster-fight.md) — a mandatory 2d6 roll, a cleared room, and the card that stays on a miss.
+- [Grave markers](grave-markers.md) — a brown stone on each room whose monster has been killed.
 - [Debug tools](debug-tools.md) — `DebugMode`, `isDev`, and the dev-only map and card previews.
 - [Release tags](release-tags.md) — a version tag and GitHub Release for every merge to main.
 - [Secret doors](secret-doors.md) — a die roll at the end of the turn, remembered for that player.

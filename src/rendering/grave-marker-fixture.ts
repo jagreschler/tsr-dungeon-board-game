@@ -1,0 +1,54 @@
+import { dungeonBoard } from "../board/dungeon-board.ts";
+import { dungeonLayout } from "../board/dungeon-layout.ts";
+import type { SpaceKind } from "../board/space-kind.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
+import {
+  meetingFaces,
+  numberForClass,
+  ScriptedDie,
+  twoMonsterNames,
+} from "../test-support/monster-fight-fixture.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { heroPiece } from "../pieces/hero-piece.ts";
+import type { CharacterClass } from "../secret-doors/character-class.ts";
+import { placeBoard } from "./place-board.ts";
+
+const characterClass: CharacterClass = "hero";
+
+export type ArmedFight = {
+  session: DungeonSession;
+  fight: MonsterFight;
+  monsterName: string;
+};
+
+export function spaceIdentifierOf(kind: SpaceKind): string {
+  const space = dungeonBoard.spaces.find((candidate) => {
+    return candidate.kind === kind;
+  });
+  if (space === undefined) {
+    throw new Error(`the board has no ${kind}`);
+  }
+  return space.identifier;
+}
+
+export function armedFight(): ArmedFight {
+  const names = twoMonsterNames(characterClass);
+  const die = new ScriptedDie(
+    meetingFaces(numberForClass(names.fought, characterClass)),
+  );
+  const fight = new MonsterFight(characterClass, die);
+  const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
+    monsterDeck: new MonsterDeck([names.fought]),
+    characterClass,
+    die,
+    fight,
+  });
+  return { session, fight, monsterName: names.fought };
+}
+
+export function mountBoard(session: DungeonSession): SVGSVGElement {
+  const host = document.createElement("main");
+  document.body.append(host);
+  return placeBoard(host, session);
+}
