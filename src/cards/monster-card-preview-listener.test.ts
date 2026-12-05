@@ -2,8 +2,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { DebugMode } from "../debug-tools/debug-mode.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { MonsterCardPreviewListener } from "./monster-card-preview-listener.ts";
 
 afterEach(() => {
@@ -19,7 +23,13 @@ describe("MonsterCardPreviewListener", () => {
     if (debugMode.isOn()) {
       new MonsterCardPreviewListener().listenForOverlayDrawn(session);
     }
-    const svg = session.element();
+    const svg = drawPlayOverlay(
+      session,
+      dungeonBoard,
+      dungeonLayout,
+      new MonsterDeck([]),
+      new MonsterFight("hero", new FairDie()),
+    );
     document.body.append(svg);
 
     await import("./bind-monster-card-preview.ts");

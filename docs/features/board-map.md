@@ -6,7 +6,7 @@ The board is a list of spaces plus a list of links. A space is a room, a chamber
 
 The traced numbers live under `src/board/map-data/`. `dungeon-traces.ts` gathers the spaces. `board-links.ts` gathers the open halls, doors, and secret doors. `dungeonBoard` turns those into the graph. `dungeonLayout` holds where each space sits.
 
-`placeBoard` says the board is about to be drawn (`BoardDrawing`), asks the session for the SVG, puts it on the page, then says the board is drawn (`BoardDrawn`). `GenerateBoard` paints the floor, each space (`appendSpaceShape`), and the ordinary door dots (`appendDoorMarkers`).
+`placeBoard` says the board is about to be drawn (`BoardDrawing`), asks `PlayOverlay` for the SVG, puts it on the page, then says the board is drawn (`BoardDrawn`). `GenerateBoard` paints the floor, each space (`appendSpaceShape`), and the ordinary door dots (`appendDoorMarkers`).
 
 ## Files
 

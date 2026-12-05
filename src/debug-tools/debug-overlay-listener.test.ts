@@ -1,27 +1,41 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import {
-  EVENT_OVERLAY_DRAWN,
-  DungeonSession,
-} from "../dungeon-session.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { DebugMode } from "./debug-mode.ts";
 import { DebugOverlayListener } from "./debug-overlay-listener.ts";
+
+function show(session: DungeonSession): SVGSVGElement {
+  const monsterDeck = new MonsterDeck([]);
+  const fight = new MonsterFight("hero", new FairDie());
+  return drawPlayOverlay(
+    session,
+    dungeonBoard,
+    dungeonLayout,
+    monsterDeck,
+    fight,
+  );
+}
 
 afterEach(() => {
   document.body.replaceChildren();
 });
 
 describe("EVENT_OVERLAY_DRAWN", () => {
-  it("is published by the session after it draws the overlay", () => {
+  it("is published after the overlay is drawn", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
     let overlayDrawnCount = 0;
     session.addEventListener(EVENT_OVERLAY_DRAWN, () => {
       overlayDrawnCount += 1;
     });
 
-    const svg = session.element();
+    const svg = show(session);
 
     expect(overlayDrawnCount).toBe(1);
 
@@ -39,7 +53,7 @@ describe("DebugOverlayListener", () => {
     new DebugOverlayListener(new DebugMode("?debug")).listenForOverlayDrawn(
       session,
     );
-    const svg = session.element();
+    const svg = show(session);
 
     expect(svg.querySelector("[data-stored-link-marks]") === null).toBe(false);
     expect(svg.querySelector("[data-move-step-labels]") === null).toBe(false);
@@ -52,7 +66,7 @@ describe("DebugOverlayListener", () => {
     new DebugOverlayListener(
       new DebugMode("?debug&debugOptions=links"),
     ).listenForOverlayDrawn(session);
-    const svg = session.element();
+    const svg = show(session);
 
     expect(svg.querySelector("[data-stored-link-marks]") === null).toBe(false);
     expect(svg.getAttribute("data-stored-link-marks-visible")).toBe("true");
@@ -64,7 +78,7 @@ describe("DebugOverlayListener", () => {
     new DebugOverlayListener(
       new DebugMode("?debug&debugOptions=steps"),
     ).listenForOverlayDrawn(session);
-    const svg = session.element();
+    const svg = show(session);
 
     expect(svg.querySelector("[data-move-step-labels]") === null).toBe(false);
     expect(svg.getAttribute("data-move-step-labels-visible")).toBe("true");
@@ -76,7 +90,7 @@ describe("DebugOverlayListener", () => {
     new DebugOverlayListener(new DebugMode("?debug")).listenForOverlayDrawn(
       session,
     );
-    const svg = session.element();
+    const svg = show(session);
 
     await import("./bind-stored-link-marks.ts");
     await Promise.resolve();
@@ -90,7 +104,7 @@ describe("DebugOverlayListener", () => {
     new DebugOverlayListener(
       new DebugMode("?debug&debugOptions=links"),
     ).listenForOverlayDrawn(session);
-    const svg = session.element();
+    const svg = show(session);
 
     expect(svg.getAttribute("data-stored-link-marks-visible")).toBe("true");
     svg.removeAttribute("data-stored-link-marks-visible");

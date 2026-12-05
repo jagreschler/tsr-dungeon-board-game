@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import {
@@ -39,12 +41,20 @@ describe("killing a monster", () => {
     const die = new ScriptedDie(
       meetingFaces(numberForClass(names.fought, characterClass)),
     );
+    const fight = new MonsterFight(characterClass, die);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: deck,
       characterClass,
       die,
+      fight,
     });
-    const svg = session.element();
+    const svg = drawPlayOverlay(
+      session,
+      dungeonBoard,
+      dungeonLayout,
+      deck,
+      fight,
+    );
     document.body.append(svg);
 
     clickHighlight(svg, goldRoom);

@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
-import type { OverlayDrawnDetail } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN } from "../dungeon-session.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
+import type { OverlayDrawnDetail } from "../rendering/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   foundSecretDoorList,

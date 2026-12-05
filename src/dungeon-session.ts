@@ -15,10 +15,6 @@ import {
   listenForResolvedFight,
   MonsterFight,
 } from "./combat/monster-fight.ts";
-import { mountMonsterFight } from "./combat/mount-monster-fight.ts";
-import { GenerateBoard } from "./rendering/generate-board.ts";
-import { GenerateHeroPiece } from "./rendering/generate-hero-piece.ts";
-import { GenerateMoveHighlights } from "./rendering/generate-move-highlights.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
 import {
@@ -26,7 +22,6 @@ import {
   type SpaceLeftDetail,
 } from "./movement/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
-import { SVG_NAMESPACE } from "./rendering/svg-namespace.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
 import { FairDie, type Die } from "./secret-doors/die.ts";
 import type { DoorStore } from "./secret-doors/found-secret-door-save.ts";
@@ -42,13 +37,10 @@ import {
 } from "./secret-doors/secret-door-events.ts";
 import { Turn } from "./turns/turn.ts";
 
-export const EVENT_OVERLAY_DRAWN = "OverlayDrawn";
+export const EVENT_PLAY_CHANGED = "PlayChanged";
 
-export type OverlayDrawnDetail = {
-  svg: SVGSVGElement;
-  overlay: SVGGElement;
-  board: Board;
-  layout: BoardLayout;
+export type Play = {
+  piece: Piece;
   stepCounts: ReadonlyMap<string, number>;
   playerIdentifier: string;
   secretDoorsToSearch: readonly SecretDoor[];
@@ -58,21 +50,21 @@ export type OverlayDrawnDetail = {
 
 export class DungeonSession extends EventTarget {
   private piece: Piece;
-  private overlay: SVGGElement | undefined;
-  private readonly monsterDeck: MonsterDeck;
+  readonly monsterDeck: MonsterDeck;
   private readonly characterClass: CharacterClass;
   private readonly die: Die;
   private readonly secretDoors: PlayerSecretDoors;
   private readonly turn: Turn;
-  private readonly fight: MonsterFight;
+  readonly fight: MonsterFight;
   private readonly clearedRooms: ClearedRooms;
 
   constructor(
-    private readonly board: Board,
-    private readonly layout: BoardLayout,
+    readonly board: Board,
+    readonly layout: BoardLayout,
     piece: Piece,
     options: {
       monsterDeck?: MonsterDeck;
+      fight?: MonsterFight;
       foundSecretDoors?: readonly SecretDoor[];
       characterClass?: CharacterClass;
       die?: Die;
@@ -92,7 +84,7 @@ export class DungeonSession extends EventTarget {
     if (this.secretDoors.hasSearchedThisTurn()) {
       this.turn.end();
     }
-    this.fight = new MonsterFight(this.characterClass, this.die);
+    this.fight = options.fight ?? new MonsterFight(this.characterClass, this.die);
     this.fight.listenForTurnBegan(this);
     this.clearedRooms = new ClearedRooms();
     this.clearedRooms.listenForMonsterKilled(this.fight);
@@ -102,27 +94,7 @@ export class DungeonSession extends EventTarget {
     this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
   }
 
-  element(): SVGSVGElement {
-    const svg = new GenerateBoard(this.board, this.layout).svg();
-    const overlay = document.createElementNS(SVG_NAMESPACE, "g");
-    overlay.setAttribute("data-play-overlay", "true");
-    svg.append(overlay);
-    this.overlay = overlay;
-    this.drawOverlay();
-    mountMonsterFight({
-      session: this,
-      host: overlayHost(svg),
-      deck: this.monsterDeck,
-      fight: this.fight,
-    });
-    return svg;
-  }
-
-  private drawOverlay(): void {
-    if (this.overlay === undefined) {
-      return;
-    }
-
+  play(): Play {
     const stepCounts = this.turn.hasEnded()
       ? new Map<string, number>()
       : listMoveStepCounts(
@@ -132,67 +104,21 @@ export class DungeonSession extends EventTarget {
           [],
           this.clearedRooms.spaceIdentifiers(),
         );
-    const highlights = new GenerateMoveHighlights(
-      this.board,
-      this.layout,
-      new Set(stepCounts.keys()),
-    ).element();
-    highlights.addEventListener("click", (event) => {
-      this.onHighlightClick(event);
-    });
-
-    this.overlay.replaceChildren(
-      highlights,
-      new GenerateHeroPiece(this.piece, this.layout).element(),
-    );
-    this.publishOverlayDrawn(stepCounts);
+    return {
+      piece: this.piece,
+      stepCounts,
+      playerIdentifier: this.piece.identifier,
+      secretDoorsToSearch: unfoundSecretDoorsBeside(
+        this.board,
+        this.secretDoors,
+        this.piece.spaceIdentifier,
+      ),
+      foundSecretDoors: this.secretDoors.known(),
+      turnHasEnded: this.turn.hasEnded(),
+    };
   }
 
-  private publishOverlayDrawn(
-    stepCounts: ReadonlyMap<string, number>,
-  ): void {
-    if (this.overlay === undefined) {
-      return;
-    }
-
-    const svg = this.overlay.ownerSVGElement;
-    if ((svg instanceof SVGSVGElement) === false) {
-      return;
-    }
-
-    this.dispatchEvent(
-      new CustomEvent<OverlayDrawnDetail>(EVENT_OVERLAY_DRAWN, {
-        detail: {
-          svg,
-          overlay: this.overlay,
-          board: this.board,
-          layout: this.layout,
-          stepCounts,
-          playerIdentifier: this.piece.identifier,
-          secretDoorsToSearch: unfoundSecretDoorsBeside(
-            this.board,
-            this.secretDoors,
-            this.piece.spaceIdentifier,
-          ),
-          foundSecretDoors: this.secretDoors.known(),
-          turnHasEnded: this.turn.hasEnded(),
-        },
-      }),
-    );
-  }
-
-  private onHighlightClick(event: Event): void {
-    const target = event.target;
-    if ((target instanceof Element) === false) {
-      return;
-    }
-
-    const highlight = target.closest("[data-move-highlight]");
-    const spaceIdentifier = highlight?.getAttribute("data-move-highlight");
-    if (spaceIdentifier === null || spaceIdentifier === undefined) {
-      return;
-    }
-
+  moveTo(spaceIdentifier: string): void {
     const previousSpaceIdentifier = this.piece.spaceIdentifier;
     this.piece = placePieceOnSpace(this.piece, spaceIdentifier);
     const left: SpaceLeftDetail = { spaceIdentifier: previousSpaceIdentifier };
@@ -207,7 +133,7 @@ export class DungeonSession extends EventTarget {
     if (beside.length > 0) {
       this.turn.end();
     }
-    this.drawOverlay();
+    this.publishPlay();
     this.publishMonsterRoomIfNeeded(spaceIdentifier);
   }
 
@@ -236,12 +162,16 @@ export class DungeonSession extends EventTarget {
         detail,
       }),
     );
-    this.drawOverlay();
+    this.publishPlay();
   }
 
   beginNextTurn(): void {
     this.turn.begin();
-    this.drawOverlay();
+    this.publishPlay();
+  }
+
+  private publishPlay(): void {
+    this.dispatchEvent(new CustomEvent(EVENT_PLAY_CHANGED));
   }
 
   private publishMonsterRoomIfNeeded(spaceIdentifier: string): void {
@@ -264,7 +194,7 @@ export class DungeonSession extends EventTarget {
 
   private finishTurnAfterFight(): void {
     this.turn.end();
-    this.drawOverlay();
+    this.publishPlay();
   }
 }
 
@@ -273,13 +203,4 @@ function secretDoorEventName(found: boolean): string {
     return EVENT_SECRET_DOOR_FOUND;
   }
   return EVENT_SECRET_DOOR_SEARCH_FAILED;
-}
-
-function overlayHost(svg: SVGSVGElement): HTMLElement {
-  const app = svg.closest("#app");
-  if (app instanceof HTMLElement) {
-    return app;
-  }
-
-  return svg.parentElement ?? document.body;
 }

@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { FairDie } from "./die.ts";
+import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import {
-  DungeonSession,
   EVENT_OVERLAY_DRAWN,
   type OverlayDrawnDetail,
-} from "../dungeon-session.ts";
+} from "../rendering/overlay-drawn.ts";
 import { createPiece } from "../pieces/piece.ts";
 import { FixedDie, MemoryDoorStore } from "./secret-door-search-fixture.ts";
 
@@ -26,7 +30,13 @@ describe("secret door search", () => {
       characterClass: "hero",
       doorStore: store,
     });
-    first.element();
+    drawPlayOverlay(
+      first,
+      dungeonBoard,
+      dungeonLayout,
+      new MonsterDeck([]),
+      new MonsterFight("hero", new FairDie()),
+    );
     first.searchForSecretDoor({
       fromSpaceIdentifier: secret.fromSpaceIdentifier,
       toSpaceIdentifier: secret.toSpaceIdentifier,
@@ -43,7 +53,13 @@ describe("secret door search", () => {
         drawn.push(event.detail);
       }
     });
-    reloaded.element();
+    drawPlayOverlay(
+      reloaded,
+      dungeonBoard,
+      dungeonLayout,
+      new MonsterDeck([]),
+      new MonsterFight("hero", new FairDie()),
+    );
     reloaded.beginNextTurn();
 
     expect(drawn.length).toBe(2);
