@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { Turn } from "../turns/turn.ts";
+import { PlayerSecretDoors } from "./player-secret-doors.ts";
+import { searchSecretDoor } from "./secret-door-search.ts";
+import {
+  canStepIntoNook,
+  FixedDie,
+  hallAndNook,
+  SECRET_DOOR,
+} from "./secret-door-search-fixture.ts";
+
+describe("secret door search", () => {
+  it("does not share a found secret door with another player", () => {
+    const board = hallAndNook();
+    const events = new EventTarget();
+    const elfDoors = PlayerSecretDoors.open("elf", {});
+    const heroDoors = PlayerSecretDoors.open("hero", {});
+    elfDoors.listen(events);
+    const turn = new Turn(events);
+
+    searchSecretDoor({
+      board,
+      characterClass: "elf",
+      die: new FixedDie(1),
+      doors: elfDoors,
+      spaceIdentifier: "hall",
+      door: SECRET_DOOR,
+    });
+    turn.begin();
+
+    expect(canStepIntoNook(board, elfDoors.usable())).toBe(true);
+    expect(canStepIntoNook(board, heroDoors.usable())).toBe(false);
+  });
+});

@@ -1413,3 +1413,23 @@ The tag holds the version. The workflow does not commit a version bump back to m
 The job reads the pull request number from the merge commit subject (`(#63)` or `Merge pull request #63`). It uses the built-in `GITHUB_TOKEN` with `contents: write` to create the tag and a GitHub Release with auto-generated notes. A tag created with that token does not start the separate "release on tag" workflow, so this job creates the release itself. `contents: write` is enough to push the tag and open the release. No repository or Pages setting has to change.
 
 The Pages build on that same push runs the same script. When it prints a version, that string is passed into the Vite build in `readAppVersion`, and the corner badge shows it. Local dev, and a commit with no pull request number, keep the `package.json` version.
+
+## 2026-12-05 — Secret doors are found per player, on the next turn
+
+The 1981 rules say a secret door is found by the player who ended a turn beside it and rolled, and it then works as a normal door for that player only. The old movement list already took a list of found secret doors and refused the step until one was in the list. That list is now one player's memory, not the whole party's. A successful roll is stored as found this turn, and it is added to the usable list only when the next turn begins, so the same turn cannot walk through it.
+
+Elves succeed on 1–4 and the other three classes on 1–2, from one injected die. The live piece is a Hero. The Search button is how a player stays put and rolls. Failing leaves the door shut so the next turn can try again.
+
+Found doors are written to `localStorage` so a reload keeps them. Debug mode still starts with every secret door already found, so map work is unchanged.
+
+A killed player would forget every secret door, and the Secret Door treasure card would skip the roll. Neither death nor treasure cards with powers exist yet, so those rules are not wired. Chamber monsters are not fought yet either, so staying to search again does not draw a second monster because no chamber fight is started.
+
+## 2026-12-05 — A turn is not a secret door
+
+The first search slice stacked a play object, a turn object, a search object, and a memory object, and most of them only forwarded the call. The player's secret doors are now one record: doors they can use, doors found this turn, and the save. The die rule is a function. Searching is a function that uses that rule and writes the record.
+
+Ending a turn and starting the next one are not secret-door ideas. `src/turns/turn.ts` owns that and publishes `TurnBegan`. The secret-door record listens and only then promotes doors found this turn, so the same turn still cannot walk through a door it just found. The Next turn button lives with the turn, not with the search panel. There is still one pawn, so this is not hot-seat play.
+
+## 2026-12-05 — A missed search is saved with the doors
+
+A failed search used to leave the save unchanged, because only found doors were stored. Reloading then offered another roll on the same turn. The save now stores that this player already searched. Loading that flag ends the turn, and the next turn clears it. The player's record writes the whole search at once: they have searched, and a door they found waits until the next turn. The session publishes the roll and ends the turn. It does not record the search itself.

@@ -7,3 +7,4 @@ One short file per feature. It says what the player can do, which files do the w
 - [Monster cards](monster-cards.md) — a Level 1 draw, lookup by card name, and the card picture.
 - [Debug tools](debug-tools.md) — `DebugMode`, `isDev`, and the dev-only map and card previews.
 - [Release tags](release-tags.md) — a version tag and GitHub Release for every merge to main.
+- [Secret doors](secret-doors.md) — a die roll at the end of the turn, remembered for that player.
