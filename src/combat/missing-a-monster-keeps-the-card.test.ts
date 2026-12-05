@@ -1,0 +1,81 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { dungeonBoard } from "../board/dungeon-board.ts";
+import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { MonsterDeck } from "../cards/monster-deck.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { heroPiece } from "../pieces/hero-piece.ts";
+import type { CharacterClass } from "../secret-doors/character-class.ts";
+import {
+  missingFaces,
+  numberForClass,
+  ScriptedDie,
+  twoMonsterNames,
+} from "./monster-fight-fixture.ts";
+
+const characterClass: CharacterClass = "hero";
+const goldRoom = "room-level-01-caramel-09";
+const outsideRoom = "corridor-1196-1020";
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function clickHighlight(svg: SVGSVGElement, spaceIdentifier: string): void {
+  const highlight = svg.querySelector(
+    `[data-move-highlight='${spaceIdentifier}']`,
+  );
+  highlight?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+}
+
+describe("missing a monster", () => {
+  it("leaves the room uncleared and keeps the same card in play", () => {
+    const names = twoMonsterNames(characterClass);
+    const deck = new MonsterDeck([names.fought, names.next]);
+    const die = new ScriptedDie(
+      missingFaces(numberForClass(names.fought, characterClass)),
+    );
+    const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
+      monsterDeck: deck,
+      characterClass,
+      die,
+    });
+    const svg = session.element();
+    document.body.append(svg);
+
+    clickHighlight(svg, goldRoom);
+    document.querySelector("[data-skip-clip]")?.dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+    document.querySelector("[data-roll-attack]")?.dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+
+    const result = document.querySelector("[data-fight-result]");
+    expect(result?.textContent?.startsWith("Missed")).toBe(true);
+    expect(document.body.textContent?.includes(names.next)).toBe(false);
+
+    session.beginNextTurn();
+    const replay = document.querySelector("[data-monster-card-overlay]");
+    const roll = replay?.querySelector("[data-roll-attack]");
+    expect(replay?.getAttribute("data-blocks-board")).toBe("false");
+    expect(replay?.querySelector("video") === null).toBe(true);
+    expect(replay?.textContent?.includes(names.fought)).toBe(true);
+    expect(replay?.textContent?.includes(names.next)).toBe(false);
+    expect(roll?.textContent).toBe("Roll");
+    if (roll instanceof HTMLButtonElement) {
+      expect(roll.disabled).toBe(false);
+    }
+
+    const outside = svg.querySelector(
+      `[data-move-highlight='${outsideRoom}']`,
+    );
+    outside?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    const back = svg.querySelector(`[data-move-highlight='${goldRoom}']`);
+    back?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    const drawnAgain = document.querySelector("[data-monster-card-overlay]");
+    expect(drawnAgain?.textContent?.includes(names.next)).toBe(true);
+    expect(drawnAgain?.textContent?.includes(names.fought)).toBe(false);
+    expect(deck.takeTopCard()).toBe(names.fought);
+  });
+});

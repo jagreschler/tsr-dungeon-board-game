@@ -3,7 +3,6 @@ import type { MonsterCardAssets } from "./lookup-monster-card.ts";
 import type { MonsterCombatValues } from "./monster-combat-values.ts";
 
 export const EVENT_CARD_REVEALED = "CardRevealed";
-export const EVENT_OVERLAY_CLOSED = "OverlayClosed";
 
 export class MonsterCardOverlay extends EventTarget {
   private hasPublishedCardRevealed = false;
@@ -15,6 +14,7 @@ export class MonsterCardOverlay extends EventTarget {
   show(
     assets: MonsterCardAssets,
     combatValues: MonsterCombatValues | undefined,
+    blocksBoard = true,
   ): void {
     if (combatValues === undefined) {
       return;
@@ -22,7 +22,12 @@ export class MonsterCardOverlay extends EventTarget {
 
     this.removeOverlay();
     this.hasPublishedCardRevealed = false;
-    const overlay = appendMonsterCardOverlay(this.host, assets, combatValues);
+    const overlay = appendMonsterCardOverlay(
+      this.host,
+      assets,
+      combatValues,
+      blocksBoard,
+    );
     this.bindOverlay(overlay);
 
     if (assets.clipHref === undefined) {
@@ -31,15 +36,47 @@ export class MonsterCardOverlay extends EventTarget {
   }
 
   private bindOverlay(overlay: HTMLElement): void {
-    overlay.querySelector("[data-skip-clip]")?.addEventListener("click", () => {
-      this.revealCard(overlay);
-    });
-    overlay.querySelector("video")?.addEventListener("ended", () => {
-      this.revealCard(overlay);
-    });
-    overlay.querySelector("[data-close-card]")?.addEventListener("click", () => {
-      this.close();
-    });
+    const skip = overlay.querySelector("[data-skip-clip]");
+    if (skip instanceof HTMLElement) {
+      skip.addEventListener("click", () => {
+        this.revealCard(overlay);
+      });
+    }
+    const video = overlay.querySelector("video");
+    if (video instanceof HTMLVideoElement) {
+      video.addEventListener("ended", () => {
+        this.revealCard(overlay);
+      });
+    }
+  }
+
+  showResult(text: string): void {
+    const overlay = this.host.querySelector("[data-monster-card-overlay]");
+    if ((overlay instanceof HTMLElement) === false) {
+      return;
+    }
+
+    const clipStep = overlay.querySelector("[data-clip-step]");
+    if (clipStep instanceof HTMLElement) {
+      clipStep.setAttribute("hidden", "");
+    }
+    const cardStep = overlay.querySelector("[data-card-step]");
+    if (cardStep instanceof HTMLElement) {
+      cardStep.removeAttribute("hidden");
+    }
+    const result = overlay.querySelector("[data-fight-result]");
+    if (result instanceof HTMLElement) {
+      result.textContent = text;
+      result.removeAttribute("hidden");
+    }
+    const roll = overlay.querySelector("[data-roll-attack]");
+    if (roll instanceof HTMLButtonElement) {
+      roll.disabled = true;
+    }
+  }
+
+  dismiss(): void {
+    this.removeOverlay();
   }
 
   private revealCard(overlay: HTMLElement): void {
@@ -48,8 +85,14 @@ export class MonsterCardOverlay extends EventTarget {
       video.pause();
     }
 
-    overlay.querySelector("[data-clip-step]")?.setAttribute("hidden", "");
-    overlay.querySelector("[data-card-step]")?.removeAttribute("hidden");
+    const clipStep = overlay.querySelector("[data-clip-step]");
+    if (clipStep instanceof HTMLElement) {
+      clipStep.setAttribute("hidden", "");
+    }
+    const cardStep = overlay.querySelector("[data-card-step]");
+    if (cardStep instanceof HTMLElement) {
+      cardStep.removeAttribute("hidden");
+    }
     this.publishCardRevealed();
   }
 
@@ -62,12 +105,10 @@ export class MonsterCardOverlay extends EventTarget {
     this.dispatchEvent(new CustomEvent(EVENT_CARD_REVEALED));
   }
 
-  private close(): void {
-    this.removeOverlay();
-    this.dispatchEvent(new CustomEvent(EVENT_OVERLAY_CLOSED));
-  }
-
   private removeOverlay(): void {
-    this.host.querySelector("[data-monster-card-overlay]")?.remove();
+    const overlay = this.host.querySelector("[data-monster-card-overlay]");
+    if (overlay instanceof HTMLElement) {
+      overlay.remove();
+    }
   }
 }

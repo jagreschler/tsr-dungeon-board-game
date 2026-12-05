@@ -14,15 +14,16 @@ export function listSpacesAHeroCanMoveTo(
   fromSpaceIdentifier: string,
   foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
+  clearedRoomIdentifiers: readonly string[] = [],
 ): Set<string> {
-  return new Set(
-    listMoveStepCounts(
-      board,
-      fromSpaceIdentifier,
-      foundSecretDoors,
-      occupiedSpaceIdentifiers,
-    ).keys(),
+  const stepCounts = listMoveStepCounts(
+    board,
+    fromSpaceIdentifier,
+    foundSecretDoors,
+    occupiedSpaceIdentifiers,
+    clearedRoomIdentifiers,
   );
+  return new Set(stepCounts.keys());
 }
 
 export function listMoveStepCounts(
@@ -30,16 +31,19 @@ export function listMoveStepCounts(
   fromSpaceIdentifier: string,
   foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
+  clearedRoomIdentifiers: readonly string[] = [],
 ): Map<string, number> {
+  const rules = heroMoveReachabilityRules(
+    board,
+    fromSpaceIdentifier,
+    foundSecretDoors,
+    occupiedSpaceIdentifiers,
+    clearedRoomIdentifiers,
+  );
   return listReachableSpaceStepCounts(
     fromSpaceIdentifier,
     SPACES_A_HERO_MAY_MOVE,
-    heroMoveReachabilityRules(
-      board,
-      fromSpaceIdentifier,
-      foundSecretDoors,
-      occupiedSpaceIdentifiers,
-    ),
+    rules,
   );
 }
 
@@ -48,6 +52,7 @@ export function heroMoveReachabilityRules(
   movingFromSpaceIdentifier: string,
   foundSecretDoors: readonly SecretDoor[] = [],
   occupiedSpaceIdentifiers: readonly string[] = [],
+  clearedRoomIdentifiers: readonly string[] = [],
 ): SpaceReachabilityRules {
   return {
     neighborsOf: (spaceIdentifier) => {
@@ -71,14 +76,28 @@ export function heroMoveReachabilityRules(
       );
     },
     isStoppingSpace: (spaceIdentifier) => {
-      return heroMovementEndsAt(board, spaceIdentifier);
+      return heroMovementEndsAt(
+        board,
+        spaceIdentifier,
+        clearedRoomIdentifiers,
+      );
     },
   };
 }
 
-function heroMovementEndsAt(board: Board, spaceIdentifier: string): boolean {
+function heroMovementEndsAt(
+  board: Board,
+  spaceIdentifier: string,
+  clearedRoomIdentifiers: readonly string[],
+): boolean {
   const space = findSpace(board, spaceIdentifier);
   if (space === undefined) {
+    return false;
+  }
+  if (
+    space.kind === "room" &&
+    clearedRoomIdentifiers.includes(spaceIdentifier)
+  ) {
     return false;
   }
 

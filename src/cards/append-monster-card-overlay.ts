@@ -8,16 +8,22 @@ export function appendMonsterCardOverlay(
   host: HTMLElement,
   assets: MonsterCardAssets,
   combatValues: MonsterCombatValues,
+  blocksBoard = true,
 ): HTMLElement {
   const overlay = document.createElement("div");
   overlay.setAttribute("data-monster-card-overlay", "true");
+  overlay.setAttribute("data-blocks-board", blocksBoard ? "true" : "false");
   overlay.className = "monster-card-overlay";
+  if (blocksBoard === false) {
+    overlay.classList.add("monster-card-overlay-aside");
+  }
 
   if (assets.clipHref !== undefined) {
     overlay.append(clipStep(assets.clipHref));
   }
 
-  overlay.append(cardStep(assets, combatValues, assets.clipHref !== undefined));
+  const card = cardStep(assets, combatValues, assets.clipHref !== undefined);
+  overlay.append(card);
   host.append(overlay);
   return overlay;
 }
@@ -73,12 +79,17 @@ function cardStep(
 
   card.append(statsCaption(combatValues, assets.statsBox));
 
-  const close = document.createElement("button");
-  close.type = "button";
-  close.setAttribute("data-close-card", "true");
-  close.textContent = "Close";
+  const roll = document.createElement("button");
+  roll.type = "button";
+  roll.setAttribute("data-roll-attack", "true");
+  roll.textContent = "Roll";
 
-  step.append(card, close);
+  const result = document.createElement("p");
+  result.className = "monster-card-fight-result";
+  result.setAttribute("data-fight-result", "true");
+  result.setAttribute("hidden", "");
+
+  step.append(card, roll, result);
   return step;
 }
 

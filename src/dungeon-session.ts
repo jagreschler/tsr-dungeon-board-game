@@ -6,18 +6,25 @@ import {
   type RoomEnteredDetail,
 } from "./board/room-type.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import { MonsterCardOverlay } from "./cards/monster-card-overlay.ts";
-import { MonsterCardDealer } from "./cards/monster-card-dealer.ts";
-import { MonsterCardPresenter } from "./cards/monster-card-presenter.ts";
 import {
   MonsterDeck,
   shuffledLevel1MonsterDeck,
 } from "./cards/monster-deck.ts";
+import { ClearedRooms } from "./combat/cleared-rooms.ts";
+import {
+  listenForResolvedFight,
+  MonsterFight,
+} from "./combat/monster-fight.ts";
+import { mountMonsterFight } from "./combat/mount-monster-fight.ts";
 import { GenerateBoard } from "./rendering/generate-board.ts";
 import { GenerateHeroPiece } from "./rendering/generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./rendering/generate-move-highlights.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
+import {
+  EVENT_SPACE_LEFT,
+  type SpaceLeftDetail,
+} from "./movement/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import { SVG_NAMESPACE } from "./rendering/svg-namespace.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
@@ -57,6 +64,8 @@ export class DungeonSession extends EventTarget {
   private readonly die: Die;
   private readonly secretDoors: PlayerSecretDoors;
   private readonly turn: Turn;
+  private readonly fight: MonsterFight;
+  private readonly clearedRooms: ClearedRooms;
 
   constructor(
     private readonly board: Board,
@@ -83,6 +92,13 @@ export class DungeonSession extends EventTarget {
     if (this.secretDoors.hasSearchedThisTurn()) {
       this.turn.end();
     }
+    this.fight = new MonsterFight(this.characterClass, this.die);
+    this.fight.listenForTurnBegan(this);
+    this.clearedRooms = new ClearedRooms();
+    this.clearedRooms.listenForMonsterKilled(this.fight);
+    listenForResolvedFight(this.fight, () => {
+      this.finishTurnAfterFight();
+    });
     this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
   }
 
@@ -93,12 +109,12 @@ export class DungeonSession extends EventTarget {
     svg.append(overlay);
     this.overlay = overlay;
     this.drawOverlay();
-    const cardOverlay = new MonsterCardOverlay(overlayHost(svg));
-    const dealer = new MonsterCardDealer(this.monsterDeck);
-    const presenter = new MonsterCardPresenter(cardOverlay);
-    dealer.listenForRoomEntered(this, "monster");
-    dealer.listenForOverlayClosed(cardOverlay);
-    presenter.listenForMonsterCardDrawn(dealer);
+    mountMonsterFight({
+      session: this,
+      host: overlayHost(svg),
+      deck: this.monsterDeck,
+      fight: this.fight,
+    });
     return svg;
   }
 
@@ -113,6 +129,8 @@ export class DungeonSession extends EventTarget {
           this.board,
           this.piece.spaceIdentifier,
           this.secretDoors.usable(),
+          [],
+          this.clearedRooms.spaceIdentifiers(),
         );
     const highlights = new GenerateMoveHighlights(
       this.board,
@@ -175,7 +193,12 @@ export class DungeonSession extends EventTarget {
       return;
     }
 
+    const previousSpaceIdentifier = this.piece.spaceIdentifier;
     this.piece = placePieceOnSpace(this.piece, spaceIdentifier);
+    const left: SpaceLeftDetail = { spaceIdentifier: previousSpaceIdentifier };
+    this.dispatchEvent(
+      new CustomEvent<SpaceLeftDetail>(EVENT_SPACE_LEFT, { detail: left }),
+    );
     const beside = unfoundSecretDoorsBeside(
       this.board,
       this.secretDoors,
@@ -226,12 +249,22 @@ export class DungeonSession extends EventTarget {
     if (isOccupiedLevel1Room(space) === false) {
       return;
     }
+    if (this.clearedRooms.has(spaceIdentifier)) {
+      return;
+    }
 
+    const detail: RoomEnteredDetail = {
+      roomType: "monster",
+      spaceIdentifier,
+    };
     this.dispatchEvent(
-      new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, {
-        detail: { roomType: "monster" },
-      }),
+      new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, { detail }),
     );
+  }
+
+  private finishTurnAfterFight(): void {
+    this.turn.end();
+    this.drawOverlay();
   }
 }
 

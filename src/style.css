@@ -141,6 +141,19 @@ body {
   padding: 0.75rem;
 }
 
+.monster-card-overlay-aside {
+  inset: auto;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  padding: 0;
+  pointer-events: none;
+}
+
+.monster-card-overlay-aside .monster-card-overlay-step {
+  pointer-events: auto;
+}
+
 .monster-card-overlay-step {
   display: flex;
   flex-direction: column;
@@ -246,6 +259,24 @@ body {
   cursor: pointer;
 }
 
+.monster-card-overlay button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.monster-card-fight-result {
+  margin: 0;
+  color: #f3e2c4;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.monster-card-fight-result[hidden] {
+  display: none;
+}
+
 [data-reference-image-picker] {
   display: flex;
   flex-direction: column;
@@ -289,11 +320,20 @@ body {
 }
 
 .turn-panel {
+  position: relative;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
   width: min(96vw, 40rem);
+}
+
+.turn-panel:not(:empty) {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .turn-panel:empty {
