@@ -4,6 +4,7 @@
 - Hero movement — `src/movement/list-spaces-a-hero-can-move-to.ts`, `src/dungeon-session.ts`, `src/rendering/play-overlay.ts` — `src/movement/list-spaces-a-hero-can-move-to.test.ts`
 - Monster cards — `src/cards/monster-card-dealer.ts`, `src/cards/lookup-monster-card.ts` — `src/cards/monster-card-dealer.test.ts`, `src/cards/monster-encounter-clip.test.ts`
 - Monster fight — `src/combat/monster-fight.ts`, `src/combat/monster-attack.ts` — `src/combat/killing-a-monster-clears-the-room.test.ts`, `src/combat/light-wound-retreats-and-skips-a-turn.test.ts`
+- Grave markers — `src/rendering/grave-markers.ts` — `src/rendering/killing-a-room-monster-shows-a-grave-marker.test.ts`, `src/rendering/cleared-room-shows-a-grave-marker-on-load.test.ts`
 - Debug tools — `src/debug-tools/debug-tools.ts` — `src/debug-tools/debug-tools.test.ts`
 - Room color tooltips — `src/board/describe-space.ts` — `src/board/describe-space.test.ts`
 - Chamber labels — `src/rendering/append-chamber-label.ts` — `src/rendering/long-chamber-label.test.ts`

@@ -6,6 +6,8 @@ A miss ends the turn, then the monster rolls 2d6. 2 kills the hero: the same paw
 
 Treasure drops are not applied. The attack publishes `MonsterAttacked` with the roll and the result (`Killed`, `SeriousWound`, `LightWound`, `Stunned`, `Missed`) so treasure can listen later. The fight still publishes `MonsterKilled`. A cleared room publishes `RoomCleared`. The card overlay keeps the hero's miss, such as "You missed (4)", and the monster's answer in plain words: "You were killed (2)", "Serious wound (3)", "Light wound (5)", "You are stunned (7)", or "The monster missed you (10)". That result stays up until the next turn starts.
 
+A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets none. See the grave marker note.
+
 ## Files
 
 - `src/combat/monster-fight.ts` rolls 2d6 and publishes the hero's result.
@@ -24,3 +26,4 @@ Treasure drops are not applied. The attack publishes `MonsterAttacked` with the 
 - `src/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
 - `src/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
 - `src/movement/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
+- `src/rendering/grave-markers.ts` draws the brown marker. The grave marker note lists its tests.

@@ -68,7 +68,7 @@ export class DungeonSession extends EventTarget {
   private readonly secretDoors: PlayerSecretDoors;
   private readonly turn: Turn;
   readonly fight: MonsterFight;
-  private readonly clearedRooms: ClearedRooms;
+  readonly clearedRooms: ClearedRooms;
 
   constructor(
     readonly board: Board,

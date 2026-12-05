@@ -1465,3 +1465,13 @@ The session now only runs the rules. `moveTo` places the piece, publishes `Space
 A missed fight rolls 2d6 on the Monster Attack Table. 2 kills the hero: the same pawn goes back to Start and forgets every secret door it found. 3 is a serious wound: back to Start, and found doors stay. 4–6 is a light wound: the hero retreats to the nearest empty corridor, fewest steps and then space id, and loses its next turn. 7–8 stunned and 9–12 missed leave the hero in the room with the same card, so the next turn can fight again or leave. A kill, a serious wound, or a light wound puts the card on the bottom and leaves the room uncleared.
 
 Treasure drops are not applied yet. `MonsterAttacked` carries the roll and the result so treasure can listen later. A killed hero keeps the same pawn for now.
+
+## 2026-12-05 — A cleared room shows a brown grave marker
+
+The 1981 rules put a brown grave marker in a room that has been cleaned out, and never in a chamber. Those rooms are already walked through like empty corridors, and entering one draws no card. This change is only the picture.
+
+`GraveMarkers` listens to `RoomCleared`. When the play overlay is drawn, it paints a small brown stone with a cross in the middle of each cleared room, under the hero. Rooms that were already cleared when the drawing starts listening are included, so the first picture has them. A chamber can be recorded if a kill names one, and the drawing skips it.
+
+`clearedRooms` is readable on the session so the drawing can see that list. Clearing, the fight, and movement are unchanged.
+
+Cleared rooms are still not saved. A reload starts from an empty list, so the marker cannot outlive a reload until the rules remember cleared rooms the way found secret doors are remembered.
