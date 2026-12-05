@@ -46,7 +46,7 @@ export function appendSpaceShape(
   appendKindShape(group, space, placement, box);
 
   if (space.printedName !== undefined) {
-    appendChamberLabel(group, space.printedName, box);
+    appendChamberLabel(group, space.printedName, box, placement.outline);
   }
 
   svg.append(group);

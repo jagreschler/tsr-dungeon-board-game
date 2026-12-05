@@ -9,12 +9,38 @@ const KIND_LABEL: Record<SpaceKind, string> = {
 };
 
 export function describeSpace(space: Space): string {
-  const name = space.printedName ?? nameFromKindAndIdentifier(space);
   if (space.kind === "room") {
-    return `${name}, level ${space.level}`;
+    const room = roomNameAndColor(space.identifier);
+    if (room !== undefined) {
+      return `Room ${room.roomNumber}, ${room.colorName}, level ${space.level}`;
+    }
+
+    const fallback = nameFromKindAndIdentifier(space);
+    return `${fallback}, level ${space.level}`;
   }
 
+  const name = space.printedName ?? nameFromKindAndIdentifier(space);
   return name;
+}
+
+function roomNameAndColor(
+  identifier: string,
+): { roomNumber: string; colorName: string } | undefined {
+  const parts = identifier.split("-");
+  if (parts[0] !== "room" || parts[1] !== "level") {
+    return undefined;
+  }
+
+  const colorName = parts[3];
+  const roomNumber = parts[4];
+  if (colorName === undefined || colorName.length === 0) {
+    return undefined;
+  }
+  if (roomNumber === undefined || roomNumber.length === 0) {
+    return undefined;
+  }
+
+  return { roomNumber, colorName };
 }
 
 function nameFromKindAndIdentifier(space: Space): string {

@@ -1399,3 +1399,7 @@ The old no-draw check clicked a Level 3 room the hero could not enter, so it pas
 ## 2026-12-04 — Door marks name a real link
 
 Every stored door mark must sit on a real link, and a secret door counts. Leftover marks were never drawn, and they hid stale data after a rename or a removed link. Thirty-four of them are gone.
+
+## 2026-12-04 — Room tooltips name the printed color
+
+A numbered room's hover text is now the room number, the color word stored in its id, and the level, as in "Room 14, orange, level 3", so the picture can be checked against the 1981 board. Corridors, chambers, and the Main Staircase still show no color and no level. Long chamber names wrap and shrink to the wall outline, so Torture Chamber, Queen's Treasure Room, King's Library, and Wizard's Laboratory stay inside their rooms.
