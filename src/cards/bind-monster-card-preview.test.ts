@@ -59,7 +59,7 @@ describe("bindMonsterCardPreview", () => {
         return;
       }
 
-      const name = overlay.querySelector(".monster-card-stats-name");
+      const name = overlay.querySelector(".card-stats-name");
       expect(name instanceof HTMLElement).toBe(true);
       if (name instanceof HTMLElement === false) {
         return;

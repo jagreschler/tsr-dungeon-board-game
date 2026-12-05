@@ -1475,3 +1475,11 @@ The 1981 rules put a brown grave marker in a room that has been cleaned out, and
 `clearedRooms` is readable on the session so the drawing can see that list. Clearing, the fight, and movement are unchanged.
 
 Cleared rooms are still not saved. A reload starts from an empty list, so the marker cannot outlive a reload until the rules remember cleared rooms the way found secret doors are remembered.
+
+## 2026-12-05 — A room kill draws one treasure card
+
+Killing a monster in a room draws the top card of that room's level from the 1981 treasure list and gives it to the hero. The hero's gold is the sum of the cards they carry. A chamber kill draws nothing. Magic Sword, ESP Medallion, Crystal Ball, and the Secret Door Card count as gold only. Dropping treasure when the monster strikes back is not in this change.
+
+Monster cards and treasure cards share one `Deck`. It shuffles and draws. A monster card still goes back on the bottom after a kill or when the hero leaves it behind.
+
+The picture is the card name turned into a file name, with a gold border. The Secret Door Card picture is `secret-door.jpg`. The hero's gold total sits in the corner.

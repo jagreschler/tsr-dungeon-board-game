@@ -1,6 +1,6 @@
 # Monster fight
 
-When the Hero enters an uncleared Level 1 room, the monster card is revealed and the Hero must roll. Roll is 2d6. The total kills the monster when it meets or beats the number printed for that hero's class. The card then goes to the bottom of its pile, the room is cleared, and the overlay keeps the result until the hero leaves that space or the next turn starts. There is no treasure yet.
+When the Hero enters an uncleared Level 1 room, the monster card is revealed and the Hero must roll. Roll is 2d6. The total kills the monster when it meets or beats the number printed for that hero's class. The card then goes to the bottom of its pile, the room is cleared, and the overlay keeps the result until the hero leaves that space or the next turn starts. A room kill also draws a treasure card. See the treasure cards note.
 
 A miss ends the turn, then the monster rolls 2d6. 2 kills the hero: the same pawn goes back to Start and forgets every secret door it found. 3 is a serious wound and also sends the hero to Start, but found doors stay. 4–6 is a light wound: the hero retreats to the nearest empty corridor, fewest steps and then space id, and loses its next turn. 7–8 stunned and 9–12 missed leave the hero in the room. The same card stays, so the next turn can fight again or walk out. A kill, a serious wound, or a light wound puts the card on the bottom and leaves the room uncleared. Walking out still does that too. A cleared room draws no card and does not stop movement.
 

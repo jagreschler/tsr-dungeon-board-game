@@ -13,7 +13,7 @@ export function appendMonsterCardOverlay(
   const overlay = document.createElement("div");
   overlay.setAttribute("data-monster-card-overlay", "true");
   overlay.setAttribute("data-blocks-board", blocksBoard ? "true" : "false");
-  overlay.className = "monster-card-overlay";
+  overlay.className = "card-overlay";
   if (blocksBoard === false) {
     overlay.classList.add("monster-card-overlay-aside");
   }
@@ -31,7 +31,7 @@ export function appendMonsterCardOverlay(
 function clipStep(clipHref: string): HTMLElement {
   const step = document.createElement("div");
   step.setAttribute("data-clip-step", "true");
-  step.className = "monster-card-overlay-step";
+  step.className = "card-overlay-step";
 
   const video = document.createElement("video");
   video.src = clipHref;
@@ -59,7 +59,7 @@ function cardStep(
 ): HTMLElement {
   const step = document.createElement("div");
   step.setAttribute("data-card-step", "true");
-  step.className = "monster-card-overlay-step";
+  step.className = "card-overlay-step";
   if (startsHidden) {
     step.setAttribute("hidden", "");
   }
@@ -67,7 +67,7 @@ function cardStep(
   const card = document.createElement("article");
   card.setAttribute("data-monster-card", "true");
   card.setAttribute("data-card-style", "red");
-  card.className = "monster-card";
+  card.className = "card";
 
   const imageHref = assets.imageHref;
   if (imageHref !== undefined) {
@@ -101,15 +101,15 @@ function statsCaption(
   const inkClass =
     statsBox.ink === "parchment"
       ? "monster-card-stats-parchment"
-      : "monster-card-stats-ink";
-  caption.className = `monster-card-stats ${inkClass}`;
+      : "card-stats-ink";
+  caption.className = `card-stats ${inkClass}`;
   caption.setAttribute("data-monster-card-stats", "true");
   caption.setAttribute("data-stats-box", "true");
   caption.style.top = `${statsBox.topPercent}%`;
   caption.style.height = `${statsBox.heightPercent}%`;
 
   const name = document.createElement("p");
-  name.className = "monster-card-stats-name";
+  name.className = "card-stats-name";
   name.textContent = combatValues.name;
 
   const columns = document.createElement("div");

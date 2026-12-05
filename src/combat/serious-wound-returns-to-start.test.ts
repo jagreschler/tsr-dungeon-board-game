@@ -21,8 +21,8 @@ describe("a serious wound", () => {
     const play = fight.session.play();
     const space = findSpace(dungeonBoard, play.piece.spaceIdentifier);
     const result = document.querySelector("[data-fight-result]");
-    const top = fight.deck.takeTopCard();
-    const bottom = fight.deck.takeTopCard();
+    const top = fight.deck.draw();
+    const bottom = fight.deck.draw();
     expect(knownBefore > 0).toBe(true);
     expect(space?.isStart).toBe(true);
     expect(play.foundSecretDoors.length).toBe(knownBefore);

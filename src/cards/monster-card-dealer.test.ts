@@ -5,7 +5,7 @@ import {
   type RoomType,
 } from "../board/room-type.ts";
 import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
-import { MonsterDeck } from "./monster-deck.ts";
+import { Deck } from "./deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   EVENT_MONSTER_CARD_REPLAYED,
@@ -25,7 +25,7 @@ function enterRoom(
 
 describe("MonsterCardDealer", () => {
   it("draws the top card after a matching RoomEntered", () => {
-    const deck = new MonsterDeck(["Skeleton", "Goblins"]);
+    const deck = new Deck(["Skeleton", "Goblins"]);
     const dealer = new MonsterCardDealer(deck);
     const session = new EventTarget();
     const drawn: string[] = [];
@@ -44,7 +44,7 @@ describe("MonsterCardDealer", () => {
   });
 
   it("does not draw when the room type does not match", () => {
-    const deck = new MonsterDeck(["Skeleton", "Goblins"]);
+    const deck = new Deck(["Skeleton", "Goblins"]);
     const dealer = new MonsterCardDealer(deck);
     const session = new EventTarget();
     const drawn: string[] = [];
@@ -58,11 +58,11 @@ describe("MonsterCardDealer", () => {
     enterRoom(session, "chamber", "gold-room");
 
     expect(drawn).toEqual([]);
-    expect(deck.takeTopCard()).toBe("Skeleton");
+    expect(deck.draw()).toBe("Skeleton");
   });
 
   it("replays the card in play on the next turn without drawing again", () => {
-    const deck = new MonsterDeck(["Skeleton", "Goblins"]);
+    const deck = new Deck(["Skeleton", "Goblins"]);
     const dealer = new MonsterCardDealer(deck);
     const session = new EventTarget();
     const drawn: string[] = [];
@@ -85,6 +85,6 @@ describe("MonsterCardDealer", () => {
 
     expect(drawn).toEqual(["Skeleton"]);
     expect(replayed).toEqual(["Skeleton"]);
-    expect(deck.takeTopCard()).toBe("Goblins");
+    expect(deck.draw()).toBe("Goblins");
   });
 });

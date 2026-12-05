@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
@@ -37,7 +37,7 @@ function spaceOfHero(svg: SVGSVGElement): string | null {
 describe("killing a monster", () => {
   it("puts the card on the bottom, clears the room, and draws nothing on re-entry", () => {
     const names = twoMonsterNames(characterClass);
-    const deck = new MonsterDeck([names.fought, names.next]);
+    const deck = new Deck([names.fought, names.next]);
     const die = new ScriptedDie(
       meetingFaces(numberForClass(names.fought, characterClass)),
     );
@@ -81,7 +81,7 @@ describe("killing a monster", () => {
     expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
       true,
     );
-    expect(deck.takeTopCard()).toBe(names.next);
-    expect(deck.takeTopCard()).toBe(names.fought);
+    expect(deck.draw()).toBe(names.next);
+    expect(deck.draw()).toBe(names.fought);
   });
 });

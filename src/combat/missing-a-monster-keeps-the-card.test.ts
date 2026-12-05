@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
@@ -33,7 +33,7 @@ function clickHighlight(svg: SVGSVGElement, spaceIdentifier: string): void {
 describe("missing a monster", () => {
   it("leaves the room uncleared and keeps the same card in play", () => {
     const names = twoMonsterNames(characterClass);
-    const deck = new MonsterDeck([names.fought, names.next]);
+    const deck = new Deck([names.fought, names.next]);
     const heroMiss = missingFaces(numberForClass(names.fought, characterClass));
     const monsterMiss = attackFaces(9);
     const die = new ScriptedDie([
@@ -94,6 +94,6 @@ describe("missing a monster", () => {
     const drawnAgain = document.querySelector("[data-monster-card-overlay]");
     expect(drawnAgain?.textContent?.includes(names.next)).toBe(true);
     expect(drawnAgain?.textContent?.includes(names.fought)).toBe(false);
-    expect(deck.takeTopCard()).toBe(names.fought);
+    expect(deck.draw()).toBe(names.fought);
   });
 });

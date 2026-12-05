@@ -7,10 +7,11 @@ import {
 } from "./board/room-type.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import { startSpaceIdentifier } from "./board/start-space-identifier.ts";
-import {
-  MonsterDeck,
-  shuffledLevel1MonsterDeck,
-} from "./cards/monster-deck.ts";
+import { Deck } from "./cards/deck.ts";
+import { HeroTreasure } from "./cards/hero-treasure.ts";
+import { shuffledLevel1MonsterDeck } from "./cards/level-1-monster-deck.ts";
+import { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
+import { shuffledTreasureDecks } from "./cards/treasure-decks.ts";
 import { ClearedRooms } from "./combat/cleared-rooms.ts";
 import { monsterAttackDetail } from "./combat/monster-attack-detail.ts";
 import {
@@ -62,7 +63,9 @@ export type Play = {
 
 export class DungeonSession extends EventTarget {
   private piece: Piece;
-  readonly monsterDeck: MonsterDeck;
+  readonly monsterDeck: Deck<string>;
+  readonly heroTreasure: HeroTreasure;
+  readonly treasureDealer: TreasureCardDealer;
   private readonly characterClass: CharacterClass;
   private readonly die: Die;
   private readonly secretDoors: PlayerSecretDoors;
@@ -75,7 +78,7 @@ export class DungeonSession extends EventTarget {
     readonly layout: BoardLayout,
     piece: Piece,
     options: {
-      monsterDeck?: MonsterDeck;
+      monsterDeck?: Deck<string>;
       fight?: MonsterFight;
       foundSecretDoors?: readonly SecretDoor[];
       characterClass?: CharacterClass;
@@ -97,6 +100,13 @@ export class DungeonSession extends EventTarget {
       this.turn.end();
     }
     this.fight = options.fight ?? new MonsterFight(this.characterClass, this.die);
+    this.heroTreasure = new HeroTreasure();
+    this.treasureDealer = new TreasureCardDealer(
+      this.board,
+      shuffledTreasureDecks(),
+      this.heroTreasure,
+    );
+    this.treasureDealer.listenForMonsterKilled(this.fight);
     this.fight.listenForTurnBegan(this);
     this.clearedRooms = new ClearedRooms();
     this.clearedRooms.listenForMonsterKilled(this.fight);

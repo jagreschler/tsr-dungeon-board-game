@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
@@ -11,7 +11,7 @@ import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 
 function show(
   session: DungeonSession,
-  monsterDeck: MonsterDeck,
+  monsterDeck: Deck<string>,
 ): SVGSVGElement {
   const fight = new MonsterFight("hero", new FairDie());
   return drawPlayOverlay(
@@ -37,7 +37,7 @@ function clickHighlight(svg: SVGSVGElement, spaceIdentifier: string): void {
 describe("PlayOverlay", () => {
   it("moves the piece onto the space of a clicked highlight", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    const svg = show(session, new MonsterDeck([]));
+    const svg = show(session, new Deck([]));
     const highlight = svg.querySelector("[data-move-highlight]");
     expect(highlight === null).toBe(false);
     if ((highlight instanceof Element) === false) {
@@ -57,14 +57,14 @@ describe("PlayOverlay", () => {
 
   it("leaves the reference overlay off until B is pressed", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    const svg = show(session, new MonsterDeck([]));
+    const svg = show(session, new Deck([]));
 
     expect(svg.querySelector("[data-reference-overlay]") === null).toBe(true);
   });
 
   it("draws no debug overlays on its own", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    const svg = show(session, new MonsterDeck([]));
+    const svg = show(session, new Deck([]));
 
     expect(svg.querySelector("[data-stored-link-marks]") === null).toBe(true);
     expect(svg.querySelector("[data-move-step-labels]") === null).toBe(true);
@@ -74,7 +74,7 @@ describe("PlayOverlay", () => {
 
   it("moves the Hero onto a highlighted space when that glow is clicked", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    const svg = show(session, new MonsterDeck([]));
+    const svg = show(session, new Deck([]));
     const hallGlow = svg.querySelector(
       "[data-move-highlight='corridor-1098-942']",
     );
@@ -95,7 +95,7 @@ describe("PlayOverlay", () => {
   });
 
   it("shows a readable Goblins caption after a real gold-room draw", () => {
-    const monsterDeck = new MonsterDeck(["Goblins"]);
+    const monsterDeck = new Deck(["Goblins"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });
@@ -115,7 +115,7 @@ describe("PlayOverlay", () => {
   });
 
   it("draws a Level 1 monster when the Hero enters a gold room", () => {
-    const monsterDeck = new MonsterDeck(["Skeleton"]);
+    const monsterDeck = new Deck(["Skeleton"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });
@@ -142,8 +142,8 @@ describe("PlayOverlay", () => {
       foundSecretDoors: [foundSecretDoor],
     });
     const closed = new DungeonSession(dungeonBoard, dungeonLayout, hero);
-    const openedSvg = show(opened, new MonsterDeck([]));
-    const closedSvg = show(closed, new MonsterDeck([]));
+    const openedSvg = show(opened, new Deck([]));
+    const closedSvg = show(closed, new Deck([]));
 
     expect(
       openedSvg.querySelector("[data-move-highlight='corridor-1124-272']"),
@@ -154,7 +154,7 @@ describe("PlayOverlay", () => {
   });
 
   it("does not draw in a corridor", () => {
-    const monsterDeck = new MonsterDeck(["Goblins"]);
+    const monsterDeck = new Deck(["Goblins"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });
@@ -168,7 +168,7 @@ describe("PlayOverlay", () => {
   });
 
   it("does not draw when the Hero enters a Level 2 room", () => {
-    const monsterDeck = new MonsterDeck(["Goblins"]);
+    const monsterDeck = new Deck(["Goblins"]);
     const session = new DungeonSession(
       dungeonBoard,
       dungeonLayout,

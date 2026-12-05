@@ -7,7 +7,7 @@ import { monsterFightDetail } from "../combat/monster-fight-detail.ts";
 import { EVENT_MONSTER_KILLED } from "../combat/monster-fight.ts";
 import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../movement/space-left.ts";
 import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
-import { MonsterDeck } from "./monster-deck.ts";
+import type { Deck } from "./deck.ts";
 
 export const EVENT_MONSTER_CARD_DRAWN = "MonsterCardDrawn";
 export const EVENT_MONSTER_CARD_REPLAYED = "MonsterCardReplayed";
@@ -29,7 +29,7 @@ type CardInPlay = {
 export class MonsterCardDealer extends EventTarget {
   private card: CardInPlay | undefined;
 
-  constructor(private readonly deck: MonsterDeck) {
+  constructor(private readonly deck: Deck<string>) {
     super();
   }
 
@@ -81,7 +81,7 @@ export class MonsterCardDealer extends EventTarget {
       return;
     }
 
-    const monsterName = this.deck.takeTopCard();
+    const monsterName = this.deck.draw();
     if (monsterName === undefined) {
       return;
     }
