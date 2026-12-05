@@ -1,7 +1,10 @@
 export const EVENT_SPACE_LEFT = "SpaceLeft";
 
+export type SpaceLeftCause = "step" | "monsterAttack";
+
 export type SpaceLeftDetail = {
   spaceIdentifier: string;
+  cause: SpaceLeftCause;
 };
 
 export function spaceLeftDetail(event: Event): SpaceLeftDetail | undefined {
@@ -23,6 +26,14 @@ export function spaceLeftDetail(event: Event): SpaceLeftDetail | undefined {
   }
   const detail: SpaceLeftDetail = {
     spaceIdentifier: value.spaceIdentifier,
+    cause: readCause(value),
   };
   return detail;
+}
+
+function readCause(value: object): SpaceLeftCause {
+  if ("cause" in value && value.cause === "monsterAttack") {
+    return "monsterAttack";
+  }
+  return "step";
 }
