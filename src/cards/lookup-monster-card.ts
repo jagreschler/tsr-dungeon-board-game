@@ -1,3 +1,5 @@
+import { MONSTER_CARD_NAMES } from "./monster-card-names.ts";
+
 export type CaptionInk = "dark" | "parchment";
 
 export type MonsterStatsBox = {
@@ -20,66 +22,46 @@ export type ArtMonsterCard = {
 
 export type MonsterCardAssets = UndefinedMonsterCard | ArtMonsterCard;
 
-type CatalogEntry = {
-  name: string;
-  hasClip: boolean;
-  statsBox?: MonsterStatsBox;
-};
-
 const DEFAULT_STATS_BOX: MonsterStatsBox = {
   topPercent: 74.8,
   heightPercent: 16,
   ink: "dark",
 };
 
-const catalog: CatalogEntry[] = [
-  {
-    name: "Goblins",
-    hasClip: true,
-    statsBox: {
-      topPercent: 76,
-      heightPercent: 20,
-      ink: "parchment",
-    },
+const statsBoxBySlug: Record<string, MonsterStatsBox> = {
+  goblins: {
+    topPercent: 76,
+    heightPercent: 20,
+    ink: "parchment",
   },
-  { name: "Hobgoblins", hasClip: true },
-  {
-    name: "Giant Lizard",
-    hasClip: true,
-    statsBox: { topPercent: 67, heightPercent: 19, ink: "dark" },
-  },
-  {
-    name: "Giant Rats",
-    hasClip: true,
-    statsBox: { topPercent: 74, heightPercent: 17, ink: "dark" },
-  },
-  {
-    name: "Skeleton",
-    hasClip: false,
-    statsBox: { topPercent: 78.4, heightPercent: 16, ink: "dark" },
-  },
-];
+  "giant-lizard": { topPercent: 67, heightPercent: 19, ink: "dark" },
+  "giant-rats": { topPercent: 74, heightPercent: 17, ink: "dark" },
+  skeleton: { topPercent: 78.4, heightPercent: 16, ink: "dark" },
+};
 
 export function monsterSlug(monsterName: string): string {
   return monsterName.trim().toLowerCase().replace(/\s+/g, "-");
 }
 
-function cardFiles(monsterName: string, hasClip: boolean): ArtMonsterCard {
-  const basePath = `${import.meta.env.BASE_URL}cards/${monsterSlug(monsterName)}`;
-  const clipHref = hasClip ? `${basePath}.mp4` : undefined;
+function cardFiles(monsterName: string): ArtMonsterCard {
+  const slug = monsterSlug(monsterName);
+  const basePath = `${import.meta.env.BASE_URL}cards/${slug}`;
+  const statsBox = statsBoxBySlug[slug] ?? DEFAULT_STATS_BOX;
 
   return {
     imageHref: `${basePath}.jpg`,
-    clipHref,
-    statsBox: DEFAULT_STATS_BOX,
+    clipHref: `${basePath}.mp4`,
+    statsBox,
   };
 }
 
 export function lookupMonsterCard(monsterName: string): MonsterCardAssets {
   const slug = monsterSlug(monsterName);
-  const entry = catalog.find((monster) => monsterSlug(monster.name) === slug);
+  const entryName = MONSTER_CARD_NAMES.find((name) => {
+    return monsterSlug(name) === slug;
+  });
 
-  if (entry === undefined) {
+  if (entryName === undefined) {
     const card: UndefinedMonsterCard = {
       imageHref: undefined,
       clipHref: undefined,
@@ -88,8 +70,5 @@ export function lookupMonsterCard(monsterName: string): MonsterCardAssets {
     return card;
   }
 
-  return {
-    ...cardFiles(entry.name, entry.hasClip),
-    statsBox: entry.statsBox ?? DEFAULT_STATS_BOX,
-  };
+  return cardFiles(entryName);
 }

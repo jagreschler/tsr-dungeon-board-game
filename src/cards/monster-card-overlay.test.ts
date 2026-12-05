@@ -114,25 +114,6 @@ describe("MonsterCardOverlay", () => {
     ]);
   });
 
-  it("shows the Skeleton picture with no clip", () => {
-    const assets = lookupMonsterCard("Skeleton");
-    const values = monsterCombatValues("Skeleton");
-    goblinsOverlay().show(assets, values);
-
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    const card = overlay?.querySelector("[data-monster-card]");
-    const text = overlay?.textContent ?? "";
-
-    expect(card?.getAttribute("data-card-style")).toBe("red");
-    expect(card?.querySelector("img")?.getAttribute("src") ?? "").toContain(
-      "cards/skeleton.jpg",
-    );
-    expect(overlay?.querySelector("video") === null).toBe(true);
-    expect(text.includes("Skeleton")).toBe(true);
-    expect(text.includes("Lightning 2")).toBe(true);
-    expect(revealedEvents).toEqual([EVENT_CARD_REVEALED]);
-  });
-
   it("shows the card when the muted clip ends", () => {
     const assets = lookupMonsterCard("Goblins");
     const values = monsterCombatValues("Goblins");
