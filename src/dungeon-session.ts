@@ -6,35 +6,41 @@ import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { ClearedRooms } from "./combat/cleared-rooms.ts";
 import type { MonsterFight } from "./combat/monster-fight.ts";
 import { PlayChanged } from "./events/play-changed.ts";
-import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import { currentPlay, type Play } from "./movement/current-play.ts";
-import { moveHeroTo } from "./movement/move-hero-to.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
+import { currentPlay, type Play } from "./movement/current-play.ts";
+import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { moveHeroTo } from "./movement/move-hero-to.ts";
 import type { Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
 import type { Die } from "./secret-doors/die.ts";
-import { PlayerSecretDoors } from "./secret-doors/player-secret-doors.ts";
+import type { PlayerSecretDoors } from "./secret-doors/player-secret-doors.ts";
 import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
 import {
   prepareDungeonSession,
   type DungeonSessionOptions,
+  type PreparedDungeonSession,
 } from "./session/prepare-dungeon-session.ts";
-import { Turn } from "./turns/turn.ts";
+import type { Turn } from "./turns/turn.ts";
 
 export type { Play };
 
+type HeroState = {
+  board: Board;
+  piece: Piece;
+  secretDoors: PlayerSecretDoors;
+  clearedRooms: ClearedRooms;
+  turn: Turn;
+  events: EventTarget;
+  characterClass: CharacterClass;
+  die: Die;
+  doors: PlayerSecretDoors;
+  spaceIdentifier: string;
+  playerIdentifier: string;
+};
+
 export class DungeonSession extends EventTarget {
-  private piece: Piece;
-  readonly monsterDeck: Deck<string>;
-  readonly heroTreasure: HeroTreasure;
-  readonly treasureDealer: TreasureCardDealer;
-  private readonly characterClass: CharacterClass;
-  private readonly die: Die;
-  private readonly secretDoors: PlayerSecretDoors;
-  private readonly turn: Turn;
-  readonly fight: MonsterFight;
-  readonly clearedRooms: ClearedRooms;
+  private readonly preparedDungeonSession: PreparedDungeonSession;
 
   constructor(
     readonly board: Board,
@@ -43,54 +49,64 @@ export class DungeonSession extends EventTarget {
     options: DungeonSessionOptions = {},
   ) {
     super();
-    const prepared = prepareDungeonSession(this, piece, this.board, options, {
+    this.preparedDungeonSession = prepareDungeonSession(this, piece, this.board, options, {
       onFightResolved: () => this.finishTurnAfterFight(),
-      heroSpaceIdentifier: () => this.piece.spaceIdentifier,
+      heroSpaceIdentifier: () => this.preparedDungeonSession.piece.spaceIdentifier,
       moveHero: (spaceIdentifier) =>
         this.moveTo(spaceIdentifier, "monsterAttack"),
     });
-    this.piece = prepared.piece;
-    this.characterClass = prepared.characterClass;
-    this.die = prepared.die;
-    this.secretDoors = prepared.secretDoors;
-    this.turn = prepared.turn;
-    this.monsterDeck = prepared.monsterDeck;
-    this.fight = prepared.fight;
-    this.heroTreasure = prepared.heroTreasure;
-    this.treasureDealer = prepared.treasureDealer;
-    this.clearedRooms = prepared.clearedRooms;
+  }
+
+  get monsterDeck(): Deck<string> {
+    return this.preparedDungeonSession.monsterDeck;
+  }
+
+  get heroTreasure(): HeroTreasure {
+    return this.preparedDungeonSession.heroTreasure;
+  }
+
+  get treasureDealer(): TreasureCardDealer {
+    return this.preparedDungeonSession.treasureDealer;
+  }
+
+  get fight(): MonsterFight {
+    return this.preparedDungeonSession.fight;
+  }
+
+  get clearedRooms(): ClearedRooms {
+    return this.preparedDungeonSession.clearedRooms;
   }
 
   play(): Play {
     return currentPlay({
-      ...this.readHero(),
-      turnHasEnded: this.turn.hasEnded(),
+      ...this.buildHeroState(),
+      turnHasEnded: this.preparedDungeonSession.turn.hasEnded(),
     });
   }
 
   players(): readonly SeatedPlayer[] {
     const seated: SeatedPlayer = {
-      identifier: this.piece.identifier,
-      characterClass: this.characterClass,
-      treasure: this.heroTreasure,
+      identifier: this.preparedDungeonSession.piece.identifier,
+      characterClass: this.preparedDungeonSession.characterClass,
+      treasure: this.preparedDungeonSession.heroTreasure,
     };
     return [seated];
   }
 
   moveTo(spaceIdentifier: string, cause: SpaceLeftCause = "step"): void {
     moveHeroTo({
-      ...this.readHero(),
+      ...this.buildHeroState(),
       spaceIdentifier,
       cause,
-      storePiece: (piece) => {
-        this.piece = piece;
+      storePiece: (moved) => {
+        this.preparedDungeonSession.piece = moved;
       },
     });
   }
 
   searchForSecretDoor(door: SecretDoor): void {
     const searched = recordSecretDoorSearch({
-      ...this.readHero(),
+      ...this.buildHeroState(),
       door,
     });
     if (searched === false) {
@@ -100,24 +116,25 @@ export class DungeonSession extends EventTarget {
   }
 
   beginNextTurn(): void {
-    this.turn.begin();
+    this.preparedDungeonSession.turn.begin();
     this.publishPlay();
   }
 
-  private readHero() {
-    return {
+  private buildHeroState(): HeroState {
+    const heroState: HeroState = {
       board: this.board,
-      piece: this.piece,
-      secretDoors: this.secretDoors,
-      clearedRooms: this.clearedRooms,
-      turn: this.turn,
+      piece: this.preparedDungeonSession.piece,
+      secretDoors: this.preparedDungeonSession.secretDoors,
+      clearedRooms: this.preparedDungeonSession.clearedRooms,
+      turn: this.preparedDungeonSession.turn,
       events: this,
-      characterClass: this.characterClass,
-      die: this.die,
-      doors: this.secretDoors,
-      spaceIdentifier: this.piece.spaceIdentifier,
-      playerIdentifier: this.piece.identifier,
+      characterClass: this.preparedDungeonSession.characterClass,
+      die: this.preparedDungeonSession.die,
+      doors: this.preparedDungeonSession.secretDoors,
+      spaceIdentifier: this.preparedDungeonSession.piece.spaceIdentifier,
+      playerIdentifier: this.preparedDungeonSession.piece.identifier,
     };
+    return heroState;
   }
 
   private publishPlay(): void {
@@ -125,7 +142,7 @@ export class DungeonSession extends EventTarget {
   }
 
   private finishTurnAfterFight(): void {
-    this.turn.end();
+    this.preparedDungeonSession.turn.end();
     this.publishPlay();
   }
 }
