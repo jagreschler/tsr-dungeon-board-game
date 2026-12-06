@@ -2,10 +2,10 @@ import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomCleared } from "../events/room-cleared.ts";
 import {
-  readClearedRooms,
-  writeClearedRooms,
+  readClearedRoomsFromStore,
+  writeClearedRoomsToStore,
   type ClearedRoomStore,
-} from "./cleared-room-save.ts";
+} from "../repositories/cleared-room-repository.ts";
 
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();
@@ -15,7 +15,7 @@ export class ClearedRooms extends EventTarget {
     if (store === undefined) {
       return;
     }
-    for (const spaceIdentifier of readClearedRooms(store)) {
+    for (const spaceIdentifier of readClearedRoomsFromStore(store)) {
       this.identifiers.add(spaceIdentifier);
     }
   }
@@ -49,6 +49,6 @@ export class ClearedRooms extends EventTarget {
     if (this.store === undefined) {
       return;
     }
-    writeClearedRooms(this.store, this.spaceIdentifiers());
+    writeClearedRoomsToStore(this.store, this.spaceIdentifiers());
   }
 }
