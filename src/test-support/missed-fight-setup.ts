@@ -5,7 +5,7 @@ import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
-import type { DoorStore } from "../secret-doors/found-secret-door-save.ts";
+import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { drawPlayOverlay } from "./draw-play-overlay.ts";
 import {
   attackFaces,

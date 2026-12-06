@@ -5,14 +5,14 @@ import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { CharacterClass } from "./character-class.ts";
 import type { Die } from "./die.ts";
-import type { PlayerSecretDoors } from "./player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
 
 export function recordSecretDoorSearch(input: {
   board: Board;
   characterClass: CharacterClass;
   die: Die;
-  doors: PlayerSecretDoors;
+  doors: SecretDoorDiscoveries;
   spaceIdentifier: string;
   door: SecretDoor;
   playerIdentifier: string;

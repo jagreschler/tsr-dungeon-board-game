@@ -6,14 +6,14 @@ import { PlayChanged } from "../events/play-changed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { type SpaceLeftCause, SpaceLeft } from "../events/space-left.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
-import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { unfoundSecretDoorsBeside } from "../secret-doors/secret-door-search.ts";
 import type { Turn } from "../turns/turn.ts";
 
 export function moveHeroTo(input: {
   board: Board;
   piece: Piece;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turn: Turn;
   events: EventTarget;

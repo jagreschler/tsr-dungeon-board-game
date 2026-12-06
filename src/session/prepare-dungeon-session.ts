@@ -13,8 +13,8 @@ import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-ste
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
-import type { DoorStore } from "../secret-doors/found-secret-door-save.ts";
-import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { Turn } from "../turns/turn.ts";
 
 export type DungeonSessionOptions = {
@@ -28,7 +28,7 @@ export type PreparedDungeonSession = {
   piece: Piece;
   characterClass: CharacterClass;
   die: Die;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   turn: Turn;
   monsterDeck: Deck<string>;
   fight: MonsterFight;
@@ -52,7 +52,7 @@ export function prepareDungeonSession(
   const characterClass =
     options.characterClass === undefined ? "hero" : options.characterClass;
   const die = options.die === undefined ? new FairDie() : options.die;
-  const secretDoors = PlayerSecretDoors.open(piece.identifier, {
+  const secretDoors = SecretDoorDiscoveries.open(piece.identifier, {
     doorStore: options.doorStore,
     foundSecretDoors: options.foundSecretDoors,
   });

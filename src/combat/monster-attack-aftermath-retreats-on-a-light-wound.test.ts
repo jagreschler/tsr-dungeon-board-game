@@ -4,7 +4,7 @@ import { findSpace } from "../board/find-space.ts";
 import { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import { HeroTreasure } from "../cards/hero-treasure.ts";
 import { listMoveStepCounts } from "../movement/list-spaces-a-hero-can-move-to.ts";
-import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { reachableMonsterRoom } from "../test-support/reachable-monster-room.ts";
 import { Turn } from "../turns/turn.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
@@ -20,7 +20,7 @@ describe("monster attack aftermath", () => {
     const events = new EventTarget();
     const aftermath = new MonsterAttackAftermath({
       board: dungeonBoard,
-      secretDoors: PlayerSecretDoors.open("hero"),
+      secretDoors: SecretDoorDiscoveries.open("hero"),
       turn: new Turn(events),
       clearedRooms: new ClearedRooms(),
       heroSpaceIdentifier: () => heroSpace,

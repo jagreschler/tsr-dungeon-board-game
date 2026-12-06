@@ -4,7 +4,7 @@ import { createRoom } from "../board/space.ts";
 import { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import { HeroTreasure } from "../cards/hero-treasure.ts";
 import type { TreasureCard } from "../cards/treasure-card.ts";
-import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { Turn } from "../turns/turn.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import { MonsterAttackAftermath } from "./monster-attack-aftermath.ts";
@@ -42,7 +42,7 @@ describe("light wound", () => {
     const events = new EventTarget();
     const aftermath = new MonsterAttackAftermath({
       board: board(),
-      secretDoors: PlayerSecretDoors.open("hero"),
+      secretDoors: SecretDoorDiscoveries.open("hero"),
       turn: new Turn(events),
       clearedRooms: new ClearedRooms(),
       heroSpaceIdentifier: () => roomIdentifier,
