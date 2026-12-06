@@ -4,7 +4,7 @@ import {
   canWalkThroughTheRoom,
   clearTheRoom,
   MemoryClearedRoomStore,
-} from "./cleared-room-reload-fixture.ts";
+} from "../test-support/cleared-room-reload-fixture.ts";
 
 describe("a cleared room", () => {
   it("is still walked through after a reload", () => {

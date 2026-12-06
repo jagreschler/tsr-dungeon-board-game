@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { MemoryClearedRoomStore } from "../combat/cleared-room-reload-fixture.ts";
+import { MemoryClearedRoomStore } from "../test-support/cleared-room-reload-fixture.ts";
 import {
   armedFight,
   mountBoard,
