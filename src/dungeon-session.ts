@@ -6,30 +6,17 @@ import {
   type RoomEnteredDetail,
 } from "./board/room-type.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import { startSpaceIdentifier } from "./board/start-space-identifier.ts";
-import { Deck } from "./cards/deck.ts";
-import { HeroTreasure } from "./cards/hero-treasure.ts";
-import { shuffledLevel1MonsterDeck } from "./cards/level-1-monster-deck.ts";
-import { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
+import type { Deck } from "./cards/deck.ts";
+import type { HeroTreasure } from "./cards/hero-treasure.ts";
+import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
+import type { ClearedRooms } from "./combat/cleared-rooms.ts";
 import {
-  shuffledTreasureDecks,
-  type TreasureDecks,
-} from "./cards/treasure-decks.ts";
-import { ClearedRooms } from "./combat/cleared-rooms.ts";
-import { monsterAttackDetail } from "./combat/monster-attack-detail.ts";
-import {
-  reactionToMonsterAttack,
-  type MonsterAttackReaction,
-} from "./combat/monster-attack-reaction.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  MonsterAttack,
-} from "./combat/monster-attack.ts";
-import {
-  listenForResolvedFight,
-  MonsterFight,
-} from "./combat/monster-fight.ts";
-import { nearestEmptyCorridorIdentifier } from "./combat/nearest-empty-corridor.ts";
+  openFightSupplies,
+  type FightSupplyOptions,
+} from "./combat/fight-supplies.ts";
+import { MonsterAttackAftermath } from "./combat/monster-attack-aftermath.ts";
+import { MonsterAttack } from "./combat/monster-attack.ts";
+import type { MonsterFight } from "./combat/monster-fight.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
 import {
@@ -82,17 +69,14 @@ export class DungeonSession extends EventTarget {
     readonly layout: BoardLayout,
     piece: Piece,
     options: {
-      monsterDeck?: Deck<string>;
-      fight?: MonsterFight;
       foundSecretDoors?: readonly SecretDoor[];
       characterClass?: CharacterClass;
       die?: Die;
       doorStore?: DoorStore;
-      treasureDecks?: TreasureDecks;
-    } = {},
+    } & FightSupplyOptions = {},
   ) {
     super();
-    this.monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
+    this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
     this.characterClass = options.characterClass ?? "hero";
     this.die = options.die ?? new FairDie();
     this.secretDoors = PlayerSecretDoors.open(piece.identifier, {
@@ -104,27 +88,34 @@ export class DungeonSession extends EventTarget {
     if (this.secretDoors.hasSearchedThisTurn()) {
       this.turn.end();
     }
-    this.fight = options.fight ?? new MonsterFight(this.characterClass, this.die);
-    this.heroTreasure = new HeroTreasure();
-    const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
-    this.treasureDealer = new TreasureCardDealer(
-      this.board,
-      treasureDecks,
-      this.heroTreasure,
-    );
-    this.treasureDealer.listenForMonsterKilled(this.fight);
-    this.fight.listenForTurnBegan(this);
-    this.clearedRooms = new ClearedRooms();
-    this.clearedRooms.listenForMonsterKilled(this.fight);
-    listenForResolvedFight(this.fight, () => {
-      this.finishTurnAfterFight();
+    const supplies = openFightSupplies({
+      session: this,
+      board: this.board,
+      characterClass: this.characterClass,
+      die: this.die,
+      onFightResolved: () => {
+        this.finishTurnAfterFight();
+      },
+      options,
     });
+    this.monsterDeck = supplies.monsterDeck;
+    this.fight = supplies.fight;
+    this.heroTreasure = supplies.heroTreasure;
+    this.treasureDealer = supplies.treasureDealer;
+    this.clearedRooms = supplies.clearedRooms;
     const monsterAttack = new MonsterAttack(this.die);
     monsterAttack.listenForMonsterMissed(this.fight, this);
-    this.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
-      this.onMonsterAttacked(event);
+    const aftermath = new MonsterAttackAftermath({
+      board: this.board,
+      secretDoors: this.secretDoors,
+      turn: this.turn,
+      clearedRooms: this.clearedRooms,
+      heroSpaceIdentifier: () => this.piece.spaceIdentifier,
+      moveHero: (spaceIdentifier) => {
+        this.moveTo(spaceIdentifier, "monsterAttack");
+      },
     });
-    this.piece = placePieceOnSpace(piece, piece.spaceIdentifier);
+    aftermath.listen(this);
   }
 
   play(): Play {
@@ -240,48 +231,6 @@ export class DungeonSession extends EventTarget {
   private finishTurnAfterFight(): void {
     this.turn.end();
     this.publishPlay();
-  }
-
-  private onMonsterAttacked(event: Event): void {
-    const detail = monsterAttackDetail(event);
-    if (detail === undefined) {
-      return;
-    }
-    const reaction = reactionToMonsterAttack(detail.result);
-    if (reaction.forgetsSecretDoors) {
-      this.secretDoors.forget();
-    }
-    if (reaction.skipsNextTurn) {
-      this.turn.skipNextTurn();
-    }
-    const destination = this.findSpaceAfterMonsterAttack(
-      reaction,
-      detail.spaceIdentifier,
-    );
-    if (destination === undefined) {
-      return;
-    }
-    this.moveTo(destination, "monsterAttack");
-  }
-
-  private findSpaceAfterMonsterAttack(
-    reaction: MonsterAttackReaction,
-    roomIdentifier: string,
-  ): string | undefined {
-    if (reaction.goesToStart) {
-      return startSpaceIdentifier(this.board);
-    }
-    if (reaction.retreatsToCorridor === false) {
-      return undefined;
-    }
-    const occupied = [this.piece.spaceIdentifier];
-    return nearestEmptyCorridorIdentifier(
-      this.board,
-      roomIdentifier,
-      this.secretDoors.usable(),
-      occupied,
-      this.clearedRooms.spaceIdentifiers(),
-    );
   }
 }
 

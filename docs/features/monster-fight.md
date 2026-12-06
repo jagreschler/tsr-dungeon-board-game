@@ -13,7 +13,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/monster-fight.ts` rolls 2d6 and publishes the hero's result.
 - `src/combat/monster-attack.ts` rolls the monster's 2d6 after a miss and publishes `MonsterAttacked`.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.
-- `src/dungeon-session.ts` sends the hero to Start, forgets doors, or skips the next turn.
+- `src/combat/monster-attack-aftermath.ts` sends the hero to Start, forgets doors, or skips the next turn.
+- `src/combat/fight-supplies.ts` wires the monster deck, the fight, the treasure dealer, and cleared rooms.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
 - `src/combat/cleared-rooms.ts` remembers a killed room.
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.

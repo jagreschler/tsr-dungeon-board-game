@@ -1491,3 +1491,9 @@ There is still one pawn, so the Players section lists that one player. `players(
 The closed bar is a short header and the class button in the title area, so it stays off the board and clear of the corner gold total. Clicking the button opens that player's gold and cards as a dropdown, which may cover the map. Clicking the same button again closes it. The class is the button label, not a second line in the details.
 
 The session accepts treasure decks the same way it already accepts a monster deck, so a test can kill a room monster and check the card the hero received. The live game still shuffles the 1981 lists.
+
+## 2026-12-06 — Monster strike-back leaves the session
+
+`DungeonSession` had grown to hold movement, secret-door search, fight wiring, and the hero's answer to a monster attack. The next rule is treasure dropped when the monster strikes back, and that does not belong in the session file.
+
+`MonsterAttackAftermath` listens for `MonsterAttacked`. It forgets secret doors, skips the next turn, and moves the hero to Start or the nearest empty corridor. The session still rolls the attack and still places the piece. `openFightSupplies` builds the monster deck, the fight, the treasure dealer, and the cleared-room list, and wires those together. Treasure drops are still not applied.
