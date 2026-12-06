@@ -5,10 +5,8 @@ import type { HeroTreasure } from "../cards/hero-treasure.ts";
 import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { ClearedRooms } from "./cleared-rooms.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  MonsterAttacked,
-} from "../events/monster-attacked.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterAttacked } from "../events/monster-attacked.ts";
 import {
   reactionToMonsterAttack,
   type MonsterAttackReaction,
@@ -53,16 +51,13 @@ export class MonsterAttackAftermath {
     );
   }
 
-  listen(): void {
-    this.events.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
+  listenForMonsterAttacked(): void {
+    listen(this.events, MonsterAttacked, (event) => {
       this.apply(event);
     });
   }
 
-  private apply(event: Event): void {
-    if ((event instanceof MonsterAttacked) === false) {
-      return;
-    }
+  private apply(event: MonsterAttacked): void {
     const reaction = reactionToMonsterAttack(event.result);
     this.treasureDrop.apply(reaction.cardsDropped, event.spaceIdentifier);
     if (reaction.forgetsSecretDoors) {

@@ -2,16 +2,11 @@ import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { Deck } from "../cards/deck.ts";
-import { EVENT_SPACE_LEFT, SpaceLeft } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  MonsterAttacked,
-} from "../events/monster-attacked.ts";
-import {
-  EVENT_MONSTER_KILLED,
-  MonsterKilled,
-} from "../events/monster-killed.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterAttacked } from "../events/monster-attacked.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
+import { SpaceLeft } from "../events/space-left.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
 import type { MonsterFight } from "./monster-fight.ts";
 
@@ -29,16 +24,13 @@ export function mountMonsterFight(input: {
   dealer.listenForRoomEntered(input.session, "monster");
   dealer.listenForMonsterKilled(input.fight);
   dealer.listenForSpaceLeft(input.session);
-  input.session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-    if ((event instanceof SpaceLeft) === false) {
-      return;
-    }
+  listen(input.session, SpaceLeft, (event) => {
     if (event.cause === "monsterAttack") {
       return;
     }
     overlay.dismiss();
   });
-  input.session.addEventListener(EVENT_TURN_BEGAN, () => {
+  listen(input.session, TurnBegan, () => {
     overlay.dismiss();
   });
   dealer.listenForTurnBegan(input.session);
@@ -48,26 +40,16 @@ export function mountMonsterFight(input: {
 }
 
 function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void {
-  fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
-    overlay.showResult(resultLabel("Killed", event));
+  listen(fight, MonsterKilled, (event) => {
+    overlay.showResult(`Killed (${event.total})`);
   });
 }
 
 function showMonsterAttack(overlay: MonsterCardOverlay, session: EventTarget): void {
-  session.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
-    if ((event instanceof MonsterAttacked) === false) {
-      return;
-    }
+  listen(session, MonsterAttacked, (event) => {
     const label = monsterAttackLabel(event);
     overlay.showResult(label);
   });
-}
-
-function resultLabel(outcome: string, event: Event): string {
-  if ((event instanceof MonsterKilled) === false) {
-    return outcome;
-  }
-  return `${outcome} (${event.total})`;
 }
 
 function rollWhenAttackClicked(
@@ -84,7 +66,7 @@ function rollWhenAttackClicked(
     if ((roll instanceof HTMLButtonElement) === false) {
       return;
     }
-    if (roll.disabled) {
+    if (roll.disabled === true) {
       return;
     }
     const card = dealer.cardInPlay();
