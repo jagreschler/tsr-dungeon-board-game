@@ -1,16 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  MONSTER_ATTACK_MISSED,
-  MONSTER_ATTACK_STUNNED,
-} from "./monster-attack-result.ts";
+import { EVENT_HERO_STUNNED } from "../events/hero-stunned.ts";
+import { EVENT_HERO_UNHARMED } from "../events/hero-unharmed.ts";
 import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../test-support/recorded-attacks.ts";
 
 const stayed: readonly (readonly [number, string, string])[] = [
-  [7, "You are stunned", MONSTER_ATTACK_STUNNED],
-  [8, "You are stunned", MONSTER_ATTACK_STUNNED],
-  [9, "The monster missed you", MONSTER_ATTACK_MISSED],
-  [12, "The monster missed you", MONSTER_ATTACK_MISSED],
+  [7, "You are stunned", EVENT_HERO_STUNNED],
+  [8, "You are stunned", EVENT_HERO_STUNNED],
+  [9, "The monster missed you", EVENT_HERO_UNHARMED],
+  [12, "The monster missed you", EVENT_HERO_UNHARMED],
 ];
 
 afterEach(() => {
@@ -21,7 +19,7 @@ afterEach(() => {
 describe("a stunned or missed monster attack", () => {
   it.each(stayed)(
     "a roll of %s leaves the hero in the room able to fight again",
-    (total, words, resultName) => {
+    (total, words, eventName) => {
       const fight = prepareMissedFight(total);
       const attacks = recordAttacks(fight.session);
 
@@ -34,7 +32,7 @@ describe("a stunned or missed monster attack", () => {
       const resultText = result?.textContent ?? "";
       expect(resultText.includes("You missed")).toBe(true);
       expect(resultText.includes(`${words} (${total})`)).toBe(true);
-      expect(attacks).toEqual([{ total, result: resultName }]);
+      expect(attacks).toEqual([{ total, eventName }]);
 
       fight.session.beginNextTurn();
       const next = fight.session.play();

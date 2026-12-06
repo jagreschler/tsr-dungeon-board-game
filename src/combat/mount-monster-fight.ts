@@ -3,7 +3,11 @@ import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { Deck } from "../cards/deck.ts";
 import { listen } from "../events/listen.ts";
-import { MonsterAttacked } from "../events/monster-attacked.ts";
+import { HeroKilled } from "../events/hero-killed.ts";
+import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
+import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
+import { HeroStunned } from "../events/hero-stunned.ts";
+import { HeroUnharmed } from "../events/hero-unharmed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { SpaceLeft } from "../events/space-left.ts";
 import { TurnBegan } from "../events/turn-began.ts";
@@ -46,10 +50,35 @@ function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void 
 }
 
 function showMonsterAttack(overlay: MonsterCardOverlay, session: EventTarget): void {
-  listen(session, MonsterAttacked, (event) => {
-    const label = monsterAttackLabel(event);
-    overlay.showResult(label);
+  listen(session, HeroKilled, (event) => {
+    showAttackResult(overlay, event, "You were killed");
   });
+  listen(session, HeroSeriouslyWounded, (event) => {
+    showAttackResult(overlay, event, "Serious wound");
+  });
+  listen(session, HeroLightlyWounded, (event) => {
+    showAttackResult(overlay, event, "Light wound");
+  });
+  listen(session, HeroStunned, (event) => {
+    showAttackResult(overlay, event, "You are stunned");
+  });
+  listen(session, HeroUnharmed, (event) => {
+    showAttackResult(overlay, event, "The monster missed you");
+  });
+}
+
+function showAttackResult(
+  overlay: MonsterCardOverlay,
+  event: { heroTotal: number; total: number },
+  words: string,
+): void {
+  const detail = {
+    heroTotal: event.heroTotal,
+    total: event.total,
+    words,
+  };
+  const label = monsterAttackLabel(detail);
+  overlay.showResult(label);
 }
 
 function rollWhenAttackClicked(

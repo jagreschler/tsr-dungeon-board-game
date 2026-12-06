@@ -1,17 +1,40 @@
 import { listen } from "../events/listen.ts";
-import { MonsterAttacked } from "../events/monster-attacked.ts";
-import type { MonsterAttackResult } from "../combat/monster-attack-result.ts";
+import { HeroKilled } from "../events/hero-killed.ts";
+import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
+import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
+import { HeroStunned } from "../events/hero-stunned.ts";
+import { HeroUnharmed } from "../events/hero-unharmed.ts";
 
 export type RecordedMonsterAttack = {
   total: number;
-  result: MonsterAttackResult;
+  eventName: string;
 };
 
 export function recordAttacks(session: EventTarget): RecordedMonsterAttack[] {
   const attacks: RecordedMonsterAttack[] = [];
-  listen(session, MonsterAttacked, (event) => {
-    const attack = { total: event.total, result: event.result };
-    attacks.push(attack);
+  listen(session, HeroKilled, (event) => {
+    recordAttack(attacks, event.total, HeroKilled.eventName);
+  });
+  listen(session, HeroSeriouslyWounded, (event) => {
+    recordAttack(attacks, event.total, HeroSeriouslyWounded.eventName);
+  });
+  listen(session, HeroLightlyWounded, (event) => {
+    recordAttack(attacks, event.total, HeroLightlyWounded.eventName);
+  });
+  listen(session, HeroStunned, (event) => {
+    recordAttack(attacks, event.total, HeroStunned.eventName);
+  });
+  listen(session, HeroUnharmed, (event) => {
+    recordAttack(attacks, event.total, HeroUnharmed.eventName);
   });
   return attacks;
+}
+
+function recordAttack(
+  attacks: RecordedMonsterAttack[],
+  total: number,
+  eventName: string,
+): void {
+  const attack = { total, eventName };
+  attacks.push(attack);
 }

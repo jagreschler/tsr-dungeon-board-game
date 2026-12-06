@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { listMoveStepCounts } from "../movement/list-spaces-a-hero-can-move-to.ts";
-import { MONSTER_ATTACK_LIGHT_WOUND } from "./monster-attack-result.ts";
+import { EVENT_HERO_LIGHTLY_WOUNDED } from "../events/hero-lightly-wounded.ts";
 import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../test-support/recorded-attacks.ts";
 
@@ -33,7 +33,7 @@ describe("a light wound", () => {
       expect(resultText.includes("You missed")).toBe(true);
       expect(resultText.includes(`Light wound (${total})`)).toBe(true);
       expect(attacks).toEqual([
-        { total, result: MONSTER_ATTACK_LIGHT_WOUND },
+        { total, eventName: EVENT_HERO_LIGHTLY_WOUNDED },
       ]);
       expect(play.turnHasEnded).toBe(true);
 
