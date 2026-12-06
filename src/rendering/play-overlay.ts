@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
-import type { MonsterDeck } from "../cards/monster-deck.ts";
+import type { Deck } from "../cards/deck.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import type { MonsterFight } from "../combat/monster-fight.ts";
 import {
@@ -11,6 +11,7 @@ import {
 import { GenerateBoard } from "./generate-board.ts";
 import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
+import { mountTreasureCards } from "./mount-treasure-cards.ts";
 import { EVENT_OVERLAY_DRAWN, type OverlayDrawnDetail } from "./overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
@@ -19,12 +20,13 @@ export class PlayOverlay {
   private overlay: SVGGElement | undefined;
   private listening = false;
   private fightMounted = false;
+  private treasureMounted = false;
 
   constructor(
     private readonly session: DungeonSession,
     private readonly board: Board,
     private readonly layout: BoardLayout,
-    private readonly monsterDeck: MonsterDeck,
+    private readonly monsterDeck: Deck<string>,
     private readonly fight: MonsterFight,
   ) {}
 
@@ -33,6 +35,7 @@ export class PlayOverlay {
     this.ensureSvg();
     this.paint();
     this.mountFight();
+    this.mountTreasure();
     if (this.svg === undefined) {
       throw new Error("Play overlay did not draw a board.");
     }
@@ -142,6 +145,18 @@ export class PlayOverlay {
       deck: this.monsterDeck,
       fight: this.fight,
     });
+  }
+
+  private mountTreasure(): void {
+    if (this.treasureMounted) {
+      return;
+    }
+    if (this.svg === undefined) {
+      return;
+    }
+    this.treasureMounted = true;
+    const host = overlayHost(this.svg);
+    mountTreasureCards(host, this.session);
   }
 }
 

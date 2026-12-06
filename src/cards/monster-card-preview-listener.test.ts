@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { DebugMode } from "../debug-tools/debug-mode.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
@@ -27,7 +27,7 @@ describe("MonsterCardPreviewListener", () => {
       session,
       dungeonBoard,
       dungeonLayout,
-      new MonsterDeck([]),
+      new Deck([]),
       new MonsterFight("hero", new FairDie()),
     );
     document.body.append(svg);

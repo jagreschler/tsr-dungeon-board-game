@@ -1,7 +1,7 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import type { SpaceKind } from "../board/space-kind.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import {
   meetingFaces,
@@ -39,7 +39,7 @@ export function armedFight(): ArmedFight {
   );
   const fight = new MonsterFight(characterClass, die);
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-    monsterDeck: new MonsterDeck([names.fought]),
+    monsterDeck: new Deck([names.fought]),
     characterClass,
     die,
     fight,

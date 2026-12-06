@@ -7,7 +7,7 @@ import { heroPiece } from "../pieces/hero-piece.ts";
 import { FairDie } from "../secret-doors/die.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { monsterSlug } from "./lookup-monster-card.ts";
-import { MonsterDeck } from "./monster-deck.ts";
+import { Deck } from "./deck.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
-    const monsterDeck = new MonsterDeck(["Skeleton"]);
+    const monsterDeck = new Deck(["Skeleton"]);
     const fight = new MonsterFight("hero", new FairDie());
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,

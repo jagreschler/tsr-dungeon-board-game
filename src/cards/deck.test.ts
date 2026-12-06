@@ -1,32 +1,32 @@
 import { describe, expect, it } from "vitest";
+import { Deck } from "./deck.ts";
 import {
   LEVEL_1_MONSTER_NAMES,
-  MonsterDeck,
   shuffledLevel1MonsterDeck,
-} from "./monster-deck.ts";
+} from "./level-1-monster-deck.ts";
 
-describe("MonsterDeck", () => {
-  it("takes the top card and can put it on the bottom", () => {
-    const deck = new MonsterDeck(["Goblins", "Skeleton", "Hobgoblins"]);
+describe("Deck", () => {
+  it("draws the top card and can put it on the bottom", () => {
+    const deck = new Deck(["Goblins", "Skeleton", "Hobgoblins"]);
 
-    expect(deck.takeTopCard()).toBe("Goblins");
+    expect(deck.draw()).toBe("Goblins");
     deck.putOnBottom("Goblins");
-    expect(deck.takeTopCard()).toBe("Skeleton");
-    expect(deck.takeTopCard()).toBe("Hobgoblins");
-    expect(deck.takeTopCard()).toBe("Goblins");
-    expect(deck.takeTopCard()).toBe(undefined);
+    expect(deck.draw()).toBe("Skeleton");
+    expect(deck.draw()).toBe("Hobgoblins");
+    expect(deck.draw()).toBe("Goblins");
+    expect(deck.draw()).toBe(undefined);
   });
 
   it("shuffles with an injected random source", () => {
-    const deck = new MonsterDeck(["A", "B", "C"]);
+    const deck = new Deck(["A", "B", "C"]);
     const floats = [0, 0];
     deck.shuffle({
       nextFloat: () => floats.shift() ?? 0,
     });
 
-    expect(deck.takeTopCard()).toBe("B");
-    expect(deck.takeTopCard()).toBe("C");
-    expect(deck.takeTopCard()).toBe("A");
+    expect(deck.draw()).toBe("B");
+    expect(deck.draw()).toBe("C");
+    expect(deck.draw()).toBe("A");
   });
 
   it("builds the 1981 Level 1 deck of 7 cards", () => {
@@ -44,8 +44,8 @@ describe("MonsterDeck", () => {
       nextFloat: () => 0.999,
     });
     const drawn: string[] = [];
-    for (let i = 0; i < 7; i++) {
-      const name = deck.takeTopCard();
+    for (let i = 0; i < 7; i += 1) {
+      const name = deck.draw();
       if (name !== undefined) {
         drawn.push(name);
       }

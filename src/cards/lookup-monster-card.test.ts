@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lookupMonsterCard, monsterSlug } from "./lookup-monster-card.ts";
 import { MONSTER_CARD_NAMES } from "./monster-card-names.ts";
-import { LEVEL_1_MONSTER_NAMES } from "./monster-deck.ts";
+import { LEVEL_1_MONSTER_NAMES } from "./level-1-monster-deck.ts";
 
 describe("lookupMonsterCard", () => {
   it("gives the same monster the same art on any level", () => {

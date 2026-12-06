@@ -1,5 +1,5 @@
 import { monsterCombatValues } from "../cards/monster-combat-values.ts";
-import { LEVEL_1_MONSTER_NAMES } from "../cards/monster-deck.ts";
+import { LEVEL_1_MONSTER_NAMES } from "../cards/level-1-monster-deck.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
 

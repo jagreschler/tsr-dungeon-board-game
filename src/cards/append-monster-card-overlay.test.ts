@@ -36,10 +36,10 @@ describe("appendMonsterCardOverlay stats caption", () => {
   it("uses dark ink, the shared serif, and the parchment stats-box", () => {
     const caption = statsCaption("Hobgoblins");
 
-    expect(caption.classList.contains("monster-card-stats-ink")).toBe(true);
-    expect(caption.classList.contains("monster-card-stats")).toBe(true);
+    expect(caption.classList.contains("card-stats-ink")).toBe(true);
+    expect(caption.classList.contains("card-stats")).toBe(true);
     expect(caption.getAttribute("data-stats-box")).toBe("true");
-    expect(caption.querySelector(".monster-card-stats-name") === null).toBe(
+    expect(caption.querySelector(".card-stats-name") === null).toBe(
       false,
     );
     expect(caption.querySelector(".monster-card-stats-columns") === null).toBe(
@@ -53,12 +53,12 @@ describe("appendMonsterCardOverlay stats caption", () => {
     expect(goblins.classList.contains("monster-card-stats-parchment")).toBe(
       true,
     );
-    expect(goblins.classList.contains("monster-card-stats-ink")).toBe(false);
+    expect(goblins.classList.contains("card-stats-ink")).toBe(false);
 
     for (const name of ["Hobgoblins", "Giant Lizard", "Giant Rats"]) {
       const caption = statsCaption(name);
 
-      expect(caption.classList.contains("monster-card-stats-ink"), name).toBe(
+      expect(caption.classList.contains("card-stats-ink"), name).toBe(
         true,
       );
       expect(

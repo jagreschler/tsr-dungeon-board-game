@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { MonsterDeck } from "../cards/monster-deck.ts";
+import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { FairDie } from "./die.ts";
@@ -34,7 +34,7 @@ describe("secret door search", () => {
       first,
       dungeonBoard,
       dungeonLayout,
-      new MonsterDeck([]),
+      new Deck([]),
       new MonsterFight("hero", new FairDie()),
     );
     first.searchForSecretDoor({
@@ -57,7 +57,7 @@ describe("secret door search", () => {
       reloaded,
       dungeonBoard,
       dungeonLayout,
-      new MonsterDeck([]),
+      new Deck([]),
       new MonsterFight("hero", new FairDie()),
     );
     reloaded.beginNextTurn();
