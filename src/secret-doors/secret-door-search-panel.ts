@@ -1,6 +1,9 @@
 import type { Board } from "../board/board.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
+import { listen } from "../events/listen.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
+import { SecretDoorFound } from "../events/secret-door-found.ts";
+import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   foundSecretDoorList,
@@ -9,14 +12,6 @@ import {
   searchLabel,
   searchPrompt,
 } from "./secret-door-search-controls.ts";
-import {
-  EVENT_SECRET_DOOR_FOUND,
-  SecretDoorFound,
-} from "../events/secret-door-found.ts";
-import {
-  EVENT_SECRET_DOOR_SEARCH_FAILED,
-  SecretDoorSearchFailed,
-} from "../events/secret-door-search-failed.ts";
 
 export class SecretDoorSearchPanel {
   private board: Board | undefined;
@@ -30,26 +25,22 @@ export class SecretDoorSearchPanel {
     private readonly session: DungeonSession,
   ) {}
 
-  listen(): void {
+  listenForClicksAndGameEvents(): void {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });
-    this.session.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
+    listen(this.session, OverlayDrawn, (event) => {
       this.onOverlay(event);
     });
-    this.session.addEventListener(EVENT_SECRET_DOOR_FOUND, (event) => {
+    listen(this.session, SecretDoorFound, (event) => {
       this.onFound(event);
     });
-    this.session.addEventListener(EVENT_SECRET_DOOR_SEARCH_FAILED, (event) => {
+    listen(this.session, SecretDoorSearchFailed, (event) => {
       this.onSearchFailed(event);
     });
   }
 
-  private onOverlay(event: Event): void {
-    if ((event instanceof OverlayDrawn) === false) {
-      return;
-    }
-
+  private onOverlay(event: OverlayDrawn): void {
     this.board = event.board;
     this.doorsToSearch = event.secretDoorsToSearch;
     this.knownDoors = event.foundSecretDoors;
@@ -60,18 +51,12 @@ export class SecretDoorSearchPanel {
     this.render();
   }
 
-  private onFound(event: Event): void {
-    if ((event instanceof SecretDoorFound) === false) {
-      return;
-    }
+  private onFound(event: SecretDoorFound): void {
     this.rollText = `You rolled a ${event.roll}. You found a secret door. You can go through it next turn.`;
     this.render();
   }
 
-  private onSearchFailed(event: Event): void {
-    if ((event instanceof SecretDoorSearchFailed) === false) {
-      return;
-    }
+  private onSearchFailed(event: SecretDoorSearchFailed): void {
     this.rollText = `You rolled a ${event.roll}. The secret door stays hidden. You can try again next turn.`;
     this.render();
   }

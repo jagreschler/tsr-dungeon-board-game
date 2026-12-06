@@ -5,6 +5,8 @@ import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-ste
 export const EVENT_OVERLAY_DRAWN = "OverlayDrawn";
 
 export class OverlayDrawn extends Event {
+  static readonly eventName = EVENT_OVERLAY_DRAWN;
+
   constructor(
     readonly svg: SVGSVGElement,
     readonly overlay: SVGGElement,
@@ -16,6 +18,6 @@ export class OverlayDrawn extends Event {
     readonly foundSecretDoors: readonly SecretDoor[],
     readonly turnHasEnded: boolean,
   ) {
-    super(EVENT_OVERLAY_DRAWN);
+    super(OverlayDrawn.eventName);
   }
 }

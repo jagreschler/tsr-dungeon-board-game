@@ -76,7 +76,7 @@ export class DungeonSession extends EventTarget {
       foundSecretDoors: options.foundSecretDoors,
     });
     this.turn = new Turn(this);
-    this.secretDoors.listen(this);
+    this.secretDoors.listenForTurnBegan(this);
     if (this.secretDoors.hasSearchedThisTurn()) {
       this.turn.end();
     }

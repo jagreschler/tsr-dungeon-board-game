@@ -15,7 +15,7 @@ describe("secret door search", () => {
     const events = new EventTarget();
     const elfDoors = PlayerSecretDoors.open("elf", {});
     const heroDoors = PlayerSecretDoors.open("hero", {});
-    elfDoors.listen(events);
+    elfDoors.listenForTurnBegan(events);
     const turn = new Turn(events);
 
     searchSecretDoor({

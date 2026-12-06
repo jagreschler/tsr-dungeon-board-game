@@ -1,5 +1,6 @@
 import { findPlacement } from "../board/find-placement.ts";
-import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
+import { listen } from "../events/listen.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { pointForDoor } from "../rendering/append-door-markers.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
 
@@ -8,17 +9,13 @@ const FOUND_STROKE = "#f3e2c4";
 const FOUND_RADIUS = 14;
 
 export class FoundSecretDoorMarks {
-  listen(session: EventTarget): void {
-    session.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
+  listenForOverlayDrawn(session: EventTarget): void {
+    listen(session, OverlayDrawn, (event) => {
       this.onOverlay(event);
     });
   }
 
-  private onOverlay(event: Event): void {
-    if ((event instanceof OverlayDrawn) === false) {
-      return;
-    }
-
+  private onOverlay(event: OverlayDrawn): void {
     const group = document.createElementNS(SVG_NAMESPACE, "g");
     group.setAttribute("data-found-secret-door-marks", "true");
 
