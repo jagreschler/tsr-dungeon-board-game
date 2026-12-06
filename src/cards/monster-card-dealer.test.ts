@@ -11,6 +11,7 @@ import {
   EVENT_MONSTER_CARD_REPLAYED,
   MonsterCardReplayed,
 } from "../events/monster-card-replayed.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { MonsterCardDealer } from "./monster-card-dealer.ts";
 
 function enterRoom(
@@ -88,5 +89,22 @@ describe("MonsterCardDealer", () => {
     expect(drawn).toEqual(["Skeleton"]);
     expect(replayed).toEqual(["Skeleton"]);
     expect(deck.draw()).toBe("Goblins");
+  });
+
+  it("puts the card back on the deck when that monster is killed", () => {
+    const deck = new Deck(["Skeleton", "Goblins"]);
+    const dealer = new MonsterCardDealer(deck);
+    const session = new EventTarget();
+    const fight = new EventTarget();
+    dealer.listenForRoomEntered(session, "monster");
+    dealer.listenForMonsterKilled(fight);
+    const room = "gold-room";
+
+    session.dispatchEvent(new RoomEntered("monster", room));
+    fight.dispatchEvent(new MonsterKilled("Skeleton", room, 8, 4));
+
+    expect(dealer.cardInPlay() === undefined).toBe(true);
+    expect(deck.draw()).toBe("Goblins");
+    expect(deck.draw()).toBe("Skeleton");
   });
 });

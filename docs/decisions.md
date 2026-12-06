@@ -1517,3 +1517,7 @@ Folders group files by role, the way a Rails app keeps models together and jobs 
 Each event we publish is now a small class that extends `Event`. The constructor takes the data, and `super` gets the same PascalCase name the listener already uses with `addEventListener`. A listener checks `event instanceof TreasureReclaimed` and then reads `event.cards`. It does not open `event.detail` and guess the shape.
 
 We write every one of these events ourselves, so the old readers were checking data we had just built. Those readers, and the helpers under them, are gone. Every event is a class, even with no data, for consistency. One class lives in one file, directly in `src/events/`. The feature map records which feature each file belongs to. The player still sees the same fights, cards, and gold.
+
+## 2026-12-06 — Listeners take the event class
+
+A listener that registered for one event still checked `instanceof` and still passed the event name as a constant. `listen` does that check once. It reads the name from the class and calls the handler with the typed event. `MonsterCardDealer` is the first caller. The constants stay until the other listeners move over.
