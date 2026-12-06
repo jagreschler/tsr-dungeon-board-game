@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
-import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "./deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
-import { treasureFoundDetail } from "../events/treasure-found-detail.ts";
+import {
+  EVENT_TREASURE_FOUND,
+  TreasureFound,
+} from "../events/treasure-found.ts";
 import type { TreasureDecks } from "./treasure-decks.ts";
 
 const roomIdentifier = "green-room";
@@ -47,16 +49,7 @@ function orderedDecks(): {
 }
 
 function kill(fight: EventTarget, spaceIdentifier: string): void {
-  const detail: MonsterFightDetail = {
-    monsterName: "Goblins",
-    spaceIdentifier,
-    total: 8,
-    numberToBeat: 4,
-  };
-  const event = new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_KILLED, {
-    detail,
-  });
-  fight.dispatchEvent(event);
+  fight.dispatchEvent(new MonsterKilled("Goblins", spaceIdentifier, 8, 4));
 }
 
 describe("TreasureCardDealer", () => {
@@ -73,11 +66,10 @@ describe("TreasureCardDealer", () => {
     const foundNames: string[] = [];
     dealer.listenForMonsterKilled(fight);
     dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
-      const detail = treasureFoundDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureFound) === false) {
         return;
       }
-      foundNames.push(detail.name);
+      foundNames.push(event.name);
     });
 
     kill(fight, roomIdentifier);
@@ -112,11 +104,10 @@ describe("TreasureCardDealer", () => {
     const foundNames: string[] = [];
     dealer.listenForMonsterKilled(fight);
     dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
-      const detail = treasureFoundDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureFound) === false) {
         return;
       }
-      foundNames.push(detail.name);
+      foundNames.push(event.name);
     });
 
     kill(fight, chamberIdentifier);

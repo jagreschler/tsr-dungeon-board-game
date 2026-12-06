@@ -13,7 +13,7 @@ import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
 import { mountPlayersPanel } from "./mount-players-panel.ts";
 import { mountTreasureCards } from "./mount-treasure-cards.ts";
-import { EVENT_OVERLAY_DRAWN, type OverlayDrawnDetail } from "../events/overlay-drawn.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 export class PlayOverlay {
@@ -115,21 +115,18 @@ export class PlayOverlay {
     if (this.overlay === undefined) {
       return;
     }
-    const drawn: OverlayDrawnDetail = {
-      svg: this.svg,
-      overlay: this.overlay,
-      board: this.board,
-      layout: this.layout,
-      stepCounts: play.stepCounts,
-      playerIdentifier: play.playerIdentifier,
-      secretDoorsToSearch: play.secretDoorsToSearch,
-      foundSecretDoors: play.foundSecretDoors,
-      turnHasEnded: play.turnHasEnded,
-    };
     this.session.dispatchEvent(
-      new CustomEvent<OverlayDrawnDetail>(EVENT_OVERLAY_DRAWN, {
-        detail: drawn,
-      }),
+      new OverlayDrawn(
+        this.svg,
+        this.overlay,
+        this.board,
+        this.layout,
+        play.stepCounts,
+        play.playerIdentifier,
+        play.secretDoorsToSearch,
+        play.foundSecretDoors,
+        play.turnHasEnded,
+      ),
     );
   }
 

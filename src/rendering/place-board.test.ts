@@ -1,11 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import {
-  EVENT_BOARD_DRAWING,
-  EVENT_BOARD_DRAWN,
-  type BoardDrawnDetail,
-} from "../events/board-events.ts";
+import { EVENT_BOARD_DRAWING } from "../events/board-drawing.ts";
+import { EVENT_BOARD_DRAWN, BoardDrawn } from "../events/board-drawn.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { placeBoard } from "./place-board.ts";
@@ -29,11 +26,10 @@ describe("placeBoard", () => {
     });
     session.addEventListener(EVENT_BOARD_DRAWN, (event) => {
       names.push(EVENT_BOARD_DRAWN);
-      if ((event instanceof CustomEvent) === false) {
+      if ((event instanceof BoardDrawn) === false) {
         return;
       }
-      const detail = event.detail as BoardDrawnDetail;
-      parentAtDrawn = detail.svg.parentElement;
+      parentAtDrawn = event.svg.parentElement;
     });
 
     placeBoard(host, session);

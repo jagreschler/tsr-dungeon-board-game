@@ -1,6 +1,5 @@
 import type { DungeonSession } from "../dungeon-session.ts";
-import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 
 export function mountTurnPanel(
   app: HTMLElement,
@@ -30,11 +29,10 @@ class TurnPanel {
   }
 
   private onOverlay(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof OverlayDrawn) === false) {
       return;
     }
-    const detail = event.detail as OverlayDrawnDetail;
-    this.render(detail.turnHasEnded);
+    this.render(event.turnHasEnded);
   }
 
   private onClick(event: Event): void {

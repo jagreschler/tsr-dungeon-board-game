@@ -4,14 +4,18 @@ import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-ste
 
 export const EVENT_OVERLAY_DRAWN = "OverlayDrawn";
 
-export type OverlayDrawnDetail = {
-  svg: SVGSVGElement;
-  overlay: SVGGElement;
-  board: Board;
-  layout: BoardLayout;
-  stepCounts: ReadonlyMap<string, number>;
-  playerIdentifier: string;
-  secretDoorsToSearch: readonly SecretDoor[];
-  foundSecretDoors: readonly SecretDoor[];
-  turnHasEnded: boolean;
-};
+export class OverlayDrawn extends Event {
+  constructor(
+    readonly svg: SVGSVGElement,
+    readonly overlay: SVGGElement,
+    readonly board: Board,
+    readonly layout: BoardLayout,
+    readonly stepCounts: ReadonlyMap<string, number>,
+    readonly playerIdentifier: string,
+    readonly secretDoorsToSearch: readonly SecretDoor[],
+    readonly foundSecretDoors: readonly SecretDoor[],
+    readonly turnHasEnded: boolean,
+  ) {
+    super(EVENT_OVERLAY_DRAWN);
+  }
+}

@@ -6,10 +6,7 @@ import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { FairDie } from "./die.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import {
-  EVENT_OVERLAY_DRAWN,
-  type OverlayDrawnDetail,
-} from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 import { createPiece } from "../pieces/piece.ts";
 import { FixedDie, MemoryDoorStore } from "./secret-door-search-fixture.ts";
 
@@ -47,11 +44,12 @@ describe("secret door search", () => {
       characterClass: "hero",
       doorStore: store,
     });
-    const drawn: OverlayDrawnDetail[] = [];
+    const drawn: OverlayDrawn[] = [];
     reloaded.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
-      if (event instanceof CustomEvent) {
-        drawn.push(event.detail);
+      if ((event instanceof OverlayDrawn) === false) {
+        return;
       }
+      drawn.push(event);
     });
     drawPlayOverlay(
       reloaded,

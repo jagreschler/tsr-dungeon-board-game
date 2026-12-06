@@ -1,9 +1,11 @@
 import { TreasureCardOverlay } from "./treasure-card-overlay.ts";
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
-import { treasureFoundDetail } from "../events/treasure-found-detail.ts";
+import {
+  EVENT_TREASURE_FOUND,
+  TreasureFound,
+} from "../events/treasure-found.ts";
 import {
   EVENT_TREASURE_RECLAIMED,
-  treasureReclaimedDetail,
+  TreasureReclaimed,
 } from "../events/treasure-reclaimed.ts";
 
 export class TreasureCardPresenter {
@@ -11,21 +13,19 @@ export class TreasureCardPresenter {
 
   listenForTreasureFound(dealer: EventTarget): void {
     dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
-      const detail = treasureFoundDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureFound) === false) {
         return;
       }
-      this.overlay.show(detail.name, detail.gold);
+      this.overlay.show(event.name, event.gold);
     });
   }
 
   listenForTreasureReclaimed(dealer: EventTarget): void {
     dealer.addEventListener(EVENT_TREASURE_RECLAIMED, (event) => {
-      const detail = treasureReclaimedDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureReclaimed) === false) {
         return;
       }
-      this.overlay.showReclaimed(detail.cards);
+      this.overlay.showReclaimed(event.cards);
     });
   }
 }

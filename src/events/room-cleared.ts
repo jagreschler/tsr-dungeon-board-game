@@ -1,5 +1,7 @@
 export const EVENT_ROOM_CLEARED = "RoomCleared";
 
-export type RoomClearedDetail = {
-  spaceIdentifier: string;
-};
+export class RoomCleared extends Event {
+  constructor(readonly spaceIdentifier: string) {
+    super(EVENT_ROOM_CLEARED);
+  }
+}

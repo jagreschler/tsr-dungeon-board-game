@@ -3,12 +3,9 @@ import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import { ClearedRooms } from "../combat/cleared-rooms.ts";
 import { MonsterAttackAftermath } from "../combat/monster-attack-aftermath.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  type MonsterAttackDetail,
-} from "../events/monster-attack-detail.ts";
+import { MonsterAttacked } from "../events/monster-attacked.ts";
 import { MONSTER_ATTACK_LIGHT_WOUND } from "../combat/monster-attack-result.ts";
-import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
 import { Turn } from "../turns/turn.ts";
 import { Deck } from "./deck.ts";
@@ -65,17 +62,14 @@ describe("dropped treasure in a chamber", () => {
       events,
     });
     aftermath.listen();
-    const attack: MonsterAttackDetail = {
-      monsterName: "Goblins",
-      spaceIdentifier: chamberIdentifier,
-      heroTotal: 2,
-      total: 5,
-      result: MONSTER_ATTACK_LIGHT_WOUND,
-    };
     events.dispatchEvent(
-      new CustomEvent<MonsterAttackDetail>(EVENT_MONSTER_ATTACKED, {
-        detail: attack,
-      }),
+      new MonsterAttacked(
+        "Goblins",
+        chamberIdentifier,
+        2,
+        5,
+        MONSTER_ATTACK_LIGHT_WOUND,
+      ),
     );
 
     const afterDrop = hero.heldCards();
@@ -96,16 +90,8 @@ describe("dropped treasure in a chamber", () => {
     const dealer = new TreasureCardDealer(board(), decks, hero, dropped);
     const fight = new EventTarget();
     dealer.listenForMonsterKilled(fight);
-    const kill: MonsterFightDetail = {
-      monsterName: "Goblins",
-      spaceIdentifier: chamberIdentifier,
-      total: 8,
-      numberToBeat: 4,
-    };
     fight.dispatchEvent(
-      new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_KILLED, {
-        detail: kill,
-      }),
+      new MonsterKilled("Goblins", chamberIdentifier, 8, 4),
     );
 
     const held = hero.heldCards();

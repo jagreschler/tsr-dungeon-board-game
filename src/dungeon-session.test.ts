@@ -5,12 +5,12 @@ import { findSpace } from "./board/find-space.ts";
 import { isOccupiedLevel1Room } from "./board/is-occupied-level-1-room.ts";
 import {
   EVENT_ROOM_ENTERED,
-  roomEnteredDetail,
+  RoomEntered,
 } from "./events/room-entered.ts";
 import { EVENT_PLAY_CHANGED } from "./events/play-changed.ts";
 import { DungeonSession } from "./dungeon-session.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "./events/space-left.ts";
+import { EVENT_SPACE_LEFT, SpaceLeft } from "./events/space-left.ts";
 import { heroPiece } from "./pieces/hero-piece.ts";
 
 function reachableSpace(wantMonsterRoom: boolean): string | undefined {
@@ -43,16 +43,16 @@ describe("DungeonSession moveTo", () => {
     const entered: string[] = [];
     let playChanged = 0;
     session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-      const detail = spaceLeftDetail(event);
-      if (detail !== undefined) {
-        left.push(detail.spaceIdentifier);
+      if ((event instanceof SpaceLeft) === false) {
+        return;
       }
+      left.push(event.spaceIdentifier);
     });
     session.addEventListener(EVENT_ROOM_ENTERED, (event) => {
-      const detail = roomEnteredDetail(event);
-      if (detail !== undefined) {
-        entered.push(detail.spaceIdentifier);
+      if ((event instanceof RoomEntered) === false) {
+        return;
       }
+      entered.push(event.spaceIdentifier);
     });
     session.addEventListener(EVENT_PLAY_CHANGED, () => {
       playChanged += 1;
@@ -78,10 +78,10 @@ describe("DungeonSession moveTo", () => {
     const left: string[] = [];
     let roomEntered = false;
     session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-      const detail = spaceLeftDetail(event);
-      if (detail !== undefined) {
-        left.push(detail.spaceIdentifier);
+      if ((event instanceof SpaceLeft) === false) {
+        return;
       }
+      left.push(event.spaceIdentifier);
     });
     session.addEventListener(EVENT_ROOM_ENTERED, () => {
       roomEntered = true;

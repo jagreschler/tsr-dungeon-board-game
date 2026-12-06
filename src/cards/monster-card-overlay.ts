@@ -1,4 +1,4 @@
-import { EVENT_CARD_REVEALED } from "../events/card-revealed.ts";
+import { CardRevealed } from "../events/card-revealed.ts";
 import { appendMonsterCardOverlay } from "./append-monster-card-overlay.ts";
 import type { MonsterCardAssets } from "./lookup-monster-card.ts";
 import type { MonsterCombatValues } from "./monster-combat-values.ts";
@@ -101,7 +101,7 @@ export class MonsterCardOverlay extends EventTarget {
     }
 
     this.hasPublishedCardRevealed = true;
-    this.dispatchEvent(new CustomEvent(EVENT_CARD_REVEALED));
+    this.dispatchEvent(new CardRevealed());
   }
 
   private removeOverlay(): void {

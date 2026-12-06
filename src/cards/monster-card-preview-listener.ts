@@ -1,5 +1,4 @@
-import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 
 export class MonsterCardPreviewListener {
   private keysAreBound = false;
@@ -11,12 +10,11 @@ export class MonsterCardPreviewListener {
   }
 
   private onOverlayDrawn(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof OverlayDrawn) === false) {
       return;
     }
 
-    const detail = event.detail as OverlayDrawnDetail;
-    this.bindKeysIfNeeded(detail.svg);
+    this.bindKeysIfNeeded(event.svg);
   }
 
   private bindKeysIfNeeded(svg: SVGSVGElement): void {

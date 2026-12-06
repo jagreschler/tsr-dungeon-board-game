@@ -1,7 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
-import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   foundSecretDoorList,
@@ -12,9 +11,12 @@ import {
 } from "./secret-door-search-controls.ts";
 import {
   EVENT_SECRET_DOOR_FOUND,
+  SecretDoorFound,
+} from "../events/secret-door-found.ts";
+import {
   EVENT_SECRET_DOOR_SEARCH_FAILED,
-  type SecretDoorRolledDetail,
-} from "../events/secret-door-events.ts";
+  SecretDoorSearchFailed,
+} from "../events/secret-door-search-failed.ts";
 
 export class SecretDoorSearchPanel {
   private board: Board | undefined;
@@ -36,40 +38,41 @@ export class SecretDoorSearchPanel {
       this.onOverlay(event);
     });
     this.session.addEventListener(EVENT_SECRET_DOOR_FOUND, (event) => {
-      this.onRoll(event, true);
+      this.onFound(event);
     });
     this.session.addEventListener(EVENT_SECRET_DOOR_SEARCH_FAILED, (event) => {
-      this.onRoll(event, false);
+      this.onSearchFailed(event);
     });
   }
 
   private onOverlay(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof OverlayDrawn) === false) {
       return;
     }
 
-    const detail = event.detail as OverlayDrawnDetail;
-    this.board = detail.board;
-    this.doorsToSearch = detail.secretDoorsToSearch;
-    this.knownDoors = detail.foundSecretDoors;
-    this.turnHasEnded = detail.turnHasEnded;
-    if (detail.turnHasEnded === false) {
+    this.board = event.board;
+    this.doorsToSearch = event.secretDoorsToSearch;
+    this.knownDoors = event.foundSecretDoors;
+    this.turnHasEnded = event.turnHasEnded;
+    if (event.turnHasEnded === false) {
       this.rollText = "";
     }
     this.render();
   }
 
-  private onRoll(event: Event, found: boolean): void {
-    if ((event instanceof CustomEvent) === false) {
+  private onFound(event: Event): void {
+    if ((event instanceof SecretDoorFound) === false) {
       return;
     }
+    this.rollText = `You rolled a ${event.roll}. You found a secret door. You can go through it next turn.`;
+    this.render();
+  }
 
-    const detail = event.detail as SecretDoorRolledDetail;
-    if (found) {
-      this.rollText = `You rolled a ${detail.roll}. You found a secret door. You can go through it next turn.`;
-    } else {
-      this.rollText = `You rolled a ${detail.roll}. The secret door stays hidden. You can try again next turn.`;
+  private onSearchFailed(event: Event): void {
+    if ((event instanceof SecretDoorSearchFailed) === false) {
+      return;
     }
+    this.rollText = `You rolled a ${event.roll}. The secret door stays hidden. You can try again next turn.`;
     this.render();
   }
 

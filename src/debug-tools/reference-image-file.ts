@@ -2,7 +2,12 @@ import {
   REFERENCE_BOARD_IMAGE_HEIGHT,
   REFERENCE_BOARD_IMAGE_WIDTH,
 } from "./append-reference-overlay.ts";
-import type { ReferenceImageLoadedDetail } from "../events/reference-image-events.ts";
+
+export type LoadedReferenceImage = {
+  href: string;
+  width: number;
+  height: number;
+};
 
 export type ImageSize = {
   width: number;
@@ -18,7 +23,7 @@ export class ReferenceImageFile {
     ) => Promise<ImageSize> = naturalSize,
   ) {}
 
-  async read(file: File): Promise<ReferenceImageLoadedDetail> {
+  async read(file: File): Promise<LoadedReferenceImage> {
     const href = URL.createObjectURL(file);
     let size: ImageSize;
     try {

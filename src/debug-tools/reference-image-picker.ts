@@ -2,11 +2,11 @@ import {
   REFERENCE_BOARD_IMAGE_HEIGHT,
   REFERENCE_BOARD_IMAGE_WIDTH,
 } from "./append-reference-overlay.ts";
+import { ReferenceImageLoaded } from "../events/reference-image-loaded.ts";
 import {
-  EVENT_REFERENCE_IMAGE_LOADED,
-  type ReferenceImageLoadedDetail,
-} from "../events/reference-image-events.ts";
-import { ReferenceImageFile } from "./reference-image-file.ts";
+  ReferenceImageFile,
+  type LoadedReferenceImage,
+} from "./reference-image-file.ts";
 
 export class ReferenceImagePicker {
   private placed = false;
@@ -66,7 +66,7 @@ export class ReferenceImagePicker {
       return;
     }
 
-    let loaded: ReferenceImageLoadedDetail;
+    let loaded: LoadedReferenceImage;
     try {
       loaded = await this.imageFile.read(file);
     } catch {
@@ -84,9 +84,7 @@ export class ReferenceImagePicker {
     }
 
     this.svg.dispatchEvent(
-      new CustomEvent<ReferenceImageLoadedDetail>(EVENT_REFERENCE_IMAGE_LOADED, {
-        detail: loaded,
-      }),
+      new ReferenceImageLoaded(loaded.href, loaded.width, loaded.height),
     );
   }
 }

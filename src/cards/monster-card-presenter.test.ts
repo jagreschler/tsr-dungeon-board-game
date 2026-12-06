@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  EVENT_MONSTER_CARD_DRAWN,
-  EVENT_MONSTER_CARD_REPLAYED,
-} from "../events/monster-card.ts";
+import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
+import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import { MonsterCardPresenter } from "./monster-card-presenter.ts";
 
@@ -17,11 +15,7 @@ describe("MonsterCardPresenter", () => {
     const dealer = new EventTarget();
     presenter.listenForMonsterCardDrawn(dealer);
 
-    dealer.dispatchEvent(
-      new CustomEvent(EVENT_MONSTER_CARD_DRAWN, {
-        detail: { monsterName: "Skeleton" },
-      }),
-    );
+    dealer.dispatchEvent(new MonsterCardDrawn("Skeleton"));
 
     const card = document.querySelector("[data-monster-card]");
     expect(card?.querySelector("img")?.getAttribute("src") ?? "").toContain(
@@ -41,11 +35,7 @@ describe("MonsterCardPresenter", () => {
     const dealer = new EventTarget();
     presenter.listenForMonsterCardReplayed(dealer);
 
-    dealer.dispatchEvent(
-      new CustomEvent(EVENT_MONSTER_CARD_REPLAYED, {
-        detail: { monsterName: "Skeleton" },
-      }),
-    );
+    dealer.dispatchEvent(new MonsterCardReplayed("Skeleton"));
 
     const cardOverlay = document.querySelector("[data-monster-card-overlay]");
     expect(cardOverlay?.querySelector("video") === null).toBe(true);

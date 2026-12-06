@@ -1,4 +1,3 @@
-import type { MonsterAttackDetail } from "../events/monster-attack-detail.ts";
 import {
   MONSTER_ATTACK_KILLED,
   MONSTER_ATTACK_LIGHT_WOUND,
@@ -23,7 +22,11 @@ export function monsterAttackWords(result: MonsterAttackResult): string {
   return "The monster missed you";
 }
 
-export function monsterAttackLabel(detail: MonsterAttackDetail): string {
+export function monsterAttackLabel(detail: {
+  heroTotal: number;
+  total: number;
+  result: MonsterAttackResult;
+}): string {
   const words = monsterAttackWords(detail.result);
   const heroLine = `You missed (${detail.heroTotal})`;
   const monsterLine = `${words} (${detail.total})`;

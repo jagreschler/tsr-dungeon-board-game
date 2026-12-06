@@ -1,9 +1,6 @@
 import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import type { HeroTreasure } from "../cards/hero-treasure.ts";
-import {
-  EVENT_TREASURE_DROPPED,
-  type TreasureDroppedDetail,
-} from "../events/treasure-dropped.ts";
+import { TreasureDropped } from "../events/treasure-dropped.ts";
 import {
   droppedCardCount,
   type CardsDropped,
@@ -24,13 +21,8 @@ export class TreasureDrop {
     if (released.length === 0) {
       return;
     }
-    const detail: TreasureDroppedDetail = {
-      goldTotal: this.heroTreasure.goldTotal(),
-    };
-    const dropped = new CustomEvent<TreasureDroppedDetail>(
-      EVENT_TREASURE_DROPPED,
-      { detail },
+    this.events.dispatchEvent(
+      new TreasureDropped(this.heroTreasure.goldTotal()),
     );
-    this.events.dispatchEvent(dropped);
   }
 }

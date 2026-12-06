@@ -1,5 +1,4 @@
-import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 import { appendMoveStepLabels } from "./append-move-step-labels.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";
@@ -16,14 +15,13 @@ export class DebugOverlayListener {
   }
 
   private onOverlayDrawn(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof OverlayDrawn) === false) {
       return;
     }
 
-    const detail = event.detail as OverlayDrawnDetail;
-    appendStoredLinkMarks(detail.overlay, detail.board, detail.layout);
-    appendMoveStepLabels(detail.overlay, detail.layout, detail.stepCounts);
-    this.setUpOnFirstDraw(detail.svg);
+    appendStoredLinkMarks(event.overlay, event.board, event.layout);
+    appendMoveStepLabels(event.overlay, event.layout, event.stepCounts);
+    this.setUpOnFirstDraw(event.svg);
   }
 
   private setUpOnFirstDraw(svg: SVGSVGElement): void {

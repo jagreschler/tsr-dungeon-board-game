@@ -2,16 +2,16 @@ import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { Deck } from "../cards/deck.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import { EVENT_SPACE_LEFT, SpaceLeft } from "../events/space-left.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
 import {
   EVENT_MONSTER_ATTACKED,
-  monsterAttackDetail,
-} from "../events/monster-attack-detail.ts";
+  MonsterAttacked,
+} from "../events/monster-attacked.ts";
 import {
   EVENT_MONSTER_KILLED,
-  monsterFightDetail,
-} from "../events/monster-fight-detail.ts";
+  MonsterKilled,
+} from "../events/monster-killed.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
 import type { MonsterFight } from "./monster-fight.ts";
 
@@ -30,8 +30,10 @@ export function mountMonsterFight(input: {
   dealer.listenForMonsterKilled(input.fight);
   dealer.listenForSpaceLeft(input.session);
   input.session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-    const detail = spaceLeftDetail(event);
-    if (detail !== undefined && detail.cause === "monsterAttack") {
+    if ((event instanceof SpaceLeft) === false) {
+      return;
+    }
+    if (event.cause === "monsterAttack") {
       return;
     }
     overlay.dismiss();
@@ -53,21 +55,19 @@ function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void 
 
 function showMonsterAttack(overlay: MonsterCardOverlay, session: EventTarget): void {
   session.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
-    const detail = monsterAttackDetail(event);
-    if (detail === undefined) {
+    if ((event instanceof MonsterAttacked) === false) {
       return;
     }
-    const label = monsterAttackLabel(detail);
+    const label = monsterAttackLabel(event);
     overlay.showResult(label);
   });
 }
 
 function resultLabel(outcome: string, event: Event): string {
-  const detail = monsterFightDetail(event);
-  if (detail === undefined) {
+  if ((event instanceof MonsterKilled) === false) {
     return outcome;
   }
-  return `${outcome} (${detail.total})`;
+  return `${outcome} (${event.total})`;
 }
 
 function rollWhenAttackClicked(

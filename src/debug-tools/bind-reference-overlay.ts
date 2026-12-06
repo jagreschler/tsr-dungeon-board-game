@@ -5,8 +5,8 @@ import {
 } from "./append-reference-overlay.ts";
 import {
   EVENT_REFERENCE_IMAGE_LOADED,
-  type ReferenceImageLoadedDetail,
-} from "../events/reference-image-events.ts";
+  ReferenceImageLoaded,
+} from "../events/reference-image-loaded.ts";
 
 export type OverlayFileIsPresent = () => Promise<boolean>;
 
@@ -115,14 +115,11 @@ async function showOverlay(
 }
 
 function loadedHrefFromEvent(event: Event): string | undefined {
-  if ((event instanceof CustomEvent) === false) {
+  if ((event instanceof ReferenceImageLoaded) === false) {
     return undefined;
   }
-
-  const detail = event.detail as ReferenceImageLoadedDetail;
-  if (typeof detail.href !== "string" || detail.href === "") {
+  if (event.href === "") {
     return undefined;
   }
-
-  return detail.href;
+  return event.href;
 }

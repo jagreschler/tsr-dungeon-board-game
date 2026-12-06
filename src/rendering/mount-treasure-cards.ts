@@ -2,7 +2,7 @@ import { TreasureCardOverlay } from "../cards/treasure-card-overlay.ts";
 import { TreasureCardPresenter } from "../cards/treasure-card-presenter.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
 import { EVENT_SPACE_LEFT } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
 import { HeroGoldTotal } from "./hero-gold-total.ts";
 
 export function mountTreasureCards(

@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { RoomType } from "../board/room-type.ts";
-import {
-  EVENT_ROOM_ENTERED,
-  type RoomEnteredDetail,
-} from "../events/room-entered.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import { RoomEntered } from "../events/room-entered.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 import { Deck } from "./deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
+  MonsterCardDrawn,
+} from "../events/monster-card-drawn.ts";
+import {
   EVENT_MONSTER_CARD_REPLAYED,
-} from "../events/monster-card.ts";
+  MonsterCardReplayed,
+} from "../events/monster-card-replayed.ts";
 import { MonsterCardDealer } from "./monster-card-dealer.ts";
 
 function enterRoom(
@@ -17,10 +18,7 @@ function enterRoom(
   roomType: RoomType,
   spaceIdentifier: string,
 ): void {
-  const detail: RoomEnteredDetail = { roomType, spaceIdentifier };
-  session.dispatchEvent(
-    new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, { detail }),
-  );
+  session.dispatchEvent(new RoomEntered(roomType, spaceIdentifier));
 }
 
 describe("MonsterCardDealer", () => {
@@ -31,9 +29,10 @@ describe("MonsterCardDealer", () => {
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
     dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
-      if (event instanceof CustomEvent) {
-        drawn.push(event.detail.monsterName);
+      if ((event instanceof MonsterCardDrawn) === false) {
+        return;
       }
+      drawn.push(event.monsterName);
     });
 
     enterRoom(session, "monster", "gold-room");
@@ -50,9 +49,10 @@ describe("MonsterCardDealer", () => {
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
     dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
-      if (event instanceof CustomEvent) {
-        drawn.push(event.detail.monsterName);
+      if ((event instanceof MonsterCardDrawn) === false) {
+        return;
       }
+      drawn.push(event.monsterName);
     });
 
     enterRoom(session, "chamber", "gold-room");
@@ -70,18 +70,20 @@ describe("MonsterCardDealer", () => {
     dealer.listenForRoomEntered(session, "monster");
     dealer.listenForTurnBegan(session);
     dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
-      if (event instanceof CustomEvent) {
-        drawn.push(event.detail.monsterName);
+      if ((event instanceof MonsterCardDrawn) === false) {
+        return;
       }
+      drawn.push(event.monsterName);
     });
     dealer.addEventListener(EVENT_MONSTER_CARD_REPLAYED, (event) => {
-      if (event instanceof CustomEvent) {
-        replayed.push(event.detail.monsterName);
+      if ((event instanceof MonsterCardReplayed) === false) {
+        return;
       }
+      replayed.push(event.monsterName);
     });
 
     enterRoom(session, "monster", "gold-room");
-    session.dispatchEvent(new CustomEvent(EVENT_TURN_BEGAN));
+    session.dispatchEvent(new TurnBegan());
 
     expect(drawn).toEqual(["Skeleton"]);
     expect(replayed).toEqual(["Skeleton"]);
