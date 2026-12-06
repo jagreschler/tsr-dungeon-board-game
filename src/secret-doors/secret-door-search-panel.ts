@@ -25,7 +25,7 @@ export class SecretDoorSearchPanel {
     private readonly session: DungeonSession,
   ) {}
 
-  listenForClicksAndGameEvents(): void {
+  listenForSearchEvents(): void {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });

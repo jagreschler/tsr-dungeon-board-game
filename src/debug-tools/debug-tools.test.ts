@@ -29,7 +29,8 @@ describe("DebugTools", () => {
     const host = document.createElement("main");
     document.body.append(host);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-    new DebugTools(new DebugMode("?debug")).listen(session);
+    const tools = new DebugTools(new DebugMode("?debug"));
+    tools.listenForBoardEvents(session);
 
     session.dispatchEvent(new BoardDrawing());
     session.dispatchEvent(new BoardDrawing());
@@ -75,7 +76,8 @@ function placedBoardWithDebug(debugMode: DebugMode): {
   const host = document.createElement("main");
   document.body.append(host);
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
-  new DebugTools(debugMode).listen(session);
+  const tools = new DebugTools(debugMode);
+  tools.listenForBoardEvents(session);
   const svg = placeBoard(host, session);
   return { host, session, svg };
 }

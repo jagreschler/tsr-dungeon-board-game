@@ -40,7 +40,7 @@ describe("secret door search panel", () => {
     const panel = document.createElement("section");
     document.body.append(panel);
     const view = new SecretDoorSearchPanel(panel, session);
-    view.listenForClicksAndGameEvents();
+    view.listenForSearchEvents();
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,

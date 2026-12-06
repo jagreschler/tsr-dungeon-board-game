@@ -7,7 +7,7 @@
 - Players section — `src/rendering/players-panel.ts`, `src/dungeon-session.ts`, `src/events/listen.ts` — `src/rendering/players-panel-lists-each-player.test.ts`
 - Monster fight — `src/combat/monster-fight.ts`, `src/combat/monster-attack.ts`, `src/combat/treasure-drop.ts`, `src/events/listen.ts`, `src/events/monster-killed.ts`, `src/events/monster-attacked.ts`, `src/events/room-cleared.ts`, `src/events/turn-began.ts`, `src/events/turn-ended.ts` — `src/combat/killing-a-monster-clears-the-room.test.ts`, `src/combat/serious-wound-drops-the-cheapest-half.test.ts`
 - Grave markers — `src/rendering/grave-markers.ts`, `src/events/listen.ts`, `src/events/room-cleared.ts`, `src/events/overlay-drawn.ts` — `src/rendering/killing-a-room-monster-shows-a-grave-marker.test.ts`, `src/rendering/cleared-room-shows-a-grave-marker-on-load.test.ts`
-- Debug tools — `src/debug-tools/debug-tools.ts`, `src/events/reference-image-loaded.ts` — `src/debug-tools/debug-tools.test.ts`
+- Debug tools — `src/debug-tools/debug-tools.ts`, `src/events/listen.ts`, `src/events/reference-image-loaded.ts` — `src/debug-tools/debug-tools.test.ts`
 - Room color tooltips — `src/board/describe-space.ts` — `src/board/describe-space.test.ts`
 - Chamber labels — `src/rendering/append-chamber-label.ts` — `src/rendering/long-chamber-label.test.ts`
 - Release tags — `.github/workflows/tag-version.yml`, `.github/workflows/pages.yml`, `scripts/release-version.ts`, `appVersion.ts` — `scripts/release-version.test.ts`, `scripts/pull-request-number.test.ts`

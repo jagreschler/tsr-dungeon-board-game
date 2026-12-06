@@ -11,7 +11,7 @@ export function mountTurnPanel(
   panel.setAttribute("data-turn-panel", "true");
   app.append(panel);
   const view = new TurnPanel(panel, session);
-  view.listenForClicksAndOverlayDrawn();
+  view.listenForPanelEvents();
 }
 
 class TurnPanel {
@@ -20,7 +20,7 @@ class TurnPanel {
     private readonly session: DungeonSession,
   ) {}
 
-  listenForClicksAndOverlayDrawn(): void {
+  listenForPanelEvents(): void {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });

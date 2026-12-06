@@ -7,13 +7,18 @@ export function listen<T extends Event>(
   target: EventTarget,
   eventClass: EventClass<T>,
   onEvent: (event: T) => void,
-): void {
-  target.addEventListener(eventClass.eventName, (event) => {
+  options?: { once?: boolean },
+): () => void {
+  const onRawEvent = (event: Event): void => {
     if (eventIs(event, eventClass) === false) {
       return;
     }
     onEvent(event);
-  });
+  };
+  target.addEventListener(eventClass.eventName, onRawEvent, options);
+  return () => {
+    target.removeEventListener(eventClass.eventName, onRawEvent);
+  };
 }
 
 function eventIs<T extends Event>(

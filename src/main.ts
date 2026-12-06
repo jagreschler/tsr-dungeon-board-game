@@ -21,9 +21,9 @@ const debugMode = new DebugMode(window.location.search, import.meta.env.DEV);
 const session = openDungeon(debugMode);
 mountSecretDoorSearch(app, session);
 mountTurnPanel(app, session);
-if (debugMode.isOn()) {
+if (debugMode.isOn() === true) {
   const debugTools = new DebugTools(debugMode);
-  debugTools.listen(session);
+  debugTools.listenForBoardEvents(session);
 }
 placeBoard(app, session);
 

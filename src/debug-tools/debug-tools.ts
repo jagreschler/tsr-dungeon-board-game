@@ -1,5 +1,6 @@
-import { EVENT_BOARD_DRAWING } from "../events/board-drawing.ts";
-import { EVENT_BOARD_DRAWN, BoardDrawn } from "../events/board-drawn.ts";
+import { listen } from "../events/listen.ts";
+import { BoardDrawing } from "../events/board-drawing.ts";
+import { BoardDrawn } from "../events/board-drawn.ts";
 import { MonsterCardPreviewListener } from "../cards/monster-card-preview-listener.ts";
 import type { DebugMode } from "./debug-mode.ts";
 import { DebugOverlayListener } from "./debug-overlay-listener.ts";
@@ -8,17 +9,21 @@ import { ReferenceImagePicker } from "./reference-image-picker.ts";
 export class DebugTools {
   constructor(private readonly debugMode: DebugMode) {}
 
-  listen(session: EventTarget): void {
-    session.addEventListener(
-      EVENT_BOARD_DRAWING,
+  listenForBoardEvents(session: EventTarget): void {
+    listen(
+      session,
+      BoardDrawing,
       () => {
-        new DebugOverlayListener(this.debugMode).listenForOverlayDrawn(session);
-        new MonsterCardPreviewListener().listenForOverlayDrawn(session);
+        const overlay = new DebugOverlayListener(this.debugMode);
+        overlay.listenForOverlayDrawn(session);
+        const preview = new MonsterCardPreviewListener();
+        preview.listenForOverlayDrawn(session);
       },
       { once: true },
     );
-    session.addEventListener(
-      EVENT_BOARD_DRAWN,
+    listen(
+      session,
+      BoardDrawn,
       (event) => {
         this.placePicker(event);
       },
@@ -26,11 +31,8 @@ export class DebugTools {
     );
   }
 
-  private placePicker(event: Event): void {
-    if ((event instanceof BoardDrawn) === false) {
-      return;
-    }
-
-    new ReferenceImagePicker(event.svg).place();
+  private placePicker(event: BoardDrawn): void {
+    const picker = new ReferenceImagePicker(event.svg);
+    picker.place();
   }
 }
