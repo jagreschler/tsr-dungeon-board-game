@@ -2,10 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import { readPlayerSecretDoors } from "../secret-doors/found-secret-door-save.ts";
-import { MONSTER_ATTACK_KILLED } from "./monster-attack-result.ts";
+import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../test-support/recorded-attacks.ts";
+import { MONSTER_ATTACK_KILLED } from "./monster-attack-result.ts";
 
 afterEach(() => {
   const freshBody = document.createElement("body");
@@ -35,9 +35,11 @@ describe("a monster roll of 2", () => {
     if (fight.doorStore === undefined) {
       return;
     }
-    const saved = readPlayerSecretDoors(fight.doorStore, heroPiece.identifier);
-    expect(saved.usable.length).toBe(0);
-    expect(saved.foundThisTurn.length).toBe(0);
+    const reloaded = SecretDoorDiscoveries.open(heroPiece.identifier, {
+      doorStore: fight.doorStore,
+    });
+    expect(reloaded.usable().length).toBe(0);
+    expect(reloaded.known().length).toBe(0);
 
     fight.session.beginNextTurn();
     fight.session.moveTo(fight.roomIdentifier);

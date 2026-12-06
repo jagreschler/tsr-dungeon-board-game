@@ -1529,3 +1529,9 @@ The private field was renamed to `preparedDungeonSession`. That is a clearer nam
 ## 2026-12-06 — Dropped treasure survives a reload
 
 Dropped cards used to live only in memory, so a reload forgot the pile left in a room. `DroppedTreasure` now reads and writes an injected store, the same way cleared rooms do. The live game passes `localStorage`. A missing or corrupt save starts with no dropped cards. The hero's own cards are still not saved.
+
+## 2026-12-06 — Secret doors are stored by door
+
+A secret door is one door. The players who found it are a list on that door, not a separate door record for each player. The save is `StoredSecretDoorDiscoverers`: the door's identifier maps to the names of the players who discovered it. The identifier is the two spaces in a fixed order, so the door is the same door whichever way it is faced. A missing save, a corrupt save, and a save in the old per-player shape all start with no discoverers.
+
+Whether this player already searched this turn, and which finds have not opened yet, are not properties of the door. They stay in `dungeon.secret-door-turn-records`. A reload must not offer another roll after a miss, and a find must not open until the next turn.

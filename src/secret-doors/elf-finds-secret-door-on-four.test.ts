@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { CharacterClass } from "./character-class.ts";
-import { PlayerSecretDoors } from "./player-secret-doors.ts";
+import { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
 import {
   FixedDie,
   hallAndNook,
   SECRET_DOOR,
-} from "./secret-door-search-fixture.ts";
+} from "../test-support/secret-door-search-fixture.ts";
 
 function roll(characterClass: CharacterClass, face: number) {
   const board = hallAndNook();
-  const doors = PlayerSecretDoors.open(characterClass, {});
+  const doors = SecretDoorDiscoveries.open(characterClass, {});
   return searchSecretDoor({
     board,
     characterClass,

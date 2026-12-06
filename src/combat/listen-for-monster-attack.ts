@@ -2,7 +2,7 @@ import type { Board } from "../board/board.ts";
 import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import type { HeroTreasure } from "../cards/hero-treasure.ts";
 import type { Die } from "../secret-doors/die.ts";
-import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { ClearedRooms } from "./cleared-rooms.ts";
 import { MonsterAttack } from "./monster-attack.ts";
@@ -11,7 +11,7 @@ import type { MonsterFight } from "./monster-fight.ts";
 
 export function listenForMonsterAttack(input: {
   board: Board;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   turn: Turn;
   clearedRooms: ClearedRooms;
   heroSpaceIdentifier: () => string;

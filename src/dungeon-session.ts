@@ -14,7 +14,7 @@ import type { Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
 import type { Die } from "./secret-doors/die.ts";
-import type { PlayerSecretDoors } from "./secret-doors/player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
 import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
 import {
   prepareDungeonSession,
@@ -28,13 +28,13 @@ export type { Play };
 type HeroState = {
   board: Board;
   piece: Piece;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turn: Turn;
   events: EventTarget;
   characterClass: CharacterClass;
   die: Die;
-  doors: PlayerSecretDoors;
+  doors: SecretDoorDiscoveries;
   spaceIdentifier: string;
   playerIdentifier: string;
 };

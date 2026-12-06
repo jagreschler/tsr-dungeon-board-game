@@ -1,17 +1,21 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { everySecretDoor } from "../debug-tools/every-secret-door.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import type { DoorStore } from "../secret-doors/found-secret-door-save.ts";
-import { writePlayerSecretDoors } from "../secret-doors/found-secret-door-save.ts";
-import { MemoryDoorStore } from "../secret-doors/secret-door-search-fixture.ts";
+import {
+  writeSecretDoorDiscoverersToStore,
+  type DoorStore,
+  type StoredSecretDoorDiscoverers,
+} from "../repositories/secret-door-discoverers-repository.ts";
+import { secretDoorIdentifier } from "../secret-doors/secret-door-list.ts";
+import { MemoryDoorStore } from "./secret-door-search-fixture.ts";
 
 export function seededDoorStore(): DoorStore {
   const store = new MemoryDoorStore();
   const doors = everySecretDoor(dungeonBoard);
-  writePlayerSecretDoors(store, heroPiece.identifier, {
-    usable: doors,
-    foundThisTurn: [],
-    searchedThisTurn: false,
-  });
+  const discoverers: StoredSecretDoorDiscoverers = {};
+  for (const door of doors) {
+    discoverers[secretDoorIdentifier(door)] = [heroPiece.identifier];
+  }
+  writeSecretDoorDiscoverersToStore(store, discoverers);
   return store;
 }

@@ -6,7 +6,7 @@ import { MonsterAttackAftermath } from "../combat/monster-attack-aftermath.ts";
 import { MonsterAttacked } from "../events/monster-attacked.ts";
 import { MONSTER_ATTACK_LIGHT_WOUND } from "../combat/monster-attack-result.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { Turn } from "../turns/turn.ts";
 import { Deck } from "./deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
@@ -52,7 +52,7 @@ describe("dropped treasure", () => {
     const events = new EventTarget();
     const aftermath = new MonsterAttackAftermath({
       board: board(),
-      secretDoors: PlayerSecretDoors.open("hero"),
+      secretDoors: SecretDoorDiscoveries.open("hero"),
       turn: new Turn(events),
       clearedRooms: new ClearedRooms(),
       heroSpaceIdentifier: () => roomIdentifier,

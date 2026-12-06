@@ -4,8 +4,8 @@ import { createConnection } from "../board/connection.ts";
 import { createSpace } from "../board/space.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import type { Die } from "./die.ts";
-import type { DoorStore } from "./found-secret-door-save.ts";
+import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import type { Die } from "../secret-doors/die.ts";
 
 export const SECRET_DOOR: SecretDoor = {
   fromSpaceIdentifier: "hall",

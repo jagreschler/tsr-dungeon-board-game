@@ -2,7 +2,7 @@ import type { Board } from "../board/board.ts";
 import { startSpaceIdentifier } from "../board/start-space-identifier.ts";
 import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import type { HeroTreasure } from "../cards/hero-treasure.ts";
-import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { ClearedRooms } from "./cleared-rooms.ts";
 import { listen } from "../events/listen.ts";
@@ -16,7 +16,7 @@ import { TreasureDrop } from "./treasure-drop.ts";
 
 export type MonsterAttackAftermathParts = {
   board: Board;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   turn: Turn;
   clearedRooms: ClearedRooms;
   heroSpaceIdentifier: () => string;
@@ -28,7 +28,7 @@ export type MonsterAttackAftermathParts = {
 
 export class MonsterAttackAftermath {
   private readonly board: Board;
-  private readonly secretDoors: PlayerSecretDoors;
+  private readonly secretDoors: SecretDoorDiscoveries;
   private readonly turn: Turn;
   private readonly clearedRooms: ClearedRooms;
   private readonly heroSpaceIdentifier: () => string;

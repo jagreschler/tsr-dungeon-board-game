@@ -3,7 +3,7 @@ import type { ClearedRooms } from "../combat/cleared-rooms.ts";
 import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
 import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { Piece } from "../pieces/piece.ts";
-import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
+import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { unfoundSecretDoorsBeside } from "../secret-doors/secret-door-search.ts";
 
 export type Play = {
@@ -18,7 +18,7 @@ export type Play = {
 export function currentPlay(input: {
   board: Board;
   piece: Piece;
-  secretDoors: PlayerSecretDoors;
+  secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turnHasEnded: boolean;
 }): Play {
