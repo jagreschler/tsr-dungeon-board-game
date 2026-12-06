@@ -1,10 +1,8 @@
 import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import type { HeroTreasure } from "../cards/hero-treasure.ts";
 import { TreasureDropped } from "../events/treasure-dropped.ts";
-import {
-  droppedCardCount,
-  type CardsDropped,
-} from "./monster-attack-reaction.ts";
+
+type CardsDropped = "all" | "half" | "one";
 
 export class TreasureDrop {
   constructor(
@@ -25,4 +23,20 @@ export class TreasureDrop {
       new TreasureDropped(this.heroTreasure.goldTotal()),
     );
   }
+}
+
+function droppedCardCount(
+  cardsDropped: CardsDropped,
+  heldCount: number,
+): number {
+  if (cardsDropped === "all") {
+    return heldCount;
+  }
+  if (cardsDropped === "half") {
+    return Math.ceil(heldCount / 2);
+  }
+  if (heldCount === 0) {
+    return 0;
+  }
+  return 1;
 }

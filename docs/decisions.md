@@ -1539,3 +1539,7 @@ Whether this player already searched this turn, and which finds have not opened 
 ## 2026-12-06 — A monster roll also publishes a hero event
 
 `MonsterAttack` still publishes `MonsterAttacked`. Right after that it publishes one event for the roll: `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed`. Each constant starts with `EVENT_`. The listeners that move the hero, drop cards, and skip a turn still hear `MonsterAttacked`, so the player sees the same fight.
+
+## 2026-12-06 — One listener per monster-attack side effect
+
+`MonsterAttackAftermath` used to hear `MonsterAttacked` and then drop treasure, forget secret doors, skip a turn, and move the hero. Those four results now have their own listeners, and they hear the new hero events instead of a result table. `TreasureDropListener` hears a kill, a serious wound, a light wound, and a stun. `SecretDoorLossListener` hears `HeroKilled`. `SkippedTurnListener` hears `HeroLightlyWounded`. `SafeSpaceFinder` chooses Start or the nearest empty corridor, and `HeroRelocationListener` moves the piece. `prepareDungeonSession` builds the `TreasureDrop` and hands it in. `MonsterAttacked` still fires so the overlay and the fight log keep working. The player still sees the same wounds, drops, doors, and moves. Event handlers live in `src/event-handlers/`, events in `src/events/`. Tests live in `test/` mirroring `src/`; existing colocated tests move over in later small PRs.

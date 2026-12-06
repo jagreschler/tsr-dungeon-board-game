@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { ClearedRooms } from "../combat/cleared-rooms.ts";
-import { MonsterAttackAftermath } from "../combat/monster-attack-aftermath.ts";
-import { MonsterAttacked } from "../events/monster-attacked.ts";
-import { MONSTER_ATTACK_LIGHT_WOUND } from "../combat/monster-attack-result.ts";
+import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
+import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { Turn } from "../turns/turn.ts";
 import { Deck } from "./deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
@@ -50,26 +47,11 @@ describe("dropped treasure", () => {
     const countBefore = heldBefore.length;
     const dropped = new DroppedTreasure();
     const events = new EventTarget();
-    const aftermath = new MonsterAttackAftermath({
-      board: board(),
-      secretDoors: SecretDoorDiscoveries.open("hero"),
-      turn: new Turn(events),
-      clearedRooms: new ClearedRooms(),
-      heroSpaceIdentifier: () => roomIdentifier,
-      moveHero: () => {},
-      heroTreasure: hero,
-      droppedTreasure: dropped,
-      events,
-    });
-    aftermath.listenForMonsterAttacked();
+    const treasureDrop = new TreasureDrop(hero, dropped, events);
+    const listener = new TreasureDropListener(treasureDrop, events);
+    listener.listenForHeroHarmEvents();
     events.dispatchEvent(
-      new MonsterAttacked(
-        "Goblins",
-        roomIdentifier,
-        2,
-        5,
-        MONSTER_ATTACK_LIGHT_WOUND,
-      ),
+      new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5),
     );
 
     const afterDrop = hero.heldCards();

@@ -17,8 +17,16 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
 - `src/combat/monster-roll-publishes-hero-killed.test.ts` proves a roll of 2 publishes `HeroKilled`.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.
-- `src/combat/monster-attack-aftermath.ts` sends the hero to Start, forgets doors, skips the next turn, and drops treasure.
-- `src/combat/monster-attack-reaction.ts` names how many cards that result drops.
+- `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
+- `src/event-handlers/secret-door-loss-listener.ts` forgets found secret doors on `HeroKilled`.
+- `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
+- `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
+- `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
+- `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and still asks `MonsterAttack` to roll on a miss.
+- `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
+- `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
+- `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
+- `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/cards/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
 - `src/cards/hero-treasure.ts` holds the cards the Players section reads.
@@ -34,8 +42,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
 - `src/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
 - `src/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
-- `src/combat/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
-- `src/combat/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
+- `test/event-handlers/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
+- `test/event-handlers/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
 - `src/cards/room-kill-publishes-reclaimed-then-found.test.ts` proves a room kill publishes `TreasureReclaimed`, then `TreasureFound`.
 - `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill collects only the drop.

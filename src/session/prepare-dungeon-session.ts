@@ -7,8 +7,14 @@ import {
   openFightSupplies,
   type FightSupplyOptions,
 } from "../combat/fight-supplies.ts";
-import { listenForMonsterAttack } from "../combat/listen-for-monster-attack.ts";
+import { MonsterAttack } from "../combat/monster-attack.ts";
 import type { MonsterFight } from "../combat/monster-fight.ts";
+import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
+import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
+import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
+import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
+import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
@@ -69,19 +75,31 @@ export function prepareDungeonSession(
     onFightResolved: hooks.onFightResolved,
     options,
   });
-  listenForMonsterAttack({
+  const monsterAttack = new MonsterAttack(die);
+  monsterAttack.listenForMonsterMissed(supplies.fight, session);
+  const treasureDrop = new TreasureDrop(
+    supplies.heroTreasure,
+    supplies.droppedTreasure,
+    session,
+  );
+  const treasureDrops = new TreasureDropListener(treasureDrop, session);
+  treasureDrops.listenForHeroHarmEvents();
+  const lostDoors = new SecretDoorLossListener(secretDoors, session);
+  lostDoors.listenForHeroKilled();
+  const skippedTurn = new SkippedTurnListener(turn, session);
+  skippedTurn.listenForHeroLightlyWounded();
+  const safeSpaceFinder = new SafeSpaceFinder(
     board,
     secretDoors,
-    turn,
-    clearedRooms: supplies.clearedRooms,
-    heroSpaceIdentifier: hooks.heroSpaceIdentifier,
-    moveHero: hooks.moveHero,
-    heroTreasure: supplies.heroTreasure,
-    droppedTreasure: supplies.droppedTreasure,
-    events: session,
-    die,
-    fight: supplies.fight,
-  });
+    supplies.clearedRooms,
+    hooks.heroSpaceIdentifier,
+  );
+  const heroRelocationListener = new HeroRelocationListener(
+    safeSpaceFinder,
+    hooks.moveHero,
+    session,
+  );
+  heroRelocationListener.listenForHeroRelocationEvents();
   return {
     piece: placed,
     characterClass,
