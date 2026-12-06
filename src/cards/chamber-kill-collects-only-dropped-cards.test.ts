@@ -61,7 +61,7 @@ describe("dropped treasure in a chamber", () => {
       droppedTreasure: dropped,
       events,
     });
-    aftermath.listen();
+    aftermath.listenForMonsterAttacked();
     events.dispatchEvent(
       new MonsterAttacked(
         "Goblins",

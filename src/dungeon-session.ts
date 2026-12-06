@@ -110,7 +110,7 @@ export class DungeonSession extends EventTarget {
       droppedTreasure: supplies.droppedTreasure,
       events: this,
     });
-    aftermath.listen();
+    aftermath.listenForMonsterAttacked();
   }
 
   play(): Play {

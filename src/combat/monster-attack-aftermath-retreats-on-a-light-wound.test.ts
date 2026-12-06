@@ -32,7 +32,7 @@ describe("monster attack aftermath", () => {
       droppedTreasure: new DroppedTreasure(),
       events,
     });
-    aftermath.listen();
+    aftermath.listenForMonsterAttacked();
 
     events.dispatchEvent(
       new MonsterAttacked(

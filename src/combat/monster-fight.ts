@@ -4,9 +4,10 @@ import {
 } from "../cards/monster-combat-values.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
-import { EVENT_MONSTER_KILLED, MonsterKilled } from "../events/monster-killed.ts";
-import { EVENT_MONSTER_MISSED, MonsterMissed } from "../events/monster-missed.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
+import { MonsterMissed } from "../events/monster-missed.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 
 export function combatNumber(
   values: MonsterCombatValues,
@@ -28,8 +29,12 @@ export function listenForResolvedFight(
   fight: EventTarget,
   onResolved: () => void,
 ): void {
-  fight.addEventListener(EVENT_MONSTER_KILLED, onResolved);
-  fight.addEventListener(EVENT_MONSTER_MISSED, onResolved);
+  listen(fight, MonsterKilled, () => {
+    onResolved();
+  });
+  listen(fight, MonsterMissed, () => {
+    onResolved();
+  });
 }
 
 export class MonsterFight extends EventTarget {
@@ -43,7 +48,7 @@ export class MonsterFight extends EventTarget {
   }
 
   listenForTurnBegan(session: EventTarget): void {
-    session.addEventListener(EVENT_TURN_BEGAN, () => {
+    listen(session, TurnBegan, () => {
       this.spentRoll = false;
     });
   }

@@ -1,17 +1,12 @@
-import {
-  EVENT_MONSTER_KILLED,
-  MonsterKilled,
-} from "../events/monster-killed.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomCleared } from "../events/room-cleared.ts";
 
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();
 
   listenForMonsterKilled(fight: EventTarget): void {
-    fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
-      if ((event instanceof MonsterKilled) === false) {
-        return;
-      }
+    listen(fight, MonsterKilled, (event) => {
       this.markCleared(event.spaceIdentifier);
     });
   }
