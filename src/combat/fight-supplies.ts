@@ -1,0 +1,69 @@
+import type { Board } from "../board/board.ts";
+import { Deck } from "../cards/deck.ts";
+import { HeroTreasure } from "../cards/hero-treasure.ts";
+import { shuffledLevel1MonsterDeck } from "../cards/level-1-monster-deck.ts";
+import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
+import {
+  shuffledTreasureDecks,
+  type TreasureDecks,
+} from "../cards/treasure-decks.ts";
+import type { CharacterClass } from "../secret-doors/character-class.ts";
+import type { Die } from "../secret-doors/die.ts";
+import { ClearedRooms } from "./cleared-rooms.ts";
+import {
+  listenForResolvedFight,
+  MonsterFight,
+} from "./monster-fight.ts";
+
+export type FightSupplyOptions = {
+  monsterDeck?: Deck<string>;
+  fight?: MonsterFight;
+  treasureDecks?: TreasureDecks;
+};
+
+export type FightSupplies = {
+  monsterDeck: Deck<string>;
+  fight: MonsterFight;
+  heroTreasure: HeroTreasure;
+  treasureDealer: TreasureCardDealer;
+  clearedRooms: ClearedRooms;
+};
+
+export type FightSupplyRequest = {
+  session: EventTarget;
+  board: Board;
+  characterClass: CharacterClass;
+  die: Die;
+  onFightResolved: () => void;
+  options?: FightSupplyOptions;
+};
+
+export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
+  const session = request.session;
+  const board = request.board;
+  const characterClass = request.characterClass;
+  const die = request.die;
+  const onFightResolved = request.onFightResolved;
+  const options = request.options ?? {};
+  const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
+  const fight = options.fight ?? new MonsterFight(characterClass, die);
+  const heroTreasure = new HeroTreasure();
+  const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
+  const treasureDealer = new TreasureCardDealer(
+    board,
+    treasureDecks,
+    heroTreasure,
+  );
+  treasureDealer.listenForMonsterKilled(fight);
+  fight.listenForTurnBegan(session);
+  const clearedRooms = new ClearedRooms();
+  clearedRooms.listenForMonsterKilled(fight);
+  listenForResolvedFight(fight, onFightResolved);
+  return {
+    monsterDeck,
+    fight,
+    heroTreasure,
+    treasureDealer,
+    clearedRooms,
+  };
+}
