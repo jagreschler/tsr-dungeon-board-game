@@ -6,10 +6,11 @@ import { isOccupiedLevel1Room } from "./board/is-occupied-level-1-room.ts";
 import {
   EVENT_ROOM_ENTERED,
   roomEnteredDetail,
-} from "./board/room-type.ts";
-import { DungeonSession, EVENT_PLAY_CHANGED } from "./dungeon-session.ts";
+} from "./events/room-entered.ts";
+import { EVENT_PLAY_CHANGED } from "./events/play-changed.ts";
+import { DungeonSession } from "./dungeon-session.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "./movement/space-left.ts";
+import { EVENT_SPACE_LEFT, spaceLeftDetail } from "./events/space-left.ts";
 import { heroPiece } from "./pieces/hero-piece.ts";
 
 function reachableSpace(wantMonsterRoom: boolean): string | undefined {

@@ -1,5 +1,5 @@
-import type { OverlayDrawnDetail } from "../rendering/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
+import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { appendMoveStepLabels } from "./append-move-step-labels.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";

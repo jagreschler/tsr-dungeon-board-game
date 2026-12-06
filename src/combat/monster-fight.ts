@@ -4,17 +4,12 @@ import {
 } from "../cards/monster-combat-values.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
-import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
-
-export const EVENT_MONSTER_KILLED = "MonsterKilled";
-export const EVENT_MONSTER_MISSED = "MonsterMissed";
-
-export type MonsterFightDetail = {
-  monsterName: string;
-  spaceIdentifier: string;
-  total: number;
-  numberToBeat: number;
-};
+import {
+  EVENT_MONSTER_KILLED,
+  EVENT_MONSTER_MISSED,
+  type MonsterFightDetail,
+} from "../events/monster-fight-detail.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn.ts";
 
 export function combatNumber(
   values: MonsterCombatValues,

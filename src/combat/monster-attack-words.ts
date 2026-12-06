@@ -1,4 +1,4 @@
-import type { MonsterAttackDetail } from "./monster-attack.ts";
+import type { MonsterAttackDetail } from "../events/monster-attack-detail.ts";
 import {
   MONSTER_ATTACK_KILLED,
   MONSTER_ATTACK_LIGHT_WOUND,

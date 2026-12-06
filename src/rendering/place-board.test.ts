@@ -5,7 +5,7 @@ import {
   EVENT_BOARD_DRAWING,
   EVENT_BOARD_DRAWN,
   type BoardDrawnDetail,
-} from "./board-events.ts";
+} from "../events/board-events.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { placeBoard } from "./place-board.ts";

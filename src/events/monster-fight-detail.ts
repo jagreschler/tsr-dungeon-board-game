@@ -1,4 +1,12 @@
-import type { MonsterFightDetail } from "./monster-fight.ts";
+export const EVENT_MONSTER_KILLED = "MonsterKilled";
+export const EVENT_MONSTER_MISSED = "MonsterMissed";
+
+export type MonsterFightDetail = {
+  monsterName: string;
+  spaceIdentifier: string;
+  total: number;
+  numberToBeat: number;
+};
 
 export function monsterFightDetail(event: Event): MonsterFightDetail | undefined {
   if ((event instanceof CustomEvent) === false) {

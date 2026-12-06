@@ -2,13 +2,18 @@ import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
 import type { Deck } from "../cards/deck.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../movement/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
-import { monsterAttackDetail } from "./monster-attack-detail.ts";
+import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../events/space-left.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import {
+  EVENT_MONSTER_ATTACKED,
+  monsterAttackDetail,
+} from "../events/monster-attack-detail.ts";
+import {
+  EVENT_MONSTER_KILLED,
+  monsterFightDetail,
+} from "../events/monster-fight-detail.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
-import { EVENT_MONSTER_ATTACKED } from "./monster-attack.ts";
-import { monsterFightDetail } from "./monster-fight-detail.ts";
-import { EVENT_MONSTER_KILLED, type MonsterFight } from "./monster-fight.ts";
+import type { MonsterFight } from "./monster-fight.ts";
 
 export function mountMonsterFight(input: {
   session: EventTarget;

@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
-import type { MonsterFightDetail } from "../combat/monster-fight.ts";
-import { EVENT_MONSTER_KILLED } from "../combat/monster-fight.ts";
+import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
 import { Deck } from "./deck.ts";
+import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
-import {
-  EVENT_TREASURE_FOUND,
-  TreasureCardDealer,
-} from "./treasure-card-dealer.ts";
-import { treasureFoundDetail } from "./treasure-found-detail.ts";
+import { TreasureCardDealer } from "./treasure-card-dealer.ts";
+import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
+import { treasureFoundDetail } from "../events/treasure-found-detail.ts";
 import type { TreasureDecks } from "./treasure-decks.ts";
 
 const roomIdentifier = "green-room";
@@ -65,7 +63,12 @@ describe("TreasureCardDealer", () => {
   it("gives the hero a card from that room's level and adds its gold", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const dealer = new TreasureCardDealer(board(), ordered.decks, hero);
+    const dealer = new TreasureCardDealer(
+      board(),
+      ordered.decks,
+      hero,
+      new DroppedTreasure(),
+    );
     const fight = new EventTarget();
     const foundNames: string[] = [];
     dealer.listenForMonsterKilled(fight);
@@ -99,7 +102,12 @@ describe("TreasureCardDealer", () => {
   it("gives nothing when the kill is in a chamber", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const dealer = new TreasureCardDealer(board(), ordered.decks, hero);
+    const dealer = new TreasureCardDealer(
+      board(),
+      ordered.decks,
+      hero,
+      new DroppedTreasure(),
+    );
     const fight = new EventTarget();
     const foundNames: string[] = [];
     dealer.listenForMonsterKilled(fight);
@@ -127,7 +135,12 @@ describe("TreasureCardDealer", () => {
   it("takes each drawn card out of that level's deck", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const dealer = new TreasureCardDealer(board(), ordered.decks, hero);
+    const dealer = new TreasureCardDealer(
+      board(),
+      ordered.decks,
+      hero,
+      new DroppedTreasure(),
+    );
     const fight = new EventTarget();
     dealer.listenForMonsterKilled(fight);
 

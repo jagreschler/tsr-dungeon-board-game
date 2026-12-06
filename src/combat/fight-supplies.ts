@@ -1,5 +1,6 @@
 import type { Board } from "../board/board.ts";
 import { Deck } from "../cards/deck.ts";
+import { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import { HeroTreasure } from "../cards/hero-treasure.ts";
 import { shuffledLevel1MonsterDeck } from "../cards/level-1-monster-deck.ts";
 import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
@@ -26,6 +27,7 @@ export type FightSupplies = {
   fight: MonsterFight;
   heroTreasure: HeroTreasure;
   treasureDealer: TreasureCardDealer;
+  droppedTreasure: DroppedTreasure;
   clearedRooms: ClearedRooms;
 };
 
@@ -48,11 +50,13 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const fight = options.fight ?? new MonsterFight(characterClass, die);
   const heroTreasure = new HeroTreasure();
+  const droppedTreasure = new DroppedTreasure();
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const treasureDealer = new TreasureCardDealer(
     board,
     treasureDecks,
     heroTreasure,
+    droppedTreasure,
   );
   treasureDealer.listenForMonsterKilled(fight);
   fight.listenForTurnBegan(session);
@@ -64,6 +68,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
     fight,
     heroTreasure,
     treasureDealer,
+    droppedTreasure,
     clearedRooms,
   };
 }

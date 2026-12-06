@@ -1,5 +1,5 @@
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn.ts";
 import {
   readPlayerSecretDoors,
   writePlayerSecretDoors,

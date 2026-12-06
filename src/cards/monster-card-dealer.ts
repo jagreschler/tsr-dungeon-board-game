@@ -1,25 +1,19 @@
+import type { RoomType } from "../board/room-type.ts";
+import { EVENT_MONSTER_KILLED, monsterFightDetail } from "../events/monster-fight-detail.ts";
+import {
+  EVENT_MONSTER_CARD_DRAWN,
+  EVENT_MONSTER_CARD_REPLAYED,
+  EVENT_MONSTER_CARD_RETURNED,
+  type MonsterCardDrawnDetail,
+  type MonsterCardReplayedDetail,
+} from "../events/monster-card.ts";
 import {
   EVENT_ROOM_ENTERED,
   roomEnteredDetail,
-  type RoomType,
-} from "../board/room-type.ts";
-import { monsterFightDetail } from "../combat/monster-fight-detail.ts";
-import { EVENT_MONSTER_KILLED } from "../combat/monster-fight.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../movement/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
+} from "../events/room-entered.ts";
+import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../events/space-left.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn.ts";
 import type { Deck } from "./deck.ts";
-
-export const EVENT_MONSTER_CARD_DRAWN = "MonsterCardDrawn";
-export const EVENT_MONSTER_CARD_REPLAYED = "MonsterCardReplayed";
-export const EVENT_MONSTER_CARD_RETURNED = "MonsterCardReturned";
-
-export type MonsterCardDrawnDetail = {
-  monsterName: string;
-};
-
-export type MonsterCardReplayedDetail = {
-  monsterName: string;
-};
 
 type CardInPlay = {
   monsterName: string;

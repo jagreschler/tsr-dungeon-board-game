@@ -11,7 +11,7 @@ import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
 import {
   EVENT_REFERENCE_IMAGE_LOADED,
   type ReferenceImageLoadedDetail,
-} from "./reference-image-events.ts";
+} from "../events/reference-image-events.ts";
 import { ReferenceImageFile } from "./reference-image-file.ts";
 import { ReferenceImagePicker } from "./reference-image-picker.ts";
 

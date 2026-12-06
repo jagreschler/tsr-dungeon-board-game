@@ -1,13 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterAttackLabel } from "../combat/monster-attack-words.ts";
 import { MONSTER_ATTACK_SERIOUS_WOUND } from "../combat/monster-attack-result.ts";
-import type { MonsterAttackDetail } from "../combat/monster-attack.ts";
+import type { MonsterAttackDetail } from "../events/monster-attack-detail.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { monsterCombatValues } from "./monster-combat-values.ts";
-import {
-  EVENT_CARD_REVEALED,
-  MonsterCardOverlay,
-} from "./monster-card-overlay.ts";
+import { EVENT_CARD_REVEALED } from "../events/card-revealed.ts";
+import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 
 const revealedEvents: string[] = [];
 

@@ -1,4 +1,6 @@
-import { EVENT_TREASURE_FOUND } from "../cards/treasure-card-dealer.ts";
+import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
+import { EVENT_TREASURE_DROPPED } from "../events/treasure-dropped.ts";
+import { EVENT_TREASURE_RECLAIMED } from "../events/treasure-reclaimed.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
 import type { SeatedPlayer } from "../players/seated-player.ts";
 import { labelForCharacterClass } from "./character-class-label.ts";
@@ -30,6 +32,11 @@ export class PlayersPanel {
         this.session.treasureDealer,
         EVENT_TREASURE_FOUND,
       );
+      this.listenForTreasureChange(
+        this.session.treasureDealer,
+        EVENT_TREASURE_RECLAIMED,
+      );
+      this.listenForTreasureChange(this.session, EVENT_TREASURE_DROPPED);
     }
     this.render();
   }

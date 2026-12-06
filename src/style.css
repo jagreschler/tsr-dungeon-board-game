@@ -243,6 +243,36 @@ body {
   z-index: 5;
 }
 
+.card-overlay-step[data-treasure-reclaimed] {
+  background: #140e0b;
+  border: 2px solid #d4af37;
+  border-radius: 0.35rem;
+  padding: 0.85rem 1.4rem;
+}
+
+.treasure-reclaimed {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--parchment);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(255, 196, 120, 0.45);
+}
+
+.treasure-reclaimed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--parchment);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.treasure-reclaimed-list li {
+  margin: 0.2rem 0;
+}
+
 .card-overlay {
   position: fixed;
   inset: 0;

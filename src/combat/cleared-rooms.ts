@@ -1,11 +1,5 @@
-import { monsterFightDetail } from "./monster-fight-detail.ts";
-import { EVENT_MONSTER_KILLED } from "./monster-fight.ts";
-
-export const EVENT_ROOM_CLEARED = "RoomCleared";
-
-export type RoomClearedDetail = {
-  spaceIdentifier: string;
-};
+import { EVENT_MONSTER_KILLED, monsterFightDetail } from "../events/monster-fight-detail.ts";
+import { EVENT_ROOM_CLEARED, type RoomClearedDetail } from "../events/room-cleared.ts";
 
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();

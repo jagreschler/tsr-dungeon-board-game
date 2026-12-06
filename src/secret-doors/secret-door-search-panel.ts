@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
-import type { OverlayDrawnDetail } from "../rendering/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
+import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   foundSecretDoorList,
@@ -14,7 +14,7 @@ import {
   EVENT_SECRET_DOOR_FOUND,
   EVENT_SECRET_DOOR_SEARCH_FAILED,
   type SecretDoorRolledDetail,
-} from "./secret-door-events.ts";
+} from "../events/secret-door-events.ts";
 
 export class SecretDoorSearchPanel {
   private board: Board | undefined;
