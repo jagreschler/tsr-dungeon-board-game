@@ -1,5 +1,6 @@
 import type { DungeonSession } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
+import { listen } from "../events/listen.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
 
 export function mountTurnPanel(
   app: HTMLElement,
@@ -10,7 +11,7 @@ export function mountTurnPanel(
   panel.setAttribute("data-turn-panel", "true");
   app.append(panel);
   const view = new TurnPanel(panel, session);
-  view.listen();
+  view.listenForClicksAndOverlayDrawn();
 }
 
 class TurnPanel {
@@ -19,19 +20,16 @@ class TurnPanel {
     private readonly session: DungeonSession,
   ) {}
 
-  listen(): void {
+  listenForClicksAndOverlayDrawn(): void {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });
-    this.session.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
+    listen(this.session, OverlayDrawn, (event) => {
       this.onOverlay(event);
     });
   }
 
-  private onOverlay(event: Event): void {
-    if ((event instanceof OverlayDrawn) === false) {
-      return;
-    }
+  private onOverlay(event: OverlayDrawn): void {
     this.render(event.turnHasEnded);
   }
 
@@ -41,9 +39,10 @@ class TurnPanel {
       return;
     }
     const nextTurn = target.closest("[data-begin-next-turn]");
-    if (nextTurn instanceof Element) {
-      this.session.beginNextTurn();
+    if ((nextTurn instanceof Element) === false) {
+      return;
     }
+    this.session.beginNextTurn();
   }
 
   private render(turnHasEnded: boolean): void {
