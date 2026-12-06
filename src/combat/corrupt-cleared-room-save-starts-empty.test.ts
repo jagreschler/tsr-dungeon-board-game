@@ -4,7 +4,7 @@ import { CLEARED_ROOMS_STORAGE_KEY } from "./cleared-room-save.ts";
 import {
   canWalkThroughTheRoom,
   MemoryClearedRoomStore,
-} from "./cleared-room-reload-fixture.ts";
+} from "../test-support/cleared-room-reload-fixture.ts";
 
 describe("a cleared-room save", () => {
   it("starts with no cleared rooms when the save is missing or corrupt", () => {

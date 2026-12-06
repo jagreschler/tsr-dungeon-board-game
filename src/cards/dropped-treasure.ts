@@ -1,7 +1,24 @@
+import {
+  readDroppedTreasureFromStore,
+  writeDroppedTreasureToStore,
+  type DroppedTreasureStore,
+} from "../repositories/dropped-treasure-repository.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 
 export class DroppedTreasure {
   private readonly cardsByRoom = new Map<string, TreasureCard[]>();
+
+  constructor(private readonly store?: DroppedTreasureStore) {
+    if (store === undefined) {
+      return;
+    }
+    const storedDroppedTreasure = readDroppedTreasureFromStore(store);
+    for (const [spaceIdentifier, cards] of Object.entries(
+      storedDroppedTreasure.rooms,
+    )) {
+      this.cardsByRoom.set(spaceIdentifier, Array.from(cards));
+    }
+  }
 
   place(spaceIdentifier: string, cards: readonly TreasureCard[]): void {
     if (cards.length === 0) {
@@ -13,14 +30,28 @@ export class DroppedTreasure {
       pile.push(card);
     }
     this.cardsByRoom.set(spaceIdentifier, pile);
+    this.write();
   }
 
   collect(spaceIdentifier: string): TreasureCard[] {
     const pile = this.cardsByRoom.get(spaceIdentifier);
-    this.cardsByRoom.delete(spaceIdentifier);
     if (pile === undefined) {
       return [];
     }
-    return [...pile];
+    this.cardsByRoom.delete(spaceIdentifier);
+    this.write();
+    const collected = Array.from(pile);
+    return collected;
+  }
+
+  private write(): void {
+    if (this.store === undefined) {
+      return;
+    }
+    const rooms: Record<string, TreasureCard[]> = {};
+    for (const [spaceIdentifier, cards] of this.cardsByRoom) {
+      rooms[spaceIdentifier] = Array.from(cards);
+    }
+    writeDroppedTreasureToStore(this.store, rooms);
   }
 }

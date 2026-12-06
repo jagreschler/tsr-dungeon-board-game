@@ -1525,3 +1525,7 @@ A listener that registered for one event still checked `instanceof` and still pa
 ## 2026-12-06 — The session field is preparedDungeonSession
 
 The private field was renamed to `preparedDungeonSession`. That is a clearer name for the session's starter-kit object, the bundle built by `prepareDungeonSession`.
+
+## 2026-12-06 — Dropped treasure survives a reload
+
+Dropped cards used to live only in memory, so a reload forgot the pile left in a room. `DroppedTreasure` now reads and writes an injected store, the same way cleared rooms do. The live game passes `localStorage`. A missing or corrupt save starts with no dropped cards. The hero's own cards are still not saved.

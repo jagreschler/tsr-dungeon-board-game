@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { DroppedTreasure } from "../cards/dropped-treasure.ts";
+import { HeroTreasure } from "../cards/hero-treasure.ts";
+import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { MemoryClearedRoomStore } from "../test-support/cleared-room-reload-fixture.ts";
+import {
+  roomIdentifier,
+  treasureHeldAfterNextKill,
+} from "../test-support/dropped-treasure-fixture.ts";
+
+describe("dropped treasure", () => {
+  it("is collected by the next kill after a reload", () => {
+    const store = new MemoryClearedRoomStore();
+    const cheap = { name: "Secret Door Card", gold: 0 };
+    const rich = { name: "Silver Ring", gold: 2000 };
+    const hero = new HeroTreasure();
+    hero.receive(cheap);
+    hero.receive(rich);
+    const dropped = new DroppedTreasure(store);
+    const drop = new TreasureDrop(hero, dropped, new EventTarget());
+    drop.apply("one", roomIdentifier);
+
+    const reloaded = new DroppedTreasure(store);
+    const heldTreasure = treasureHeldAfterNextKill(reloaded);
+    const held = heldTreasure.heldCards();
+
+    expect(held.length).toBe(1);
+    expect(heldTreasure.goldTotal()).toBe(cheap.gold);
+  });
+});

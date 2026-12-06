@@ -13,6 +13,7 @@ export function openDungeon(debugMode: DebugMode): DungeonSession {
   return new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
     doorStore: window.localStorage,
     clearedRoomStore: window.localStorage,
+    droppedTreasureStore: window.localStorage,
     characterClass: "hero",
     foundSecretDoors,
   });
