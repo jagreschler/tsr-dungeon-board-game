@@ -8,10 +8,10 @@ import {
   shuffledTreasureDecks,
   type TreasureDecks,
 } from "../cards/treasure-decks.ts";
+import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
-import type { ClearedRoomStore } from "./cleared-room-save.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import {
   listenForResolvedFight,

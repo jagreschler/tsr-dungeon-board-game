@@ -5,11 +5,13 @@ export type ClearedRoomStore = {
   setItem(key: string, value: string): void;
 };
 
-export type ClearedRoomSave = {
+export type StoredClearedRooms = {
   spaceIdentifiers: string[];
 };
 
-export function readClearedRooms(store: ClearedRoomStore): readonly string[] {
+export function readClearedRoomsFromStore(
+  store: ClearedRoomStore,
+): readonly string[] {
   const raw = store.getItem(CLEARED_ROOMS_STORAGE_KEY);
   if (raw === null || raw === "") {
     return [];
@@ -22,35 +24,37 @@ export function readClearedRooms(store: ClearedRoomStore): readonly string[] {
     return [];
   }
 
-  const save = validateClearedRoomSave(parsed);
-  return save.spaceIdentifiers;
+  const storedClearedRooms = validateStoredClearedRooms(parsed);
+  return storedClearedRooms.spaceIdentifiers;
 }
 
-export function writeClearedRooms(
+export function writeClearedRoomsToStore(
   store: ClearedRoomStore,
   spaceIdentifiers: readonly string[],
 ): void {
   const identifiers = Array.from(spaceIdentifiers);
-  const save: ClearedRoomSave = {
+  const storedClearedRooms: StoredClearedRooms = {
     spaceIdentifiers: identifiers,
   };
-  store.setItem(CLEARED_ROOMS_STORAGE_KEY, JSON.stringify(save));
+  store.setItem(CLEARED_ROOMS_STORAGE_KEY, JSON.stringify(storedClearedRooms));
 }
 
-export function validateClearedRoomSave(parsed: unknown): ClearedRoomSave {
+export function validateStoredClearedRooms(
+  parsed: unknown,
+): StoredClearedRooms {
   if (typeof parsed !== "object" || parsed === null) {
-    const empty: ClearedRoomSave = { spaceIdentifiers: [] };
+    const empty: StoredClearedRooms = { spaceIdentifiers: [] };
     return empty;
   }
 
   const record = parsed as { spaceIdentifiers?: unknown };
-  const save: ClearedRoomSave = {
-    spaceIdentifiers: spaceIdentifiersFrom(record.spaceIdentifiers),
+  const storedClearedRooms: StoredClearedRooms = {
+    spaceIdentifiers: validateSpaceIdentifiers(record.spaceIdentifiers),
   };
-  return save;
+  return storedClearedRooms;
 }
 
-function spaceIdentifiersFrom(value: unknown): string[] {
+function validateSpaceIdentifiers(value: unknown): string[] {
   if (Array.isArray(value) === false) {
     return [];
   }

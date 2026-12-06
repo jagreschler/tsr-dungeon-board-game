@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ClearedRooms } from "./cleared-rooms.ts";
+import { ClearedRooms } from "../combat/cleared-rooms.ts";
 import {
   canWalkThroughTheRoom,
   clearTheRoom,
