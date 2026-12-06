@@ -18,7 +18,7 @@ export class GraveMarkers {
     private readonly layout: BoardLayout,
   ) {}
 
-  listenForRoomClearedAndOverlayDrawn(
+  listenForGraveEvents(
     clearedRooms: ClearedRooms,
     session: EventTarget,
   ): void {

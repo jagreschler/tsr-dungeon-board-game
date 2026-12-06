@@ -23,4 +23,4 @@ With debug mode off, none of these keys or the button are wired. The board event
 - `src/debug-tools/every-secret-door.ts` lists secret doors for a debug walk.
 - `src/debug-tools/reference-image-picker.ts` loads a local reference image.
 - `src/cards/monster-card-preview-listener.ts` binds the card preview keys.
-- `src/main.ts` builds `DebugMode` and, when it is on, calls `DebugTools.listen`.
+- `src/main.ts` builds `DebugMode` and, when it is on, calls `listenForBoardEvents`.

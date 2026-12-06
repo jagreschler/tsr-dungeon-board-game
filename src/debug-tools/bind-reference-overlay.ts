@@ -3,10 +3,8 @@ import {
   referenceOverlayFileIsPresent,
   referenceOverlayHref,
 } from "./append-reference-overlay.ts";
-import {
-  EVENT_REFERENCE_IMAGE_LOADED,
-  ReferenceImageLoaded,
-} from "../events/reference-image-loaded.ts";
+import { listen } from "../events/listen.ts";
+import { ReferenceImageLoaded } from "../events/reference-image-loaded.ts";
 
 export type OverlayFileIsPresent = () => Promise<boolean>;
 
@@ -35,20 +33,23 @@ export function bindReferenceOverlay(
   const onKeyDown = (event: KeyboardEvent) => {
     void toggleOverlay(svg, overlay, overlayFileIsPresent, loadedHref, event);
   };
-  const onReferenceImageLoaded = (event: Event) => {
-    loadedHref = loadedHrefFromEvent(event);
+  const onReferenceImageLoaded = (event: ReferenceImageLoaded) => {
+    loadedHref = hrefFromLoadedImage(event);
     if (loadedHref === undefined) {
       return;
     }
-
-    overlay.group?.querySelector("image")?.setAttribute("href", loadedHref);
+    setOverlayImageHref(overlay.group, loadedHref);
   };
 
   window.addEventListener("keydown", onKeyDown);
-  svg.addEventListener(EVENT_REFERENCE_IMAGE_LOADED, onReferenceImageLoaded);
+  const stopHearingImage = listen(
+    svg,
+    ReferenceImageLoaded,
+    onReferenceImageLoaded,
+  );
   return () => {
     window.removeEventListener("keydown", onKeyDown);
-    svg.removeEventListener(EVENT_REFERENCE_IMAGE_LOADED, onReferenceImageLoaded);
+    stopHearingImage();
   };
 }
 
@@ -59,18 +60,21 @@ async function toggleOverlay(
   loadedHref: string | undefined,
   event: KeyboardEvent,
 ): Promise<void> {
-  if (event.repeat || isToggleKey(event) === false) {
+  if (event.repeat === true || isToggleKey(event) === false) {
     return;
   }
 
-  if (overlay.visible) {
-    overlay.group?.setAttribute("display", "none");
+  if (overlay.visible === true) {
+    const group = overlay.group;
+    if (group !== undefined) {
+      group.setAttribute("display", "none");
+    }
     svg.removeAttribute("data-reference-overlay-visible");
     overlay.visible = false;
     return;
   }
 
-  if (overlay.showing) {
+  if (overlay.showing === true) {
     return;
   }
 
@@ -114,12 +118,23 @@ async function showOverlay(
   overlay.visible = true;
 }
 
-function loadedHrefFromEvent(event: Event): string | undefined {
-  if ((event instanceof ReferenceImageLoaded) === false) {
-    return undefined;
-  }
+function hrefFromLoadedImage(event: ReferenceImageLoaded): string | undefined {
   if (event.href === "") {
     return undefined;
   }
   return event.href;
+}
+
+function setOverlayImageHref(
+  group: SVGGElement | undefined,
+  href: string,
+): void {
+  if (group === undefined) {
+    return;
+  }
+  const image = group.querySelector("image");
+  if (image === null) {
+    return;
+  }
+  image.setAttribute("href", href);
 }
