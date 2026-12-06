@@ -1,5 +1,6 @@
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
+import { listen } from "../events/listen.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 import {
   readPlayerSecretDoors,
   writePlayerSecretDoors,
@@ -43,8 +44,8 @@ export class PlayerSecretDoors {
     return doors;
   }
 
-  listen(events: EventTarget): void {
-    events.addEventListener(EVENT_TURN_BEGAN, () => {
+  listenForTurnBegan(events: EventTarget): void {
+    listen(events, TurnBegan, () => {
       this.promoteFoundDoors();
       this.searchedThisTurn = false;
       this.write();

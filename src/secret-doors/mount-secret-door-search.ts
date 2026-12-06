@@ -11,7 +11,7 @@ export function mountSecretDoorSearch(
   panel.setAttribute("data-secret-door-search", "true");
   app.append(panel);
   const view = new SecretDoorSearchPanel(panel, session);
-  view.listen();
+  view.listenForClicksAndGameEvents();
   const marks = new FoundSecretDoorMarks();
-  marks.listen(session);
+  marks.listenForOverlayDrawn(session);
 }
