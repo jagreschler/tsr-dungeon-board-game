@@ -1,7 +1,9 @@
 export const EVENT_PLAY_CHANGED = "PlayChanged";
 
 export class PlayChanged extends Event {
+  static readonly eventName = EVENT_PLAY_CHANGED;
+
   constructor() {
-    super(EVENT_PLAY_CHANGED);
+    super(PlayChanged.eventName);
   }
 }

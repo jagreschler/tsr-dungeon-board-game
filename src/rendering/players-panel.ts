@@ -1,6 +1,7 @@
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found.ts";
-import { EVENT_TREASURE_DROPPED } from "../events/treasure-dropped.ts";
-import { EVENT_TREASURE_RECLAIMED } from "../events/treasure-reclaimed.ts";
+import { listen } from "../events/listen.ts";
+import { TreasureDropped } from "../events/treasure-dropped.ts";
+import { TreasureFound } from "../events/treasure-found.ts";
+import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
 import type { SeatedPlayer } from "../players/seated-player.ts";
 import { labelForCharacterClass } from "./character-class-label.ts";
@@ -28,21 +29,19 @@ export class PlayersPanel {
   show(): void {
     if (this.hearingTreasure === false) {
       this.hearingTreasure = true;
-      this.listenForTreasureChange(
-        this.session.treasureDealer,
-        EVENT_TREASURE_FOUND,
-      );
-      this.listenForTreasureChange(
-        this.session.treasureDealer,
-        EVENT_TREASURE_RECLAIMED,
-      );
-      this.listenForTreasureChange(this.session, EVENT_TREASURE_DROPPED);
+      this.listenForTreasureChanges();
     }
     this.render();
   }
 
-  listenForTreasureChange(source: EventTarget, eventName: string): void {
-    source.addEventListener(eventName, () => {
+  private listenForTreasureChanges(): void {
+    listen(this.session.treasureDealer, TreasureFound, () => {
+      this.render();
+    });
+    listen(this.session.treasureDealer, TreasureReclaimed, () => {
+      this.render();
+    });
+    listen(this.session, TreasureDropped, () => {
       this.render();
     });
   }

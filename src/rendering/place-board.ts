@@ -10,7 +10,10 @@ export function placeBoard(
 ): SVGSVGElement {
   session.dispatchEvent(new BoardDrawing());
   const graveMarkers = new GraveMarkers(session.board, session.layout);
-  graveMarkers.listen(session.clearedRooms, session);
+  graveMarkers.listenForRoomClearedAndOverlayDrawn(
+    session.clearedRooms,
+    session,
+  );
   const playOverlay = new PlayOverlay(
     session,
     session.board,

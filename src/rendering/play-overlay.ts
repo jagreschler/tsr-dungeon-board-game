@@ -3,7 +3,9 @@ import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../cards/deck.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import type { MonsterFight } from "../combat/monster-fight.ts";
-import { EVENT_PLAY_CHANGED } from "../events/play-changed.ts";
+import { listen } from "../events/listen.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
+import { PlayChanged } from "../events/play-changed.ts";
 import {
   type DungeonSession,
   type Play,
@@ -13,7 +15,6 @@ import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
 import { mountPlayersPanel } from "./mount-players-panel.ts";
 import { mountTreasureCards } from "./mount-treasure-cards.ts";
-import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 export class PlayOverlay {
@@ -33,7 +34,7 @@ export class PlayOverlay {
   ) {}
 
   element(): SVGSVGElement {
-    this.listen();
+    this.listenForPlayChanged();
     this.ensureSvg();
     this.paint();
     this.mountFight();
@@ -45,12 +46,12 @@ export class PlayOverlay {
     return this.svg;
   }
 
-  private listen(): void {
-    if (this.listening) {
+  private listenForPlayChanged(): void {
+    if (this.listening === true) {
       return;
     }
     this.listening = true;
-    this.session.addEventListener(EVENT_PLAY_CHANGED, () => {
+    listen(this.session, PlayChanged, () => {
       this.paint();
     });
   }
@@ -131,7 +132,7 @@ export class PlayOverlay {
   }
 
   private mountFight(): void {
-    if (this.fightMounted) {
+    if (this.fightMounted === true) {
       return;
     }
     if (this.svg === undefined) {
@@ -148,7 +149,7 @@ export class PlayOverlay {
   }
 
   private mountTreasure(): void {
-    if (this.treasureMounted) {
+    if (this.treasureMounted === true) {
       return;
     }
     if (this.svg === undefined) {
@@ -160,7 +161,7 @@ export class PlayOverlay {
   }
 
   private mountPlayers(): void {
-    if (this.playersMounted) {
+    if (this.playersMounted === true) {
       return;
     }
     if (this.svg === undefined) {
