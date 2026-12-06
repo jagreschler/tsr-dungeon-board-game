@@ -1,0 +1,101 @@
+import { afterEach, describe, expect, it } from "vitest";
+import type { Board } from "../board/board.ts";
+import { dungeonBoard } from "../board/dungeon-board.ts";
+import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { Deck } from "../cards/deck.ts";
+import { treasureCards } from "../cards/treasure-cards.ts";
+import type { TreasureCard } from "../cards/treasure-card.ts";
+import type { TreasureDecks } from "../cards/treasure-decks.ts";
+import { MonsterFight } from "../combat/monster-fight.ts";
+import { DungeonSession } from "../dungeon-session.ts";
+import { heroPiece } from "../pieces/hero-piece.ts";
+import type { CharacterClass } from "../secret-doors/character-class.ts";
+import {
+  meetingFaces,
+  numberForClass,
+  ScriptedDie,
+  twoMonsterNames,
+} from "../test-support/monster-fight-fixture.ts";
+import { PlayersPanel } from "./players-panel.ts";
+
+const characterClass: CharacterClass = "hero";
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function level1RoomIdentifier(board: Board): string {
+  for (const space of board.spaces) {
+    if (space.kind === "room" && space.level === 1) {
+      return space.identifier;
+    }
+  }
+  throw new Error("board has no level 1 room");
+}
+
+function orderedTreasureDecks(): TreasureDecks {
+  const empty = new Deck<TreasureCard>([]);
+  return {
+    1: new Deck(treasureCards(1)),
+    2: empty,
+    3: empty,
+    4: empty,
+    5: empty,
+    6: empty,
+  };
+}
+
+describe("players panel", () => {
+  it("shows the card after that player finds treasure", () => {
+    const names = twoMonsterNames(characterClass);
+    const numberToBeat = numberForClass(names.fought, characterClass);
+    const die = new ScriptedDie(meetingFaces(numberToBeat));
+    const fight = new MonsterFight(characterClass, die);
+    const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
+      monsterDeck: new Deck([names.fought]),
+      characterClass,
+      die,
+      fight,
+      treasureDecks: orderedTreasureDecks(),
+    });
+    const host = document.createElement("div");
+    document.body.append(host);
+    const panel = new PlayersPanel(host, session);
+    panel.show();
+
+    const button = host.querySelector("[data-player-identifier]");
+    expect(button instanceof HTMLButtonElement).toBe(true);
+    if ((button instanceof HTMLButtonElement) === false) {
+      return;
+    }
+    button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    fight.roll(names.fought, level1RoomIdentifier(dungeonBoard));
+
+    const card = session.heroTreasure.heldCards()[0];
+    expect(card === undefined).toBe(false);
+    if (card === undefined) {
+      return;
+    }
+    const details = host.querySelector("[data-player-details]");
+    expect(details instanceof HTMLElement).toBe(true);
+    if ((details instanceof HTMLElement) === false) {
+      return;
+    }
+    const text = details.textContent;
+    expect(text === null).toBe(false);
+    if (text === null) {
+      return;
+    }
+    const nameLine = details.querySelector(".card-stats-name");
+    const cardGold = details.querySelector(".players-panel-card-gold");
+    expect(nameLine?.textContent).toBe(card.name);
+    expect(cardGold?.textContent).toBe(`${card.gold} gold`);
+    expect(text.includes(card.name)).toBe(true);
+    expect(text.includes(`${card.gold} gold`)).toBe(true);
+    expect(text.includes(`Gold ${session.heroTreasure.goldTotal()}`)).toBe(
+      true,
+    );
+    expect(text.includes("No treasure yet")).toBe(false);
+  });
+});

@@ -11,7 +11,10 @@ import { Deck } from "./cards/deck.ts";
 import { HeroTreasure } from "./cards/hero-treasure.ts";
 import { shuffledLevel1MonsterDeck } from "./cards/level-1-monster-deck.ts";
 import { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
-import { shuffledTreasureDecks } from "./cards/treasure-decks.ts";
+import {
+  shuffledTreasureDecks,
+  type TreasureDecks,
+} from "./cards/treasure-decks.ts";
 import { ClearedRooms } from "./combat/cleared-rooms.ts";
 import { monsterAttackDetail } from "./combat/monster-attack-detail.ts";
 import {
@@ -35,6 +38,7 @@ import {
   type SpaceLeftDetail,
 } from "./movement/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
+import type { SeatedPlayer } from "./players/seated-player.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
 import { FairDie, type Die } from "./secret-doors/die.ts";
 import type { DoorStore } from "./secret-doors/found-secret-door-save.ts";
@@ -84,6 +88,7 @@ export class DungeonSession extends EventTarget {
       characterClass?: CharacterClass;
       die?: Die;
       doorStore?: DoorStore;
+      treasureDecks?: TreasureDecks;
     } = {},
   ) {
     super();
@@ -101,9 +106,10 @@ export class DungeonSession extends EventTarget {
     }
     this.fight = options.fight ?? new MonsterFight(this.characterClass, this.die);
     this.heroTreasure = new HeroTreasure();
+    const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
     this.treasureDealer = new TreasureCardDealer(
       this.board,
-      shuffledTreasureDecks(),
+      treasureDecks,
       this.heroTreasure,
     );
     this.treasureDealer.listenForMonsterKilled(this.fight);
@@ -143,6 +149,15 @@ export class DungeonSession extends EventTarget {
       foundSecretDoors: this.secretDoors.known(),
       turnHasEnded: this.turn.hasEnded(),
     };
+  }
+
+  players(): readonly SeatedPlayer[] {
+    const seated: SeatedPlayer = {
+      identifier: this.piece.identifier,
+      characterClass: this.characterClass,
+      treasure: this.heroTreasure,
+    };
+    return [seated];
   }
 
   moveTo(spaceIdentifier: string, cause: SpaceLeftCause = "step"): void {
