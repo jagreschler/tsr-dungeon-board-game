@@ -4,7 +4,7 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN } from "../rendering/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { FairDie } from "../secret-doors/die.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";

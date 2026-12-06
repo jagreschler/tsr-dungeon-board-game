@@ -1,15 +1,20 @@
 import type { Board } from "../board/board.ts";
 import { startSpaceIdentifier } from "../board/start-space-identifier.ts";
+import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
+import type { HeroTreasure } from "../cards/hero-treasure.ts";
 import type { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { ClearedRooms } from "./cleared-rooms.ts";
-import { monsterAttackDetail } from "./monster-attack-detail.ts";
+import {
+  EVENT_MONSTER_ATTACKED,
+  monsterAttackDetail,
+} from "../events/monster-attack-detail.ts";
 import {
   reactionToMonsterAttack,
   type MonsterAttackReaction,
 } from "./monster-attack-reaction.ts";
-import { EVENT_MONSTER_ATTACKED } from "./monster-attack.ts";
 import { nearestEmptyCorridorIdentifier } from "./nearest-empty-corridor.ts";
+import { TreasureDrop } from "./treasure-drop.ts";
 
 export type MonsterAttackAftermathParts = {
   board: Board;
@@ -18,6 +23,9 @@ export type MonsterAttackAftermathParts = {
   clearedRooms: ClearedRooms;
   heroSpaceIdentifier: () => string;
   moveHero: (spaceIdentifier: string) => void;
+  heroTreasure: HeroTreasure;
+  droppedTreasure: DroppedTreasure;
+  events: EventTarget;
 };
 
 export class MonsterAttackAftermath {
@@ -27,6 +35,8 @@ export class MonsterAttackAftermath {
   private readonly clearedRooms: ClearedRooms;
   private readonly heroSpaceIdentifier: () => string;
   private readonly moveHero: (spaceIdentifier: string) => void;
+  private readonly treasureDrop: TreasureDrop;
+  private readonly events: EventTarget;
 
   constructor(parts: MonsterAttackAftermathParts) {
     this.board = parts.board;
@@ -35,10 +45,16 @@ export class MonsterAttackAftermath {
     this.clearedRooms = parts.clearedRooms;
     this.heroSpaceIdentifier = parts.heroSpaceIdentifier;
     this.moveHero = parts.moveHero;
+    this.events = parts.events;
+    this.treasureDrop = new TreasureDrop(
+      parts.heroTreasure,
+      parts.droppedTreasure,
+      parts.events,
+    );
   }
 
-  listen(events: EventTarget): void {
-    events.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
+  listen(): void {
+    this.events.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
       this.apply(event);
     });
   }
@@ -49,6 +65,7 @@ export class MonsterAttackAftermath {
       return;
     }
     const reaction = reactionToMonsterAttack(detail.result);
+    this.treasureDrop.apply(reaction.cardsDropped, detail.spaceIdentifier);
     if (reaction.forgetsSecretDoors) {
       this.secretDoors.forget();
     }

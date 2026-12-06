@@ -1497,3 +1497,17 @@ The session accepts treasure decks the same way it already accepts a monster dec
 `DungeonSession` had grown to hold movement, secret-door search, fight wiring, and the hero's answer to a monster attack. The next rule is treasure dropped when the monster strikes back, and that does not belong in the session file.
 
 `MonsterAttackAftermath` listens for `MonsterAttacked`. It forgets secret doors, skips the next turn, and moves the hero to Start or the nearest empty corridor. The session still rolls the attack and still places the piece. `openFightSupplies` builds the monster deck, the fight, the treasure dealer, and the cleared-room list, and wires those together. Treasure drops are still not applied.
+
+## 2026-12-06 — A monster strike-back drops treasure
+
+The 1981 monster attack table also makes the hero drop treasure. That choice lives on the attack reaction, next to the other results: killed drops every card, a serious wound drops half rounded up, a light wound or a stun drops one, and a miss drops none. The cheapest cards go first. A special card is only as valuable as the gold printed on it.
+
+`TreasureDrop` takes those cards off `HeroTreasure` when `MonsterAttacked` fires. The session's event target is passed in when the aftermath and the drop are created, so neither keeps a listener field that `listen()` fills in later. `DroppedTreasure` keeps the cards by room, in memory only, so a reload forgets them. The same pile is handed to `TreasureCardDealer`. On `MonsterKilled` the dealer gives that room's dropped cards back and publishes `TreasureReclaimed` with each card's name, its gold, and the new total. It then draws the usual card when the space is a room and publishes `TreasureFound` for that new card only. A chamber still draws nothing, so a kill there publishes only `TreasureReclaimed`. A drop publishes `TreasureDropped`. The treasure overlay, the Players list, and the corner gold total listen and read `HeroTreasure` again. None of them stores its own copy of the cards.
+
+## 2026-12-06 — Event files live in src/events
+
+Folders group files by role, the way a Rails app keeps models together and jobs together, not by feature. An event file is the name constant, the detail type, and the function that reads that detail. Those files now live in `src/events/`. A class that also published an event keeps the class where it was, and only the event part moved. The feature map in `docs/features.md` records which feature each of those files belongs to.
+
+## 2026-12-06 — RoomType stays with the board
+
+`RoomType` is the board's monster-or-chamber filter, not part of the `RoomEntered` event. The type lives in `src/board/room-type.ts`. `src/events/room-entered.ts` keeps the event name, the detail, and the reader, and imports `RoomType` from the board.

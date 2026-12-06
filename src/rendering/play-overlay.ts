@@ -3,8 +3,8 @@ import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../cards/deck.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import type { MonsterFight } from "../combat/monster-fight.ts";
+import { EVENT_PLAY_CHANGED } from "../events/play-changed.ts";
 import {
-  EVENT_PLAY_CHANGED,
   type DungeonSession,
   type Play,
 } from "../dungeon-session.ts";
@@ -13,7 +13,7 @@ import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
 import { mountPlayersPanel } from "./mount-players-panel.ts";
 import { mountTreasureCards } from "./mount-treasure-cards.ts";
-import { EVENT_OVERLAY_DRAWN, type OverlayDrawnDetail } from "./overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, type OverlayDrawnDetail } from "../events/overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 export class PlayOverlay {

@@ -4,7 +4,7 @@ import { isOccupiedLevel1Room } from "./board/is-occupied-level-1-room.ts";
 import {
   EVENT_ROOM_ENTERED,
   type RoomEnteredDetail,
-} from "./board/room-type.ts";
+} from "./events/room-entered.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { Deck } from "./cards/deck.ts";
 import type { HeroTreasure } from "./cards/hero-treasure.ts";
@@ -23,7 +23,7 @@ import {
   EVENT_SPACE_LEFT,
   type SpaceLeftCause,
   type SpaceLeftDetail,
-} from "./movement/space-left.ts";
+} from "./events/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
 import type { CharacterClass } from "./secret-doors/character-class.ts";
@@ -38,10 +38,9 @@ import {
   EVENT_SECRET_DOOR_FOUND,
   EVENT_SECRET_DOOR_SEARCH_FAILED,
   type SecretDoorRolledDetail,
-} from "./secret-doors/secret-door-events.ts";
+} from "./events/secret-door-events.ts";
+import { EVENT_PLAY_CHANGED } from "./events/play-changed.ts";
 import { Turn } from "./turns/turn.ts";
-
-export const EVENT_PLAY_CHANGED = "PlayChanged";
 
 export type Play = {
   piece: Piece;
@@ -114,8 +113,11 @@ export class DungeonSession extends EventTarget {
       moveHero: (spaceIdentifier) => {
         this.moveTo(spaceIdentifier, "monsterAttack");
       },
+      heroTreasure: supplies.heroTreasure,
+      droppedTreasure: supplies.droppedTreasure,
+      events: this,
     });
-    aftermath.listen(this);
+    aftermath.listen();
   }
 
   play(): Play {

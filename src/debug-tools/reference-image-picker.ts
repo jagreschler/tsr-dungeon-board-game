@@ -5,7 +5,7 @@ import {
 import {
   EVENT_REFERENCE_IMAGE_LOADED,
   type ReferenceImageLoadedDetail,
-} from "./reference-image-events.ts";
+} from "../events/reference-image-events.ts";
 import { ReferenceImageFile } from "./reference-image-file.ts";
 
 export class ReferenceImagePicker {

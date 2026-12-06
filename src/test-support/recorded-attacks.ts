@@ -1,5 +1,5 @@
-import { monsterAttackDetail } from "../combat/monster-attack-detail.ts";
-import { EVENT_MONSTER_ATTACKED } from "../combat/monster-attack.ts";
+import { monsterAttackDetail } from "../events/monster-attack-detail.ts";
+import { EVENT_MONSTER_ATTACKED } from "../events/monster-attack-detail.ts";
 import type { MonsterAttackResult } from "../combat/monster-attack-result.ts";
 
 export type RecordedMonsterAttack = {

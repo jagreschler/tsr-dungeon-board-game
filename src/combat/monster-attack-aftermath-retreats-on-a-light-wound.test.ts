@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { findSpace } from "../board/find-space.ts";
+import { DroppedTreasure } from "../cards/dropped-treasure.ts";
+import { HeroTreasure } from "../cards/hero-treasure.ts";
 import { listMoveStepCounts } from "../movement/list-spaces-a-hero-can-move-to.ts";
 import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
 import { reachableMonsterRoom } from "../test-support/reachable-monster-room.ts";
@@ -10,7 +12,7 @@ import { MonsterAttackAftermath } from "./monster-attack-aftermath.ts";
 import {
   EVENT_MONSTER_ATTACKED,
   type MonsterAttackDetail,
-} from "./monster-attack.ts";
+} from "../events/monster-attack-detail.ts";
 import { MONSTER_ATTACK_LIGHT_WOUND } from "./monster-attack-result.ts";
 
 describe("monster attack aftermath", () => {
@@ -29,8 +31,11 @@ describe("monster attack aftermath", () => {
         landing = spaceIdentifier;
         heroSpace = spaceIdentifier;
       },
+      heroTreasure: new HeroTreasure(),
+      droppedTreasure: new DroppedTreasure(),
+      events,
     });
-    aftermath.listen(events);
+    aftermath.listen();
 
     const detail: MonsterAttackDetail = {
       monsterName: "monster",

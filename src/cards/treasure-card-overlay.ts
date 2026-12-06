@@ -1,30 +1,22 @@
 import { lookupTreasureCard } from "./lookup-treasure-card.ts";
+import type { ReclaimedCard } from "../events/treasure-reclaimed.ts";
 
 export class TreasureCardOverlay {
   constructor(private readonly host: HTMLElement) {}
 
   show(name: string, gold: number): void {
-    this.dismiss();
-    const overlay = document.createElement("div");
-    overlay.setAttribute("data-treasure-card-overlay", "true");
-    overlay.className = "card-overlay treasure-card-overlay";
-
+    const overlay = this.overlayElement();
     const step = document.createElement("div");
     step.className = "card-overlay-step";
-
-    const card = document.createElement("article");
-    card.setAttribute("data-treasure-card", "true");
-    card.setAttribute("data-card-style", "gold");
-    card.className = "card treasure-card";
-
-    const image = document.createElement("img");
-    image.src = lookupTreasureCard(name);
-    image.alt = name;
-    card.append(image);
-    card.append(caption(name, gold));
+    const card = treasureCard(name, gold);
     step.append(card);
     overlay.append(step);
-    this.host.append(overlay);
+  }
+
+  showReclaimed(cards: readonly ReclaimedCard[]): void {
+    const overlay = this.overlayElement();
+    const notice = reclaimedNotice(cards);
+    overlay.append(notice);
   }
 
   dismiss(): void {
@@ -33,6 +25,32 @@ export class TreasureCardOverlay {
       overlay.remove();
     }
   }
+
+  private overlayElement(): HTMLElement {
+    const existing = this.host.querySelector("[data-treasure-card-overlay]");
+    if (existing instanceof HTMLElement) {
+      return existing;
+    }
+    const overlay = document.createElement("div");
+    overlay.setAttribute("data-treasure-card-overlay", "true");
+    overlay.className = "card-overlay treasure-card-overlay";
+    this.host.append(overlay);
+    return overlay;
+  }
+}
+
+function treasureCard(name: string, gold: number): HTMLElement {
+  const card = document.createElement("article");
+  card.setAttribute("data-treasure-card", "true");
+  card.setAttribute("data-card-style", "gold");
+  card.className = "card treasure-card";
+
+  const image = document.createElement("img");
+  image.src = lookupTreasureCard(name);
+  image.alt = name;
+  card.append(image);
+  card.append(caption(name, gold));
+  return card;
 }
 
 function caption(name: string, gold: number): HTMLElement {
@@ -51,4 +69,25 @@ function caption(name: string, gold: number): HTMLElement {
   box.append(title);
   box.append(value);
   return box;
+}
+
+function reclaimedNotice(cards: readonly ReclaimedCard[]): HTMLElement {
+  const step = document.createElement("div");
+  step.className = "card-overlay-step";
+  step.setAttribute("data-treasure-reclaimed", "true");
+
+  const message = document.createElement("p");
+  message.className = "treasure-reclaimed";
+  message.textContent = "You picked your dropped cards back up.";
+
+  const list = document.createElement("ul");
+  list.className = "treasure-reclaimed-list";
+  for (const card of cards) {
+    const item = document.createElement("li");
+    item.textContent = `${card.name}, ${card.gold} gold`;
+    list.append(item);
+  }
+  step.append(message);
+  step.append(list);
+  return step;
 }

@@ -4,7 +4,7 @@ import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   EVENT_MONSTER_CARD_REPLAYED,
-} from "./monster-card-dealer.ts";
+} from "../events/monster-card.ts";
 
 export class MonsterCardPresenter {
   constructor(private readonly overlay: MonsterCardOverlay) {}

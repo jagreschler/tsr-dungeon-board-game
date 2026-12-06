@@ -9,7 +9,7 @@ import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import {
   EVENT_OVERLAY_DRAWN,
   type OverlayDrawnDetail,
-} from "../rendering/overlay-drawn.ts";
+} from "../events/overlay-drawn.ts";
 import { createPiece } from "../pieces/piece.ts";
 import { FixedDie, MemoryDoorStore } from "./secret-door-search-fixture.ts";
 

@@ -1,8 +1,17 @@
-import type { MonsterAttackDetail } from "./monster-attack.ts";
 import {
   MONSTER_ATTACK_RESULTS,
   type MonsterAttackResult,
-} from "./monster-attack-result.ts";
+} from "../combat/monster-attack-result.ts";
+
+export const EVENT_MONSTER_ATTACKED = "MonsterAttacked";
+
+export type MonsterAttackDetail = {
+  monsterName: string;
+  spaceIdentifier: string;
+  heroTotal: number;
+  total: number;
+  result: MonsterAttackResult;
+};
 
 export function monsterAttackDetail(
   event: Event,

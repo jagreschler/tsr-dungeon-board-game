@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
+import type { RoomType } from "../board/room-type.ts";
 import {
   EVENT_ROOM_ENTERED,
   type RoomEnteredDetail,
-  type RoomType,
-} from "../board/room-type.ts";
-import { EVENT_TURN_BEGAN } from "../turns/turn.ts";
+} from "../events/room-entered.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn.ts";
 import { Deck } from "./deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   EVENT_MONSTER_CARD_REPLAYED,
-  MonsterCardDealer,
-} from "./monster-card-dealer.ts";
+} from "../events/monster-card.ts";
+import { MonsterCardDealer } from "./monster-card-dealer.ts";
 
 function enterRoom(
   session: EventTarget,

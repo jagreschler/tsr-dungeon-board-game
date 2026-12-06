@@ -1,3 +1,5 @@
+export const EVENT_TREASURE_FOUND = "TreasureFound";
+
 export type TreasureFoundDetail = {
   name: string;
   gold: number;

@@ -2,7 +2,7 @@ import {
   EVENT_BOARD_DRAWING,
   EVENT_BOARD_DRAWN,
   type BoardDrawnDetail,
-} from "./board-events.ts";
+} from "../events/board-events.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
 import { GraveMarkers } from "./grave-markers.ts";
 import { PlayOverlay } from "./play-overlay.ts";

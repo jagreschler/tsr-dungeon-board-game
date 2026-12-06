@@ -1,5 +1,4 @@
-export const EVENT_TURN_BEGAN = "TurnBegan";
-export const EVENT_TURN_ENDED = "TurnEnded";
+import { EVENT_TURN_BEGAN, EVENT_TURN_ENDED } from "../events/turn.ts";
 
 export class Turn {
   private ended = false;

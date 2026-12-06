@@ -1,16 +1,14 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
-import {
-  EVENT_ROOM_CLEARED,
-  type ClearedRooms,
-} from "../combat/cleared-rooms.ts";
+import type { ClearedRooms } from "../combat/cleared-rooms.ts";
+import { EVENT_ROOM_CLEARED } from "../events/room-cleared.ts";
 import { appendGraveMarker } from "./append-grave-marker.ts";
 import {
   overlayElements,
   spaceIdentifierFrom,
-} from "./grave-marker-events.ts";
-import { EVENT_OVERLAY_DRAWN } from "./overlay-drawn.ts";
+} from "../events/grave-marker-events.ts";
+import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 export class GraveMarkers {

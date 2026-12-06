@@ -1,17 +1,13 @@
+import {
+  EVENT_MONSTER_ATTACKED,
+  type MonsterAttackDetail,
+} from "../events/monster-attack-detail.ts";
+import {
+  EVENT_MONSTER_MISSED,
+  monsterFightDetail,
+} from "../events/monster-fight-detail.ts";
 import type { Die } from "../secret-doors/die.ts";
-import { monsterFightDetail } from "./monster-fight-detail.ts";
-import { EVENT_MONSTER_MISSED } from "./monster-fight.ts";
-import { monsterAttackResult, type MonsterAttackResult } from "./monster-attack-result.ts";
-
-export const EVENT_MONSTER_ATTACKED = "MonsterAttacked";
-
-export type MonsterAttackDetail = {
-  monsterName: string;
-  spaceIdentifier: string;
-  heroTotal: number;
-  total: number;
-  result: MonsterAttackResult;
-};
+import { monsterAttackResult } from "./monster-attack-result.ts";
 
 export class MonsterAttack {
   constructor(private readonly die: Die) {}

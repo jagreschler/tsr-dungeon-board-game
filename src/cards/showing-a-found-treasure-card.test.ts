@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import type { MonsterFightDetail } from "../combat/monster-fight.ts";
-import { EVENT_MONSTER_KILLED } from "../combat/monster-fight.ts";
+import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
 import { HeroGoldTotal } from "../rendering/hero-gold-total.ts";
 import { Deck } from "./deck.ts";
+import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
@@ -33,7 +33,12 @@ describe("showing a found treasure card", () => {
       6: empty,
     };
     const hero = new HeroTreasure();
-    const dealer = new TreasureCardDealer(board, decks, hero);
+    const dealer = new TreasureCardDealer(
+      board,
+      decks,
+      hero,
+      new DroppedTreasure(),
+    );
     const overlay = new TreasureCardOverlay(document.body);
     const presenter = new TreasureCardPresenter(overlay);
     presenter.listenForTreasureFound(dealer);

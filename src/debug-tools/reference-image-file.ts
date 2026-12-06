@@ -2,7 +2,7 @@ import {
   REFERENCE_BOARD_IMAGE_HEIGHT,
   REFERENCE_BOARD_IMAGE_WIDTH,
 } from "./append-reference-overlay.ts";
-import type { ReferenceImageLoadedDetail } from "./reference-image-events.ts";
+import type { ReferenceImageLoadedDetail } from "../events/reference-image-events.ts";
 
 export type ImageSize = {
   width: number;
