@@ -1,7 +1,8 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
-import { EVENT_MONSTER_KILLED, MonsterKilled } from "../events/monster-killed.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import type { DroppedTreasure } from "./dropped-treasure.ts";
 import type { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
@@ -23,15 +24,12 @@ export class TreasureCardDealer extends EventTarget {
   }
 
   listenForMonsterKilled(fight: EventTarget): void {
-    fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
+    listen(fight, MonsterKilled, (event) => {
       this.onMonsterKilled(event);
     });
   }
 
-  private onMonsterKilled(event: Event): void {
-    if ((event instanceof MonsterKilled) === false) {
-      return;
-    }
+  private onMonsterKilled(event: MonsterKilled): void {
     const space = findSpace(this.board, event.spaceIdentifier);
     if (space === undefined) {
       return;
