@@ -6,10 +6,12 @@ export type ReclaimedCard = {
 };
 
 export class TreasureReclaimed extends Event {
+  static readonly eventName = EVENT_TREASURE_RECLAIMED;
+
   constructor(
     readonly cards: readonly ReclaimedCard[],
     readonly goldTotal: number,
   ) {
-    super(EVENT_TREASURE_RECLAIMED);
+    super(TreasureReclaimed.eventName);
   }
 }

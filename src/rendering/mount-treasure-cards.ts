@@ -1,8 +1,9 @@
 import { TreasureCardOverlay } from "../cards/treasure-card-overlay.ts";
 import { TreasureCardPresenter } from "../cards/treasure-card-presenter.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
-import { EVENT_SPACE_LEFT } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
+import { listen } from "../events/listen.ts";
+import { SpaceLeft } from "../events/space-left.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 import { HeroGoldTotal } from "./hero-gold-total.ts";
 
 export function mountTreasureCards(
@@ -18,10 +19,10 @@ export function mountTreasureCards(
   goldTotal.listenForTreasureReclaimed(session.treasureDealer);
   goldTotal.listenForTreasureFound(session.treasureDealer);
   goldTotal.listenForTreasureDropped(session);
-  session.addEventListener(EVENT_TURN_BEGAN, () => {
+  listen(session, TurnBegan, () => {
     overlay.dismiss();
   });
-  session.addEventListener(EVENT_SPACE_LEFT, () => {
+  listen(session, SpaceLeft, () => {
     overlay.dismiss();
   });
 }

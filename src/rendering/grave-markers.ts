@@ -2,9 +2,10 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
 import type { ClearedRooms } from "../combat/cleared-rooms.ts";
-import { EVENT_ROOM_CLEARED, RoomCleared } from "../events/room-cleared.ts";
+import { listen } from "../events/listen.ts";
+import { OverlayDrawn } from "../events/overlay-drawn.ts";
+import { RoomCleared } from "../events/room-cleared.ts";
 import { appendGraveMarker } from "./append-grave-marker.ts";
-import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 export class GraveMarkers {
@@ -17,30 +18,27 @@ export class GraveMarkers {
     private readonly layout: BoardLayout,
   ) {}
 
-  listen(clearedRooms: ClearedRooms, session: EventTarget): void {
+  listenForRoomClearedAndOverlayDrawn(
+    clearedRooms: ClearedRooms,
+    session: EventTarget,
+  ): void {
     for (const spaceIdentifier of clearedRooms.spaceIdentifiers()) {
       this.rememberIfRoom(spaceIdentifier);
     }
-    clearedRooms.addEventListener(EVENT_ROOM_CLEARED, (event) => {
+    listen(clearedRooms, RoomCleared, (event) => {
       this.onRoomCleared(event);
     });
-    session.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
+    listen(session, OverlayDrawn, (event) => {
       this.onOverlayDrawn(event);
     });
   }
 
-  private onRoomCleared(event: Event): void {
-    if ((event instanceof RoomCleared) === false) {
-      return;
-    }
+  private onRoomCleared(event: RoomCleared): void {
     this.rememberIfRoom(event.spaceIdentifier);
     this.paint();
   }
 
-  private onOverlayDrawn(event: Event): void {
-    if ((event instanceof OverlayDrawn) === false) {
-      return;
-    }
+  private onOverlayDrawn(event: OverlayDrawn): void {
     this.svg = event.svg;
     this.overlay = event.overlay;
     this.paint();
