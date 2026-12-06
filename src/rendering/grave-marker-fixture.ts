@@ -9,6 +9,7 @@ import {
   ScriptedDie,
   twoMonsterNames,
 } from "../test-support/monster-fight-fixture.ts";
+import type { ClearedRoomStore } from "../combat/cleared-room-save.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
@@ -32,7 +33,7 @@ export function spaceIdentifierOf(kind: SpaceKind): string {
   return space.identifier;
 }
 
-export function armedFight(): ArmedFight {
+export function armedFight(clearedRoomStore?: ClearedRoomStore): ArmedFight {
   const names = twoMonsterNames(characterClass);
   const die = new ScriptedDie(
     meetingFaces(numberForClass(names.fought, characterClass)),
@@ -43,8 +44,14 @@ export function armedFight(): ArmedFight {
     characterClass,
     die,
     fight,
+    clearedRoomStore,
   });
-  return { session, fight, monsterName: names.fought };
+  const armed: ArmedFight = {
+    session,
+    fight,
+    monsterName: names.fought,
+  };
+  return armed;
 }
 
 export function mountBoard(session: DungeonSession): SVGSVGElement {

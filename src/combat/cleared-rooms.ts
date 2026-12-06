@@ -1,9 +1,24 @@
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomCleared } from "../events/room-cleared.ts";
+import {
+  readClearedRooms,
+  writeClearedRooms,
+  type ClearedRoomStore,
+} from "./cleared-room-save.ts";
 
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();
+
+  constructor(private readonly store?: ClearedRoomStore) {
+    super();
+    if (store === undefined) {
+      return;
+    }
+    for (const spaceIdentifier of readClearedRooms(store)) {
+      this.identifiers.add(spaceIdentifier);
+    }
+  }
 
   listenForMonsterKilled(fight: EventTarget): void {
     listen(fight, MonsterKilled, (event) => {
@@ -12,11 +27,12 @@ export class ClearedRooms extends EventTarget {
   }
 
   markCleared(spaceIdentifier: string): void {
-    if (this.identifiers.has(spaceIdentifier)) {
+    if (this.identifiers.has(spaceIdentifier) === true) {
       return;
     }
 
     this.identifiers.add(spaceIdentifier);
+    this.write();
     this.dispatchEvent(new RoomCleared(spaceIdentifier));
   }
 
@@ -25,6 +41,14 @@ export class ClearedRooms extends EventTarget {
   }
 
   spaceIdentifiers(): readonly string[] {
-    return [...this.identifiers];
+    const identifiers = Array.from(this.identifiers);
+    return identifiers;
+  }
+
+  private write(): void {
+    if (this.store === undefined) {
+      return;
+    }
+    writeClearedRooms(this.store, this.spaceIdentifiers());
   }
 }

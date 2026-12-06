@@ -10,6 +10,7 @@ import {
 } from "../cards/treasure-decks.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
+import type { ClearedRoomStore } from "./cleared-room-save.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import {
   listenForResolvedFight,
@@ -20,6 +21,7 @@ export type FightSupplyOptions = {
   monsterDeck?: Deck<string>;
   fight?: MonsterFight;
   treasureDecks?: TreasureDecks;
+  clearedRoomStore?: ClearedRoomStore;
 };
 
 export type FightSupplies = {
@@ -60,7 +62,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   );
   treasureDealer.listenForMonsterKilled(fight);
   fight.listenForTurnBegan(session);
-  const clearedRooms = new ClearedRooms();
+  const clearedRooms = new ClearedRooms(options.clearedRoomStore);
   clearedRooms.listenForMonsterKilled(fight);
   listenForResolvedFight(fight, onFightResolved);
   return {
