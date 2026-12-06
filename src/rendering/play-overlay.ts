@@ -11,6 +11,7 @@ import {
 import { GenerateBoard } from "./generate-board.ts";
 import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
+import { mountPlayersPanel } from "./mount-players-panel.ts";
 import { mountTreasureCards } from "./mount-treasure-cards.ts";
 import { EVENT_OVERLAY_DRAWN, type OverlayDrawnDetail } from "./overlay-drawn.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
@@ -21,6 +22,7 @@ export class PlayOverlay {
   private listening = false;
   private fightMounted = false;
   private treasureMounted = false;
+  private playersMounted = false;
 
   constructor(
     private readonly session: DungeonSession,
@@ -36,6 +38,7 @@ export class PlayOverlay {
     this.paint();
     this.mountFight();
     this.mountTreasure();
+    this.mountPlayers();
     if (this.svg === undefined) {
       throw new Error("Play overlay did not draw a board.");
     }
@@ -157,6 +160,18 @@ export class PlayOverlay {
     this.treasureMounted = true;
     const host = overlayHost(this.svg);
     mountTreasureCards(host, this.session);
+  }
+
+  private mountPlayers(): void {
+    if (this.playersMounted) {
+      return;
+    }
+    if (this.svg === undefined) {
+      return;
+    }
+    this.playersMounted = true;
+    const host = overlayHost(this.svg);
+    mountPlayersPanel(host, this.session);
   }
 }
 

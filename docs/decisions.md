@@ -1483,3 +1483,11 @@ Killing a monster in a room draws the top card of that room's level from the 198
 Monster cards and treasure cards share one `Deck`. It shuffles and draws. A monster card still goes back on the bottom after a kill or when the hero leaves it behind.
 
 The picture is the card name turned into a file name, with a gold border. The Secret Door Card picture is `secret-door.jpg`. The hero's gold total sits in the corner.
+
+## 2026-12-06 — The play screen lists each player's treasure
+
+There is still one pawn, so the Players section lists that one player. `players()` returns the pawn's identifier, class, and the same `HeroTreasure` the dealer already fills. The panel only reads that list. `TreasureFound` tells it to read the cards again. A later drop can call `listenForTreasureChange` with its own event, and the same picture refreshes. Dropping treasure is not in this change.
+
+The closed bar is a short header and the class button in the title area, so it stays off the board and clear of the corner gold total. Clicking the button opens that player's gold and cards as a dropdown, which may cover the map. Clicking the same button again closes it. The class is the button label, not a second line in the details.
+
+The session accepts treasure decks the same way it already accepts a monster deck, so a test can kill a room monster and check the card the hero received. The live game still shuffles the 1981 lists.
