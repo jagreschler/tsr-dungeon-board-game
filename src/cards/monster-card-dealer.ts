@@ -1,17 +1,12 @@
 import type { RoomType } from "../board/room-type.ts";
-import {
-  EVENT_MONSTER_KILLED,
-  MonsterKilled,
-} from "../events/monster-killed.ts";
+import { listen } from "../events/listen.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
 import { MonsterCardReturned } from "../events/monster-card-returned.ts";
-import {
-  EVENT_ROOM_ENTERED,
-  RoomEntered,
-} from "../events/room-entered.ts";
-import { EVENT_SPACE_LEFT, SpaceLeft } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
+import { RoomEntered } from "../events/room-entered.ts";
+import { SpaceLeft } from "../events/space-left.ts";
+import { TurnBegan } from "../events/turn-began.ts";
 import type { Deck } from "./deck.ts";
 
 type CardInPlay = {
@@ -31,10 +26,7 @@ export class MonsterCardDealer extends EventTarget {
   }
 
   listenForRoomEntered(session: EventTarget, roomType: RoomType): void {
-    session.addEventListener(EVENT_ROOM_ENTERED, (event) => {
-      if ((event instanceof RoomEntered) === false) {
-        return;
-      }
+    listen(session, RoomEntered, (event) => {
       if (event.roomType !== roomType) {
         return;
       }
@@ -43,25 +35,19 @@ export class MonsterCardDealer extends EventTarget {
   }
 
   listenForMonsterKilled(fight: EventTarget): void {
-    fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
-      if ((event instanceof MonsterKilled) === false) {
-        return;
-      }
+    listen(fight, MonsterKilled, (event) => {
       this.returnCardInPlay(event.spaceIdentifier);
     });
   }
 
   listenForSpaceLeft(session: EventTarget): void {
-    session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-      if ((event instanceof SpaceLeft) === false) {
-        return;
-      }
+    listen(session, SpaceLeft, (event) => {
       this.returnCardInPlay(event.spaceIdentifier);
     });
   }
 
   listenForTurnBegan(session: EventTarget): void {
-    session.addEventListener(EVENT_TURN_BEGAN, () => {
+    listen(session, TurnBegan, () => {
       this.replayCardInPlay();
     });
   }
