@@ -4,12 +4,9 @@ import {
 } from "../cards/monster-combat-values.ts";
 import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
-import {
-  EVENT_MONSTER_KILLED,
-  EVENT_MONSTER_MISSED,
-  type MonsterFightDetail,
-} from "../events/monster-fight-detail.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import { EVENT_MONSTER_KILLED, MonsterKilled } from "../events/monster-killed.ts";
+import { EVENT_MONSTER_MISSED, MonsterMissed } from "../events/monster-missed.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
 
 export function combatNumber(
   values: MonsterCombatValues,
@@ -65,20 +62,14 @@ export class MonsterFight extends EventTarget {
     const secondFace = this.die.roll();
     const total = firstFace + secondFace;
     const numberToBeat = combatNumber(values, this.characterClass);
-    const detail: MonsterFightDetail = {
-      monsterName,
-      spaceIdentifier,
-      total,
-      numberToBeat,
-    };
     if (total >= numberToBeat) {
       this.dispatchEvent(
-        new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_KILLED, { detail }),
+        new MonsterKilled(monsterName, spaceIdentifier, total, numberToBeat),
       );
       return;
     }
     this.dispatchEvent(
-      new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_MISSED, { detail }),
+      new MonsterMissed(monsterName, spaceIdentifier, total, numberToBeat),
     );
   }
 }

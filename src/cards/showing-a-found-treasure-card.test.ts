@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { HeroGoldTotal } from "../rendering/hero-gold-total.ts";
 import { Deck } from "./deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
@@ -48,16 +48,7 @@ describe("showing a found treasure card", () => {
     const fight = new EventTarget();
     dealer.listenForMonsterKilled(fight);
 
-    const detail: MonsterFightDetail = {
-      monsterName: "Goblins",
-      spaceIdentifier: "green-room",
-      total: 8,
-      numberToBeat: 4,
-    };
-    const killed = new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_KILLED, {
-      detail,
-    });
-    fight.dispatchEvent(killed);
+    fight.dispatchEvent(new MonsterKilled("Goblins", "green-room", 8, 4));
 
     const card = document.querySelector("[data-treasure-card]");
     expect(card instanceof HTMLElement).toBe(true);

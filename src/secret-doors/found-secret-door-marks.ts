@@ -1,6 +1,5 @@
 import { findPlacement } from "../board/find-placement.ts";
-import type { OverlayDrawnDetail } from "../events/overlay-drawn.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
+import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../events/overlay-drawn.ts";
 import { pointForDoor } from "../rendering/append-door-markers.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
 
@@ -16,21 +15,20 @@ export class FoundSecretDoorMarks {
   }
 
   private onOverlay(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof OverlayDrawn) === false) {
       return;
     }
 
-    const detail = event.detail as OverlayDrawnDetail;
     const group = document.createElementNS(SVG_NAMESPACE, "g");
     group.setAttribute("data-found-secret-door-marks", "true");
 
-    for (const door of detail.foundSecretDoors) {
+    for (const door of event.foundSecretDoors) {
       const fromPlacement = findPlacement(
-        detail.layout,
+        event.layout,
         door.fromSpaceIdentifier,
       );
       const toPlacement = findPlacement(
-        detail.layout,
+        event.layout,
         door.toSpaceIdentifier,
       );
       if (fromPlacement === undefined || toPlacement === undefined) {
@@ -38,7 +36,7 @@ export class FoundSecretDoorMarks {
       }
 
       const point = pointForDoor(
-        detail.board,
+        event.board,
         door.fromSpaceIdentifier,
         door.toSpaceIdentifier,
         fromPlacement,
@@ -46,7 +44,7 @@ export class FoundSecretDoorMarks {
       );
       const marker = document.createElementNS(SVG_NAMESPACE, "circle");
       marker.setAttribute("data-found-secret-door", "true");
-      marker.setAttribute("data-player-identifier", detail.playerIdentifier);
+      marker.setAttribute("data-player-identifier", event.playerIdentifier);
       marker.setAttribute(
         "data-from-space-identifier",
         door.fromSpaceIdentifier,
@@ -61,6 +59,6 @@ export class FoundSecretDoorMarks {
       group.append(marker);
     }
 
-    detail.overlay.append(group);
+    event.overlay.append(group);
   }
 }

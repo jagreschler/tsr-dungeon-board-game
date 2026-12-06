@@ -1510,4 +1510,10 @@ Folders group files by role, the way a Rails app keeps models together and jobs 
 
 ## 2026-12-06 — RoomType stays with the board
 
-`RoomType` is the board's monster-or-chamber filter, not part of the `RoomEntered` event. The type lives in `src/board/room-type.ts`. `src/events/room-entered.ts` keeps the event name, the detail, and the reader, and imports `RoomType` from the board.
+`RoomType` is the board's monster-or-chamber filter, not part of the `RoomEntered` event. The type lives in `src/board/room-type.ts`. `src/events/room-entered.ts` is the event class, and it imports `RoomType` from the board.
+
+## 2026-12-06 — Events are classes, not detail bags
+
+Each event we publish is now a small class that extends `Event`. The constructor takes the data, and `super` gets the same PascalCase name the listener already uses with `addEventListener`. A listener checks `event instanceof TreasureReclaimed` and then reads `event.cards`. It does not open `event.detail` and guess the shape.
+
+We write every one of these events ourselves, so the old readers were checking data we had just built. Those readers, and the helpers under them, are gone. Every event is a class, even with no data, for consistency. One class lives in one file, directly in `src/events/`. The feature map records which feature each file belongs to. The player still sees the same fights, cards, and gold.

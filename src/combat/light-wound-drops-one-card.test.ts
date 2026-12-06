@@ -8,10 +8,7 @@ import { PlayerSecretDoors } from "../secret-doors/player-secret-doors.ts";
 import { Turn } from "../turns/turn.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import { MonsterAttackAftermath } from "./monster-attack-aftermath.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  type MonsterAttackDetail,
-} from "../events/monster-attack-detail.ts";
+import { MonsterAttacked } from "../events/monster-attacked.ts";
 import { MONSTER_ATTACK_LIGHT_WOUND } from "./monster-attack-result.ts";
 
 const roomIdentifier = "green-room";
@@ -56,17 +53,14 @@ describe("light wound", () => {
     });
     aftermath.listen();
 
-    const detail: MonsterAttackDetail = {
-      monsterName: "Goblins",
-      spaceIdentifier: roomIdentifier,
-      heroTotal: 2,
-      total: 5,
-      result: MONSTER_ATTACK_LIGHT_WOUND,
-    };
     events.dispatchEvent(
-      new CustomEvent<MonsterAttackDetail>(EVENT_MONSTER_ATTACKED, {
-        detail,
-      }),
+      new MonsterAttacked(
+        "Goblins",
+        roomIdentifier,
+        2,
+        5,
+        MONSTER_ATTACK_LIGHT_WOUND,
+      ),
     );
 
     const held = hero.heldCards();

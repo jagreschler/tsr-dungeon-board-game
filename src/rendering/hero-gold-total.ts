@@ -1,12 +1,14 @@
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
-import { treasureFoundDetail } from "../events/treasure-found-detail.ts";
+import {
+  EVENT_TREASURE_FOUND,
+  TreasureFound,
+} from "../events/treasure-found.ts";
 import {
   EVENT_TREASURE_DROPPED,
-  treasureDroppedDetail,
+  TreasureDropped,
 } from "../events/treasure-dropped.ts";
 import {
   EVENT_TREASURE_RECLAIMED,
-  treasureReclaimedDetail,
+  TreasureReclaimed,
 } from "../events/treasure-reclaimed.ts";
 
 export class HeroGoldTotal {
@@ -26,31 +28,28 @@ export class HeroGoldTotal {
 
   listenForTreasureFound(dealer: EventTarget): void {
     dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
-      const detail = treasureFoundDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureFound) === false) {
         return;
       }
-      this.show(detail.goldTotal);
+      this.show(event.goldTotal);
     });
   }
 
   listenForTreasureDropped(source: EventTarget): void {
     source.addEventListener(EVENT_TREASURE_DROPPED, (event) => {
-      const detail = treasureDroppedDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureDropped) === false) {
         return;
       }
-      this.show(detail.goldTotal);
+      this.show(event.goldTotal);
     });
   }
 
   listenForTreasureReclaimed(source: EventTarget): void {
     source.addEventListener(EVENT_TREASURE_RECLAIMED, (event) => {
-      const detail = treasureReclaimedDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureReclaimed) === false) {
         return;
       }
-      this.show(detail.goldTotal);
+      this.show(event.goldTotal);
     });
   }
 }

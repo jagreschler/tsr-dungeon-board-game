@@ -1,4 +1,4 @@
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
+import { EVENT_TREASURE_FOUND } from "../events/treasure-found.ts";
 import { EVENT_TREASURE_DROPPED } from "../events/treasure-dropped.ts";
 import { EVENT_TREASURE_RECLAIMED } from "../events/treasure-reclaimed.ts";
 import type { DungeonSession } from "../dungeon-session.ts";

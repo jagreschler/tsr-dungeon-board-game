@@ -7,8 +7,8 @@ import type { Turn } from "../turns/turn.ts";
 import type { ClearedRooms } from "./cleared-rooms.ts";
 import {
   EVENT_MONSTER_ATTACKED,
-  monsterAttackDetail,
-} from "../events/monster-attack-detail.ts";
+  MonsterAttacked,
+} from "../events/monster-attacked.ts";
 import {
   reactionToMonsterAttack,
   type MonsterAttackReaction,
@@ -60,19 +60,18 @@ export class MonsterAttackAftermath {
   }
 
   private apply(event: Event): void {
-    const detail = monsterAttackDetail(event);
-    if (detail === undefined) {
+    if ((event instanceof MonsterAttacked) === false) {
       return;
     }
-    const reaction = reactionToMonsterAttack(detail.result);
-    this.treasureDrop.apply(reaction.cardsDropped, detail.spaceIdentifier);
+    const reaction = reactionToMonsterAttack(event.result);
+    this.treasureDrop.apply(reaction.cardsDropped, event.spaceIdentifier);
     if (reaction.forgetsSecretDoors) {
       this.secretDoors.forget();
     }
     if (reaction.skipsNextTurn) {
       this.turn.skipNextTurn();
     }
-    const destination = this.spaceAfterAttack(reaction, detail.spaceIdentifier);
+    const destination = this.spaceAfterAttack(reaction, event.spaceIdentifier);
     if (destination === undefined) {
       return;
     }

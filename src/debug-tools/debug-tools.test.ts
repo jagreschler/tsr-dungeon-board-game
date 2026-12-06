@@ -3,11 +3,8 @@ import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import {
-  EVENT_BOARD_DRAWING,
-  EVENT_BOARD_DRAWN,
-  type BoardDrawnDetail,
-} from "../events/board-events.ts";
+import { BoardDrawing } from "../events/board-drawing.ts";
+import { BoardDrawn } from "../events/board-drawn.ts";
 import { placeBoard } from "../rendering/place-board.ts";
 import { DebugMode } from "./debug-mode.ts";
 import { DebugTools } from "./debug-tools.ts";
@@ -34,8 +31,8 @@ describe("DebugTools", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
     new DebugTools(new DebugMode("?debug")).listen(session);
 
-    session.dispatchEvent(new CustomEvent(EVENT_BOARD_DRAWING));
-    session.dispatchEvent(new CustomEvent(EVENT_BOARD_DRAWING));
+    session.dispatchEvent(new BoardDrawing());
+    session.dispatchEvent(new BoardDrawing());
     const svg = placeBoard(host, session);
 
     expect(svg.querySelectorAll("[data-stored-link-marks]").length).toBe(1);
@@ -51,11 +48,7 @@ describe("DebugTools", () => {
   it("places only one picker if BoardDrawn fires twice", () => {
     const { svg, session } = placedBoardWithDebug(new DebugMode("?debug"));
 
-    session.dispatchEvent(
-      new CustomEvent<BoardDrawnDetail>(EVENT_BOARD_DRAWN, {
-        detail: { svg },
-      }),
-    );
+    session.dispatchEvent(new BoardDrawn(svg));
 
     expect(
       document.querySelectorAll("[data-reference-image-picker]").length,

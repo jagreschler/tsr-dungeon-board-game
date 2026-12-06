@@ -9,10 +9,7 @@ import { reachableMonsterRoom } from "../test-support/reachable-monster-room.ts"
 import { Turn } from "../turns/turn.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import { MonsterAttackAftermath } from "./monster-attack-aftermath.ts";
-import {
-  EVENT_MONSTER_ATTACKED,
-  type MonsterAttackDetail,
-} from "../events/monster-attack-detail.ts";
+import { MonsterAttacked } from "../events/monster-attacked.ts";
 import { MONSTER_ATTACK_LIGHT_WOUND } from "./monster-attack-result.ts";
 
 describe("monster attack aftermath", () => {
@@ -37,17 +34,14 @@ describe("monster attack aftermath", () => {
     });
     aftermath.listen();
 
-    const detail: MonsterAttackDetail = {
-      monsterName: "monster",
-      spaceIdentifier: roomIdentifier,
-      heroTotal: 2,
-      total: 5,
-      result: MONSTER_ATTACK_LIGHT_WOUND,
-    };
     events.dispatchEvent(
-      new CustomEvent<MonsterAttackDetail>(EVENT_MONSTER_ATTACKED, {
-        detail,
-      }),
+      new MonsterAttacked(
+        "monster",
+        roomIdentifier,
+        2,
+        5,
+        MONSTER_ATTACK_LIGHT_WOUND,
+      ),
     );
 
     const space = findSpace(dungeonBoard, landing);

@@ -1,8 +1,5 @@
-import {
-  EVENT_BOARD_DRAWING,
-  EVENT_BOARD_DRAWN,
-  type BoardDrawnDetail,
-} from "../events/board-events.ts";
+import { EVENT_BOARD_DRAWING } from "../events/board-drawing.ts";
+import { EVENT_BOARD_DRAWN, BoardDrawn } from "../events/board-drawn.ts";
 import { MonsterCardPreviewListener } from "../cards/monster-card-preview-listener.ts";
 import type { DebugMode } from "./debug-mode.ts";
 import { DebugOverlayListener } from "./debug-overlay-listener.ts";
@@ -30,11 +27,10 @@ export class DebugTools {
   }
 
   private placePicker(event: Event): void {
-    if ((event instanceof CustomEvent) === false) {
+    if ((event instanceof BoardDrawn) === false) {
       return;
     }
 
-    const detail = event.detail as BoardDrawnDetail;
-    new ReferenceImagePicker(detail.svg).place();
+    new ReferenceImagePicker(event.svg).place();
   }
 }

@@ -1,10 +1,7 @@
 import type { Board } from "./board/board.ts";
 import { findSpace } from "./board/find-space.ts";
 import { isOccupiedLevel1Room } from "./board/is-occupied-level-1-room.ts";
-import {
-  EVENT_ROOM_ENTERED,
-  type RoomEnteredDetail,
-} from "./events/room-entered.ts";
+import { RoomEntered } from "./events/room-entered.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { Deck } from "./cards/deck.ts";
 import type { HeroTreasure } from "./cards/hero-treasure.ts";
@@ -20,9 +17,8 @@ import type { MonsterFight } from "./combat/monster-fight.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
 import {
-  EVENT_SPACE_LEFT,
   type SpaceLeftCause,
-  type SpaceLeftDetail,
+  SpaceLeft,
 } from "./events/space-left.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
@@ -34,12 +30,9 @@ import {
   searchSecretDoor,
   unfoundSecretDoorsBeside,
 } from "./secret-doors/secret-door-search.ts";
-import {
-  EVENT_SECRET_DOOR_FOUND,
-  EVENT_SECRET_DOOR_SEARCH_FAILED,
-  type SecretDoorRolledDetail,
-} from "./events/secret-door-events.ts";
-import { EVENT_PLAY_CHANGED } from "./events/play-changed.ts";
+import { SecretDoorFound } from "./events/secret-door-found.ts";
+import { SecretDoorSearchFailed } from "./events/secret-door-search-failed.ts";
+import { PlayChanged } from "./events/play-changed.ts";
 import { Turn } from "./turns/turn.ts";
 
 export type Play = {
@@ -156,13 +149,7 @@ export class DungeonSession extends EventTarget {
   moveTo(spaceIdentifier: string, cause: SpaceLeftCause = "step"): void {
     const previousSpaceIdentifier = this.piece.spaceIdentifier;
     this.piece = placePieceOnSpace(this.piece, spaceIdentifier);
-    const left: SpaceLeftDetail = {
-      spaceIdentifier: previousSpaceIdentifier,
-      cause,
-    };
-    this.dispatchEvent(
-      new CustomEvent<SpaceLeftDetail>(EVENT_SPACE_LEFT, { detail: left }),
-    );
+    this.dispatchEvent(new SpaceLeft(previousSpaceIdentifier, cause));
     const beside = unfoundSecretDoorsBeside(
       this.board,
       this.secretDoors,
@@ -189,16 +176,14 @@ export class DungeonSession extends EventTarget {
     }
 
     this.turn.end();
-    const detail: SecretDoorRolledDetail = {
-      playerIdentifier: this.piece.identifier,
-      roll: result.roll,
-      fromSpaceIdentifier: result.door.fromSpaceIdentifier,
-      toSpaceIdentifier: result.door.toSpaceIdentifier,
-    };
     this.dispatchEvent(
-      new CustomEvent<SecretDoorRolledDetail>(secretDoorEventName(result.found), {
-        detail,
-      }),
+      secretDoorRolled(
+        result.found,
+        this.piece.identifier,
+        result.roll,
+        result.door.fromSpaceIdentifier,
+        result.door.toSpaceIdentifier,
+      ),
     );
     this.publishPlay();
   }
@@ -209,7 +194,7 @@ export class DungeonSession extends EventTarget {
   }
 
   private publishPlay(): void {
-    this.dispatchEvent(new CustomEvent(EVENT_PLAY_CHANGED));
+    this.dispatchEvent(new PlayChanged());
   }
 
   private publishMonsterRoomIfNeeded(spaceIdentifier: string): void {
@@ -221,13 +206,7 @@ export class DungeonSession extends EventTarget {
       return;
     }
 
-    const detail: RoomEnteredDetail = {
-      roomType: "monster",
-      spaceIdentifier,
-    };
-    this.dispatchEvent(
-      new CustomEvent<RoomEnteredDetail>(EVENT_ROOM_ENTERED, { detail }),
-    );
+    this.dispatchEvent(new RoomEntered("monster", spaceIdentifier));
   }
 
   private finishTurnAfterFight(): void {
@@ -236,9 +215,25 @@ export class DungeonSession extends EventTarget {
   }
 }
 
-function secretDoorEventName(found: boolean): string {
+function secretDoorRolled(
+  found: boolean,
+  playerIdentifier: string,
+  roll: number,
+  fromSpaceIdentifier: string,
+  toSpaceIdentifier: string,
+): Event {
   if (found) {
-    return EVENT_SECRET_DOOR_FOUND;
+    return new SecretDoorFound(
+      playerIdentifier,
+      roll,
+      fromSpaceIdentifier,
+      toSpaceIdentifier,
+    );
   }
-  return EVENT_SECRET_DOOR_SEARCH_FAILED;
+  return new SecretDoorSearchFailed(
+    playerIdentifier,
+    roll,
+    fromSpaceIdentifier,
+    toSpaceIdentifier,
+  );
 }

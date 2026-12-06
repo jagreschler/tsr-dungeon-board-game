@@ -1,5 +1,7 @@
-import { monsterAttackDetail } from "../events/monster-attack-detail.ts";
-import { EVENT_MONSTER_ATTACKED } from "../events/monster-attack-detail.ts";
+import {
+  EVENT_MONSTER_ATTACKED,
+  MonsterAttacked,
+} from "../events/monster-attacked.ts";
 import type { MonsterAttackResult } from "../combat/monster-attack-result.ts";
 
 export type RecordedMonsterAttack = {
@@ -10,11 +12,10 @@ export type RecordedMonsterAttack = {
 export function recordAttacks(session: EventTarget): RecordedMonsterAttack[] {
   const attacks: RecordedMonsterAttack[] = [];
   session.addEventListener(EVENT_MONSTER_ATTACKED, (event) => {
-    const detail = monsterAttackDetail(event);
-    if (detail === undefined) {
+    if ((event instanceof MonsterAttacked) === false) {
       return;
     }
-    const attack = { total: detail.total, result: detail.result };
+    const attack = { total: event.total, result: event.result };
     attacks.push(attack);
   });
   return attacks;

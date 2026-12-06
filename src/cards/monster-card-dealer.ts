@@ -1,18 +1,17 @@
 import type { RoomType } from "../board/room-type.ts";
-import { EVENT_MONSTER_KILLED, monsterFightDetail } from "../events/monster-fight-detail.ts";
 import {
-  EVENT_MONSTER_CARD_DRAWN,
-  EVENT_MONSTER_CARD_REPLAYED,
-  EVENT_MONSTER_CARD_RETURNED,
-  type MonsterCardDrawnDetail,
-  type MonsterCardReplayedDetail,
-} from "../events/monster-card.ts";
+  EVENT_MONSTER_KILLED,
+  MonsterKilled,
+} from "../events/monster-killed.ts";
+import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
+import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
+import { MonsterCardReturned } from "../events/monster-card-returned.ts";
 import {
   EVENT_ROOM_ENTERED,
-  roomEnteredDetail,
+  RoomEntered,
 } from "../events/room-entered.ts";
-import { EVENT_SPACE_LEFT, spaceLeftDetail } from "../events/space-left.ts";
-import { EVENT_TURN_BEGAN } from "../events/turn.ts";
+import { EVENT_SPACE_LEFT, SpaceLeft } from "../events/space-left.ts";
+import { EVENT_TURN_BEGAN } from "../events/turn-began.ts";
 import type { Deck } from "./deck.ts";
 
 type CardInPlay = {
@@ -33,34 +32,31 @@ export class MonsterCardDealer extends EventTarget {
 
   listenForRoomEntered(session: EventTarget, roomType: RoomType): void {
     session.addEventListener(EVENT_ROOM_ENTERED, (event) => {
-      const detail = roomEnteredDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof RoomEntered) === false) {
         return;
       }
-      if (detail.roomType !== roomType) {
+      if (event.roomType !== roomType) {
         return;
       }
-      this.drawForRoom(detail.spaceIdentifier);
+      this.drawForRoom(event.spaceIdentifier);
     });
   }
 
   listenForMonsterKilled(fight: EventTarget): void {
     fight.addEventListener(EVENT_MONSTER_KILLED, (event) => {
-      const detail = monsterFightDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof MonsterKilled) === false) {
         return;
       }
-      this.returnCardInPlay(detail.spaceIdentifier);
+      this.returnCardInPlay(event.spaceIdentifier);
     });
   }
 
   listenForSpaceLeft(session: EventTarget): void {
     session.addEventListener(EVENT_SPACE_LEFT, (event) => {
-      const detail = spaceLeftDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof SpaceLeft) === false) {
         return;
       }
-      this.returnCardInPlay(detail.spaceIdentifier);
+      this.returnCardInPlay(event.spaceIdentifier);
     });
   }
 
@@ -81,12 +77,7 @@ export class MonsterCardDealer extends EventTarget {
     }
 
     this.card = { monsterName, spaceIdentifier };
-    const detail: MonsterCardDrawnDetail = { monsterName };
-    this.dispatchEvent(
-      new CustomEvent<MonsterCardDrawnDetail>(EVENT_MONSTER_CARD_DRAWN, {
-        detail,
-      }),
-    );
+    this.dispatchEvent(new MonsterCardDrawn(monsterName));
   }
 
   returnCardInPlay(spaceIdentifier: string): void {
@@ -100,7 +91,7 @@ export class MonsterCardDealer extends EventTarget {
 
     this.deck.putOnBottom(card.monsterName);
     this.card = undefined;
-    this.dispatchEvent(new CustomEvent(EVENT_MONSTER_CARD_RETURNED));
+    this.dispatchEvent(new MonsterCardReturned());
   }
 
   private replayCardInPlay(): void {
@@ -109,13 +100,6 @@ export class MonsterCardDealer extends EventTarget {
       return;
     }
 
-    const detail: MonsterCardReplayedDetail = {
-      monsterName: card.monsterName,
-    };
-    this.dispatchEvent(
-      new CustomEvent<MonsterCardReplayedDetail>(EVENT_MONSTER_CARD_REPLAYED, {
-        detail,
-      }),
-    );
+    this.dispatchEvent(new MonsterCardReplayed(card.monsterName));
   }
 }

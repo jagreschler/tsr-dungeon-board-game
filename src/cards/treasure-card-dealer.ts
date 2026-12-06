@@ -1,19 +1,15 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
-import { EVENT_MONSTER_KILLED, monsterFightDetail } from "../events/monster-fight-detail.ts";
+import { EVENT_MONSTER_KILLED, MonsterKilled } from "../events/monster-killed.ts";
 import type { DroppedTreasure } from "./dropped-treasure.ts";
 import type { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 import type { TreasureDecks } from "./treasure-decks.ts";
+import { TreasureFound } from "../events/treasure-found.ts";
 import {
-  EVENT_TREASURE_FOUND,
-  type TreasureFoundDetail,
-} from "../events/treasure-found-detail.ts";
-import {
-  EVENT_TREASURE_RECLAIMED,
   type ReclaimedCard,
-  type TreasureReclaimedDetail,
+  TreasureReclaimed,
 } from "../events/treasure-reclaimed.ts";
 
 export class TreasureCardDealer extends EventTarget {
@@ -33,15 +29,14 @@ export class TreasureCardDealer extends EventTarget {
   }
 
   private onMonsterKilled(event: Event): void {
-    const fight = monsterFightDetail(event);
-    if (fight === undefined) {
+    if ((event instanceof MonsterKilled) === false) {
       return;
     }
-    const space = findSpace(this.board, fight.spaceIdentifier);
+    const space = findSpace(this.board, event.spaceIdentifier);
     if (space === undefined) {
       return;
     }
-    const recovered = this.droppedTreasure.collect(fight.spaceIdentifier);
+    const recovered = this.droppedTreasure.collect(event.spaceIdentifier);
     for (const card of recovered) {
       this.heroTreasure.receive(card);
     }
@@ -72,26 +67,14 @@ export class TreasureCardDealer extends EventTarget {
     for (const card of cards) {
       listed.push({ name: card.name, gold: card.gold });
     }
-    const detail: TreasureReclaimedDetail = {
-      cards: listed,
-      goldTotal: this.heroTreasure.goldTotal(),
-    };
-    const reclaimed = new CustomEvent<TreasureReclaimedDetail>(
-      EVENT_TREASURE_RECLAIMED,
-      { detail },
+    this.dispatchEvent(
+      new TreasureReclaimed(listed, this.heroTreasure.goldTotal()),
     );
-    this.dispatchEvent(reclaimed);
   }
 
   private publishFound(card: TreasureCard): void {
-    const detail: TreasureFoundDetail = {
-      name: card.name,
-      gold: card.gold,
-      goldTotal: this.heroTreasure.goldTotal(),
-    };
-    const found = new CustomEvent<TreasureFoundDetail>(EVENT_TREASURE_FOUND, {
-      detail,
-    });
-    this.dispatchEvent(found);
+    this.dispatchEvent(
+      new TreasureFound(card.name, card.gold, this.heroTreasure.goldTotal()),
+    );
   }
 }

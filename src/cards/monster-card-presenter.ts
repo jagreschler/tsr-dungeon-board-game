@@ -3,8 +3,12 @@ import { monsterCombatValues } from "./monster-combat-values.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
+  MonsterCardDrawn,
+} from "../events/monster-card-drawn.ts";
+import {
   EVENT_MONSTER_CARD_REPLAYED,
-} from "../events/monster-card.ts";
+  MonsterCardReplayed,
+} from "../events/monster-card-replayed.ts";
 
 export class MonsterCardPresenter {
   constructor(private readonly overlay: MonsterCardOverlay) {}
@@ -22,15 +26,12 @@ export class MonsterCardPresenter {
   }
 
   private showCard(event: Event, blocksBoard: boolean): void {
-    if ((event instanceof CustomEvent) === false) {
-      return;
+    if ((event instanceof MonsterCardDrawn) === false) {
+      if ((event instanceof MonsterCardReplayed) === false) {
+        return;
+      }
     }
-
-    const monsterName = event.detail.monsterName;
-    if (typeof monsterName !== "string") {
-      return;
-    }
-
+    const monsterName = event.monsterName;
     const lookedUp = lookupMonsterCard(monsterName);
     const assets = blocksBoard
       ? lookedUp

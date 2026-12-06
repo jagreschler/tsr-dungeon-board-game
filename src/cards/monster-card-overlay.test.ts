@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterAttackLabel } from "../combat/monster-attack-words.ts";
 import { MONSTER_ATTACK_SERIOUS_WOUND } from "../combat/monster-attack-result.ts";
-import type { MonsterAttackDetail } from "../events/monster-attack-detail.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { monsterCombatValues } from "./monster-combat-values.ts";
 import { EVENT_CARD_REVEALED } from "../events/card-revealed.ts";
@@ -112,14 +111,11 @@ describe("MonsterCardOverlay", () => {
   it("shows the hero's miss and a serious wound together", () => {
     const assets = lookupMonsterCard("Goblins");
     const values = monsterCombatValues("Goblins");
-    const attack: MonsterAttackDetail = {
-      monsterName: "Practice",
-      spaceIdentifier: "room",
+    const label = monsterAttackLabel({
       heroTotal: 3,
       total: 3,
       result: MONSTER_ATTACK_SERIOUS_WOUND,
-    };
-    const label = monsterAttackLabel(attack);
+    });
     const overlay = goblinsOverlay();
     overlay.show({ ...assets, clipHref: undefined }, values);
     overlay.showResult(label);

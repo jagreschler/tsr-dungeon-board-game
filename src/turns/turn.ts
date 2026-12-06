@@ -1,4 +1,5 @@
-import { EVENT_TURN_BEGAN, EVENT_TURN_ENDED } from "../events/turn.ts";
+import { TurnBegan } from "../events/turn-began.ts";
+import { TurnEnded } from "../events/turn-ended.ts";
 
 export class Turn {
   private ended = false;
@@ -15,7 +16,7 @@ export class Turn {
       return;
     }
     this.ended = true;
-    this.events.dispatchEvent(new CustomEvent(EVENT_TURN_ENDED));
+    this.events.dispatchEvent(new TurnEnded());
   }
 
   skipNextTurn(): void {
@@ -29,6 +30,6 @@ export class Turn {
       return;
     }
     this.ended = false;
-    this.events.dispatchEvent(new CustomEvent(EVENT_TURN_BEGAN));
+    this.events.dispatchEvent(new TurnBegan());
   }
 }

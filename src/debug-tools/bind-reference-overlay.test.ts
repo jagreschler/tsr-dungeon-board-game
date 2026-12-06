@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
-import { EVENT_REFERENCE_IMAGE_LOADED } from "../events/reference-image-events.ts";
+import { ReferenceImageLoaded } from "../events/reference-image-loaded.ts";
 import { paintMoveGlow } from "../rendering/paint-move-glow.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
 
@@ -207,9 +207,7 @@ describe("bindReferenceOverlay", () => {
     );
 
     svg.dispatchEvent(
-      new CustomEvent(EVENT_REFERENCE_IMAGE_LOADED, {
-        detail: { href: "blob:picked-board", width: 2200, height: 1702 },
-      }),
+      new ReferenceImageLoaded("blob:picked-board", 2200, 1702),
     );
     pressB();
     await Promise.resolve();
@@ -235,9 +233,7 @@ describe("bindReferenceOverlay", () => {
     ).toContain("reference-board-map.png");
 
     svg.dispatchEvent(
-      new CustomEvent(EVENT_REFERENCE_IMAGE_LOADED, {
-        detail: { href: "blob:picked-board", width: 2200, height: 1702 },
-      }),
+      new ReferenceImageLoaded("blob:picked-board", 2200, 1702),
     );
 
     expect(

@@ -10,8 +10,8 @@ import { heroPiece } from "../pieces/hero-piece.ts";
 import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
 import {
   EVENT_REFERENCE_IMAGE_LOADED,
-  type ReferenceImageLoadedDetail,
-} from "../events/reference-image-events.ts";
+  ReferenceImageLoaded,
+} from "../events/reference-image-loaded.ts";
 import { ReferenceImageFile } from "./reference-image-file.ts";
 import { ReferenceImagePicker } from "./reference-image-picker.ts";
 
@@ -74,12 +74,12 @@ describe("ReferenceImagePicker", () => {
       }),
     );
 
-    let loaded: ReferenceImageLoadedDetail | undefined;
+    let loaded: ReferenceImageLoaded | undefined;
     svg.addEventListener(EVENT_REFERENCE_IMAGE_LOADED, (event) => {
-      if ((event instanceof CustomEvent) === false) {
+      if ((event instanceof ReferenceImageLoaded) === false) {
         return;
       }
-      loaded = event.detail as ReferenceImageLoadedDetail;
+      loaded = event;
     });
 
     await chooseFile(pngFile("jasper-dungeon-map-standard-orientation.png"));
@@ -98,12 +98,12 @@ describe("ReferenceImagePicker", () => {
       }),
     );
 
-    let loaded: ReferenceImageLoadedDetail | undefined;
+    let loaded: ReferenceImageLoaded | undefined;
     svg.addEventListener(EVENT_REFERENCE_IMAGE_LOADED, (event) => {
-      if ((event instanceof CustomEvent) === false) {
+      if ((event instanceof ReferenceImageLoaded) === false) {
         return;
       }
-      loaded = event.detail as ReferenceImageLoadedDetail;
+      loaded = event;
     });
 
     await chooseFile(pngFile("tiny.png"));

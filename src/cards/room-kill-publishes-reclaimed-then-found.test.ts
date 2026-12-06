@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { EVENT_MONSTER_KILLED, type MonsterFightDetail } from "../events/monster-fight-detail.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "./deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";
-import { EVENT_TREASURE_FOUND } from "../events/treasure-found-detail.ts";
+import {
+  EVENT_TREASURE_FOUND,
+  TreasureFound,
+} from "../events/treasure-found.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
 import {
   EVENT_TREASURE_RECLAIMED,
-  treasureReclaimedDetail,
+  TreasureReclaimed,
 } from "../events/treasure-reclaimed.ts";
-import { treasureFoundDetail } from "../events/treasure-found-detail.ts";
 import type { TreasureDecks } from "./treasure-decks.ts";
 
 const roomIdentifier = "green-room";
@@ -48,34 +50,24 @@ describe("treasure events", () => {
     let foundName = "";
     dealer.addEventListener(EVENT_TREASURE_RECLAIMED, (event) => {
       order.push(EVENT_TREASURE_RECLAIMED);
-      const detail = treasureReclaimedDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureReclaimed) === false) {
         return;
       }
-      reclaimedGold = detail.goldTotal;
-      for (const card of detail.cards) {
+      reclaimedGold = event.goldTotal;
+      for (const card of event.cards) {
         reclaimedNames.push(card.name);
       }
     });
     dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
       order.push(EVENT_TREASURE_FOUND);
-      const detail = treasureFoundDetail(event);
-      if (detail === undefined) {
+      if ((event instanceof TreasureFound) === false) {
         return;
       }
-      foundName = detail.name;
+      foundName = event.name;
     });
     const fight = new EventTarget();
     dealer.listenForMonsterKilled(fight);
-    const kill: MonsterFightDetail = {
-      monsterName: "Goblins",
-      spaceIdentifier: roomIdentifier,
-      total: 8,
-      numberToBeat: 4,
-    };
-    fight.dispatchEvent(
-      new CustomEvent<MonsterFightDetail>(EVENT_MONSTER_KILLED, { detail: kill }),
-    );
+    fight.dispatchEvent(new MonsterKilled("Goblins", roomIdentifier, 8, 4));
 
     expect(order).toEqual([EVENT_TREASURE_RECLAIMED, EVENT_TREASURE_FOUND]);
     expect(reclaimedNames).toEqual([cheap.name, low.name]);
