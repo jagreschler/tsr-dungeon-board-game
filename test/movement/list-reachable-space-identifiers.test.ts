@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   listReachableSpaceIdentifiers,
   listReachableSpaceStepCounts,
-} from "./list-reachable-space-identifiers.ts";
+} from "../../src/movement/list-reachable-space-identifiers.ts";
 
 function neighborsFrom(
   edges: Record<string, readonly string[]>,
