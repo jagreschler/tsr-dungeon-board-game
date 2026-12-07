@@ -1,7 +1,7 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import type { SpaceKind } from "../board/space-kind.ts";
-import { Deck } from "../cards/deck.ts";
+import { Deck } from "../models/deck.ts";
 import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";

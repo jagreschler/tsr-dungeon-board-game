@@ -1,6 +1,6 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import type { Deck } from "./cards/deck.ts";
+import type { Deck } from "./models/deck.ts";
 import type { HeroTreasure } from "./cards/hero-treasure.ts";
 import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { ClearedRooms } from "./combat/cleared-rooms.ts";

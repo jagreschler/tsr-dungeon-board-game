@@ -1563,3 +1563,7 @@ Every pull request sets `package.json` to `0.<pull request number>.0` before it 
 ## 2026-12-06 — Release notes come from the pull request
 
 Each release's notes are the merged pull request's "What this does and why" section, plus a link to that pull request. The pull request number comes from the `v0.<number>.0` tag, or from the merge commit when the tag is not in that shape. If the section is missing, the release keeps GitHub's generated notes.
+
+## 2026-12-06 — Deck lives in models
+
+`Deck` is a domain model, so it moves from `src/cards/deck.ts` to `src/models/deck.ts`. Its test moves to `test/models/deck.test.ts`. `src/cards` and `src/combat` are feature folders being emptied into role folders.

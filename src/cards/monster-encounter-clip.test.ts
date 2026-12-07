@@ -7,7 +7,7 @@ import { heroPiece } from "../pieces/hero-piece.ts";
 import { FairDie } from "../secret-doors/die.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { monsterSlug } from "./lookup-monster-card.ts";
-import { Deck } from "./deck.ts";
+import { Deck } from "../models/deck.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

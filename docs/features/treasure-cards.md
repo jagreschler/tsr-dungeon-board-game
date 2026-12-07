@@ -8,7 +8,7 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 
 ## Files
 
-- `src/cards/deck.ts` shuffles and draws for monsters and treasure.
+- `src/models/deck.ts` shuffles and draws for monsters and treasure.
 - `src/cards/treasure-cards.ts` is the 1981 list by level.
 - `src/cards/treasure-card-dealer.ts` listens for `MonsterKilled`, returns any cards dropped in that space, publishes `TreasureReclaimed` for those cards, and publishes `TreasureFound` for a new draw.
 - `src/events/treasure-found.ts`, `src/events/treasure-dropped.ts`, and `src/events/treasure-reclaimed.ts` are those events.

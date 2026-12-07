@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { RoomType } from "../board/room-type.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { TurnBegan } from "../events/turn-began.ts";
-import { Deck } from "./deck.ts";
+import { Deck } from "../models/deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   MonsterCardDrawn,

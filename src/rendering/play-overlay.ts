@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
-import type { Deck } from "../cards/deck.ts";
+import type { Deck } from "../models/deck.ts";
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import { listen } from "../events/listen.ts";
