@@ -46,5 +46,5 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
 - `src/cards/room-kill-publishes-reclaimed-then-found.test.ts` proves a room kill publishes `TreasureReclaimed`, then `TreasureFound`.
 - `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill collects only the drop.
-- `src/movement/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
+- `test/movement/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
 - `src/rendering/grave-markers.ts` draws the brown marker. The grave marker note lists its tests.

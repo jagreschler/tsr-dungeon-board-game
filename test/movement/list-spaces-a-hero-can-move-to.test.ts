@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { listReachableSpaceStepCounts } from "./list-reachable-space-identifiers.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { listReachableSpaceStepCounts } from "../../src/movement/list-reachable-space-identifiers.ts";
 import {
   heroMoveReachabilityRules,
   listMoveStepCounts,
   listSpacesAHeroCanMoveTo,
-} from "./list-spaces-a-hero-can-move-to.ts";
-import { wallSeparatedSpacePairs } from "./wall-separated-space-pairs.ts";
+} from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
+import { wallSeparatedSpacePairs } from "../../src/movement/wall-separated-space-pairs.ts";
 
 describe("listSpacesAHeroCanMoveTo", () => {
   it("lets a hero step through an ordinary door at no extra cost", () => {
