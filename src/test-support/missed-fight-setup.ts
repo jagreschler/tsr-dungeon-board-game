@@ -3,8 +3,8 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import type { CharacterClass } from "../secret-doors/character-class.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { drawPlayOverlay } from "./draw-play-overlay.ts";
 import {

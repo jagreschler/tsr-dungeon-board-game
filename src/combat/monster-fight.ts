@@ -2,7 +2,7 @@ import {
   monsterCombatValues,
   type MonsterCombatValues,
 } from "../cards/monster-combat-values.ts";
-import type { CharacterClass } from "../secret-doors/character-class.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";

@@ -1,4 +1,4 @@
-import type { CharacterClass } from "../secret-doors/character-class.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 
 const characterClassLabels: Record<CharacterClass, string> = {
   elf: "Elf",

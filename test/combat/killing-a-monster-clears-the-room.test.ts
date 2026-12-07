@@ -6,7 +6,7 @@ import { MonsterFight } from "../../src/combat/monster-fight.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
-import type { CharacterClass } from "../../src/secret-doors/character-class.ts";
+import type { CharacterClass } from "../../src/models/character-class.ts";
 import {
   meetingFaces,
   numberForClass,

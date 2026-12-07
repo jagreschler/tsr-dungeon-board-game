@@ -9,7 +9,7 @@ import type { TreasureDecks } from "../cards/treasure-decks.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import type { CharacterClass } from "../secret-doors/character-class.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import {
   meetingFaces,
   numberForClass,

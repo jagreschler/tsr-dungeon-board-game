@@ -6,6 +6,7 @@ The panel does not keep its own copy of the cards. It reads `HeroTreasure`. `Tre
 
 ## Files
 
+- `src/models/character-class.ts` is the class: elf, hero, superhero, or wizard.
 - `src/dungeon-session.ts` — `players()` is the pawn, the class, and the hero's treasure.
 - `src/rendering/players-panel.ts` draws the list and hears `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed`.
 - `src/rendering/players-panel-details.ts` draws the gold and the cards. The class stays on the button.
