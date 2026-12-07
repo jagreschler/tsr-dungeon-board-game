@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MonsterKilled } from "./monster-killed.ts";
-import { listen } from "./listen.ts";
+import { MonsterKilled } from "../../src/events/monster-killed.ts";
+import { listen } from "../../src/events/listen.ts";
 
 describe("listen", () => {
   it("calls the handler with the killed monster's room", () => {

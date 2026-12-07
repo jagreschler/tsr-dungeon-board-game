@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { EVENT_HERO_STUNNED } from "../events/hero-stunned.ts";
-import { EVENT_HERO_UNHARMED } from "../events/hero-unharmed.ts";
-import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
-import { recordAttacks } from "../test-support/recorded-attacks.ts";
+import { EVENT_HERO_STUNNED } from "../../src/events/hero-stunned.ts";
+import { EVENT_HERO_UNHARMED } from "../../src/events/hero-unharmed.ts";
+import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
+import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
 
 const stayed: readonly (readonly [number, string, string])[] = [
   [7, "You are stunned", EVENT_HERO_STUNNED],
