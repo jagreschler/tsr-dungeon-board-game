@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { Deck } from "./deck.ts";
 import {
   LEVEL_1_MONSTER_NAMES,
   shuffledLevel1MonsterDeck,
-} from "./level-1-monster-deck.ts";
+} from "../../src/cards/level-1-monster-deck.ts";
+import { Deck } from "../../src/models/deck.ts";
 
 describe("Deck", () => {
   it("draws the top card and can put it on the bottom", () => {
@@ -44,7 +44,7 @@ describe("Deck", () => {
       nextFloat: () => 0.999,
     });
     const drawn: string[] = [];
-    for (let i = 0; i < 7; i += 1) {
+    for (let index = 0; index < 7; index += 1) {
       const name = deck.draw();
       if (name !== undefined) {
         drawn.push(name);

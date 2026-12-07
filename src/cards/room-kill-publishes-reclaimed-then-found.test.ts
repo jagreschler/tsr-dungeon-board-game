@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { Deck } from "./deck.ts";
+import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "./dropped-treasure.ts";
 import { HeroTreasure } from "./hero-treasure.ts";
 import type { TreasureCard } from "./treasure-card.ts";

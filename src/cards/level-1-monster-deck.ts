@@ -1,4 +1,4 @@
-import { Deck, type RandomSource } from "./deck.ts";
+import { Deck, type RandomSource } from "../models/deck.ts";
 
 export const LEVEL_1_MONSTER_NAMES = [
   "Giant Lizard",

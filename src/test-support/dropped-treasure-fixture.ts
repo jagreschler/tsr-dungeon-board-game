@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { Deck } from "../cards/deck.ts";
+import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import { HeroTreasure } from "../cards/hero-treasure.ts";
 import type { TreasureCard } from "../cards/treasure-card.ts";

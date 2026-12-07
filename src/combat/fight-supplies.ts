@@ -1,5 +1,5 @@
 import type { Board } from "../board/board.ts";
-import { Deck } from "../cards/deck.ts";
+import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../cards/dropped-treasure.ts";
 import { HeroTreasure } from "../cards/hero-treasure.ts";
 import { shuffledLevel1MonsterDeck } from "../cards/level-1-monster-deck.ts";

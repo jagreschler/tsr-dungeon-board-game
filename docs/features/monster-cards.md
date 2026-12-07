@@ -8,7 +8,7 @@ The pieces talk with events. `DungeonSession` publishes `RoomEntered` with the r
 
 ## Files
 
-- `src/cards/deck.ts` shuffles and draws. Level 1 monster names are in `src/cards/level-1-monster-deck.ts`.
+- `src/models/deck.ts` shuffles and draws. Level 1 monster names are in `src/cards/level-1-monster-deck.ts`.
 - `src/cards/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
 - `src/cards/monster-card-presenter.ts` turns a drawn name into a picture.
 - `src/cards/monster-card-names.ts` is the 1981 monster card list.

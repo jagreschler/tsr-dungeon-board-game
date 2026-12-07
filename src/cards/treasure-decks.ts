@@ -1,5 +1,5 @@
 import type { Level } from "../board/level.ts";
-import { Deck, type RandomSource } from "./deck.ts";
+import { Deck, type RandomSource } from "../models/deck.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 import { treasureCards } from "./treasure-cards.ts";
 

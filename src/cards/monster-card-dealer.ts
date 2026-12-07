@@ -7,7 +7,7 @@ import { MonsterCardReturned } from "../events/monster-card-returned.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { SpaceLeft } from "../events/space-left.ts";
 import { TurnBegan } from "../events/turn-began.ts";
-import type { Deck } from "./deck.ts";
+import type { Deck } from "../models/deck.ts";
 
 type CardInPlay = {
   monsterName: string;
