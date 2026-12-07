@@ -9,6 +9,6 @@ Cleared rooms are not saved. Reloading the page forgets them, so the marker goes
 - `src/rendering/grave-markers.ts` listens for `RoomCleared` and paints when the overlay is drawn.
 - `src/rendering/append-grave-marker.ts` draws one marker on a room.
 - `src/rendering/place-board.ts` starts that drawing before the first picture.
-- `src/combat/cleared-rooms.ts` is the list it reads. The fight and movement rules are unchanged.
+- `src/models/cleared-rooms.ts` is the list it reads. The fight and movement rules are unchanged.
 - `src/rendering/killing-a-room-monster-shows-a-grave-marker.test.ts` proves a room kill.
 - `src/rendering/cleared-room-shows-a-grave-marker-on-load.test.ts` proves a room cleared before the board is drawn.

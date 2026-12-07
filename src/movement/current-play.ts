@@ -1,5 +1,5 @@
 import type { Board } from "../board/board.ts";
-import type { ClearedRooms } from "../combat/cleared-rooms.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
 import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { Piece } from "../pieces/piece.ts";

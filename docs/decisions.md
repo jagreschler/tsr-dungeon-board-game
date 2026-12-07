@@ -1571,3 +1571,7 @@ Each release's notes are the merged pull request's "What this does and why" sect
 ## 2026-12-06 — Treasure models leave the cards folder
 
 `TreasureCard`, `HeroTreasure`, and `DroppedTreasure` are domain models, so they move from `src/cards/` to `src/models/`. `src/cards` and `src/combat` are feature folders being emptied into role folders.
+
+## 2026-12-06 — Cleared rooms live in models
+
+`ClearedRooms` is a domain model, so it moves from `src/combat/cleared-rooms.ts` to `src/models/cleared-rooms.ts`. `src/cards` and `src/combat` are feature folders being emptied into role folders.
