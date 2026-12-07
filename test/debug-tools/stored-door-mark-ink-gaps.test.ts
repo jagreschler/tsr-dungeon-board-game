@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { storedDoorMarkInkGaps } from "./stored-door-mark-ink-gaps.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 
 function spacesAreLinked(left: string, right: string): boolean {
   return dungeonBoard.connections.some((connection) => {
@@ -16,7 +16,7 @@ function spacesAreLinked(left: string, right: string): boolean {
   });
 }
 
-describe("stored door marks", () => {
+describe("stored door mark ink gaps", () => {
   it("sits between two real spaces that are linked to each other", () => {
     for (const key of storedDoorMarkInkGaps.keys()) {
       const parts = key.split(" ");

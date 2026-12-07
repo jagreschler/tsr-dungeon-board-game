@@ -3,7 +3,7 @@ import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../test-support/reference-overlay-board.ts";
+} from "../../src/test-support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("draws a gray backing under the overlay image and toggles it with B", async () => {

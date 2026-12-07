@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { appendMoveStepLabels } from "./append-move-step-labels.ts";
-import { GenerateMoveHighlights } from "../rendering/generate-move-highlights.ts";
-import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { appendMoveStepLabels } from "../../src/debug-tools/append-move-step-labels.ts";
+import { GenerateMoveHighlights } from "../../src/rendering/generate-move-highlights.ts";
+import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
 
 describe("appendMoveStepLabels", () => {
-  it("writes the BFS step count on each highlighted space", () => {
+  it("writes the step count on each highlighted space", () => {
     const reachable = new Set(["main-staircase", "corridor-1098-942"]);
     const stepCounts = new Map([
       ["main-staircase", 1],
@@ -17,8 +17,8 @@ describe("appendMoveStepLabels", () => {
       dungeonBoard,
       dungeonLayout,
       reachable,
-    ).element();
-    parent.append(highlights);
+    );
+    parent.append(highlights.element());
 
     const labels = appendMoveStepLabels(parent, dungeonLayout, stepCounts);
     const gallery = labels.querySelector(
