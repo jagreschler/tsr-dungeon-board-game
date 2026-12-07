@@ -3,7 +3,7 @@ import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { DebugMode } from "../debug-tools/debug-mode.ts";
 import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { FairDie } from "../secret-doors/die.ts";
@@ -28,7 +28,7 @@ describe("MonsterCardPreviewListener", () => {
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      new MonsterFight("hero", new FairDie()),
+      new HeroAttackMonster("hero", new FairDie()),
     );
     document.body.append(svg);
 

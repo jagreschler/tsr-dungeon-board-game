@@ -15,7 +15,10 @@ describe("killing a room monster", () => {
     const armed = armedFight();
     const svg = mountBoard(armed.session);
 
-    armed.fight.roll(armed.monsterName, roomIdentifier);
+    armed.fight.call({
+      monsterName: armed.monsterName,
+      spaceIdentifier: roomIdentifier,
+    });
 
     const marker = svg.querySelector(
       `[data-grave-marker][data-space-identifier='${roomIdentifier}']`,

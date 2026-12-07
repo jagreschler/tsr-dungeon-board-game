@@ -4,7 +4,7 @@ import type { Deck } from "./cards/deck.ts";
 import type { HeroTreasure } from "./cards/hero-treasure.ts";
 import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { ClearedRooms } from "./combat/cleared-rooms.ts";
-import type { MonsterFight } from "./combat/monster-fight.ts";
+import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { PlayChanged } from "./events/play-changed.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
 import type { CharacterClass } from "./models/character-class.ts";
@@ -69,7 +69,7 @@ export class DungeonSession extends EventTarget {
     return this.preparedDungeonSession.treasureDealer;
   }
 
-  get fight(): MonsterFight {
+  get fight(): HeroAttackMonster {
     return this.preparedDungeonSession.fight;
   }
 

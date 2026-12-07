@@ -1,8 +1,8 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../cards/deck.ts";
+import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
-import type { MonsterFight } from "../combat/monster-fight.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { PlayChanged } from "../events/play-changed.ts";
@@ -30,7 +30,7 @@ export class PlayOverlay {
     private readonly board: Board,
     private readonly layout: BoardLayout,
     private readonly monsterDeck: Deck<string>,
-    private readonly fight: MonsterFight,
+    private readonly fight: HeroAttackMonster,
   ) {}
 
   element(): SVGSVGElement {

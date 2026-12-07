@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { Deck } from "../../src/cards/deck.ts";
-import { MonsterFight } from "../../src/combat/monster-fight.ts";
+import { HeroAttackMonster } from "../../src/combat/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
@@ -46,7 +46,7 @@ describe("secret door search panel", () => {
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      new MonsterFight("hero", new FairDie()),
+      new HeroAttackMonster("hero", new FairDie()),
     );
 
     const search = panel.querySelector("[data-search-secret-door]");

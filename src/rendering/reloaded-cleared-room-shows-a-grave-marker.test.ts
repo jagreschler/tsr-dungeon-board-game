@@ -15,7 +15,10 @@ describe("a room cleared before a reload", () => {
     const store = new MemoryClearedRoomStore();
     const roomIdentifier = spaceIdentifierOf("room");
     const first = armedFight(store);
-    first.fight.roll(first.monsterName, roomIdentifier);
+    first.fight.call({
+      monsterName: first.monsterName,
+      spaceIdentifier: roomIdentifier,
+    });
     document.body.replaceChildren();
 
     const second = armedFight(store);

@@ -6,7 +6,7 @@ import { Deck } from "../cards/deck.ts";
 import { treasureCards } from "../cards/treasure-cards.ts";
 import type { TreasureCard } from "../cards/treasure-card.ts";
 import type { TreasureDecks } from "../cards/treasure-decks.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../models/character-class.ts";
@@ -50,7 +50,7 @@ describe("players panel", () => {
     const names = twoMonsterNames(characterClass);
     const numberToBeat = numberForClass(names.fought, characterClass);
     const die = new ScriptedDie(meetingFaces(numberToBeat));
-    const fight = new MonsterFight(characterClass, die);
+    const fight = new HeroAttackMonster(characterClass, die);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: new Deck([names.fought]),
       characterClass,
@@ -70,7 +70,10 @@ describe("players panel", () => {
     }
     button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
-    fight.roll(names.fought, level1RoomIdentifier(dungeonBoard));
+    fight.call({
+      monsterName: names.fought,
+      spaceIdentifier: level1RoomIdentifier(dungeonBoard),
+    });
 
     const card = session.heroTreasure.heldCards()[0];
     expect(card === undefined).toBe(false);

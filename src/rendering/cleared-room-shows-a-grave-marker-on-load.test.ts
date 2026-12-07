@@ -13,7 +13,10 @@ describe("a room cleared before the board is drawn", () => {
   it("shows a grave marker when the board loads", () => {
     const roomIdentifier = spaceIdentifierOf("room");
     const armed = armedFight();
-    armed.fight.roll(armed.monsterName, roomIdentifier);
+    armed.fight.call({
+      monsterName: armed.monsterName,
+      spaceIdentifier: roomIdentifier,
+    });
 
     const svg = mountBoard(armed.session);
 

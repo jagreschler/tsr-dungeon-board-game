@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { FairDie } from "../secret-doors/die.ts";
@@ -16,7 +16,7 @@ afterEach(() => {
 describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
     const monsterDeck = new Deck(["Skeleton"]);
-    const fight = new MonsterFight("hero", new FairDie());
+    const fight = new HeroAttackMonster("hero", new FairDie());
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });
