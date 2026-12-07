@@ -1535,3 +1535,7 @@ Dropped cards used to live only in memory, so a reload forgot the pile left in a
 A secret door is one door. The players who found it are a list on that door, not a separate door record for each player. The save is `StoredSecretDoorDiscoverers`: the door's identifier maps to the names of the players who discovered it. The identifier is the two spaces in a fixed order, so the door is the same door whichever way it is faced. A missing save, a corrupt save, and a save in the old per-player shape all start with no discoverers.
 
 Whether this player already searched this turn, and which finds have not opened yet, are not properties of the door. They stay in `dungeon.secret-door-turn-records`. A reload must not offer another roll after a miss, and a find must not open until the next turn.
+
+## 2026-12-06 — A monster roll also publishes a hero event
+
+`MonsterAttack` still publishes `MonsterAttacked`. Right after that it publishes one event for the roll: `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed`. Each constant starts with `EVENT_`. The listeners that move the hero, drop cards, and skip a turn still hear `MonsterAttacked`, so the player sees the same fight.
