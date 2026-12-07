@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../dungeon-board.ts";
-import { dungeonTraces } from "../dungeon-traces.ts";
+import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
+import { dungeonTraces } from "../../../../src/board/map-data/dungeon-traces.ts";
 
 describe("board corridors", () => {
   it("links every corridor to at least one space", () => {

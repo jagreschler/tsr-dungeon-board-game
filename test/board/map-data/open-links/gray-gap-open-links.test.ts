@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../dungeon-board.ts";
-import { dungeonLinkTuples } from "../board-links.ts";
-import { grayGapOpenLinks } from "./gray-gap-open-links.ts";
+import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
+import { dungeonLinkTuples } from "../../../../src/board/map-data/board-links.ts";
+import { grayGapOpenLinks } from "../../../../src/board/map-data/open-links/gray-gap-open-links.ts";
 
 function pairKey(left: string, right: string): string {
   return [left, right].sort().join(" ");
 }
 
 describe("gray-gap open links", () => {
-  it("does not keep an open hall across a gray-floor or corner-only skip", () => {
+  it("does not keep an open link across a gray-floor or corner-only skip", () => {
     const identifiers = new Set(
       dungeonBoard.spaces.map((space) => space.identifier),
     );

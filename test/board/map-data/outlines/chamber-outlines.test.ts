@@ -1,23 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { roomTuples1 } from "../rooms/board-rooms-1.ts";
-import { roomTuples2 } from "../rooms/board-rooms-2.ts";
-import { roomOutlines } from "./room-outlines.ts";
-import type { OutlinePoint } from "../../traced-space.ts";
+import { chamberOutlines } from "../../../../src/board/map-data/outlines/chamber-outlines.ts";
+import { namedChambersEast } from "../../../../src/board/map-data/chambers/named-chambers-east.ts";
+import { namedChambersWest } from "../../../../src/board/map-data/chambers/named-chambers-west.ts";
+import type { OutlinePoint } from "../../../../src/board/traced-space.ts";
+import type { TracedSpace } from "../../../../src/board/traced-space.ts";
 
 // Pixel size of the rotated reference tracing image the outlines were taken from.
 const REFERENCE_BOARD_IMAGE_WIDTH = 2200;
 const REFERENCE_BOARD_IMAGE_HEIGHT = 1702;
 const OUTLINE_BOX_SLACK_IN_PIXELS = 40;
 
-const roomBoxes = [...roomTuples1, ...roomTuples2].map((tuple) => {
-  return {
-    identifier: tuple[0],
-    x: tuple[2],
-    y: tuple[3],
-    width: tuple[4],
-    height: tuple[5],
-  };
-});
+function namedChambers(): TracedSpace[] {
+  return [...namedChambersWest, ...namedChambersEast];
+}
+
+function printedNameOf(chamber: TracedSpace): string {
+  if (chamber.printedName === undefined) {
+    throw new Error(`${chamber.identifier} is missing a printed name.`);
+  }
+
+  return chamber.printedName;
+}
 
 function assertOutlineStaysOnTheBoard(
   name: string,
@@ -64,26 +67,29 @@ function assertOutlineStaysOnTheBoard(
   ).toBe(true);
 }
 
-describe("room outlines", () => {
-  it("has an outline for every numbered room", () => {
-    expect(Object.keys(roomOutlines).sort()).toEqual(
-      roomBoxes.map((room) => room.identifier).sort(),
+const chambers = namedChambers();
+
+describe("chamber outlines", () => {
+  it("has an outline for each of the 12 named chambers", () => {
+    expect(chambers.length).toBe(12);
+    expect(Object.keys(chamberOutlines).sort()).toEqual(
+      chambers.map((chamber) => chamber.identifier).sort(),
     );
   });
 
-  it("keeps every room outline on the board image and close to its traced box", () => {
-    for (const room of roomBoxes) {
-      const outline = roomOutlines[room.identifier];
+  it("keeps every chamber outline on the board image and close to its traced box", () => {
+    for (const chamber of chambers) {
+      const name = printedNameOf(chamber);
+      const outline = chamberOutlines[chamber.identifier];
 
-      expect(
-        outline === undefined,
-        `${room.identifier} is missing an outline`,
-      ).toBe(false);
+      expect(outline === undefined, `${name} is missing an outline`).toBe(
+        false,
+      );
       if (outline === undefined) {
         continue;
       }
 
-      assertOutlineStaysOnTheBoard(room.identifier, outline, room);
+      assertOutlineStaysOnTheBoard(name, outline, chamber);
     }
   });
 });
