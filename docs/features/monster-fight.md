@@ -12,7 +12,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 
 ## Files
 
-- `src/combat/monster-fight.ts` rolls 2d6 and publishes the hero's result.
+- `src/combat/hero-attack-monster.ts` — `HeroAttackMonster.call` rolls 2d6 and publishes the hero's result.
 - `src/combat/monster-attack.ts` rolls the monster's 2d6 after a miss and publishes one event per roll.
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.

@@ -1547,3 +1547,7 @@ The strike itself is also one event per roll result: `HeroKilled`, `HeroSeriousl
 ## 2026-12-06 — Character class lives in models
 
 `CharacterClass` is elf, hero, superhero, or wizard. It first lived in `src/secret-doors/` because the secret-door search was the first code that needed a class. Combat, the session, the seated player, and the Players bar use it too. It is a domain model type, and folders are named for roles, so it lives in `src/models/character-class.ts`. The search still reads that same type. The player still sees the same classes.
+
+## 2026-12-06 — Commands are verb-named classes
+
+Action classes are commands. A command is a verb-named class with one `call` method. That method takes one keyword-style object argument. `HeroAttackMonster` is the first. It replaces `MonsterFight.roll(monsterName, spaceIdentifier)` with `call({ monsterName, spaceIdentifier })`. The roll still publishes `MonsterKilled` or `MonsterMissed`. The class still lives in `src/combat/hero-attack-monster.ts`. A flat `src/commands/` folder is coming.

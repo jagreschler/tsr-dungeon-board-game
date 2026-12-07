@@ -37,7 +37,7 @@ export function listenForResolvedFight(
   });
 }
 
-export class MonsterFight extends EventTarget {
+export class HeroAttackMonster extends EventTarget {
   private spentRoll = false;
 
   constructor(
@@ -53,7 +53,9 @@ export class MonsterFight extends EventTarget {
     });
   }
 
-  roll(monsterName: string, spaceIdentifier: string): void {
+  call(attack: { monsterName: string; spaceIdentifier: string }): void {
+    const monsterName = attack.monsterName;
+    const spaceIdentifier = attack.spaceIdentifier;
     if (this.spentRoll) {
       return;
     }

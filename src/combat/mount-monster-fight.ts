@@ -12,13 +12,13 @@ import { MonsterKilled } from "../events/monster-killed.ts";
 import { SpaceLeft } from "../events/space-left.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
-import type { MonsterFight } from "./monster-fight.ts";
+import type { HeroAttackMonster } from "./hero-attack-monster.ts";
 
 export function mountMonsterFight(input: {
   session: EventTarget;
   host: HTMLElement;
   deck: Deck<string>;
-  fight: MonsterFight;
+  fight: HeroAttackMonster;
 }): void {
   const overlay = new MonsterCardOverlay(input.host);
   const dealer = new MonsterCardDealer(input.deck);
@@ -83,7 +83,7 @@ function showAttackResult(
 
 function rollWhenAttackClicked(
   host: HTMLElement,
-  fight: MonsterFight,
+  fight: HeroAttackMonster,
   dealer: MonsterCardDealer,
 ): void {
   host.addEventListener("click", (event) => {
@@ -102,6 +102,9 @@ function rollWhenAttackClicked(
     if (card === undefined) {
       return;
     }
-    fight.roll(card.monsterName, card.spaceIdentifier);
+    fight.call({
+      monsterName: card.monsterName,
+      spaceIdentifier: card.spaceIdentifier,
+    });
   });
 }

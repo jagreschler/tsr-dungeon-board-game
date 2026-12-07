@@ -8,7 +8,7 @@ import {
   type FightSupplyOptions,
 } from "../combat/fight-supplies.ts";
 import { MonsterAttack } from "../combat/monster-attack.ts";
-import type { MonsterFight } from "../combat/monster-fight.ts";
+import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
@@ -37,7 +37,7 @@ export type PreparedDungeonSession = {
   secretDoors: SecretDoorDiscoveries;
   turn: Turn;
   monsterDeck: Deck<string>;
-  fight: MonsterFight;
+  fight: HeroAttackMonster;
   heroTreasure: HeroTreasure;
   treasureDealer: TreasureCardDealer;
   clearedRooms: ClearedRooms;

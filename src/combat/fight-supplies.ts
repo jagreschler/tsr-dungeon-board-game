@@ -14,13 +14,13 @@ import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repo
 import type { Die } from "../secret-doors/die.ts";
 import { ClearedRooms } from "./cleared-rooms.ts";
 import {
+  HeroAttackMonster,
   listenForResolvedFight,
-  MonsterFight,
-} from "./monster-fight.ts";
+} from "./hero-attack-monster.ts";
 
 export type FightSupplyOptions = {
   monsterDeck?: Deck<string>;
-  fight?: MonsterFight;
+  fight?: HeroAttackMonster;
   treasureDecks?: TreasureDecks;
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
@@ -28,7 +28,7 @@ export type FightSupplyOptions = {
 
 export type FightSupplies = {
   monsterDeck: Deck<string>;
-  fight: MonsterFight;
+  fight: HeroAttackMonster;
   heroTreasure: HeroTreasure;
   treasureDealer: TreasureCardDealer;
   droppedTreasure: DroppedTreasure;
@@ -52,7 +52,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   const onFightResolved = request.onFightResolved;
   const options = request.options ?? {};
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
-  const fight = options.fight ?? new MonsterFight(characterClass, die);
+  const fight = options.fight ?? new HeroAttackMonster(characterClass, die);
   const heroTreasure = new HeroTreasure();
   const droppedTreasure = new DroppedTreasure(options.droppedTreasureStore);
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();

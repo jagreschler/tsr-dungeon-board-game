@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { FairDie } from "../secret-doors/die.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
@@ -145,7 +145,7 @@ function boardSvg(): SVGSVGElement {
     dungeonBoard,
     dungeonLayout,
     new Deck([]),
-    new MonsterFight("hero", new FairDie()),
+    new HeroAttackMonster("hero", new FairDie()),
   );
 }
 

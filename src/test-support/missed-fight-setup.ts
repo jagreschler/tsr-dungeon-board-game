@@ -1,7 +1,7 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
@@ -44,7 +44,7 @@ export function prepareMissedFight(
     monsterRoll[0],
     monsterRoll[1],
   ]);
-  const fight = new MonsterFight(characterClass, die);
+  const fight = new HeroAttackMonster(characterClass, die);
   const doorStore = rememberSecretDoors ? seededDoorStore() : undefined;
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
     monsterDeck: deck,

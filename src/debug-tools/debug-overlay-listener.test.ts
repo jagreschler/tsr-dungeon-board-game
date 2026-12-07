@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { FairDie } from "../secret-doors/die.ts";
@@ -13,7 +13,7 @@ import { DebugOverlayListener } from "./debug-overlay-listener.ts";
 
 function show(session: DungeonSession): SVGSVGElement {
   const monsterDeck = new Deck([]);
-  const fight = new MonsterFight("hero", new FairDie());
+  const fight = new HeroAttackMonster("hero", new FairDie());
   return drawPlayOverlay(
     session,
     dungeonBoard,

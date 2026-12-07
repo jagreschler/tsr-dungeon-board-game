@@ -2,7 +2,7 @@ import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import type { SpaceKind } from "../board/space-kind.ts";
 import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
+import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
@@ -19,7 +19,7 @@ const characterClass: CharacterClass = "hero";
 
 export type ArmedFight = {
   session: DungeonSession;
-  fight: MonsterFight;
+  fight: HeroAttackMonster;
   monsterName: string;
 };
 
@@ -38,7 +38,7 @@ export function armedFight(clearedRoomStore?: ClearedRoomStore): ArmedFight {
   const die = new ScriptedDie(
     meetingFaces(numberForClass(names.fought, characterClass)),
   );
-  const fight = new MonsterFight(characterClass, die);
+  const fight = new HeroAttackMonster(characterClass, die);
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
     monsterDeck: new Deck([names.fought]),
     characterClass,
