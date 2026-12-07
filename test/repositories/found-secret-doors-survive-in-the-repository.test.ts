@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { searchSecretDoor } from "../secret-doors/secret-door-search.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import {
   canStepIntoNook,
   FixedDie,
   hallAndNook,
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../test-support/secret-door-search-fixture.ts";
-import { Turn } from "../turns/turn.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
+import { Turn } from "../../src/turns/turn.ts";
 
 describe("secret door search", () => {
-  it("remembers found secret doors after they are saved and loaded", () => {
+  it("remembers found secret doors after they are stored in the repository and loaded", () => {
     const board = hallAndNook();
     const store = new MemoryDoorStore();
     const events = new EventTarget();

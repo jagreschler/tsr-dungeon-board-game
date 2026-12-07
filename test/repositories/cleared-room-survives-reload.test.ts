@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ClearedRooms } from "../combat/cleared-rooms.ts";
+import { ClearedRooms } from "../../src/combat/cleared-rooms.ts";
 import {
   canWalkThroughTheRoom,
   clearTheRoom,
   MemoryClearedRoomStore,
-} from "../test-support/cleared-room-reload-fixture.ts";
+} from "../../src/test-support/cleared-room-reload-fixture.ts";
 
 describe("a cleared room", () => {
   it("is still walked through after a reload", () => {
