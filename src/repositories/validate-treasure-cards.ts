@@ -1,4 +1,4 @@
-import type { TreasureCard } from "../cards/treasure-card.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 
 export function validateTreasureCards(value: unknown): TreasureCard[] {
   if (Array.isArray(value) === false) {

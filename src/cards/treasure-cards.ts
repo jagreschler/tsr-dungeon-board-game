@@ -1,5 +1,5 @@
 import type { Level } from "../board/level.ts";
-import type { TreasureCard } from "./treasure-card.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import { copies, pile } from "./treasure-card-pile.ts";
 
 const LEVEL_1 = pile([

@@ -23,8 +23,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
 - `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and still asks `MonsterAttack` to roll on a miss.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
-- `src/cards/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
-- `src/cards/hero-treasure.ts` holds the cards the Players section reads.
+- `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
+- `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/combat/fight-supplies.ts` wires the monster deck, the fight, the treasure dealer, dropped cards, and cleared rooms.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
 - `src/combat/cleared-rooms.ts` remembers a killed room.

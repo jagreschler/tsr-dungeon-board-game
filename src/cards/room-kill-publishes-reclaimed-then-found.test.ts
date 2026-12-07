@@ -3,9 +3,9 @@ import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "./dropped-treasure.ts";
-import { HeroTreasure } from "./hero-treasure.ts";
-import type { TreasureCard } from "./treasure-card.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import {
   EVENT_TREASURE_FOUND,
   TreasureFound,

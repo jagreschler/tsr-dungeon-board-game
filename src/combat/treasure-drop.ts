@@ -1,5 +1,5 @@
-import type { DroppedTreasure } from "../cards/dropped-treasure.ts";
-import type { HeroTreasure } from "../cards/hero-treasure.ts";
+import type { DroppedTreasure } from "../models/dropped-treasure.ts";
+import type { HeroTreasure } from "../models/hero-treasure.ts";
 import { TreasureDropped } from "../events/treasure-dropped.ts";
 
 type CardsDropped = "all" | "half" | "one";

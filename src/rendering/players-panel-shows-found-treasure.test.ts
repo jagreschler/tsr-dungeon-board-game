@@ -2,14 +2,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { Deck } from "../models/deck.ts";
 import { treasureCards } from "../cards/treasure-cards.ts";
-import type { TreasureCard } from "../cards/treasure-card.ts";
 import type { TreasureDecks } from "../cards/treasure-decks.ts";
 import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
 import type { CharacterClass } from "../models/character-class.ts";
+import { Deck } from "../models/deck.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
+import { heroPiece } from "../pieces/hero-piece.ts";
 import {
   meetingFaces,
   numberForClass,

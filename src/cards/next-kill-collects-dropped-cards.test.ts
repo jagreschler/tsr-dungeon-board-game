@@ -6,9 +6,9 @@ import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.t
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "./dropped-treasure.ts";
-import { HeroTreasure } from "./hero-treasure.ts";
-import type { TreasureCard } from "./treasure-card.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
 import type { TreasureDecks } from "./treasure-decks.ts";
 

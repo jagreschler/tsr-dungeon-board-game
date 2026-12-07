@@ -1,7 +1,4 @@
 import type { Board } from "../board/board.ts";
-import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "../cards/dropped-treasure.ts";
-import { HeroTreasure } from "../cards/hero-treasure.ts";
 import { shuffledLevel1MonsterDeck } from "../cards/level-1-monster-deck.ts";
 import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
 import {
@@ -9,6 +6,9 @@ import {
   type TreasureDecks,
 } from "../cards/treasure-decks.ts";
 import type { CharacterClass } from "../models/character-class.ts";
+import { Deck } from "../models/deck.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { Die } from "../secret-doors/die.ts";
