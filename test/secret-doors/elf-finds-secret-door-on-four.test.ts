@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { CharacterClass } from "../../src/secret-doors/character-class.ts";
+import type { CharacterClass } from "../../src/models/character-class.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import {

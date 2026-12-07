@@ -1,4 +1,4 @@
-import type { CharacterClass } from "./character-class.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 
 export function characterFindsSecretDoor(
   characterClass: CharacterClass,

@@ -4,10 +4,10 @@ import type { SpaceKind } from "../board/space-kind.ts";
 import { Deck } from "../cards/deck.ts";
 import { MonsterFight } from "../combat/monster-fight.ts";
 import { DungeonSession } from "../dungeon-session.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { placeBoard } from "../rendering/place-board.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
-import type { CharacterClass } from "../secret-doors/character-class.ts";
 import {
   meetingFaces,
   numberForClass,

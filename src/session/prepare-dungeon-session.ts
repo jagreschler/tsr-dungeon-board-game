@@ -15,9 +15,9 @@ import { HeroRelocationListener } from "../event-handlers/hero-relocation-listen
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
-import type { CharacterClass } from "../secret-doors/character-class.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
