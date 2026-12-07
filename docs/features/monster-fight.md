@@ -27,7 +27,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/combat/fight-supplies.ts` wires the monster deck, the fight, the treasure dealer, dropped cards, and cleared rooms.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
-- `src/combat/cleared-rooms.ts` remembers a killed room.
+- `src/models/cleared-rooms.ts` remembers a killed room.
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
 - `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.

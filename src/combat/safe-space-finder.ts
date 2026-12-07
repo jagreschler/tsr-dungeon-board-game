@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { startSpaceIdentifier } from "../board/start-space-identifier.ts";
 import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import type { ClearedRooms } from "./cleared-rooms.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { nearestEmptyCorridorIdentifier } from "./nearest-empty-corridor.ts";
 
 export class SafeSpaceFinder {

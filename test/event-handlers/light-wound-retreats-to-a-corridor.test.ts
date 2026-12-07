@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { ClearedRooms } from "../../src/combat/cleared-rooms.ts";
+import { ClearedRooms } from "../../src/models/cleared-rooms.ts";
 import { SafeSpaceFinder } from "../../src/combat/safe-space-finder.ts";
 import { HeroRelocationListener } from "../../src/event-handlers/hero-relocation-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";

@@ -3,7 +3,7 @@ import type { Board } from "../board/board.ts";
 import { createConnection } from "../board/connection.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
-import { ClearedRooms } from "../combat/cleared-rooms.ts";
+import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { listSpacesAHeroCanMoveTo } from "../movement/list-spaces-a-hero-can-move-to.ts";
 
 const roomIdentifier = "gold-room";

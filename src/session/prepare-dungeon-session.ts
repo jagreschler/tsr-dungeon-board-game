@@ -1,6 +1,5 @@
 import type { Board } from "../board/board.ts";
 import type { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
-import type { ClearedRooms } from "../combat/cleared-rooms.ts";
 import {
   openFightSupplies,
   type FightSupplyOptions,
@@ -14,6 +13,7 @@ import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-liste
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import type { CharacterClass } from "../models/character-class.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";

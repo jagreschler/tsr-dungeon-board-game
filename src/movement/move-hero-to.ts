@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
-import type { ClearedRooms } from "../combat/cleared-rooms.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { PlayChanged } from "../events/play-changed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { type SpaceLeftCause, SpaceLeft } from "../events/space-left.ts";

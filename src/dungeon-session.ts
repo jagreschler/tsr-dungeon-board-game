@@ -1,11 +1,11 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
-import type { ClearedRooms } from "./combat/cleared-rooms.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { PlayChanged } from "./events/play-changed.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
 import type { CharacterClass } from "./models/character-class.ts";
+import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { currentPlay, type Play } from "./movement/current-play.ts";
