@@ -22,5 +22,5 @@ With debug mode off, none of these keys or the button are wired. The board event
 - `src/debug-tools/debug-overlay-listener.ts` hears `OverlayDrawn` and sets up B, L, and D.
 - `src/debug-tools/every-secret-door.ts` lists secret doors for a debug walk.
 - `src/debug-tools/reference-image-picker.ts` loads a local reference image.
-- `src/cards/monster-card-preview-listener.ts` binds the card preview keys.
+- `src/event-handlers/monster-card-preview-listener.ts` binds the card preview keys. `test/event-handlers/monster-card-preview-listener.test.ts` proves G opens a preview.
 - `src/main.ts` builds `DebugMode` and, when it is on, calls `listenForBoardEvents`.

@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { DebugMode } from "../debug-tools/debug-mode.ts";
-import { Deck } from "../cards/deck.ts";
-import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
-import { FairDie } from "../secret-doors/die.ts";
-import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { MonsterCardPreviewListener } from "./monster-card-preview-listener.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { Deck } from "../../src/cards/deck.ts";
+import { HeroAttackMonster } from "../../src/combat/hero-attack-monster.ts";
+import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { MonsterCardPreviewListener } from "../../src/event-handlers/monster-card-preview-listener.ts";
+import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { FairDie } from "../../src/secret-doors/die.ts";
+import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -32,7 +32,7 @@ describe("MonsterCardPreviewListener", () => {
     );
     document.body.append(svg);
 
-    await import("./bind-monster-card-preview.ts");
+    await import("../../src/cards/bind-monster-card-preview.ts");
     await Promise.resolve();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "g" }));
 
