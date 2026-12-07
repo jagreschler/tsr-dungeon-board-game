@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { EVENT_HERO_SERIOUSLY_WOUNDED } from "../events/hero-seriously-wounded.ts";
-import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
-import { recordAttacks } from "../test-support/recorded-attacks.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { EVENT_HERO_SERIOUSLY_WOUNDED } from "../../src/events/hero-seriously-wounded.ts";
+import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
+import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
 
 afterEach(() => {
   const freshBody = document.createElement("body");

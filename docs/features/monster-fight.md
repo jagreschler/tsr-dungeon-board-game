@@ -37,10 +37,10 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
 - `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
 - `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
-- `src/combat/killed-hero-returns-to-start.test.ts` proves a roll of 2.
-- `src/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
+- `test/combat/killed-hero-returns-to-start.test.ts` proves a roll of 2.
+- `test/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
 - `src/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
-- `src/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
+- `test/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
 - `test/event-handlers/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
 - `test/event-handlers/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
