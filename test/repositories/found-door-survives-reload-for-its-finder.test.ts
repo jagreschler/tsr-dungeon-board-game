@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { searchSecretDoor } from "../secret-doors/secret-door-search.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import {
   canStepIntoNook,
   FixedDie,
   hallAndNook,
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../test-support/secret-door-search-fixture.ts";
-import { Turn } from "../turns/turn.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
+import { Turn } from "../../src/turns/turn.ts";
 
 describe("a found secret door", () => {
   it("stays open for the finder after a reload and shut for anyone else", () => {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { DroppedTreasure } from "../cards/dropped-treasure.ts";
-import { HeroTreasure } from "../cards/hero-treasure.ts";
-import { TreasureDrop } from "../combat/treasure-drop.ts";
-import { MemoryClearedRoomStore } from "../test-support/cleared-room-reload-fixture.ts";
+import { DroppedTreasure } from "../../src/cards/dropped-treasure.ts";
+import { HeroTreasure } from "../../src/cards/hero-treasure.ts";
+import { TreasureDrop } from "../../src/combat/treasure-drop.ts";
+import { MemoryClearedRoomStore } from "../../src/test-support/cleared-room-reload-fixture.ts";
 import {
   roomIdentifier,
   treasureHeldAfterNextKill,
-} from "../test-support/dropped-treasure-fixture.ts";
+} from "../../src/test-support/dropped-treasure-fixture.ts";
 
 describe("dropped treasure", () => {
   it("is collected by the next kill after a reload", () => {

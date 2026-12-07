@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { Board } from "../board/board.ts";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import type { Board } from "../../src/board/board.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import {
   canStepIntoNook,
   hallAndNook,
   MemoryDoorStore,
-} from "../test-support/secret-door-search-fixture.ts";
-import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "./secret-door-discoverers-repository.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
+import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
 
 describe("a secret-door discoverers save", () => {
   it("starts with no discovered doors when the save is missing, corrupt, or old", () => {
