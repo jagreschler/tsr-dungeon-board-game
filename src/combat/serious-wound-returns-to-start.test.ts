@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { findSpace } from "../board/find-space.ts";
-import { MONSTER_ATTACK_SERIOUS_WOUND } from "./monster-attack-result.ts";
+import { EVENT_HERO_SERIOUSLY_WOUNDED } from "../events/hero-seriously-wounded.ts";
 import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../test-support/recorded-attacks.ts";
 
@@ -30,7 +30,7 @@ describe("a serious wound", () => {
     expect(resultText.includes("You missed")).toBe(true);
     expect(resultText.includes("Serious wound (3)")).toBe(true);
     expect(attacks).toEqual([
-      { total: 3, result: MONSTER_ATTACK_SERIOUS_WOUND },
+      { total: 3, eventName: EVENT_HERO_SERIOUSLY_WOUNDED },
     ]);
     expect(top).toBe(fight.names.next);
     expect(bottom).toBe(fight.names.fought);

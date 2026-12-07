@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterAttackLabel } from "../combat/monster-attack-words.ts";
-import { MONSTER_ATTACK_SERIOUS_WOUND } from "../combat/monster-attack-result.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { monsterCombatValues } from "./monster-combat-values.ts";
 import { EVENT_CARD_REVEALED } from "../events/card-revealed.ts";
@@ -114,7 +113,7 @@ describe("MonsterCardOverlay", () => {
     const label = monsterAttackLabel({
       heroTotal: 3,
       total: 3,
-      result: MONSTER_ATTACK_SERIOUS_WOUND,
+      words: "Serious wound",
     });
     const overlay = goblinsOverlay();
     overlay.show({ ...assets, clipHref: undefined }, values);

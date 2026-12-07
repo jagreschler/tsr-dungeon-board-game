@@ -4,10 +4,8 @@ import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { HeroStunned } from "../events/hero-stunned.ts";
 import { HeroUnharmed } from "../events/hero-unharmed.ts";
-import { MonsterAttacked } from "../events/monster-attacked.ts";
 import { MonsterMissed } from "../events/monster-missed.ts";
 import type { Die } from "../secret-doors/die.ts";
-import { monsterAttackResult } from "./monster-attack-result.ts";
 
 export class MonsterAttack {
   constructor(private readonly die: Die) {}
@@ -22,15 +20,6 @@ export class MonsterAttack {
     const firstFace = this.die.roll();
     const secondFace = this.die.roll();
     const total = firstFace + secondFace;
-    const result = monsterAttackResult(total);
-    const attacked = new MonsterAttacked(
-      event.monsterName,
-      event.spaceIdentifier,
-      event.total,
-      total,
-      result,
-    );
-    events.dispatchEvent(attacked);
     const heroEvent = this.createEventForRoll(event, total);
     events.dispatchEvent(heroEvent);
   }

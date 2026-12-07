@@ -5,7 +5,7 @@ import { heroPiece } from "../pieces/hero-piece.ts";
 import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { prepareMissedFight } from "../test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../test-support/recorded-attacks.ts";
-import { MONSTER_ATTACK_KILLED } from "./monster-attack-result.ts";
+import { EVENT_HERO_KILLED } from "../events/hero-killed.ts";
 
 afterEach(() => {
   const freshBody = document.createElement("body");
@@ -30,7 +30,7 @@ describe("a monster roll of 2", () => {
     const resultText = result?.textContent ?? "";
     expect(resultText.includes("You missed")).toBe(true);
     expect(resultText.includes("You were killed (2)")).toBe(true);
-    expect(attacks).toEqual([{ total: 2, result: MONSTER_ATTACK_KILLED }]);
+    expect(attacks).toEqual([{ total: 2, eventName: EVENT_HERO_KILLED }]);
     expect(fight.doorStore === undefined).toBe(false);
     if (fight.doorStore === undefined) {
       return;

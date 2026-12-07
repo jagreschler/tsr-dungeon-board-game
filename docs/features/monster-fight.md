@@ -6,16 +6,15 @@ A miss ends the turn, then the monster rolls 2d6. 2 kills the hero: the same paw
 
 When the monster strikes back, the hero drops treasure cards they hold. A kill (2) drops every card. A serious wound (3) drops half, rounded up. A light wound or a stun (4–8) drops one card. A miss drops nothing. The cheapest cards go first. A special card counts only by its gold value. Those cards stay in that room, under that monster, until the next kill there. That kill collects the dropped cards and, in a room, the usual treasure draw. A chamber kill collects only the dropped cards. Drops are not saved across a reload.
 
-The attack publishes `MonsterAttacked` with the roll and the result (`Killed`, `SeriousWound`, `LightWound`, `Stunned`, `Missed`). It also publishes `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed` for that same roll. A drop publishes `TreasureDropped`. Picking those cards back up publishes `TreasureReclaimed`, listing each card and the new gold total. `TreasureFound` is only the newly drawn card, so a room kill with drops publishes `TreasureReclaimed` and then `TreasureFound`. A chamber kill publishes only `TreasureReclaimed`. The fight still publishes `MonsterKilled`. A cleared room publishes `RoomCleared`. The card overlay keeps the hero's miss, such as "You missed (4)", and the monster's answer in plain words: "You were killed (2)", "Serious wound (3)", "Light wound (5)", "You are stunned (7)", or "The monster missed you (10)". That result stays up until the next turn starts. The treasure overlay says the hero picked the dropped cards back up and lists them.
+The attack publishes one event per roll: `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed`. A drop publishes `TreasureDropped`. Picking those cards back up publishes `TreasureReclaimed`, listing each card and the new gold total. `TreasureFound` is only the newly drawn card, so a room kill with drops publishes `TreasureReclaimed` and then `TreasureFound`. A chamber kill publishes only `TreasureReclaimed`. The fight still publishes `MonsterKilled`. A cleared room publishes `RoomCleared`. The card overlay keeps the hero's miss, such as "You missed (4)", and the monster's answer in plain words: "You were killed (2)", "Serious wound (3)", "Light wound (5)", "You are stunned (7)", or "The monster missed you (10)". That result stays up until the next turn starts. The treasure overlay says the hero picked the dropped cards back up and lists them.
 
 A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets none. See the grave marker note.
 
 ## Files
 
 - `src/combat/monster-fight.ts` rolls 2d6 and publishes the hero's result.
-- `src/combat/monster-attack.ts` rolls the monster's 2d6 after a miss and publishes `MonsterAttacked`, then the matching hero event.
+- `src/combat/monster-attack.ts` rolls the monster's 2d6 after a miss and publishes one event per roll.
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
-- `src/combat/monster-roll-publishes-hero-killed.test.ts` proves a roll of 2 publishes `HeroKilled`.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
 - `src/event-handlers/secret-door-loss-listener.ts` forgets found secret doors on `HeroKilled`.
@@ -23,10 +22,6 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
 - `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and still asks `MonsterAttack` to roll on a miss.
-- `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
-- `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
-- `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
-- `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/cards/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
 - `src/cards/hero-treasure.ts` holds the cards the Players section reads.
@@ -38,6 +33,10 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
 - `src/combat/killing-a-monster-clears-the-room.test.ts` proves a kill.
 - `src/combat/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
+- `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
+- `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
+- `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
+- `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
 - `src/combat/killed-hero-returns-to-start.test.ts` proves a roll of 2.
 - `src/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
 - `src/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
