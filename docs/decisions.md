@@ -1559,3 +1559,7 @@ Action classes are commands. A command is a verb-named class with one `call` met
 ## 2026-12-06 — Package version matches the pull request
 
 Every pull request sets `package.json` to `0.<pull request number>.0` before it is pushed. That is the same version `tag-version.yml` writes as `v0.<number>.0` when the pull request merges. CI reads the pull request number from the pull request event and fails when the package version is different.
+
+## 2026-12-06 — Release notes come from the pull request
+
+Each release's notes are the merged pull request's "What this does and why" section, plus a link to that pull request. The pull request number comes from the `v0.<number>.0` tag, or from the merge commit when the tag is not in that shape. If the section is missing, the release keeps GitHub's generated notes.
