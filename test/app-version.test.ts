@@ -10,7 +10,7 @@ afterEach(() => {
 describe("app version", () => {
   it("shows the version on the page", async () => {
     document.body.append(page());
-    await import("./main");
+    await import("../src/main.ts");
 
     const version = document.querySelector(VERSION);
     expect(version).toBeInstanceOf(HTMLElement);

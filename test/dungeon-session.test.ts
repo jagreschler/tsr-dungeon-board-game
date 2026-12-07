@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./board/dungeon-board.ts";
-import { dungeonLayout } from "./board/dungeon-layout.ts";
-import { findSpace } from "./board/find-space.ts";
-import { isOccupiedLevel1Room } from "./board/is-occupied-level-1-room.ts";
+import { dungeonBoard } from "../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../src/board/dungeon-layout.ts";
+import { findSpace } from "../src/board/find-space.ts";
+import { isOccupiedLevel1Room } from "../src/board/is-occupied-level-1-room.ts";
+import { DungeonSession } from "../src/dungeon-session.ts";
+import { EVENT_PLAY_CHANGED } from "../src/events/play-changed.ts";
 import {
   EVENT_ROOM_ENTERED,
   RoomEntered,
-} from "./events/room-entered.ts";
-import { EVENT_PLAY_CHANGED } from "./events/play-changed.ts";
-import { DungeonSession } from "./dungeon-session.ts";
-import { listMoveStepCounts } from "./movement/list-spaces-a-hero-can-move-to.ts";
-import { EVENT_SPACE_LEFT, SpaceLeft } from "./events/space-left.ts";
-import { heroPiece } from "./pieces/hero-piece.ts";
+} from "../src/events/room-entered.ts";
+import { EVENT_SPACE_LEFT, SpaceLeft } from "../src/events/space-left.ts";
+import { listMoveStepCounts } from "../src/movement/list-spaces-a-hero-can-move-to.ts";
+import { heroPiece } from "../src/pieces/hero-piece.ts";
 
-function reachableSpace(wantMonsterRoom: boolean): string | undefined {
+function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
   const steps = listMoveStepCounts(
     dungeonBoard,
     heroPiece.spaceIdentifier,
@@ -23,7 +23,7 @@ function reachableSpace(wantMonsterRoom: boolean): string | undefined {
   );
   for (const spaceIdentifier of steps.keys()) {
     const space = findSpace(dungeonBoard, spaceIdentifier);
-    if (isOccupiedLevel1Room(space) === wantMonsterRoom) {
+    if (isOccupiedLevel1Room(space) === wantOccupiedLevel1Room) {
       return spaceIdentifier;
     }
   }
@@ -31,7 +31,7 @@ function reachableSpace(wantMonsterRoom: boolean): string | undefined {
 }
 
 describe("DungeonSession moveTo", () => {
-  it("publishes SpaceLeft and RoomEntered when the hero enters a monster room", () => {
+  it("publishes SpaceLeft and RoomEntered when the hero enters an occupied level 1 room", () => {
     const destination = reachableSpace(true);
     expect(destination === undefined).toBe(false);
     if (destination === undefined) {
@@ -67,7 +67,7 @@ describe("DungeonSession moveTo", () => {
     expect(play.piece.spaceIdentifier).toBe(destination);
   });
 
-  it("publishes SpaceLeft and no RoomEntered when the landing is not a monster room", () => {
+  it("publishes SpaceLeft and no RoomEntered when the landing is not an occupied level 1 room", () => {
     const destination = reachableSpace(false);
     expect(destination === undefined).toBe(false);
     if (destination === undefined) {

@@ -9,11 +9,11 @@ afterEach(() => {
 describe("title page", () => {
   it("renders Dungeon! with one board SVG", async () => {
     document.body.append(page());
-    await import("./main");
+    await import("../src/main.ts");
 
     const title = document.querySelector(TITLE);
     expect(title).toBeInstanceOf(HTMLElement);
-    if (!(title instanceof HTMLElement)) {
+    if ((title instanceof HTMLElement) === false) {
       throw new Error("missing title");
     }
     expect(title.textContent).toBe("Dungeon!");
