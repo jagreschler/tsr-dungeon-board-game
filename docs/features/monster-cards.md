@@ -15,4 +15,5 @@ The pieces talk with events. `DungeonSession` publishes `RoomEntered` with the r
 - `src/cards/lookup-monster-card.ts` finds the picture and the clip by name.
 - `src/cards/monster-combat-values.ts` holds the 1981 numbers.
 - `src/cards/monster-card-overlay.ts` shows the clip, then the card and Roll.
+- `src/event-handlers/monster-card-preview-listener.ts` hears `OverlayDrawn` and binds the debug card preview keys. `test/event-handlers/monster-card-preview-listener.test.ts` proves G opens a preview.
 - Pictures and clips live in `public/cards/`.

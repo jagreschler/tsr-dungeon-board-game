@@ -1551,3 +1551,7 @@ The strike itself is also one event per roll result: `HeroKilled`, `HeroSeriousl
 ## 2026-12-06 — Commands are verb-named classes
 
 Action classes are commands. A command is a verb-named class with one `call` method. That method takes one keyword-style object argument. `HeroAttackMonster` is the first. It replaces `MonsterFight.roll(monsterName, spaceIdentifier)` with `call({ monsterName, spaceIdentifier })`. The roll still publishes `MonsterKilled` or `MonsterMissed`. The class still lives in `src/combat/hero-attack-monster.ts`. A flat `src/commands/` folder is coming.
+
+## 2026-12-06 — Card files leave the cards folder
+
+`src/cards` groups files by feature, and feature folders are going away. Files move into role folders. `MonsterCardPreviewListener` hears `OverlayDrawn` and binds the debug preview keys, so it is an event handler. It now lives in `src/event-handlers/monster-card-preview-listener.ts`, and its test lives in `test/event-handlers/`. The feature maps in `docs/features.md` and `docs/features/` record which files still belong to the card features.
