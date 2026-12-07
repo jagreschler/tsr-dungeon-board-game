@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { Turn } from "../turns/turn.ts";
-import { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
-import { searchSecretDoor } from "./secret-door-search.ts";
+import { Turn } from "../../src/turns/turn.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import {
   canStepIntoNook,
   FixedDie,
   hallAndNook,
   SECRET_DOOR,
-} from "../test-support/secret-door-search-fixture.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
 
 describe("secret door search", () => {
   it("does not share a found secret door with another player", () => {

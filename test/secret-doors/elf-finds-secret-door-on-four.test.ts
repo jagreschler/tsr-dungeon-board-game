@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { CharacterClass } from "./character-class.ts";
-import { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
-import { searchSecretDoor } from "./secret-door-search.ts";
+import type { CharacterClass } from "../../src/secret-doors/character-class.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import {
   FixedDie,
   hallAndNook,
   SECRET_DOOR,
-} from "../test-support/secret-door-search-fixture.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
 
 function roll(characterClass: CharacterClass, face: number) {
   const board = hallAndNook();
