@@ -31,15 +31,15 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
 - `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
-- `src/combat/killing-a-monster-clears-the-room.test.ts` proves a kill.
-- `src/combat/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
+- `test/combat/killing-a-monster-clears-the-room.test.ts` proves a kill.
+- `test/combat/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
 - `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
 - `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
 - `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
 - `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
 - `test/combat/killed-hero-returns-to-start.test.ts` proves a roll of 2.
 - `test/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
-- `src/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
+- `test/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
 - `test/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
 - `test/event-handlers/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
 - `test/event-handlers/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
