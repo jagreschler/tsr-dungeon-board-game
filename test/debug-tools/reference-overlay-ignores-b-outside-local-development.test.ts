@@ -3,10 +3,10 @@ import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../test-support/reference-overlay-board.ts";
+} from "../../src/test-support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
-  it("does not listen for B when not in local development", async () => {
+  it("does not listen for B when isLocal is false", async () => {
     const svg = boardSvg();
     bindOverlay(svg, false, true);
 

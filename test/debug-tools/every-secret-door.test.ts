@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildBoard } from "../board/build-board.ts";
-import { createConnection } from "../board/connection.ts";
-import { createRoom, createSpace } from "../board/space.ts";
-import { everySecretDoor } from "./every-secret-door.ts";
+import { buildBoard } from "../../src/board/build-board.ts";
+import { createConnection } from "../../src/board/connection.ts";
+import { createRoom, createSpace } from "../../src/board/space.ts";
+import { everySecretDoor } from "../../src/debug-tools/every-secret-door.ts";
 
 describe("every secret door", () => {
   it("returns one entry per secret door connection", () => {
