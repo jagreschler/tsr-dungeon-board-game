@@ -1,13 +1,13 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import type { Deck } from "./models/deck.ts";
-import type { HeroTreasure } from "./cards/hero-treasure.ts";
 import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { ClearedRooms } from "./combat/cleared-rooms.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { PlayChanged } from "./events/play-changed.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
 import type { CharacterClass } from "./models/character-class.ts";
+import type { Deck } from "./models/deck.ts";
+import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { currentPlay, type Play } from "./movement/current-play.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { moveHeroTo } from "./movement/move-hero-to.ts";

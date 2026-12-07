@@ -1567,3 +1567,7 @@ Each release's notes are the merged pull request's "What this does and why" sect
 ## 2026-12-06 — Deck lives in models
 
 `Deck` is a domain model, so it moves from `src/cards/deck.ts` to `src/models/deck.ts`. Its test moves to `test/models/deck.test.ts`. `src/cards` and `src/combat` are feature folders being emptied into role folders.
+
+## 2026-12-06 — Treasure models leave the cards folder
+
+`TreasureCard`, `HeroTreasure`, and `DroppedTreasure` are domain models, so they move from `src/cards/` to `src/models/`. `src/cards` and `src/combat` are feature folders being emptied into role folders.

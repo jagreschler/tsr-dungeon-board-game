@@ -1,4 +1,4 @@
-import type { TreasureCard } from "../cards/treasure-card.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import { validateTreasureCards } from "./validate-treasure-cards.ts";
 
 export const DROPPED_TREASURE_STORAGE_KEY = "dungeon.dropped-treasure";

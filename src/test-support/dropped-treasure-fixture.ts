@@ -1,12 +1,12 @@
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "../cards/dropped-treasure.ts";
-import { HeroTreasure } from "../cards/hero-treasure.ts";
-import type { TreasureCard } from "../cards/treasure-card.ts";
 import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
 import type { TreasureDecks } from "../cards/treasure-decks.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
+import { Deck } from "../models/deck.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 
 export const roomIdentifier = "green-room";
 

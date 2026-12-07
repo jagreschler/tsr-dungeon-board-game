@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DroppedTreasure } from "../../src/cards/dropped-treasure.ts";
-import { HeroTreasure } from "../../src/cards/hero-treasure.ts";
+import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import { TreasureDrop } from "../../src/combat/treasure-drop.ts";
 import { MemoryClearedRoomStore } from "../../src/test-support/cleared-room-reload-fixture.ts";
 import {

@@ -1,4 +1,4 @@
-import type { TreasureCard } from "./treasure-card.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 
 export function copies(
   name: string,

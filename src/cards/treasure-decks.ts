@@ -1,6 +1,6 @@
 import type { Level } from "../board/level.ts";
 import { Deck, type RandomSource } from "../models/deck.ts";
-import type { TreasureCard } from "./treasure-card.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import { treasureCards } from "./treasure-cards.ts";
 
 export type TreasureDecks = Record<Level, Deck<TreasureCard>>;
