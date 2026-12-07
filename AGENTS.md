@@ -23,6 +23,7 @@ Standing rules for agents. For why past choices were made, read `docs/decisions.
 ## Before you start
 - Never commit to main, ever. Every change goes on its own branch, cut from the latest `origin/main` (run `git fetch origin` first).
 - Every change reaches main only through a pull request that Jason reviews and approves.
+- Before pushing a PR branch, set the version to 0.<expected PR number>.0.
 - Name branches in JIRA style, with the project name or abbreviation first: PROJ-TICKET-NUMBER-FEATURE-NAME.
 - Work on the named problem in the brief. Make one small, targeted change per PR.
 - No unrequested refactors. Change architecture only when it clearly makes the code better, and say why.

@@ -1555,3 +1555,7 @@ Action classes are commands. A command is a verb-named class with one `call` met
 ## 2026-12-06 — Card files leave the cards folder
 
 `src/cards` groups files by feature, and feature folders are going away. Files move into role folders. `MonsterCardPreviewListener` hears `OverlayDrawn` and binds the debug preview keys, so it is an event handler. It now lives in `src/event-handlers/monster-card-preview-listener.ts`, and its test lives in `test/event-handlers/`. The feature maps in `docs/features.md` and `docs/features/` record which files still belong to the card features.
+
+## 2026-12-06 — Package version matches the pull request
+
+Every pull request sets `package.json` to `0.<pull request number>.0` before it is pushed. That is the same version `tag-version.yml` writes as `v0.<number>.0` when the pull request merges. CI reads the pull request number from the pull request event and fails when the package version is different.
