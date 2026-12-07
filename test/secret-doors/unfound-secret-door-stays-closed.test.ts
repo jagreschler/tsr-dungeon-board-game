@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
+import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import {
   canStepIntoNook,
   hallAndNook,
-} from "../test-support/secret-door-search-fixture.ts";
+} from "../../src/test-support/secret-door-search-fixture.ts";
 
 describe("secret door search", () => {
   it("keeps an unfound secret door closed", () => {

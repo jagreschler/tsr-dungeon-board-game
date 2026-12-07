@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { Deck } from "../cards/deck.ts";
-import { MonsterFight } from "../combat/monster-fight.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { FairDie } from "./die.ts";
-import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { createPiece } from "../pieces/piece.ts";
-import type { Die } from "./die.ts";
-import { SecretDoorSearchPanel } from "./secret-door-search-panel.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { Deck } from "../../src/cards/deck.ts";
+import { MonsterFight } from "../../src/combat/monster-fight.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { FairDie } from "../../src/secret-doors/die.ts";
+import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { createPiece } from "../../src/pieces/piece.ts";
+import type { Die } from "../../src/secret-doors/die.ts";
+import { SecretDoorSearchPanel } from "../../src/secret-doors/secret-door-search-panel.ts";
 
 class FixedDie implements Die {
   constructor(private readonly face: number) {}
