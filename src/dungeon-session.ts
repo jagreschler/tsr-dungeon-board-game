@@ -17,7 +17,6 @@ import {
   currentHeroTurnState,
   type HeroTurnState,
 } from "./queries/current-hero-turn-state.ts";
-import { listHeroStepCounts } from "./queries/list-hero-step-counts.ts";
 import { FindPieceLocation } from "./queries/find-piece-location.ts";
 import type { Die } from "./secret-doors/die.ts";
 import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
@@ -95,18 +94,6 @@ export class DungeonSession extends EventTarget {
       gameContext: this.gameContext,
     });
     return heroTurnState;
-  }
-
-  listStepCounts(): ReadonlyMap<string, number> {
-    const heroState = this.buildHeroState();
-    const stepCounts = listHeroStepCounts({
-      board: heroState.board,
-      spaceIdentifier: heroState.spaceIdentifier,
-      secretDoors: heroState.secretDoors,
-      clearedRooms: heroState.clearedRooms,
-      turnHasEnded: heroState.turn.hasEnded(),
-    });
-    return stepCounts;
   }
 
   players(): readonly SeatedPlayer[] {

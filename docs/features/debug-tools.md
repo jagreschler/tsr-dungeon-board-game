@@ -10,7 +10,7 @@ While debug mode is on, every secret door is treated as already found, so the He
 
 - **B** shows a fan line drawing of the board, 2200 by 1702, over the spaces. The picture is not in the repo. Locally it can come from `local-reference/reference-board-map.png`. The button loads a file from the player's computer and publishes `ReferenceImageLoaded`. Nothing is uploaded.
 - **L** draws each stored link once: open halls in green, ordinary doors in yellow, secret doors in purple dashes.
-- **D** prints the step count on each glowing space. The listener asks the session for those counts. The session answers from the doors and cleared rooms it already holds. The turn state does not keep the numbers.
+- **D** prints the step count on each glowing space. The listener calls `listStepCounts` from the drawn board, the hero's space, the found secret doors, and the cleared rooms the session already exposes. The turn state does not keep the numbers.
 - **G**, **H**, and **R** preview Goblins, Hobgoblins, and Giant Rats. **Shift** with those keys, or **Shift+L**, shows the card and skips the clip. Plain **L** stays the link overlay.
 
 With debug mode off, none of these keys or the button are wired. The board events still fire.

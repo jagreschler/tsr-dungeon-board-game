@@ -64,7 +64,8 @@ describe("debug step labels", () => {
 });
 
 function stepBesideSecretDoor(session: DungeonSession): string | undefined {
-  const spaces = session.heroTurnState().spacesHeroCanMoveTo;
+  const heroTurnState = session.heroTurnState();
+  const spaces = heroTurnState.spacesHeroCanMoveTo;
   for (const spaceIdentifier of spaces) {
     for (const connection of dungeonBoard.connections) {
       if (connection.kind !== "secretDoor") {
