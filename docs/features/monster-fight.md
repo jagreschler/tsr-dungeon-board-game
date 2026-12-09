@@ -14,7 +14,9 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 
 - `src/combat/hero-attack-monster.ts` — `HeroAttackMonster.call` rolls 2d6 and publishes `MonsterKilled` or `HeroAttackFailed`.
 - `src/events/hero-attack-failed.ts` is the hero's missed swing.
-- `src/combat/attack-hero.ts` — `AttackHero` listens for `HeroAttackFailed` and rolls the monster's 2d6.
+- `src/combat/attack-hero.ts` — `AttackHero.call` rolls the monster's 2d6.
+- `src/factories/hero-attacked-event-factory.ts` builds the wound event for that roll.
+- `src/event-handlers/respond-to-hero-attack-listener.ts` — `RespondToHeroAttackListener` hears `HeroAttackFailed` and calls `AttackHero`. `test/event-handlers/a-miss-rolls-the-monsters-strike.test.ts` proves a miss rolls that strike.
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
@@ -22,7 +24,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
 - `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
-- `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and still asks `AttackHero` to roll on a miss.
+- `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and hands `AttackHero` to `RespondToHeroAttackListener`.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.

@@ -1587,3 +1587,7 @@ A command name starts with its verb. The actor is left off when only one kind of
 ## 2026-12-08 — A missed swing is HeroAttackFailed
 
 The event fires when the hero's swing misses. `MonsterMissed` can read as the monster missing the hero. Event names keep whose action it was, because every listener hears every event with that name. The event is `HeroAttackFailed`, in `src/events/hero-attack-failed.ts`. `AttackHero` still listens for it and still rolls the monster's strike. Moving that listen out of `AttackHero` comes later.
+
+## 2026-12-08 — Strike-back listens outside AttackHero
+
+A command holds the domain logic and runs with one `call`. An event handler is a few lines that hears one event and calls that command. `AttackHero` no longer listens for `HeroAttackFailed`. `RespondToHeroAttackListener` hears the miss and calls `AttackHero.call`. The monster still rolls 2d6 on a miss. `HeroAttackedEventFactory` is a class whose only job is building the right wound event from that total, and the thresholds are unchanged.
