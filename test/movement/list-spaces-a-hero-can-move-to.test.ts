@@ -7,7 +7,7 @@ import {
   listMoveStepCounts,
   listSpacesAHeroCanMoveTo,
 } from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
-import { wallSeparatedSpacePairs } from "../../src/movement/wall-separated-space-pairs.ts";
+import { wallSeparatedSpacePairs } from "../../src/catalogs/wall-separated-space-pairs.ts";
 
 describe("listSpacesAHeroCanMoveTo", () => {
   it("lets a hero step through an ordinary door at no extra cost", () => {
