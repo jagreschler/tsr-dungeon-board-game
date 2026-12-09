@@ -1678,4 +1678,4 @@ Folders are named by role. A feature name such as movement or combat is not a fo
 
 ## 2026-12-09 — Step numbers stay in the debug tools
 
-The glow only needs the spaces a hero can move to. `HeroTurnState` keeps that set and no longer keeps a step count for each one. `OverlayDrawn` no longer carries those counts. The debug step labels call `listStepCounts` themselves, so the game does not compute numbers just for a debug tool.
+The glow only needs the spaces a hero can move to. `HeroTurnState` keeps that set and no longer keeps a step count for each one. `OverlayDrawn` no longer carries those counts. The debug labels ask the session for the counts. The session answers from the doors and cleared rooms it already holds, and the numbers are not stored.

@@ -4,26 +4,23 @@ import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { appendMoveStepLabels } from "./append-move-step-labels.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";
-import { listDebugStepCounts } from "./list-debug-step-counts.ts";
 
 export class DebugOverlayListener {
   private firstDrawDone = false;
-  private session: DungeonSession | undefined;
 
   constructor(private readonly debugMode: DebugMode) {}
 
   listenForOverlayDrawn(session: DungeonSession): void {
-    this.session = session;
     listen(session, OverlayDrawn, (event) => {
-      this.onOverlayDrawn(event);
+      this.onOverlayDrawn(session, event);
     });
   }
 
-  private onOverlayDrawn(event: OverlayDrawn): void {
-    if (this.session === undefined) {
-      return;
-    }
-    const stepCounts = listDebugStepCounts(this.session, event.board);
+  private onOverlayDrawn(
+    session: DungeonSession,
+    event: OverlayDrawn,
+  ): void {
+    const stepCounts = session.listStepCounts();
     appendStoredLinkMarks(event.overlay, event.board, event.layout);
     appendMoveStepLabels(event.overlay, event.layout, stepCounts);
     this.setUpOnFirstDraw(event.svg);

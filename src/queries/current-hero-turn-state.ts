@@ -4,8 +4,8 @@ import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { Piece } from "../pieces/piece.ts";
 import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import { listHeroStepCounts } from "./list-hero-step-counts.ts";
 import { ListSecretDoorsBorderingSpace } from "./list-secret-doors-bordering-space.ts";
-import { listSpacesAHeroCanMoveTo } from "./list-spaces-a-hero-can-move-to.ts";
 
 export type HeroTurnState = {
   piece: Piece;
@@ -24,15 +24,14 @@ export function currentHeroTurnState(input: {
   turnHasEnded: boolean;
   gameContext: GameContext;
 }): HeroTurnState {
-  const spacesHeroCanMoveTo = input.turnHasEnded
-    ? new Set<string>()
-    : listSpacesAHeroCanMoveTo(
-        input.board,
-        input.piece.spaceIdentifier,
-        input.secretDoors.usable(),
-        [],
-        input.clearedRooms.spaceIdentifiers(),
-      );
+  const stepCounts = listHeroStepCounts({
+    board: input.board,
+    spaceIdentifier: input.piece.spaceIdentifier,
+    secretDoors: input.secretDoors,
+    clearedRooms: input.clearedRooms,
+    turnHasEnded: input.turnHasEnded,
+  });
+  const spacesHeroCanMoveTo = new Set(stepCounts.keys());
   const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
     input.gameContext,
   );
