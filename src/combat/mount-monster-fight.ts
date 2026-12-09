@@ -11,7 +11,7 @@ import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { HeroStunned } from "../events/hero-stunned.ts";
 import { HeroUnharmed } from "../events/hero-unharmed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { SpaceLeft } from "../events/space-left.ts";
+import { HeroMoved } from "../events/hero-moved.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
 import type { HeroAttackMonster } from "./hero-attack-monster.ts";
@@ -32,8 +32,8 @@ export function mountMonsterFight(input: {
   showMonsterAttack(overlay, input.session);
   dealer.listenForRoomEntered(input.session, "monster");
   dealer.listenForMonsterKilled();
-  dealer.listenForSpaceLeft(input.session);
-  listen(input.session, SpaceLeft, (event) => {
+  dealer.listenForHeroMoved(input.session);
+  listen(input.session, HeroMoved, (event) => {
     if (event.cause === "monsterAttack") {
       return;
     }

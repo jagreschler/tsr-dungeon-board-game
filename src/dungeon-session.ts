@@ -4,7 +4,7 @@ import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import { PlayChanged } from "./events/play-changed.ts";
-import type { SpaceLeftCause } from "./events/space-left.ts";
+import type { HeroMovedCause } from "./events/hero-moved.ts";
 import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
@@ -100,7 +100,7 @@ export class DungeonSession extends EventTarget {
     return [seated];
   }
 
-  moveTo(spaceIdentifier: string, cause: SpaceLeftCause = "step"): void {
+  moveTo(spaceIdentifier: string, cause: HeroMovedCause = "step"): void {
     moveHeroTo({
       ...this.buildHeroState(),
       spaceIdentifier,

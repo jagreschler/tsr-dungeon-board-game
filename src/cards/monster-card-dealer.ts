@@ -1,12 +1,12 @@
 import type { RoomType } from "../board/room-type.ts";
 import type { GameContext } from "../contexts/game-context.ts";
+import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
 import { MonsterCardReturned } from "../events/monster-card-returned.ts";
+import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
-import { SpaceLeft } from "../events/space-left.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { Deck } from "../models/deck.ts";
 
@@ -45,9 +45,9 @@ export class MonsterCardDealer extends EventTarget {
     });
   }
 
-  listenForSpaceLeft(session: EventTarget): void {
-    listen(session, SpaceLeft, (event) => {
-      this.returnCardInPlay(event.spaceIdentifier);
+  listenForHeroMoved(session: EventTarget): void {
+    listen(session, HeroMoved, (event) => {
+      this.returnCardInPlay(event.previousSpaceIdentifier);
     });
   }
 

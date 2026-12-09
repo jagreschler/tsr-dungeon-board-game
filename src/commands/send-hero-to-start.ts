@@ -1,12 +1,12 @@
 import { startSpaceIdentifier } from "../board/start-space-identifier.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import { MoveHero } from "./move-hero.ts";
+import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class SendHeroToStart {
-  private readonly moveHeroCommand: MoveHero;
+  private readonly changePieceLocationCommand: ChangePieceLocation;
 
   constructor(private readonly gameContext: GameContext) {
-    this.moveHeroCommand = new MoveHero(gameContext);
+    this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
   }
 
   execute(pieceIdentifier: string, events: EventTarget): void {
@@ -15,6 +15,11 @@ export class SendHeroToStart {
     if (destination === undefined) {
       return;
     }
-    this.moveHeroCommand.execute(pieceIdentifier, destination, events);
+    this.changePieceLocationCommand.execute(
+      pieceIdentifier,
+      destination,
+      events,
+      "monsterAttack",
+    );
   }
 }

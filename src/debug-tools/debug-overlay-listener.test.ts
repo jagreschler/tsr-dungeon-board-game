@@ -44,7 +44,7 @@ describe("EVENT_OVERLAY_DRAWN", () => {
       .querySelector("[data-move-highlight='corridor-1098-942']")
       ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
-    expect(overlayDrawnCount).toBe(2);
+    expect(overlayDrawnCount).toBe(3);
   });
 });
 
