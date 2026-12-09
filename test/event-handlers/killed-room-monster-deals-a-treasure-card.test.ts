@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/board/board.ts";
 import { createRoom } from "../../src/board/space.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
-import { DiscoverNewTreasure } from "../../src/event-handlers/discover-new-treasure.ts";
+import { DiscoverNewTreasureListener } from "../../src/event-handlers/discover-new-treasure-listener.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
@@ -43,8 +43,10 @@ describe("a killed room monster", () => {
     const heldBefore = hero.heldCards();
     expect(heldBefore.length).toBe(0);
 
-    const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
-    discoverNewTreasureHandler.listenForMonsterKilled();
+    const discoverNewTreasureListener = new DiscoverNewTreasureListener(
+      gameContext,
+    );
+    discoverNewTreasureListener.listenForMonsterKilled();
     eventBus.publish(killed);
 
     const held = hero.heldCards();

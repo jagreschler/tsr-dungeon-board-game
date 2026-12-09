@@ -3,8 +3,8 @@ import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
-import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
+import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
+import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import {
@@ -58,10 +58,14 @@ function kill(eventBus: EventBus, spaceIdentifier: string): void {
 }
 
 function hearKills(gameContext: GameContext): EventBus {
-  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
-  reclaimDroppedTreasureHandler.listenForMonsterKilled();
-  const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
-  discoverNewTreasureHandler.listenForMonsterKilled();
+  const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
+    gameContext,
+  );
+  reclaimDroppedTreasureListener.listenForMonsterKilled();
+  const discoverNewTreasureListener = new DiscoverNewTreasureListener(
+    gameContext,
+  );
+  discoverNewTreasureListener.listenForMonsterKilled();
   const eventBus = gameContext.eventBus;
   return eventBus;
 }

@@ -9,10 +9,10 @@ import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
-import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
+import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
 import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
-import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
+import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
@@ -101,10 +101,14 @@ export function prepareDungeonSession(
     onFightResolved: hooks.onFightResolved,
     options,
   });
-  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
-  reclaimDroppedTreasureHandler.listenForMonsterKilled();
-  const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
-  discoverNewTreasureHandler.listenForMonsterKilled();
+  const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
+    gameContext,
+  );
+  reclaimDroppedTreasureListener.listenForMonsterKilled();
+  const discoverNewTreasureListener = new DiscoverNewTreasureListener(
+    gameContext,
+  );
+  discoverNewTreasureListener.listenForMonsterKilled();
   const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
   markRoomClearedListener.listenForMonsterKilled();
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
