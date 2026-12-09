@@ -2,7 +2,6 @@ import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { EventBus } from "../events/event-bus.ts";
-import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { Deck } from "../models/deck.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
@@ -23,7 +22,6 @@ export type FightSupplyOptions = {
 export type FightSupplies = {
   monsterDeck: Deck<string>;
   fight: HeroAttackMonster;
-  clearedRooms: ClearedRooms;
 };
 
 export type FightSupplyRequest = {
@@ -42,13 +40,10 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const fight = options.fight ?? new HeroAttackMonster(gameContext);
   fight.listenForTurnBegan(session);
-  const clearedRooms = new ClearedRooms(gameContext);
-  clearedRooms.listenForMonsterKilled();
   listenForResolvedFight(eventBus, onFightResolved);
   const supplies: FightSupplies = {
     monsterDeck,
     fight,
-    clearedRooms,
   };
   return supplies;
 }

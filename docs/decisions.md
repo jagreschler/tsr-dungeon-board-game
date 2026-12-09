@@ -1607,3 +1607,7 @@ The die, the event bus, and the save stores are injected through one `GameContex
 ## 2026-12-08 — A kill has two treasure handlers
 
 One event can have several side effects, and each side effect has its own handler. `ReclaimDroppedTreasure` gives back the cards dropped in that space and publishes `TreasureReclaimed` when there are any. `DiscoverNewTreasure` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. Neither handler calls the other, and neither depends on which one runs first. The board, the treasure decks, the hero's cards, and the dropped pile are services on `GameContext`, built when the session is prepared, so the wound drop and the reclaim handler share one dropped pile. Services inside `GameContext` take their own dependencies, and commands and handlers take `gameContext`.
+
+## 2026-12-09 — Marking a room publishes RoomCleared
+
+`ClearedRooms` keeps the cleared-room list and answers whether a space is on it. It takes `clearedRoomStore` directly and does not listen. App logic lives in commands. Event handlers are thin wrappers that only call a command. `MarkRoomCleared` records a space that was not already cleared and publishes `RoomCleared`. `MarkRoomClearedListener` hears `MonsterKilled` and calls that command. A second kill there publishes nothing more. Services inside `GameContext` take their own dependencies, and commands and handlers take `gameContext`.

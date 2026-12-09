@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { ClearedRooms } from "../../src/models/cleared-rooms.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
@@ -15,7 +14,7 @@ describe("a cleared room", () => {
 
     const die = new FairDie();
     const gameContext = buildGameContextForTest(die, { clearedRoomStore: store });
-    const reloaded = new ClearedRooms(gameContext);
+    const reloaded = gameContext.clearedRooms;
 
     expect(canWalkThroughTheRoom(reloaded)).toBe(true);
   });

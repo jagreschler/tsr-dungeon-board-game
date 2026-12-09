@@ -1,6 +1,7 @@
 import type { Board } from "../board/board.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { EventBus } from "../events/event-bus.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
@@ -18,4 +19,5 @@ export type GameContext = {
   treasureDecks: TreasureDecks;
   heroTreasure: HeroTreasure;
   droppedTreasure: DroppedTreasure;
+  clearedRooms: ClearedRooms;
 };
