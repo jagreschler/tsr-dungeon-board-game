@@ -9,6 +9,7 @@ import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
+import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
@@ -75,8 +76,13 @@ export function prepareDungeonSession(
     onFightResolved: hooks.onFightResolved,
     options,
   });
-  const attackHero = new AttackHero(die);
-  attackHero.listenForHeroAttackFailed(supplies.fight, session);
+  const attackHeroCommand = new AttackHero(die);
+  const respondToHeroAttackListener = new RespondToHeroAttackListener(
+    attackHeroCommand,
+    supplies.fight,
+    session,
+  );
+  respondToHeroAttackListener.listenForHeroAttackFailed();
   const treasureDrop = new TreasureDrop(
     supplies.heroTreasure,
     supplies.droppedTreasure,
