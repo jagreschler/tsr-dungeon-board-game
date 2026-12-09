@@ -1,6 +1,7 @@
 import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { Deck } from "../models/deck.ts";
 import { listen } from "../events/listen.ts";
@@ -21,14 +22,16 @@ export function mountMonsterFight(input: {
   deck: Deck<string>;
   fight: HeroAttackMonster;
   characterClass: CharacterClass;
+  gameContext: GameContext;
 }): void {
   const overlay = new MonsterCardOverlay(input.host);
-  const dealer = new MonsterCardDealer(input.deck);
+  const gameContext = input.gameContext;
+  const dealer = new MonsterCardDealer(gameContext, input.deck);
   const presenter = new MonsterCardPresenter(overlay);
-  showFightResult(overlay, input.fight);
+  showFightResult(overlay, gameContext);
   showMonsterAttack(overlay, input.session);
   dealer.listenForRoomEntered(input.session, "monster");
-  dealer.listenForMonsterKilled(input.fight);
+  dealer.listenForMonsterKilled();
   dealer.listenForSpaceLeft(input.session);
   listen(input.session, SpaceLeft, (event) => {
     if (event.cause === "monsterAttack") {
@@ -45,8 +48,12 @@ export function mountMonsterFight(input: {
   rollWhenAttackClicked(input.host, input.fight, dealer, input.characterClass);
 }
 
-function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void {
-  listen(fight, MonsterKilled, (event) => {
+function showFightResult(
+  overlay: MonsterCardOverlay,
+  gameContext: GameContext,
+): void {
+  const eventBus = gameContext.eventBus;
+  listen(eventBus, MonsterKilled, (event) => {
     overlay.showResult(`Killed (${event.total})`);
   });
 }

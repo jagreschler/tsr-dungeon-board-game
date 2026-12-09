@@ -27,11 +27,10 @@ export function combatNumber(
 }
 
 export function listenForResolvedFight(
-  fight: EventTarget,
   eventBus: EventBus,
   onResolved: () => void,
 ): void {
-  listen(fight, MonsterKilled, () => {
+  listen(eventBus, MonsterKilled, () => {
     onResolved();
   });
   listen(eventBus, HeroAttackFailed, () => {
@@ -74,10 +73,15 @@ export class HeroAttackMonster extends EventTarget {
     const secondFace = die.roll();
     const total = firstFace + secondFace;
     const numberToBeat = combatNumber(values, characterClass);
+    const eventBus = this.gameContext.eventBus;
     if (total >= numberToBeat) {
-      this.dispatchEvent(
-        new MonsterKilled(monsterName, spaceIdentifier, total, numberToBeat),
+      const killed = new MonsterKilled(
+        monsterName,
+        spaceIdentifier,
+        total,
+        numberToBeat,
       );
+      eventBus.publish(killed);
       return;
     }
     const missed = new HeroAttackFailed(
@@ -86,7 +90,6 @@ export class HeroAttackMonster extends EventTarget {
       total,
       numberToBeat,
     );
-    const eventBus = this.gameContext.eventBus;
     eventBus.publish(missed);
   }
 }

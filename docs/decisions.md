@@ -1595,3 +1595,7 @@ A command holds the domain logic and runs with one `call`. An event handler is a
 ## 2026-12-08 — One event bus
 
 Publishers and listeners do not know each other. They share one `EventBus`. `GameContext` holds shared services only, the die and that bus, and never a command. A command's constructor takes that one `gameContext`, so every command has the same shape. `HeroAttackFailed` is the first event on the bus. The other events move in later small pull requests, and the last one drops `extends EventTarget`.
+
+## 2026-12-08 — A kill is published on the bus
+
+`MonsterKilled` rides the same event bus as the hero's miss. The fight publishes it there, and the cleared rooms, both card dealers, the fight result, and the end of the turn listen there. None of them has to know the fight object.

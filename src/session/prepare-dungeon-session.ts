@@ -43,6 +43,7 @@ export type PreparedDungeonSession = {
   heroTreasure: HeroTreasure;
   treasureDealer: TreasureCardDealer;
   clearedRooms: ClearedRooms;
+  gameContext: GameContext;
 };
 
 export function prepareDungeonSession(
@@ -119,5 +120,6 @@ export function prepareDungeonSession(
     heroTreasure: supplies.heroTreasure,
     treasureDealer: supplies.treasureDealer,
     clearedRooms: supplies.clearedRooms,
+    gameContext,
   };
 }

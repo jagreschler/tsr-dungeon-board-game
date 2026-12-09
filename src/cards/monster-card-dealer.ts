@@ -1,4 +1,5 @@
 import type { RoomType } from "../board/room-type.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
@@ -17,7 +18,10 @@ type CardInPlay = {
 export class MonsterCardDealer extends EventTarget {
   private card: CardInPlay | undefined;
 
-  constructor(private readonly deck: Deck<string>) {
+  constructor(
+    private readonly gameContext: GameContext,
+    private readonly deck: Deck<string>,
+  ) {
     super();
   }
 
@@ -34,8 +38,9 @@ export class MonsterCardDealer extends EventTarget {
     });
   }
 
-  listenForMonsterKilled(fight: EventTarget): void {
-    listen(fight, MonsterKilled, (event) => {
+  listenForMonsterKilled(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, MonsterKilled, (event) => {
       this.returnCardInPlay(event.spaceIdentifier);
     });
   }

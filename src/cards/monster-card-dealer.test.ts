@@ -12,6 +12,7 @@ import {
   MonsterCardReplayed,
 } from "../events/monster-card-replayed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { MonsterCardDealer } from "./monster-card-dealer.ts";
 
 function enterRoom(
@@ -25,7 +26,8 @@ function enterRoom(
 describe("MonsterCardDealer", () => {
   it("draws the top card after a matching RoomEntered", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const dealer = new MonsterCardDealer(deck);
+    const gameContext = buildGameContextForTest();
+    const dealer = new MonsterCardDealer(gameContext, deck);
     const session = new EventTarget();
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
@@ -45,7 +47,8 @@ describe("MonsterCardDealer", () => {
 
   it("does not draw when the room type does not match", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const dealer = new MonsterCardDealer(deck);
+    const gameContext = buildGameContextForTest();
+    const dealer = new MonsterCardDealer(gameContext, deck);
     const session = new EventTarget();
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
@@ -64,7 +67,8 @@ describe("MonsterCardDealer", () => {
 
   it("replays the card in play on the next turn without drawing again", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const dealer = new MonsterCardDealer(deck);
+    const gameContext = buildGameContextForTest();
+    const dealer = new MonsterCardDealer(gameContext, deck);
     const session = new EventTarget();
     const drawn: string[] = [];
     const replayed: string[] = [];
@@ -93,15 +97,17 @@ describe("MonsterCardDealer", () => {
 
   it("puts the card back on the deck when that monster is killed", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const dealer = new MonsterCardDealer(deck);
+    const gameContext = buildGameContextForTest();
+    const dealer = new MonsterCardDealer(gameContext, deck);
     const session = new EventTarget();
-    const fight = new EventTarget();
     dealer.listenForRoomEntered(session, "monster");
-    dealer.listenForMonsterKilled(fight);
+    dealer.listenForMonsterKilled();
     const room = "gold-room";
 
     session.dispatchEvent(new RoomEntered("monster", room));
-    fight.dispatchEvent(new MonsterKilled("Skeleton", room, 8, 4));
+    const killed = new MonsterKilled("Skeleton", room, 8, 4);
+    const eventBus = gameContext.eventBus;
+    eventBus.publish(killed);
 
     expect(dealer.cardInPlay() === undefined).toBe(true);
     expect(deck.draw()).toBe("Goblins");

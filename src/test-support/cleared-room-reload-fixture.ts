@@ -5,6 +5,7 @@ import { createRoom, createSpace } from "../board/space.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { listSpacesAHeroCanMoveTo } from "../movement/list-spaces-a-hero-can-move-to.ts";
+import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 const roomIdentifier = "gold-room";
 
@@ -50,6 +51,7 @@ export function canWalkThroughTheRoom(cleared: ClearedRooms): boolean {
 }
 
 export function clearTheRoom(store: ClearedRoomStore): void {
-  const cleared = new ClearedRooms(store);
+  const gameContext = buildGameContextForTest();
+  const cleared = new ClearedRooms(gameContext, store);
   cleared.markCleared(roomIdentifier);
 }

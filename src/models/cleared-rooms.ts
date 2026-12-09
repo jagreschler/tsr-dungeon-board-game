@@ -1,3 +1,4 @@
+import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomCleared } from "../events/room-cleared.ts";
@@ -10,7 +11,10 @@ import {
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();
 
-  constructor(private readonly store?: ClearedRoomStore) {
+  constructor(
+    private readonly gameContext: GameContext,
+    private readonly store?: ClearedRoomStore,
+  ) {
     super();
     if (store === undefined) {
       return;
@@ -20,8 +24,9 @@ export class ClearedRooms extends EventTarget {
     }
   }
 
-  listenForMonsterKilled(fight: EventTarget): void {
-    listen(fight, MonsterKilled, (event) => {
+  listenForMonsterKilled(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, MonsterKilled, (event) => {
       this.markCleared(event.spaceIdentifier);
     });
   }

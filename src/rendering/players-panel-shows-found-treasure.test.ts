@@ -52,11 +52,13 @@ describe("players panel", () => {
     const numberToBeat = numberForClass(names.fought, characterClass);
     const die = new ScriptedDie(meetingFaces(numberToBeat));
     const gameContext = buildGameContextForTest(die);
+    const eventBus = gameContext.eventBus;
     const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: new Deck([names.fought]),
       characterClass,
       die,
+      eventBus,
       fight,
       treasureDecks: orderedTreasureDecks(),
     });

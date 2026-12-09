@@ -43,11 +43,13 @@ describe("killing a monster", () => {
       meetingFaces(numberForClass(names.fought, characterClass)),
     );
     const gameContext = buildGameContextForTest(die);
+    const eventBus = gameContext.eventBus;
     const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: deck,
       characterClass,
       die,
+      eventBus,
       fight,
     });
     const svg = drawPlayOverlay(
@@ -72,6 +74,8 @@ describe("killing a monster", () => {
     expect(roll?.textContent).toBe("Roll");
     expect(document.querySelector("[data-close-card]") === null).toBe(true);
     expect(result?.textContent?.startsWith("Killed")).toBe(true);
+    const held = session.heroTreasure.heldCards();
+    expect(held.length).toBe(1);
     expect(document.body.textContent?.includes(names.fought)).toBe(true);
 
     session.beginNextTurn();

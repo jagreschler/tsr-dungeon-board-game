@@ -6,6 +6,7 @@ import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
@@ -68,10 +69,12 @@ describe("dropped treasure", () => {
       5: empty,
       6: empty,
     };
-    const dealer = new TreasureCardDealer(board(), decks, hero, dropped);
-    const fight = new EventTarget();
-    dealer.listenForMonsterKilled(fight);
-    fight.dispatchEvent(new MonsterKilled("Goblins", roomIdentifier, 8, 4));
+    const gameContext = buildGameContextForTest();
+    const dealer = new TreasureCardDealer(gameContext, board(), decks, hero, dropped);
+    dealer.listenForMonsterKilled();
+    const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
+    const eventBus = gameContext.eventBus;
+    eventBus.publish(killed);
 
     const afterKill = hero.heldCards();
     expect(afterKill.length).toBe(countBefore + 1);

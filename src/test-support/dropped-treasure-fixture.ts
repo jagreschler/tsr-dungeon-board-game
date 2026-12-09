@@ -7,6 +7,7 @@ import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
+import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 export const roomIdentifier = "green-room";
 
@@ -14,15 +15,18 @@ export function treasureHeldAfterNextKill(
   dropped: DroppedTreasure,
 ): HeroTreasure {
   const heldTreasure = new HeroTreasure();
+  const gameContext = buildGameContextForTest();
   const dealer = new TreasureCardDealer(
+    gameContext,
     oneRoom(),
     emptyDecks(),
     heldTreasure,
     dropped,
   );
-  const fight = new EventTarget();
-  dealer.listenForMonsterKilled(fight);
-  fight.dispatchEvent(new MonsterKilled("Goblins", roomIdentifier, 8, 4));
+  dealer.listenForMonsterKilled();
+  const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
+  const eventBus = gameContext.eventBus;
+  eventBus.publish(killed);
   return heldTreasure;
 }
 
