@@ -1615,3 +1615,7 @@ One event can have several side effects, and each side effect has its own handle
 ## 2026-12-09 — Treasure on a kill is a command
 
 App logic lives in commands. Event handlers are thin wrappers that only call a command. `ReclaimDroppedTreasure` gives back the cards dropped in a space and publishes `TreasureReclaimed` when there are any. `DiscoverNewTreasure` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. Each command's `execute` takes the space id, so a handler, a test, or a future screen can run it. `ReclaimDroppedTreasureListener` and `DiscoverNewTreasureListener` hear `MonsterKilled` and pass that space. Neither command calls the other.
+
+## 2026-12-09 — A reclaimed card is a treasure card
+
+`ReclaimedCard` was the same `{ name, gold }` shape as `TreasureCard`. `TreasureReclaimed` now carries the treasure cards themselves.
