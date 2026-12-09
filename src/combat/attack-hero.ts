@@ -7,7 +7,7 @@ import { HeroUnharmed } from "../events/hero-unharmed.ts";
 import { MonsterMissed } from "../events/monster-missed.ts";
 import type { Die } from "../secret-doors/die.ts";
 
-export class MonsterAttack {
+export class AttackHero {
   constructor(private readonly die: Die) {}
 
   listenForMonsterMissed(fight: EventTarget, events: EventTarget): void {
