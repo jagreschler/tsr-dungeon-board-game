@@ -1,32 +1,71 @@
+import type { Board } from "../board/board.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
+import { Deck } from "../models/deck.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
 
-export type TestStoreOverrides = {
+export type TestGameContextOverrides = {
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
   doorStore?: DoorStore;
+  board?: Board;
+  treasureDecks?: TreasureDecks;
+  heroTreasure?: HeroTreasure;
+  droppedTreasure?: DroppedTreasure;
 };
 
 export function buildGameContextForTest(
   die: Die = new FairDie(),
-  overrides: TestStoreOverrides = {},
+  overrides: TestGameContextOverrides = {},
 ): GameContext {
   const eventBus = new EventBus();
   const clearedRoomStore = overrides.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore =
     overrides.droppedTreasureStore ?? new MemoryStore();
   const doorStore = overrides.doorStore ?? new MemoryStore();
+  const board = overrides.board ?? emptyBoard();
+  const treasureDecks = overrides.treasureDecks ?? emptyTreasureDecks();
+  const heroTreasure = overrides.heroTreasure ?? new HeroTreasure();
+  const droppedTreasure =
+    overrides.droppedTreasure ?? new DroppedTreasure(droppedTreasureStore);
   const gameContext: GameContext = {
     die,
     eventBus,
     clearedRoomStore,
     droppedTreasureStore,
     doorStore,
+    board,
+    treasureDecks,
+    heroTreasure,
+    droppedTreasure,
   };
   return gameContext;
+}
+
+function emptyBoard(): Board {
+  const board: Board = {
+    spaces: [],
+    connections: [],
+  };
+  return board;
+}
+
+function emptyTreasureDecks(): TreasureDecks {
+  const decks: TreasureDecks = {
+    1: new Deck<TreasureCard>([]),
+    2: new Deck<TreasureCard>([]),
+    3: new Deck<TreasureCard>([]),
+    4: new Deck<TreasureCard>([]),
+    5: new Deck<TreasureCard>([]),
+    6: new Deck<TreasureCard>([]),
+  };
+  return decks;
 }

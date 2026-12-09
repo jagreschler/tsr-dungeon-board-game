@@ -30,7 +30,8 @@ describe("light wound", () => {
     hero.receive(low);
     const events = new EventTarget();
     const gameContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(gameContext);
+    const droppedTreasureStore = gameContext.droppedTreasureStore;
+    const dropped = new DroppedTreasure(droppedTreasureStore);
     const treasureDrop = new TreasureDrop(hero, dropped, events);
     const listener = new TreasureDropListener(treasureDrop, events);
     listener.listenForHeroHarmEvents();

@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import { TreasureDrop } from "../../src/combat/treasure-drop.ts";
+import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import { MemoryClearedRoomStore } from "../../src/test-support/cleared-room-reload-fixture.ts";
 import {
   roomIdentifier,
@@ -18,15 +16,11 @@ describe("dropped treasure", () => {
     const hero = new HeroTreasure();
     hero.receive(cheap);
     hero.receive(rich);
-    const die = new FairDie();
-    const gameContext = buildGameContextForTest(die, {
-      droppedTreasureStore: store,
-    });
-    const dropped = new DroppedTreasure(gameContext);
+    const dropped = new DroppedTreasure(store);
     const drop = new TreasureDrop(hero, dropped, new EventTarget());
     drop.apply("one", roomIdentifier);
 
-    const reloaded = new DroppedTreasure(gameContext);
+    const reloaded = new DroppedTreasure(store);
     const heldTreasure = treasureHeldAfterNextKill(reloaded);
     const held = heldTreasure.heldCards();
 

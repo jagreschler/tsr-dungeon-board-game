@@ -3,15 +3,16 @@ import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
+import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
+import { FairDie } from "../secret-doors/die.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { TreasureCardDealer } from "./treasure-card-dealer.ts";
 
 const chamberIdentifier = "deep-chamber";
 
@@ -46,8 +47,22 @@ describe("dropped treasure in a chamber", () => {
     hero.receive(cheap);
     hero.receive(low);
     const goldBefore = hero.goldTotal();
-    const droppedContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(droppedContext);
+    const level2 = new Deck<TreasureCard>([stillInDeck]);
+    const empty = new Deck<TreasureCard>([]);
+    const decks: TreasureDecks = {
+      1: empty,
+      2: level2,
+      3: empty,
+      4: empty,
+      5: empty,
+      6: empty,
+    };
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      board: board(),
+      treasureDecks: decks,
+      heroTreasure: hero,
+    });
+    const dropped = gameContext.droppedTreasure;
     const events = new EventTarget();
     const treasureDrop = new TreasureDrop(hero, dropped, events);
     const listener = new TreasureDropListener(treasureDrop, events);
@@ -61,19 +76,10 @@ describe("dropped treasure in a chamber", () => {
     expect(holds(hero, cheap)).toBe(false);
     expect(hero.goldTotal()).toBe(goldBefore);
 
-    const level2 = new Deck<TreasureCard>([stillInDeck]);
-    const empty = new Deck<TreasureCard>([]);
-    const decks: TreasureDecks = {
-      1: empty,
-      2: level2,
-      3: empty,
-      4: empty,
-      5: empty,
-      6: empty,
-    };
-    const gameContext = buildGameContextForTest();
-    const dealer = new TreasureCardDealer(gameContext, board(), decks, hero, dropped);
-    dealer.listenForMonsterKilled();
+    const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
+    reclaimDroppedTreasureHandler.listenForMonsterKilled();
+    const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
+    discoverNewTreasureHandler.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", chamberIdentifier, 8, 4);
     const eventBus = gameContext.eventBus;
     eventBus.publish(killed);

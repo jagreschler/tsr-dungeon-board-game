@@ -12,12 +12,13 @@ export function mountTreasureCards(
 ): void {
   const overlay = new TreasureCardOverlay(host);
   const presenter = new TreasureCardPresenter(overlay);
-  presenter.listenForTreasureReclaimed(session.treasureDealer);
-  presenter.listenForTreasureFound(session.treasureDealer);
+  const eventBus = session.gameContext.eventBus;
+  presenter.listenForTreasureReclaimed(eventBus);
+  presenter.listenForTreasureFound(eventBus);
   const goldTotal = new HeroGoldTotal(host);
   goldTotal.show(session.heroTreasure.goldTotal());
-  goldTotal.listenForTreasureReclaimed(session.treasureDealer);
-  goldTotal.listenForTreasureFound(session.treasureDealer);
+  goldTotal.listenForTreasureReclaimed(eventBus);
+  goldTotal.listenForTreasureFound(eventBus);
   goldTotal.listenForTreasureDropped(session);
   listen(session, TurnBegan, () => {
     overlay.dismiss();

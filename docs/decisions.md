@@ -1603,3 +1603,7 @@ Publishers and listeners do not know each other. They share one `EventBus`. `Gam
 ## 2026-12-08 — Stores are services on GameContext
 
 The die, the event bus, and the save stores are injected through one `GameContext`, the way Angular injects services. Cleared rooms, dropped treasure, and secret doors read their store from that object. A session with no store passed in keeps its saves in memory. The entry file is what passes `localStorage`.
+
+## 2026-12-08 — A kill has two treasure handlers
+
+One event can have several side effects, and each side effect has its own handler. `ReclaimDroppedTreasure` gives back the cards dropped in that space and publishes `TreasureReclaimed` when there are any. `DiscoverNewTreasure` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. Neither handler calls the other, and neither depends on which one runs first. The board, the treasure decks, the hero's cards, and the dropped pile are services on `GameContext`, built when the session is prepared, so the wound drop and the reclaim handler share one dropped pile. Services inside `GameContext` take their own dependencies, and commands and handlers take `gameContext`.

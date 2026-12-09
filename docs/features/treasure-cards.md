@@ -10,13 +10,15 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 
 - `src/models/deck.ts` shuffles and draws for monsters and treasure.
 - `src/catalogs/treasure-cards.ts` is the 1981 list by level. `src/catalogs/treasure-card-pile.ts` builds those lists, and `src/catalogs/treasure-decks.ts` shuffles one deck per level.
-- `src/cards/treasure-card-dealer.ts` listens for `MonsterKilled` on the event bus, returns any cards dropped in that space, publishes `TreasureReclaimed` for those cards, and publishes `TreasureFound` for a new draw.
+- `src/event-handlers/reclaim-dropped-treasure.ts` hears `MonsterKilled`, gives back cards dropped in that space, and publishes `TreasureReclaimed` when there are any.
+- `src/event-handlers/discover-new-treasure.ts` hears `MonsterKilled`, draws one card in a room, and publishes `TreasureFound`. A chamber draws nothing. The two handlers do not call each other.
 - `src/events/treasure-found.ts`, `src/events/treasure-dropped.ts`, and `src/events/treasure-reclaimed.ts` are those events.
 - `src/models/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.
-- `src/models/hero-treasure.ts` holds the cards and the gold total. A drop takes the cheapest ones out.
+- `src/models/hero-treasure.ts` holds the cards and the gold total. It is a service on `GameContext`, as are the board, the treasure decks, and the dropped pile. A drop takes the cheapest ones out.
 - `src/cards/treasure-card-presenter.ts` shows the new card and the reclaimed-cards message. `src/rendering/hero-gold-total.ts` shows the total.
 - `src/cards/treasure-card-dealer.test.ts` proves a room kill, a chamber kill, and a card leaving the deck.
+- `test/event-handlers/killed-room-monster-deals-a-treasure-card.test.ts` proves a kill deals nothing until the handler is hearing it.
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves a room kill also returns dropped cards.
 - `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill returns only those cards.
-- `src/cards/room-kill-publishes-reclaimed-then-found.test.ts` proves the two events stay separate.
+- `test/event-handlers/room-kill-returns-dropped-cards-and-a-new-card.test.ts` proves the hero holds both, and both events are published.
 - `src/cards/showing-a-found-treasure-card.test.ts` proves the picture and the gold total.

@@ -1,6 +1,5 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import { PlayChanged } from "./events/play-changed.ts";
@@ -64,10 +63,6 @@ export class DungeonSession extends EventTarget {
 
   get heroTreasure(): HeroTreasure {
     return this.preparedDungeonSession.heroTreasure;
-  }
-
-  get treasureDealer(): TreasureCardDealer {
-    return this.preparedDungeonSession.treasureDealer;
   }
 
   get fight(): HeroAttackMonster {
