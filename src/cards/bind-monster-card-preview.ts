@@ -1,5 +1,5 @@
+import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
-import { monsterCombatValues } from "./monster-combat-values.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 
 export function bindMonsterCardPreview(

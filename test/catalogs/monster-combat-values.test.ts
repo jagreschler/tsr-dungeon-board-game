@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monsterCombatValues } from "./monster-combat-values.ts";
+import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
 
 describe("monsterCombatValues", () => {
   it("returns the 1981 Goblins numbers", () => {

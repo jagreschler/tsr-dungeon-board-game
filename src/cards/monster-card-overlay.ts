@@ -1,7 +1,7 @@
+import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { CardRevealed } from "../events/card-revealed.ts";
 import { appendMonsterCardOverlay } from "./append-monster-card-overlay.ts";
 import type { MonsterCardAssets } from "./lookup-monster-card.ts";
-import type { MonsterCombatValues } from "./monster-combat-values.ts";
 
 export class MonsterCardOverlay extends EventTarget {
   private hasPublishedCardRevealed = false;

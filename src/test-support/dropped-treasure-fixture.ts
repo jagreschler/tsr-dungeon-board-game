@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
-import type { TreasureDecks } from "../cards/treasure-decks.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";

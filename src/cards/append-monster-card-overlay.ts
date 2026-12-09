@@ -1,8 +1,8 @@
+import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import type {
   MonsterCardAssets,
   MonsterStatsBox,
 } from "./lookup-monster-card.ts";
-import type { MonsterCombatValues } from "./monster-combat-values.ts";
 
 export function appendMonsterCardOverlay(
   host: HTMLElement,

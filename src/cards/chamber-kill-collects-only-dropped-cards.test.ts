@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
@@ -10,7 +11,6 @@ import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
-import type { TreasureDecks } from "./treasure-decks.ts";
 
 const chamberIdentifier = "deep-chamber";
 

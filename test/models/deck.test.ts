@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   LEVEL_1_MONSTER_NAMES,
   shuffledLevel1MonsterDeck,
-} from "../../src/cards/level-1-monster-deck.ts";
+} from "../../src/catalogs/level-1-monster-deck.ts";
 import { Deck } from "../../src/models/deck.ts";
 
 describe("Deck", () => {
