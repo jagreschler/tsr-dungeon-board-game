@@ -1,10 +1,10 @@
 import type { Board } from "../board/board.ts";
 import type { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
+import { AttackHero } from "../combat/attack-hero.ts";
 import {
   openFightSupplies,
   type FightSupplyOptions,
 } from "../combat/fight-supplies.ts";
-import { MonsterAttack } from "../combat/monster-attack.ts";
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
@@ -75,8 +75,8 @@ export function prepareDungeonSession(
     onFightResolved: hooks.onFightResolved,
     options,
   });
-  const monsterAttack = new MonsterAttack(die);
-  monsterAttack.listenForMonsterMissed(supplies.fight, session);
+  const attackHero = new AttackHero(die);
+  attackHero.listenForMonsterMissed(supplies.fight, session);
   const treasureDrop = new TreasureDrop(
     supplies.heroTreasure,
     supplies.droppedTreasure,

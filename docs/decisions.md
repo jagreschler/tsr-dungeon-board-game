@@ -1579,3 +1579,7 @@ Each release's notes are the merged pull request's "What this does and why" sect
 ## 2026-12-08 — Card lists live in catalogs
 
 `src/cards` is a feature folder being emptied into role folders. The 1981 monster names, the level 1 monster deck, the treasure lists, the treasure decks, the combat numbers, and the helpers that build those piles are fixed game data. They live in `src/catalogs/`. `treasure-card-pile.ts` builds those lists. It does not keep state, so it stays with the catalogs.
+
+## 2026-12-08 — The monster's strike is AttackHero
+
+A command name starts with its verb. The actor is left off when only one kind of piece can do the action. Only a monster strikes a hero, so the class is `AttackHero`, in `src/combat/attack-hero.ts`. It still rolls when the monster misses. Moving command classes into `src/commands/` comes later.
