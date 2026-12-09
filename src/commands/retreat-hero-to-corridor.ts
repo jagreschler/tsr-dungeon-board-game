@@ -1,17 +1,26 @@
 import { nearestEmptyCorridorIdentifier } from "../combat/nearest-empty-corridor.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { readBoardPositionsFromStore } from "../repositories/board-position-repository.ts";
+import { MoveHero } from "./move-hero.ts";
 
 export class RetreatHeroToCorridor {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly moveHeroCommand: MoveHero;
+
+  constructor(private readonly gameContext: GameContext) {
+    this.moveHeroCommand = new MoveHero(gameContext);
+  }
 
   execute(
     roomIdentifier: string,
-    moveHero: (spaceIdentifier: string) => void,
-    heroSpaceIdentifier: () => string,
+    pieceIdentifier: string,
     usableSecretDoors: () => readonly SecretDoor[],
+    events: EventTarget,
   ): void {
-    const occupied = [heroSpaceIdentifier()];
+    const positions = readBoardPositionsFromStore(
+      this.gameContext.boardPositionStore,
+    );
+    const occupied = standingSpace(positions[pieceIdentifier]);
     const doors = usableSecretDoors();
     const clearedRooms = this.gameContext.clearedRooms.spaceIdentifiers();
     const destination = nearestEmptyCorridorIdentifier(
@@ -24,6 +33,15 @@ export class RetreatHeroToCorridor {
     if (destination === undefined) {
       return;
     }
-    moveHero(destination);
+    this.moveHeroCommand.execute(pieceIdentifier, destination, events);
   }
+}
+
+function standingSpace(spaceIdentifier: string | undefined): string[] {
+  if (spaceIdentifier === undefined || spaceIdentifier === "") {
+    const empty: string[] = [];
+    return empty;
+  }
+  const occupied = [spaceIdentifier];
+  return occupied;
 }

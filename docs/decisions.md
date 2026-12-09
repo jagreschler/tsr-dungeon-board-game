@@ -1631,3 +1631,7 @@ App logic lives in commands. Event handlers are thin wrappers that only call a c
 ## 2026-12-09 — Moving a wounded hero is a command
 
 `SendHeroToStart` moves the hero to Start after a kill or a serious wound. `RetreatHeroToCorridor` moves them to the nearest empty corridor after a light wound. Open secret doors for that retreat are `secretDoors.usable()`, passed in when the wound happens. Each listener only calls its command. `SafeSpaceFinder` and `HeroRelocationListener` are gone. These commands publish nothing, because nothing else listens for that move.
+
+## 2026-12-09 — A piece's space is stored on the board
+
+`boardPositionStore` maps each piece id to the space it stands on. `writeBoardPositionToStore` changes one piece and leaves the others. The session writes that space when it opens, and a normal step writes it again when `moveHeroTo` stores the piece. `MoveHero` writes that space, publishes `SpaceLeft` for the space it left with cause `monsterAttack`, and publishes `PlayChanged` so the token is drawn again. It does not enter a room or end the turn. The session's piece still holds a space too, and `DungeonSession.pieceOnBoard` copies the stored space onto it. That copy is temporary until the session reads positions only from the store. A kill or a serious wound calls `MoveHero` for Start. A light wound calls it for the nearest empty corridor, using the stored space as the hero's current square. `moveHero` and `heroSpaceIdentifier` are gone. A clicked step still goes through `moveHeroTo`.

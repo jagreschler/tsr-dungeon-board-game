@@ -4,6 +4,10 @@ import { findSpace } from "../../src/board/find-space.ts";
 import { RetreatHeroToCorridorListener } from "../../src/event-handlers/retreat-hero-to-corridor-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listMoveStepCounts } from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
+import {
+  readBoardPositionsFromStore,
+  writeBoardPositionsToStore,
+} from "../../src/repositories/board-position-repository.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
@@ -11,27 +15,22 @@ import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-r
 describe("a light wound", () => {
   it("moves the hero to the nearest empty corridor", () => {
     const roomIdentifier = reachableMonsterRoom();
-    let heroSpace = roomIdentifier;
-    let destination = "";
     const events = new EventTarget();
     const gameContext = buildGameContextForTest(new FairDie(), {
       board: dungeonBoard,
     });
+    writeBoardPositionsToStore(gameContext.boardPositionStore, {
+      hero: roomIdentifier,
+    });
     const listener = new RetreatHeroToCorridorListener(gameContext);
-    listener.listenForHeroLightlyWounded(
-      events,
-      (spaceIdentifier) => {
-        destination = spaceIdentifier;
-        heroSpace = spaceIdentifier;
-      },
-      () => heroSpace,
-      () => [],
-    );
+    listener.listenForHeroLightlyWounded(events, "hero", () => []);
 
     events.dispatchEvent(
       new HeroLightlyWounded("monster", roomIdentifier, 2, 5),
     );
 
+    const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
+    const destination = positions.hero ?? "";
     const space = findSpace(dungeonBoard, destination);
     expect(space?.kind).toBe("corridor");
     expect(isNearestEmptyCorridor(roomIdentifier, destination)).toBe(true);

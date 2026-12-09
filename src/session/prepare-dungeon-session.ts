@@ -25,6 +25,10 @@ import { HeroTreasure } from "../models/hero-treasure.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
+import {
+  writeBoardPositionToStore,
+  type BoardPositionStore,
+} from "../repositories/board-position-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
@@ -36,6 +40,7 @@ export type DungeonSessionOptions = {
   characterClass?: CharacterClass;
   die?: Die;
   doorStore?: DoorStore;
+  boardPositionStore?: BoardPositionStore;
 } & FightSupplyOptions;
 
 export type PreparedDungeonSession = {
@@ -58,8 +63,6 @@ export function prepareDungeonSession(
   options: DungeonSessionOptions,
   hooks: {
     onFightResolved: () => void;
-    heroSpaceIdentifier: () => string;
-    moveHero: (spaceIdentifier: string) => void;
   },
 ): PreparedDungeonSession {
   const placed = placePieceOnSpace(piece, piece.spaceIdentifier);
@@ -67,6 +70,7 @@ export function prepareDungeonSession(
     options.characterClass === undefined ? "hero" : options.characterClass;
   const die = options.die === undefined ? new FairDie() : options.die;
   const eventBus = options.eventBus ?? new EventBus();
+  const boardPositionStore = options.boardPositionStore ?? new MemoryStore();
   const clearedRoomStore = options.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore = options.droppedTreasureStore ?? new MemoryStore();
   const doorStore = options.doorStore ?? new MemoryStore();
@@ -75,9 +79,15 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
+  writeBoardPositionToStore(
+    boardPositionStore,
+    placed.identifier,
+    placed.spaceIdentifier,
+  );
   const gameContext: GameContext = {
     die,
     eventBus,
+    boardPositionStore,
     clearedRoomStore,
     droppedTreasureStore,
     doorStore,
@@ -130,14 +140,13 @@ export function prepareDungeonSession(
   const skippedTurn = new SkippedTurnListener(turn, session);
   skippedTurn.listenForHeroLightlyWounded();
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
-  sendHeroToStartListener.listenForHeroDefeatEvents(session, hooks.moveHero);
+  sendHeroToStartListener.listenForHeroDefeatEvents(session, piece.identifier);
   const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
     gameContext,
   );
   retreatHeroToCorridorListener.listenForHeroLightlyWounded(
     session,
-    hooks.moveHero,
-    hooks.heroSpaceIdentifier,
+    piece.identifier,
     () => secretDoors.usable(),
   );
   return {
