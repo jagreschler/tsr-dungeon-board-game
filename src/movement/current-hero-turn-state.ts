@@ -7,7 +7,7 @@ import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discover
 import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
 
-export type Play = {
+export type HeroTurnState = {
   piece: Piece;
   stepCounts: ReadonlyMap<string, number>;
   playerIdentifier: string;
@@ -16,14 +16,14 @@ export type Play = {
   turnHasEnded: boolean;
 };
 
-export function currentPlay(input: {
+export function currentHeroTurnState(input: {
   board: Board;
   piece: Piece;
   secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turnHasEnded: boolean;
   gameContext: GameContext;
-}): Play {
+}): HeroTurnState {
   const stepCounts = input.turnHasEnded
     ? new Map<string, number>()
     : listMoveStepCounts(
@@ -42,7 +42,7 @@ export function currentPlay(input: {
   const secretDoorsToSearch = bordering.filter((door) =>
     input.secretDoors.canSearch(door),
   );
-  const play: Play = {
+  const heroTurnState: HeroTurnState = {
     piece: input.piece,
     stepCounts,
     playerIdentifier: input.piece.identifier,
@@ -50,5 +50,5 @@ export function currentPlay(input: {
     foundSecretDoors: input.secretDoors.known(),
     turnHasEnded: input.turnHasEnded,
   };
-  return play;
+  return heroTurnState;
 }

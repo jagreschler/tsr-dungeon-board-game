@@ -44,8 +44,8 @@ function secretDoorsFrom(spaceIdentifier: string): SecretDoor[] {
 }
 
 function stepBesideSecretDoor(session: DungeonSession): string | undefined {
-  const play = session.play();
-  for (const spaceIdentifier of play.stepCounts.keys()) {
+  const heroTurnState = session.heroTurnState();
+  for (const spaceIdentifier of heroTurnState.stepCounts.keys()) {
     if (secretDoorsFrom(spaceIdentifier).length > 0) {
       return spaceIdentifier;
     }
@@ -72,9 +72,9 @@ describe("a step beside a secret door", () => {
 
     stepOnto(svg, destination);
 
-    const play = session.play();
-    expect(play.piece.spaceIdentifier).toBe(destination);
-    expect(play.turnHasEnded).toBe(true);
+    const heroTurnState = session.heroTurnState();
+    expect(heroTurnState.piece.spaceIdentifier).toBe(destination);
+    expect(heroTurnState.turnHasEnded).toBe(true);
     expect(svg.querySelector("[data-move-highlight]") === null).toBe(true);
   });
 
@@ -92,9 +92,9 @@ describe("a step beside a secret door", () => {
 
     stepOnto(svg, destination);
 
-    const play = session.play();
-    expect(play.piece.spaceIdentifier).toBe(destination);
-    expect(play.turnHasEnded).toBe(false);
+    const heroTurnState = session.heroTurnState();
+    expect(heroTurnState.piece.spaceIdentifier).toBe(destination);
+    expect(heroTurnState.turnHasEnded).toBe(false);
     expect(svg.querySelector("[data-move-highlight]") === null).toBe(false);
   });
 });

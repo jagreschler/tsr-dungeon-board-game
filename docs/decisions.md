@@ -1655,3 +1655,7 @@ App code is a command or a query. `FindPieceLocation` reads one piece's space fr
 ## 2026-12-09 — Bordering secret doors are a query
 
 `ListSecretDoorsBorderingSpace` reads the board and lists the secret doors on the edge of one space, with each door once. It does not know who found a door or whether this turn already searched. `SecretDoorDiscoveries.canSearch` answers that. The play, the search, and the step that ends the turn all ask the query and then keep only the doors that player can still search. `unfoundSecretDoorsBeside` is gone.
+
+## 2026-12-09 — The snapshot is HeroTurnState
+
+Play was a vague name. `HeroTurnState` says what it is: the current hero's state this turn. That is its space, the step counts that glow, the secret doors it can still search, the secret doors it has found, and whether the turn has ended. `currentHeroTurnState` builds it, and `DungeonSession.heroTurnState` returns it.

@@ -54,10 +54,10 @@ describe("DungeonSession moveTo", () => {
     });
     session.moveTo(destination);
 
-    const play = session.play();
+    const heroTurnState = session.heroTurnState();
     expect(left).toEqual([heroPiece.spaceIdentifier]);
     expect(entered).toEqual([destination]);
-    expect(play.piece.spaceIdentifier).toBe(destination);
+    expect(heroTurnState.piece.spaceIdentifier).toBe(destination);
   });
 
   it("publishes HeroMoved and no RoomEntered when the landing is not an occupied level 1 room", () => {

@@ -13,12 +13,12 @@ describe("a light wound", () => {
 
     fight.roll();
 
-    const play = fight.session.play();
-    const landing = findSpace(dungeonBoard, play.piece.spaceIdentifier);
+    const heroTurnState = fight.session.heroTurnState();
+    const landing = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
     const token = document.querySelector("[data-piece-kind='hero']");
     expect(landing?.kind).toBe("corridor");
     expect(token?.getAttribute("data-space-identifier")).toBe(
-      play.piece.spaceIdentifier,
+      heroTurnState.piece.spaceIdentifier,
     );
   });
 });
