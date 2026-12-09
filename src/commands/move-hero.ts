@@ -1,32 +1,27 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { PlayChanged } from "../events/play-changed.ts";
 import { SpaceLeft } from "../events/space-left.ts";
-import {
-  readBoardPositionsFromStore,
-  writeBoardPositionToStore,
-} from "../repositories/board-position-repository.ts";
+import { FindPieceLocation } from "../queries/find-piece-location.ts";
+import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class MoveHero {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly findPieceLocationQuery: FindPieceLocation;
+  private readonly changePieceLocationCommand: ChangePieceLocation;
+
+  constructor(gameContext: GameContext) {
+    this.findPieceLocationQuery = new FindPieceLocation(gameContext);
+    this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
+  }
 
   execute(
     pieceIdentifier: string,
     spaceIdentifier: string,
     events: EventTarget,
   ): void {
-    const positions = readBoardPositionsFromStore(
-      this.gameContext.boardPositionStore,
-    );
-    const previousSpaceIdentifier = positions[pieceIdentifier];
-    writeBoardPositionToStore(
-      this.gameContext.boardPositionStore,
-      pieceIdentifier,
-      spaceIdentifier,
-    );
-    if (
-      previousSpaceIdentifier !== undefined &&
-      previousSpaceIdentifier !== ""
-    ) {
+    const previousSpaceIdentifier =
+      this.findPieceLocationQuery.execute(pieceIdentifier);
+    this.changePieceLocationCommand.execute(pieceIdentifier, spaceIdentifier);
+    if (previousSpaceIdentifier !== undefined) {
       const left = new SpaceLeft(previousSpaceIdentifier, "monsterAttack");
       events.dispatchEvent(left);
     }
