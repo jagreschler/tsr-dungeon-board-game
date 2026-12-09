@@ -1,5 +1,7 @@
+import type { DungeonSession } from "../dungeon-session.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
+import { listStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
 import { appendMoveStepLabels } from "./append-move-step-labels.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";
@@ -9,15 +11,19 @@ export class DebugOverlayListener {
 
   constructor(private readonly debugMode: DebugMode) {}
 
-  listenForOverlayDrawn(session: EventTarget): void {
+  listenForOverlayDrawn(session: DungeonSession): void {
     listen(session, OverlayDrawn, (event) => {
-      this.onOverlayDrawn(event);
+      this.onOverlayDrawn(session, event);
     });
   }
 
-  private onOverlayDrawn(event: OverlayDrawn): void {
+  private onOverlayDrawn(
+    session: DungeonSession,
+    event: OverlayDrawn,
+  ): void {
+    const stepCounts = stepCountsForOverlay(session, event);
     appendStoredLinkMarks(event.overlay, event.board, event.layout);
-    appendMoveStepLabels(event.overlay, event.layout, event.stepCounts);
+    appendMoveStepLabels(event.overlay, event.layout, stepCounts);
     this.setUpOnFirstDraw(event.svg);
   }
 
@@ -43,4 +49,25 @@ export class DebugOverlayListener {
       module.bindStoredLinkMarks(svg, true);
     });
   }
+}
+
+function stepCountsForOverlay(
+  session: DungeonSession,
+  event: OverlayDrawn,
+): Map<string, number> {
+  if (event.turnHasEnded === true) {
+    return new Map();
+  }
+
+  const heroTurnState = session.heroTurnState();
+  const piece = heroTurnState.piece;
+  const clearedRooms = session.clearedRooms;
+  const stepCounts = listStepCounts(
+    event.board,
+    piece.spaceIdentifier,
+    event.foundSecretDoors,
+    [],
+    clearedRooms.spaceIdentifiers(),
+  );
+  return stepCounts;
 }

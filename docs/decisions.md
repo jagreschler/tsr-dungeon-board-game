@@ -1675,3 +1675,7 @@ Folders are named by role. A feature name such as movement or combat is not a fo
 ## 2026-12-09 — Step counts are listed, not moved
 
 `listMoveStepCounts` started with two verbs, so it was unclear whether the function listed counts or moved the hero. The file is already about hero moves, so the name is `listStepCounts`.
+
+## 2026-12-09 — Step numbers stay in the debug tools
+
+The glow only needs the spaces a hero can move to. `HeroTurnState` keeps that set and no longer keeps a step count for each one. `OverlayDrawn` no longer carries those counts. The debug labels call `listStepCounts` from the board, the hero's space, the found doors on the overlay, and the cleared rooms the session already exposes. The session grows no method for this. A door found this turn is known, but the hero cannot step through it yet, so a label can count that step before the next turn.

@@ -34,7 +34,7 @@ function secretDoorFromSpace(): string | undefined {
 
 function stepOntoSecretDoor(session: DungeonSession): string | undefined {
   const heroTurnState = session.heroTurnState();
-  for (const spaceIdentifier of heroTurnState.stepCounts.keys()) {
+  for (const spaceIdentifier of heroTurnState.spacesHeroCanMoveTo) {
     const beside = dungeonBoard.connections.some((connection) => {
       return (
         connection.kind === "secretDoor" &&

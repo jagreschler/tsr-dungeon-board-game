@@ -41,7 +41,7 @@ describe("a stunned or missed monster attack", () => {
       const replayText = replay?.textContent ?? "";
       expect(next.turnHasEnded).toBe(false);
       expect(next.piece.spaceIdentifier).toBe(fight.roomIdentifier);
-      expect(next.stepCounts.size > 0).toBe(true);
+      expect(next.spacesHeroCanMoveTo.size > 0).toBe(true);
       expect(replayText.includes(fight.names.fought)).toBe(true);
       expect(replayText.includes(fight.names.next)).toBe(false);
       expect(roll instanceof HTMLButtonElement).toBe(true);
