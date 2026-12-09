@@ -9,11 +9,11 @@ import {
   EVENT_ROOM_ENTERED,
   RoomEntered,
 } from "../src/events/room-entered.ts";
-import { listMoveStepCounts } from "../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { listStepCounts } from "../src/queries/list-spaces-a-hero-can-move-to.ts";
 import { heroPiece } from "../src/pieces/hero-piece.ts";
 
 function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
-  const steps = listMoveStepCounts(
+  const steps = listStepCounts(
     dungeonBoard,
     heroPiece.spaceIdentifier,
     [],

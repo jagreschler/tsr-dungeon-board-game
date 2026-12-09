@@ -4,7 +4,7 @@ import { findSpace } from "../../src/board/find-space.ts";
 import { listReachableSpaceStepCounts } from "../../src/queries/list-reachable-space-identifiers.ts";
 import {
   heroMoveReachabilityRules,
-  listMoveStepCounts,
+  listStepCounts,
   listSpacesAHeroCanMoveTo,
 } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 import { wallSeparatedSpacePairs } from "../../src/catalogs/wall-separated-space-pairs.ts";
@@ -85,7 +85,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
 
   it("stops after five spaces when a sixth space is one step further", () => {
     const rules = heroMoveReachabilityRules(dungeonBoard, "main-staircase");
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
     const further = listReachableSpaceStepCounts("main-staircase", 6, rules);
     let reachesFive = false;
     let hasSixth = false;
@@ -108,7 +108,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("labels the squares off the Main Staircase as one step", () => {
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
 
     expect(steps.get("corridor-1098-942")).toBe(1);
     expect(steps.get("corridor-1045-800")).toBe(1);
@@ -119,7 +119,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("walks the southwest gold squares one step each from the Main Staircase", () => {
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
 
     expect(steps.get("corridor-1098-942")).toBe(1);
     expect(steps.get("corridor-1057-974")).toBe(2);
