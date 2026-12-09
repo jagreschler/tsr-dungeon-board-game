@@ -1,23 +1,14 @@
 import { findSpace } from "../board/find-space.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import { listen } from "../events/listen.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 
 export class DiscoverNewTreasure {
   constructor(private readonly gameContext: GameContext) {}
 
-  listenForMonsterKilled(): void {
-    const eventBus = this.gameContext.eventBus;
-    listen(eventBus, MonsterKilled, (event) => {
-      this.discover(event);
-    });
-  }
-
-  private discover(event: MonsterKilled): void {
+  execute(spaceIdentifier: string): void {
     const board = this.gameContext.board;
-    const space = findSpace(board, event.spaceIdentifier);
+    const space = findSpace(board, spaceIdentifier);
     if (space === undefined) {
       return;
     }

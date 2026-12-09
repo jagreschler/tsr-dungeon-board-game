@@ -1,6 +1,4 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { listen } from "../events/listen.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
 import {
   type ReclaimedCard,
   TreasureReclaimed,
@@ -10,15 +8,7 @@ import type { TreasureCard } from "../models/treasure-card.ts";
 export class ReclaimDroppedTreasure {
   constructor(private readonly gameContext: GameContext) {}
 
-  listenForMonsterKilled(): void {
-    const eventBus = this.gameContext.eventBus;
-    listen(eventBus, MonsterKilled, (event) => {
-      this.reclaim(event);
-    });
-  }
-
-  private reclaim(event: MonsterKilled): void {
-    const spaceIdentifier = event.spaceIdentifier;
+  execute(spaceIdentifier: string): void {
     const droppedTreasure = this.gameContext.droppedTreasure;
     const heroTreasure = this.gameContext.heroTreasure;
     const recovered = droppedTreasure.collect(spaceIdentifier);

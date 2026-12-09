@@ -1611,3 +1611,7 @@ One event can have several side effects, and each side effect has its own handle
 ## 2026-12-09 — Marking a room publishes RoomCleared
 
 `ClearedRooms` keeps the cleared-room list and answers whether a space is on it. It takes `clearedRoomStore` directly and does not listen. App logic lives in commands. Event handlers are thin wrappers that only call a command. `MarkRoomCleared` records a space that was not already cleared and publishes `RoomCleared`. `MarkRoomClearedListener` hears `MonsterKilled` and calls that command. A second kill there publishes nothing more. Services inside `GameContext` take their own dependencies, and commands and handlers take `gameContext`.
+
+## 2026-12-09 — Treasure on a kill is a command
+
+App logic lives in commands. Event handlers are thin wrappers that only call a command. `ReclaimDroppedTreasure` gives back the cards dropped in a space and publishes `TreasureReclaimed` when there are any. `DiscoverNewTreasure` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. Each command's `execute` takes the space id, so a handler, a test, or a future screen can run it. `ReclaimDroppedTreasureListener` and `DiscoverNewTreasureListener` hear `MonsterKilled` and pass that space. Neither command calls the other.

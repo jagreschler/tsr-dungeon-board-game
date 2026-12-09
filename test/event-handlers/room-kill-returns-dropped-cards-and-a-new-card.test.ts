@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/board/board.ts";
 import { createRoom } from "../../src/board/space.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
-import { DiscoverNewTreasure } from "../../src/event-handlers/discover-new-treasure.ts";
-import { ReclaimDroppedTreasure } from "../../src/event-handlers/reclaim-dropped-treasure.ts";
+import { DiscoverNewTreasureListener } from "../../src/event-handlers/discover-new-treasure-listener.ts";
+import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim-dropped-treasure-listener.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import {
   EVENT_TREASURE_FOUND,
@@ -80,10 +80,14 @@ describe("a room kill with dropped cards", () => {
       }
       foundName = event.name;
     });
-    const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
-    reclaimDroppedTreasureHandler.listenForMonsterKilled();
-    const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
-    discoverNewTreasureHandler.listenForMonsterKilled();
+    const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
+      gameContext,
+    );
+    reclaimDroppedTreasureListener.listenForMonsterKilled();
+    const discoverNewTreasureListener = new DiscoverNewTreasureListener(
+      gameContext,
+    );
+    discoverNewTreasureListener.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
     eventBus.publish(killed);
 

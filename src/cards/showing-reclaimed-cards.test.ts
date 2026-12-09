@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
+import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
@@ -45,8 +45,10 @@ describe("showing reclaimed cards", () => {
     const overlay = new TreasureCardOverlay(document.body);
     const presenter = new TreasureCardPresenter(overlay);
     presenter.listenForTreasureReclaimed(eventBus);
-    const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
-    reclaimDroppedTreasureHandler.listenForMonsterKilled();
+    const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
+      gameContext,
+    );
+    reclaimDroppedTreasureListener.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
     eventBus.publish(killed);
 

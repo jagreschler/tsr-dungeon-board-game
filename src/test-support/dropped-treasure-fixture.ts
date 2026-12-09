@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
+import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
@@ -22,8 +22,10 @@ export function treasureHeldAfterNextKill(
     heroTreasure: heldTreasure,
     droppedTreasure: dropped,
   });
-  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
-  reclaimDroppedTreasureHandler.listenForMonsterKilled();
+  const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
+    gameContext,
+  );
+  reclaimDroppedTreasureListener.listenForMonsterKilled();
   const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
   const eventBus = gameContext.eventBus;
   eventBus.publish(killed);

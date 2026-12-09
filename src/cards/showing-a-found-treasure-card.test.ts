@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
+import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
@@ -46,8 +46,10 @@ describe("showing a found treasure card", () => {
     const goldTotal = new HeroGoldTotal(document.body);
     goldTotal.show(hero.goldTotal());
     goldTotal.listenForTreasureFound(eventBus);
-    const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
-    discoverNewTreasureHandler.listenForMonsterKilled();
+    const discoverNewTreasureListener = new DiscoverNewTreasureListener(
+      gameContext,
+    );
+    discoverNewTreasureListener.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", "green-room", 8, 4);
     eventBus.publish(killed);
 
