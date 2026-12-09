@@ -1,10 +1,10 @@
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
-import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import type { PlayerSecretDoorRecord } from "../secret-doors/player-secret-door-record.ts";
 
 export class SecretDoorLossListener {
   constructor(
-    private readonly secretDoors: SecretDoorDiscoveries,
+    private readonly secretDoors: PlayerSecretDoorRecord,
     private readonly events: EventTarget,
   ) {}
 

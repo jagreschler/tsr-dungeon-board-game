@@ -3,7 +3,7 @@ import type { CharacterClass } from "../models/character-class.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { characterFindsSecretDoor } from "./character-finds-secret-door.ts";
 import type { Die } from "./die.ts";
-import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
+import type { PlayerSecretDoorRecord } from "./player-secret-door-record.ts";
 
 export type SecretDoorSearchResult = {
   roll: number;
@@ -13,7 +13,7 @@ export type SecretDoorSearchResult = {
 
 export function unfoundSecretDoorsBeside(
   board: Board,
-  doors: SecretDoorDiscoveries,
+  doors: PlayerSecretDoorRecord,
   spaceIdentifier: string,
 ): SecretDoor[] {
   const beside: SecretDoor[] = [];
@@ -55,7 +55,7 @@ export function searchSecretDoor(search: {
   board: Board;
   characterClass: CharacterClass;
   die: Die;
-  doors: SecretDoorDiscoveries;
+  doors: PlayerSecretDoorRecord;
   spaceIdentifier: string;
   door: SecretDoor;
 }): SecretDoorSearchResult | undefined {

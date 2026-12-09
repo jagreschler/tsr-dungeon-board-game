@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SecretDoorLossListener } from "../../src/event-handlers/secret-door-loss-listener.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
 
@@ -9,7 +9,7 @@ describe("a killed hero", () => {
   it("forgets the secret doors it found", () => {
     const events = new EventTarget();
     const gameContext = buildGameContextForTest();
-    const secretDoors = SecretDoorDiscoveries.open("hero", gameContext, [
+    const secretDoors = PlayerSecretDoorRecord.open("hero", gameContext, [
       SECRET_DOOR,
     ]);
     const knownBefore = secretDoors.known().length;

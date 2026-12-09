@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Turn } from "../../src/turns/turn.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
@@ -16,8 +16,8 @@ describe("secret door search", () => {
     const events = new EventTarget();
     const elfContext = buildGameContextForTest();
     const heroContext = buildGameContextForTest();
-    const elfDoors = SecretDoorDiscoveries.open("elf", elfContext);
-    const heroDoors = SecretDoorDiscoveries.open("hero", heroContext);
+    const elfDoors = PlayerSecretDoorRecord.open("elf", elfContext);
+    const heroDoors = PlayerSecretDoorRecord.open("hero", heroContext);
     elfDoors.listenForTurnBegan(events);
     const turn = new Turn(events);
 

@@ -5,7 +5,7 @@ import { SafeSpaceFinder } from "../../src/combat/safe-space-finder.ts";
 import { HeroRelocationListener } from "../../src/event-handlers/hero-relocation-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listMoveStepCounts } from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 
@@ -19,7 +19,7 @@ describe("a light wound", () => {
     const clearedRooms = gameContext.clearedRooms;
     const safeSpaceFinder = new SafeSpaceFinder(
       dungeonBoard,
-      SecretDoorDiscoveries.open("hero", gameContext),
+      PlayerSecretDoorRecord.open("hero", gameContext),
       clearedRooms,
       () => heroSpace,
     );

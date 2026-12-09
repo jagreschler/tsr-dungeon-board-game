@@ -4,7 +4,7 @@ import { findSpace } from "../../src/board/find-space.ts";
 import { SafeSpaceFinder } from "../../src/combat/safe-space-finder.ts";
 import { HeroRelocationListener } from "../../src/event-handlers/hero-relocation-listener.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 
@@ -18,7 +18,7 @@ describe("a killed hero", () => {
     const clearedRooms = gameContext.clearedRooms;
     const safeSpaceFinder = new SafeSpaceFinder(
       dungeonBoard,
-      SecretDoorDiscoveries.open("hero", gameContext),
+      PlayerSecretDoorRecord.open("hero", gameContext),
       clearedRooms,
       () => heroSpace,
     );

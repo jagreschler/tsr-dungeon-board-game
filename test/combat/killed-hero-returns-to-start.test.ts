@@ -3,7 +3,7 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
@@ -40,7 +40,7 @@ describe("a monster roll of 2", () => {
     const doorStore = fight.doorStore;
     const die = new FairDie();
     const gameContext = buildGameContextForTest(die, { doorStore });
-    const reloaded = SecretDoorDiscoveries.open(
+    const reloaded = PlayerSecretDoorRecord.open(
       heroPiece.identifier,
       gameContext,
     );

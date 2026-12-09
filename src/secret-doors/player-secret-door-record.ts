@@ -9,7 +9,7 @@ import {
 } from "./secret-door-discoverers.ts";
 import { copyDoor, listHasDoor } from "./secret-door-list.ts";
 
-export class SecretDoorDiscoveries {
+export class PlayerSecretDoorRecord {
   private readonly usableDoors: SecretDoor[] = [];
   private readonly doorsFoundThisTurn: SecretDoor[] = [];
   private searchedThisTurn = false;
@@ -23,9 +23,9 @@ export class SecretDoorDiscoveries {
     playerIdentifier: string,
     gameContext: GameContext,
     foundSecretDoors?: readonly SecretDoor[],
-  ): SecretDoorDiscoveries {
+  ): PlayerSecretDoorRecord {
     const doorStore = gameContext.doorStore;
-    const discoveries = new SecretDoorDiscoveries(playerIdentifier, doorStore);
+    const discoveries = new PlayerSecretDoorRecord(playerIdentifier, doorStore);
     discoveries.load(doorStore, playerIdentifier);
     if (foundSecretDoors !== undefined) {
       for (const door of foundSecretDoors) {

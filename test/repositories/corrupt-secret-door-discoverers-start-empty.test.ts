@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/board/board.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
@@ -32,6 +32,6 @@ describe("a secret-door discoverers save", () => {
 function heroCanEnterTheNook(board: Board, store: MemoryDoorStore): boolean {
   const die = new FairDie();
   const gameContext = buildGameContextForTest(die, { doorStore: store });
-  const hero = SecretDoorDiscoveries.open("hero", gameContext);
+  const hero = PlayerSecretDoorRecord.open("hero", gameContext);
   return canStepIntoNook(board, hero.usable());
 }

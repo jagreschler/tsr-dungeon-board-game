@@ -27,7 +27,7 @@ import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../secret-doors/player-secret-door-record.ts";
 import { Turn } from "../turns/turn.ts";
 
 export type DungeonSessionOptions = {
@@ -41,7 +41,7 @@ export type PreparedDungeonSession = {
   piece: Piece;
   characterClass: CharacterClass;
   die: Die;
-  secretDoors: SecretDoorDiscoveries;
+  secretDoors: PlayerSecretDoorRecord;
   turn: Turn;
   monsterDeck: Deck<string>;
   fight: HeroAttackMonster;
@@ -85,7 +85,7 @@ export function prepareDungeonSession(
     droppedTreasure,
     clearedRooms,
   };
-  const secretDoors = SecretDoorDiscoveries.open(
+  const secretDoors = PlayerSecretDoorRecord.open(
     piece.identifier,
     gameContext,
     options.foundSecretDoors,

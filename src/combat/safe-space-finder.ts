@@ -1,13 +1,13 @@
 import type { Board } from "../board/board.ts";
 import { startSpaceIdentifier } from "../board/start-space-identifier.ts";
-import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import type { PlayerSecretDoorRecord } from "../secret-doors/player-secret-door-record.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { nearestEmptyCorridorIdentifier } from "./nearest-empty-corridor.ts";
 
 export class SafeSpaceFinder {
   constructor(
     private readonly board: Board,
-    private readonly secretDoors: SecretDoorDiscoveries,
+    private readonly secretDoors: PlayerSecretDoorRecord,
     private readonly clearedRooms: ClearedRooms,
     private readonly heroSpaceIdentifier: () => string,
   ) {}

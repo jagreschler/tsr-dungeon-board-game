@@ -5,14 +5,14 @@ import type { CharacterClass } from "../models/character-class.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { Turn } from "../turns/turn.ts";
 import type { Die } from "./die.ts";
-import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
+import type { PlayerSecretDoorRecord } from "./player-secret-door-record.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
 
 export function recordSecretDoorSearch(input: {
   board: Board;
   characterClass: CharacterClass;
   die: Die;
-  doors: SecretDoorDiscoveries;
+  doors: PlayerSecretDoorRecord;
   spaceIdentifier: string;
   door: SecretDoor;
   playerIdentifier: string;

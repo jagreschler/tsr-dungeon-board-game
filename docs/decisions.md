@@ -1619,3 +1619,7 @@ App logic lives in commands. Event handlers are thin wrappers that only call a c
 ## 2026-12-09 — A reclaimed card is a treasure card
 
 `ReclaimedCard` was the same `{ name, gold }` shape as `TreasureCard`. `TreasureReclaimed` now carries the treasure cards themselves.
+
+## 2026-12-09 — A player's secret doors get their own name
+
+`SecretDoorDiscoveries` is about to be the shared map of each door to the players who found it. The object one player carries, with this turn's search and the doors that stay shut until next turn, is now `PlayerSecretDoorRecord`. Nothing else changes.

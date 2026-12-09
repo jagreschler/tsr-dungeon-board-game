@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FairDie } from "../../src/secret-doors/die.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { PlayerSecretDoorRecord } from "../../src/secret-doors/player-secret-door-record.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
@@ -19,7 +19,7 @@ describe("secret door search", () => {
     const events = new EventTarget();
     const die = new FairDie();
     const gameContext = buildGameContextForTest(die, { doorStore: store });
-    const doors = SecretDoorDiscoveries.open("hero", gameContext);
+    const doors = PlayerSecretDoorRecord.open("hero", gameContext);
     doors.listenForTurnBegan(events);
     const turn = new Turn(events);
 
@@ -32,7 +32,7 @@ describe("secret door search", () => {
       door: SECRET_DOOR,
     });
     turn.begin();
-    const loaded = SecretDoorDiscoveries.open("hero", gameContext);
+    const loaded = PlayerSecretDoorRecord.open("hero", gameContext);
 
     expect(canStepIntoNook(board, loaded.usable())).toBe(true);
     expect(canStepIntoNook(board, [])).toBe(false);
