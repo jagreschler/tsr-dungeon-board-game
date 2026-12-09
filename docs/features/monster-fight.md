@@ -24,8 +24,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
 - `src/commands/forget-secret-doors.ts` clears the killed hero's finds and that hero's turn record. `src/event-handlers/forget-secret-doors-listener.ts` hears `HeroKilled` and calls that command.
 - `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
-- `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
-- `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
+- `src/commands/send-hero-to-start.ts` moves the hero to Start. `src/event-handlers/send-hero-to-start-listener.ts` hears `HeroKilled` and `HeroSeriouslyWounded` and calls that command.
+- `src/commands/retreat-hero-to-corridor.ts` moves the hero to the nearest empty corridor. `src/event-handlers/retreat-hero-to-corridor-listener.ts` hears `HeroLightlyWounded` and calls that command.
 - `src/session/prepare-dungeon-session.ts` puts the board, the treasure decks, the hero's cards, the dropped pile, and the cleared-room list on `GameContext`. It builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. `ReclaimDroppedTreasureListener` and `DiscoverNewTreasureListener` hear `MonsterKilled` and call `ReclaimDroppedTreasure` and `DiscoverNewTreasure`. `MarkRoomClearedListener` hears that kill and calls `MarkRoomCleared`. With no store passed in, each save uses a `MemoryStore`.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
