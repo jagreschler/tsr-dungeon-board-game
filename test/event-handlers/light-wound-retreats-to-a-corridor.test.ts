@@ -3,7 +3,7 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { RetreatHeroToCorridorListener } from "../../src/event-handlers/retreat-hero-to-corridor-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
-import { listMoveStepCounts } from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
+import { listMoveStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,

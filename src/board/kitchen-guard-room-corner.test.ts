@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listMoveStepCounts } from "../movement/list-spaces-a-hero-can-move-to.ts";
+import { listMoveStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
 
 function spacesAreLinked(
   fromSpaceIdentifier: string,

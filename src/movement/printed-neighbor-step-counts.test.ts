@@ -9,7 +9,7 @@ import {
   readReferenceBoardLuminance,
   type ReferenceBoardLuminance,
 } from "../debug-tools/read-reference-board-luminance.ts";
-import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
+import { listMoveStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
 
 const hasReferenceBoard = existsSync(REFERENCE_BOARD_IMAGE_PATH);
 

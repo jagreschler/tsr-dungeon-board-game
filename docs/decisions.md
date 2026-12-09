@@ -1667,3 +1667,7 @@ Folders are named by role. A feature name such as movement or combat is not a fo
 ## 2026-12-09 — Two list functions are queries
 
 `listConnectedSpaceIdentifiers` and `listReachableSpaceIdentifiers` only read. They now live in `src/queries/`, with their tests.
+
+## 2026-12-09 — The five-space walk is a query
+
+`listSpacesAHeroCanMoveTo` and `listMoveStepCounts` only read the board. They now live in `src/queries/`, with the tests that call them. The neighbor list stays in `src/movement/` for now.
