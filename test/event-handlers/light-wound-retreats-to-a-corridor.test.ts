@@ -7,6 +7,7 @@ import { HeroRelocationListener } from "../../src/event-handlers/hero-relocation
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listMoveStepCounts } from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 
 describe("a light wound", () => {
@@ -15,10 +16,12 @@ describe("a light wound", () => {
     let heroSpace = roomIdentifier;
     let destination = "";
     const events = new EventTarget();
+    const gameContext = buildGameContextForTest();
+    const clearedRooms = new ClearedRooms(gameContext);
     const safeSpaceFinder = new SafeSpaceFinder(
       dungeonBoard,
       SecretDoorDiscoveries.open("hero"),
-      new ClearedRooms(),
+      clearedRooms,
       () => heroSpace,
     );
     const listener = new HeroRelocationListener(

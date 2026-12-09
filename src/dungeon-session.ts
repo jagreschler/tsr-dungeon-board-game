@@ -2,6 +2,7 @@ import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { TreasureCardDealer } from "./cards/treasure-card-dealer.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
+import type { GameContext } from "./contexts/game-context.ts";
 import { PlayChanged } from "./events/play-changed.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
 import type { CharacterClass } from "./models/character-class.ts";
@@ -75,6 +76,10 @@ export class DungeonSession extends EventTarget {
 
   get characterClass(): CharacterClass {
     return this.preparedDungeonSession.characterClass;
+  }
+
+  get gameContext(): GameContext {
+    return this.preparedDungeonSession.gameContext;
   }
 
   get clearedRooms(): ClearedRooms {

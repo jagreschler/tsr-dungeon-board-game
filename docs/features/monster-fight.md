@@ -12,7 +12,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 
 ## Files
 
-- `src/combat/hero-attack-monster.ts` — the constructor takes `GameContext`. `call` takes the hero's class and rolls 2d6. A hit publishes `MonsterKilled` on the fight. A miss publishes `HeroAttackFailed` on the event bus.
+- `src/combat/hero-attack-monster.ts` — the constructor takes `GameContext`. `call` takes the hero's class and rolls 2d6. A hit publishes `MonsterKilled` on the event bus. A miss publishes `HeroAttackFailed` on the event bus.
 - `src/events/event-bus.ts` is that shared bus.
 - `src/events/hero-attack-failed.ts` is the hero's missed swing.
 - `src/combat/attack-hero.ts` — the constructor takes `GameContext`. `AttackHero.call` rolls the monster's 2d6.

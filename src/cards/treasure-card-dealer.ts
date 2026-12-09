@@ -2,6 +2,7 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
@@ -15,6 +16,7 @@ import {
 
 export class TreasureCardDealer extends EventTarget {
   constructor(
+    private readonly gameContext: GameContext,
     private readonly board: Board,
     private readonly decks: TreasureDecks,
     private readonly heroTreasure: HeroTreasure,
@@ -23,8 +25,9 @@ export class TreasureCardDealer extends EventTarget {
     super();
   }
 
-  listenForMonsterKilled(fight: EventTarget): void {
-    listen(fight, MonsterKilled, (event) => {
+  listenForMonsterKilled(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, MonsterKilled, (event) => {
       this.onMonsterKilled(event);
     });
   }

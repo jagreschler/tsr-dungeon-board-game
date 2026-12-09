@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ClearedRooms } from "../../src/models/cleared-rooms.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canWalkThroughTheRoom,
   clearTheRoom,
@@ -11,7 +12,8 @@ describe("a cleared room", () => {
     const store = new MemoryClearedRoomStore();
     clearTheRoom(store);
 
-    const reloaded = new ClearedRooms(store);
+    const gameContext = buildGameContextForTest();
+    const reloaded = new ClearedRooms(gameContext, store);
 
     expect(canWalkThroughTheRoom(reloaded)).toBe(true);
   });
