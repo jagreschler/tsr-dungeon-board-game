@@ -24,6 +24,7 @@ export class ChangePieceLocation {
       return;
     }
     const moved = new HeroMoved(
+      pieceIdentifier,
       previousSpaceIdentifier,
       spaceIdentifier,
       cause,

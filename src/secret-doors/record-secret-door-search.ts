@@ -1,9 +1,10 @@
 import type { Board } from "../board/board.ts";
+import { EndTurn } from "../commands/end-turn.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { SecretDoorFound } from "../events/secret-door-found.ts";
 import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import type { Turn } from "../turns/turn.ts";
 import type { Die } from "./die.ts";
 import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
@@ -16,7 +17,7 @@ export function recordSecretDoorSearch(input: {
   spaceIdentifier: string;
   door: SecretDoor;
   playerIdentifier: string;
-  turn: Turn;
+  gameContext: GameContext;
   events: EventTarget;
 }): void {
   const result = searchSecretDoor({
@@ -30,7 +31,8 @@ export function recordSecretDoorSearch(input: {
   if (result === undefined) {
     return;
   }
-  input.turn.end();
+  const endTurnCommand = new EndTurn(input.gameContext);
+  endTurnCommand.execute();
   input.events.dispatchEvent(
     secretDoorRolled(
       result.found,

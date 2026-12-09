@@ -1,5 +1,4 @@
 import { TurnBegan } from "../events/turn-began.ts";
-import { TurnEnded } from "../events/turn-ended.ts";
 
 export class Turn {
   private ended = false;
@@ -11,12 +10,8 @@ export class Turn {
     return this.ended;
   }
 
-  end(): void {
-    if (this.ended) {
-      return;
-    }
+  recordEnded(): void {
     this.ended = true;
-    this.events.dispatchEvent(new TurnEnded());
   }
 
   skipNextTurn(): void {

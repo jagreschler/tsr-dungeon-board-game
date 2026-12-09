@@ -1647,3 +1647,7 @@ App code is a command or a query. `FindPieceLocation` reads one piece's space fr
 ## 2026-12-09 — The board redraws on the event that happened
 
 `PlayChanged` is gone. `PlayOverlay` redraws when it hears `HeroMoved`, `TurnBegan`, or `TurnEnded`. Those already fire on the session. A step beside an unfound secret door ends the turn after the hero moves, so `TurnEnded` clears the glow. A search records the door before the turn ends, so that same redraw shows a found door. The next turn starts with `TurnBegan`, and the glow comes back. A skipped turn publishes nothing. The turn was already over, so the screen does not change.
+
+## 2026-12-09 — A step beside an unfound secret door ends the turn
+
+`moveHeroTo` no longer ends the turn. `StopAtUnfoundSecretDoor` hears `HeroMoved` and ignores a monster attack. `HeroMoved` names the piece that moved. `SpaceBordersSecretDoor` opens that piece's secret doors and calls `unfoundSecretDoorsBeside`. A door seeded at the start and a door found by searching are already in the door store, so the new record sees them. When a door is still unfound, `EndTurn` ends the turn. It records that the turn is over and publishes `TurnEnded` on the session. `Turn` no longer ends itself. The turn, and the session event target that `TurnEnded` is sent on, are required fields on the game context. The turn is built first, with that same target.

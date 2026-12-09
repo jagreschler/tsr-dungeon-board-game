@@ -16,6 +16,7 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 - `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
 - `src/rendering/generate-hero-piece.ts` draws the token.
 - `src/repositories/board-position-repository.ts` stores each piece id and the space it stands on.
-- `src/commands/change-piece-location.ts` writes that space and publishes `HeroMoved`. A clicked step still uses `moveHeroTo`. Standing beside an unfound secret door ends the turn after that move.
+- `src/commands/change-piece-location.ts` writes that space and publishes `HeroMoved` with the piece that moved. A clicked step still uses `moveHeroTo`.
+- `src/event-handlers/stop-at-unfound-secret-door.ts` hears that step. `src/queries/space-borders-secret-door.ts` opens that piece's secret doors and checks the new space. `src/commands/end-turn.ts` records that the turn is over and publishes `TurnEnded` when a secret door there is still unfound.
 - `src/dungeon-session.ts` is the live rules: move, turn, doors, and the events. It reads the stored space back onto the piece.
 - `src/rendering/play-overlay.ts` draws the board, the glow, and the hero. A highlight click calls `moveTo`. It redraws on `HeroMoved`, `TurnBegan`, and `TurnEnded`.

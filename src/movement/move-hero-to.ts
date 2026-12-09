@@ -6,16 +6,11 @@ import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
-import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { unfoundSecretDoorsBeside } from "../secret-doors/secret-door-search.ts";
-import type { Turn } from "../turns/turn.ts";
 
 export function moveHeroTo(input: {
   board: Board;
   piece: Piece;
-  secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
-  turn: Turn;
   events: EventTarget;
   spaceIdentifier: string;
   cause: HeroMovedCause;
@@ -30,14 +25,6 @@ export function moveHeroTo(input: {
     input.events,
     input.cause,
   );
-  const beside = unfoundSecretDoorsBeside(
-    input.board,
-    input.secretDoors,
-    input.spaceIdentifier,
-  );
-  if (beside.length > 0) {
-    input.turn.end();
-  }
   publishMonsterRoom(input);
 }
 
