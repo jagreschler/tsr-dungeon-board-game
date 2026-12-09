@@ -22,6 +22,7 @@ import { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
+import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
@@ -73,6 +74,7 @@ export function prepareDungeonSession(
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
+  const secretDoorsFound = new SecretDoorsFound(doorStore);
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -84,6 +86,7 @@ export function prepareDungeonSession(
     heroTreasure,
     droppedTreasure,
     clearedRooms,
+    secretDoorsFound,
   };
   const secretDoors = SecretDoorDiscoveries.open(
     piece.identifier,
