@@ -20,13 +20,13 @@ describe("a light wound", () => {
 
       fight.roll();
 
-      const play = fight.session.play();
-      const landing = findSpace(dungeonBoard, play.piece.spaceIdentifier);
+      const heroTurnState = fight.session.heroTurnState();
+      const landing = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
       const result = document.querySelector("[data-fight-result]");
       expect(landing?.kind).toBe("corridor");
       const nearestCorridor = landingIsNearestEmptyCorridor(
         fight.roomIdentifier,
-        play.piece.spaceIdentifier,
+        heroTurnState.piece.spaceIdentifier,
       );
       expect(nearestCorridor).toBe(true);
       const resultText = result?.textContent ?? "";
@@ -35,16 +35,16 @@ describe("a light wound", () => {
       expect(attacks).toEqual([
         { total, eventName: EVENT_HERO_LIGHTLY_WOUNDED },
       ]);
-      expect(play.turnHasEnded).toBe(true);
+      expect(heroTurnState.turnHasEnded).toBe(true);
 
       fight.session.beginNextTurn();
-      const skipped = fight.session.play();
+      const skipped = fight.session.heroTurnState();
       expect(skipped.turnHasEnded).toBe(true);
       expect(skipped.stepCounts.size).toBe(0);
-      expect(skipped.piece.spaceIdentifier).toBe(play.piece.spaceIdentifier);
+      expect(skipped.piece.spaceIdentifier).toBe(heroTurnState.piece.spaceIdentifier);
 
       fight.session.beginNextTurn();
-      const resumed = fight.session.play();
+      const resumed = fight.session.heroTurnState();
       expect(resumed.turnHasEnded).toBe(false);
       expect(resumed.stepCounts.size > 0).toBe(true);
 

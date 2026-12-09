@@ -33,8 +33,8 @@ function secretDoorFromSpace(): string | undefined {
 }
 
 function stepOntoSecretDoor(session: DungeonSession): string | undefined {
-  const play = session.play();
-  for (const spaceIdentifier of play.stepCounts.keys()) {
+  const heroTurnState = session.heroTurnState();
+  for (const spaceIdentifier of heroTurnState.stepCounts.keys()) {
     const beside = dungeonBoard.connections.some((connection) => {
       return (
         connection.kind === "secretDoor" &&
@@ -82,8 +82,8 @@ describe("the board redraws when the turn changes", () => {
       { die: new FixedDie(6), characterClass: "hero" },
     );
     const svg = show(session);
-    const play = session.play();
-    const door = play.secretDoorsToSearch[0];
+    const heroTurnState = session.heroTurnState();
+    const door = heroTurnState.secretDoorsToSearch[0];
     expect(door === undefined).toBe(false);
     expect(svg.querySelector("[data-move-highlight]") === null).toBe(false);
     if (door === undefined) {
@@ -108,7 +108,7 @@ describe("the board redraws when the turn changes", () => {
       { die: new FixedDie(6), characterClass: "hero" },
     );
     const svg = show(session);
-    const door = session.play().secretDoorsToSearch[0];
+    const door = session.heroTurnState().secretDoorsToSearch[0];
     expect(door === undefined).toBe(false);
     if (door === undefined) {
       return;

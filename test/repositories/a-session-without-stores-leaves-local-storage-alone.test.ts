@@ -59,8 +59,8 @@ describe("a session built without stores", () => {
       characterClass: "hero",
     });
 
-    const play = session.play();
-    expect(play.turnHasEnded).toBe(true);
+    const heroTurnState = session.heroTurnState();
+    expect(heroTurnState.turnHasEnded).toBe(true);
     expect(session.clearedRooms.has(secret.fromSpaceIdentifier)).toBe(true);
     expect(window.localStorage.getItem(CLEARED_ROOMS_STORAGE_KEY)).toBe(null);
     expect(window.localStorage.getItem(DROPPED_TREASURE_STORAGE_KEY)).toBe(null);

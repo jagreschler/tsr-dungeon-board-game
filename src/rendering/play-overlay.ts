@@ -8,10 +8,7 @@ import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import { TurnEnded } from "../events/turn-ended.ts";
-import {
-  type DungeonSession,
-  type Play,
-} from "../dungeon-session.ts";
+import type { DungeonSession, HeroTurnState } from "../dungeon-session.ts";
 import { GenerateBoard } from "./generate-board.ts";
 import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
@@ -65,9 +62,9 @@ export class PlayOverlay {
   }
 
   private paint(): void {
-    const play = this.session.play();
-    this.draw(play);
-    this.publishOverlayDrawn(play);
+    const heroTurnState = this.session.heroTurnState();
+    this.draw(heroTurnState);
+    this.publishOverlayDrawn(heroTurnState);
   }
 
   private ensureSvg(): void {
@@ -83,20 +80,20 @@ export class PlayOverlay {
     this.overlay = overlay;
   }
 
-  private draw(play: Play): void {
+  private draw(heroTurnState: HeroTurnState): void {
     if (this.overlay === undefined) {
       return;
     }
     const highlights = new GenerateMoveHighlights(
       this.board,
       this.layout,
-      new Set(play.stepCounts.keys()),
+      new Set(heroTurnState.stepCounts.keys()),
     );
     const glow = highlights.element();
     glow.addEventListener("click", (event) => {
       this.onHighlightClick(event);
     });
-    const hero = new GenerateHeroPiece(play.piece, this.layout);
+    const hero = new GenerateHeroPiece(heroTurnState.piece, this.layout);
     const token = hero.element();
     this.overlay.replaceChildren(glow, token);
   }
@@ -117,7 +114,7 @@ export class PlayOverlay {
     this.session.moveTo(spaceIdentifier);
   }
 
-  private publishOverlayDrawn(play: Play): void {
+  private publishOverlayDrawn(heroTurnState: HeroTurnState): void {
     if (this.svg === undefined) {
       return;
     }
@@ -130,11 +127,11 @@ export class PlayOverlay {
         this.overlay,
         this.board,
         this.layout,
-        play.stepCounts,
-        play.playerIdentifier,
-        play.secretDoorsToSearch,
-        play.foundSecretDoors,
-        play.turnHasEnded,
+        heroTurnState.stepCounts,
+        heroTurnState.playerIdentifier,
+        heroTurnState.secretDoorsToSearch,
+        heroTurnState.foundSecretDoors,
+        heroTurnState.turnHasEnded,
       ),
     );
   }

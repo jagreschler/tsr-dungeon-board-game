@@ -17,18 +17,18 @@ afterEach(() => {
 describe("a monster roll of 2", () => {
   it("sends the hero to Start and forgets every secret door it found", () => {
     const fight = prepareMissedFight(2, true);
-    const knownBefore = fight.session.play().foundSecretDoors.length;
+    const knownBefore = fight.session.heroTurnState().foundSecretDoors.length;
     const attacks = recordAttacks(fight.session);
 
     fight.roll();
 
-    const play = fight.session.play();
-    const space = findSpace(dungeonBoard, play.piece.spaceIdentifier);
+    const heroTurnState = fight.session.heroTurnState();
+    const space = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
     const result = document.querySelector("[data-fight-result]");
     expect(knownBefore > 0).toBe(true);
     expect(space?.isStart).toBe(true);
-    expect(play.piece.identifier).toBe(heroPiece.identifier);
-    expect(play.foundSecretDoors.length).toBe(0);
+    expect(heroTurnState.piece.identifier).toBe(heroPiece.identifier);
+    expect(heroTurnState.foundSecretDoors.length).toBe(0);
     const resultText = result?.textContent ?? "";
     expect(resultText.includes("You missed")).toBe(true);
     expect(resultText.includes("You were killed (2)")).toBe(true);

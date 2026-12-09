@@ -25,7 +25,7 @@ describe("a stunned or missed monster attack", () => {
 
       fight.roll();
 
-      const wounded = fight.session.play();
+      const wounded = fight.session.heroTurnState();
       const result = document.querySelector("[data-fight-result]");
       expect(wounded.piece.spaceIdentifier).toBe(fight.roomIdentifier);
       expect(wounded.turnHasEnded).toBe(true);
@@ -35,7 +35,7 @@ describe("a stunned or missed monster attack", () => {
       expect(attacks).toEqual([{ total, eventName }]);
 
       fight.session.beginNextTurn();
-      const next = fight.session.play();
+      const next = fight.session.heroTurnState();
       const replay = document.querySelector("[data-monster-card-overlay]");
       const roll = replay?.querySelector("[data-roll-attack]");
       const replayText = replay?.textContent ?? "";

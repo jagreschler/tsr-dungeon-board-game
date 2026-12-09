@@ -9,7 +9,10 @@ import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
-import { currentPlay, type Play } from "./movement/current-play.ts";
+import {
+  currentHeroTurnState,
+  type HeroTurnState,
+} from "./movement/current-hero-turn-state.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { moveHeroTo } from "./movement/move-hero-to.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
@@ -25,7 +28,7 @@ import {
 } from "./session/prepare-dungeon-session.ts";
 import type { Turn } from "./turns/turn.ts";
 
-export type { Play };
+export type { HeroTurnState };
 
 type HeroState = {
   board: Board;
@@ -84,13 +87,13 @@ export class DungeonSession extends EventTarget {
     return this.preparedDungeonSession.clearedRooms;
   }
 
-  play(): Play {
-    const play = currentPlay({
+  heroTurnState(): HeroTurnState {
+    const heroTurnState = currentHeroTurnState({
       ...this.buildHeroState(),
       turnHasEnded: this.preparedDungeonSession.turn.hasEnded(),
       gameContext: this.gameContext,
     });
-    return play;
+    return heroTurnState;
   }
 
   players(): readonly SeatedPlayer[] {
