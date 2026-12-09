@@ -7,7 +7,7 @@ import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { MonsterCardPreviewListener } from "../../src/event-handlers/monster-card-preview-listener.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 
 afterEach(() => {
@@ -23,12 +23,14 @@ describe("MonsterCardPreviewListener", () => {
     if (debugMode.isOn()) {
       new MonsterCardPreviewListener().listenForOverlayDrawn(session);
     }
+    const gameContext = buildGameContextForTest();
+    const fight = new HeroAttackMonster(gameContext);
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      new HeroAttackMonster("hero", new FairDie()),
+      fight,
     );
     document.body.append(svg);
 

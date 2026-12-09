@@ -73,6 +73,10 @@ export class DungeonSession extends EventTarget {
     return this.preparedDungeonSession.fight;
   }
 
+  get characterClass(): CharacterClass {
+    return this.preparedDungeonSession.characterClass;
+  }
+
   get clearedRooms(): ClearedRooms {
     return this.preparedDungeonSession.clearedRooms;
   }

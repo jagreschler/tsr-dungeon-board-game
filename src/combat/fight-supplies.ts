@@ -5,14 +5,14 @@ import {
   shuffledTreasureDecks,
   type TreasureDecks,
 } from "../catalogs/treasure-decks.ts";
-import type { CharacterClass } from "../models/character-class.ts";
+import type { GameContext } from "../contexts/game-context.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
-import type { Die } from "../secret-doors/die.ts";
 import {
   HeroAttackMonster,
   listenForResolvedFight,
@@ -21,6 +21,7 @@ import {
 export type FightSupplyOptions = {
   monsterDeck?: Deck<string>;
   fight?: HeroAttackMonster;
+  eventBus?: EventBus;
   treasureDecks?: TreasureDecks;
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
@@ -38,8 +39,7 @@ export type FightSupplies = {
 export type FightSupplyRequest = {
   session: EventTarget;
   board: Board;
-  characterClass: CharacterClass;
-  die: Die;
+  gameContext: GameContext;
   onFightResolved: () => void;
   options?: FightSupplyOptions;
 };
@@ -47,12 +47,12 @@ export type FightSupplyRequest = {
 export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   const session = request.session;
   const board = request.board;
-  const characterClass = request.characterClass;
-  const die = request.die;
+  const gameContext = request.gameContext;
+  const eventBus = gameContext.eventBus;
   const onFightResolved = request.onFightResolved;
   const options = request.options ?? {};
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
-  const fight = options.fight ?? new HeroAttackMonster(characterClass, die);
+  const fight = options.fight ?? new HeroAttackMonster(gameContext);
   const heroTreasure = new HeroTreasure();
   const droppedTreasure = new DroppedTreasure(options.droppedTreasureStore);
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
@@ -66,7 +66,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   fight.listenForTurnBegan(session);
   const clearedRooms = new ClearedRooms(options.clearedRoomStore);
   clearedRooms.listenForMonsterKilled(fight);
-  listenForResolvedFight(fight, onFightResolved);
+  listenForResolvedFight(fight, eventBus, onFightResolved);
   return {
     monsterDeck,
     fight,

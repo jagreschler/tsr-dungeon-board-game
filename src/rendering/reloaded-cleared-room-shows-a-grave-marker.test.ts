@@ -18,6 +18,7 @@ describe("a room cleared before a reload", () => {
     first.fight.call({
       monsterName: first.monsterName,
       spaceIdentifier: roomIdentifier,
+      characterClass: "hero",
     });
     document.body.replaceChildren();
 

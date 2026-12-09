@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { AttackHero } from "../../src/combat/attack-hero.ts";
 import { RespondToHeroAttackListener } from "../../src/event-handlers/respond-to-hero-attack-listener.ts";
 import { HeroAttackFailed } from "../../src/events/hero-attack-failed.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   attackFaces,
   ScriptedDie,
@@ -11,20 +11,18 @@ import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
 
 describe("a missed swing", () => {
   it("rolls the monster's strike", () => {
-    const events = new EventTarget();
-    const fight = new EventTarget();
+    const sessionEvents = new EventTarget();
     const faces = attackFaces(2);
     const die = new ScriptedDie(faces);
-    const attackHeroCommand = new AttackHero(die);
+    const gameContext = buildGameContextForTest(die);
+    const eventBus = gameContext.eventBus;
     const respondToHeroAttackListener = new RespondToHeroAttackListener(
-      attackHeroCommand,
-      fight,
-      events,
+      gameContext,
     );
-    respondToHeroAttackListener.listenForHeroAttackFailed();
-    const attacks = recordAttacks(events);
+    respondToHeroAttackListener.listenForHeroAttackFailed(sessionEvents);
+    const attacks = recordAttacks(sessionEvents);
     const missed = new HeroAttackFailed("monster", "room", 3, 5);
-    fight.dispatchEvent(missed);
+    eventBus.publish(missed);
 
     expect(attacks).toHaveLength(1);
     const attack = attacks[0];

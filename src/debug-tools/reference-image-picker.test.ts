@@ -4,7 +4,7 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { Deck } from "../models/deck.ts";
 import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { FairDie } from "../secret-doors/die.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
@@ -140,12 +140,14 @@ describe("ReferenceImagePicker", () => {
 
 function boardSvg(): SVGSVGElement {
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
+  const gameContext = buildGameContextForTest();
+  const fight = new HeroAttackMonster(gameContext);
   return drawPlayOverlay(
     session,
     dungeonBoard,
     dungeonLayout,
     new Deck([]),
-    new HeroAttackMonster("hero", new FairDie()),
+    fight,
   );
 }
 

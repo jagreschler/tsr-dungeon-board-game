@@ -8,6 +8,7 @@ import type { CharacterClass } from "../models/character-class.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { placeBoard } from "../rendering/place-board.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
+import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
@@ -38,7 +39,8 @@ export function armedFight(clearedRoomStore?: ClearedRoomStore): ArmedFight {
   const die = new ScriptedDie(
     meetingFaces(numberForClass(names.fought, characterClass)),
   );
-  const fight = new HeroAttackMonster(characterClass, die);
+  const gameContext = buildGameContextForTest(die);
+  const fight = new HeroAttackMonster(gameContext);
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
     monsterDeck: new Deck([names.fought]),
     characterClass,

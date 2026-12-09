@@ -4,6 +4,7 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { HeroAttackMonster } from "../../src/combat/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
@@ -41,7 +42,8 @@ describe("killing a monster", () => {
     const die = new ScriptedDie(
       meetingFaces(numberForClass(names.fought, characterClass)),
     );
-    const fight = new HeroAttackMonster(characterClass, die);
+    const gameContext = buildGameContextForTest(die);
+    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: deck,
       characterClass,

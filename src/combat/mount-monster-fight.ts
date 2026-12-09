@@ -1,6 +1,7 @@
 import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
+import type { CharacterClass } from "../models/character-class.ts";
 import type { Deck } from "../models/deck.ts";
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
@@ -19,6 +20,7 @@ export function mountMonsterFight(input: {
   host: HTMLElement;
   deck: Deck<string>;
   fight: HeroAttackMonster;
+  characterClass: CharacterClass;
 }): void {
   const overlay = new MonsterCardOverlay(input.host);
   const dealer = new MonsterCardDealer(input.deck);
@@ -40,7 +42,7 @@ export function mountMonsterFight(input: {
   dealer.listenForTurnBegan(input.session);
   presenter.listenForMonsterCardDrawn(dealer);
   presenter.listenForMonsterCardReplayed(dealer);
-  rollWhenAttackClicked(input.host, input.fight, dealer);
+  rollWhenAttackClicked(input.host, input.fight, dealer, input.characterClass);
 }
 
 function showFightResult(overlay: MonsterCardOverlay, fight: EventTarget): void {
@@ -85,6 +87,7 @@ function rollWhenAttackClicked(
   host: HTMLElement,
   fight: HeroAttackMonster,
   dealer: MonsterCardDealer,
+  characterClass: CharacterClass,
 ): void {
   host.addEventListener("click", (event) => {
     const target = event.target;
@@ -105,6 +108,7 @@ function rollWhenAttackClicked(
     fight.call({
       monsterName: card.monsterName,
       spaceIdentifier: card.spaceIdentifier,
+      characterClass,
     });
   });
 }

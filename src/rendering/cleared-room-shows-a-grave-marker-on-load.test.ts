@@ -16,6 +16,7 @@ describe("a room cleared before the board is drawn", () => {
     armed.fight.call({
       monsterName: armed.monsterName,
       spaceIdentifier: roomIdentifier,
+      characterClass: "hero",
     });
 
     const svg = mountBoard(armed.session);

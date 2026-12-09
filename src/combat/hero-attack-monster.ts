@@ -2,12 +2,13 @@ import {
   monsterCombatValues,
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
+import type { GameContext } from "../contexts/game-context.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { Die } from "../secret-doors/die.ts";
 
 export function combatNumber(
   values: MonsterCombatValues,
@@ -27,12 +28,13 @@ export function combatNumber(
 
 export function listenForResolvedFight(
   fight: EventTarget,
+  eventBus: EventBus,
   onResolved: () => void,
 ): void {
   listen(fight, MonsterKilled, () => {
     onResolved();
   });
-  listen(fight, HeroAttackFailed, () => {
+  listen(eventBus, HeroAttackFailed, () => {
     onResolved();
   });
 }
@@ -40,10 +42,7 @@ export function listenForResolvedFight(
 export class HeroAttackMonster extends EventTarget {
   private spentRoll = false;
 
-  constructor(
-    private readonly characterClass: CharacterClass,
-    private readonly die: Die,
-  ) {
+  constructor(private readonly gameContext: GameContext) {
     super();
   }
 
@@ -53,9 +52,14 @@ export class HeroAttackMonster extends EventTarget {
     });
   }
 
-  call(attack: { monsterName: string; spaceIdentifier: string }): void {
+  call(attack: {
+    monsterName: string;
+    spaceIdentifier: string;
+    characterClass: CharacterClass;
+  }): void {
     const monsterName = attack.monsterName;
     const spaceIdentifier = attack.spaceIdentifier;
+    const characterClass = attack.characterClass;
     if (this.spentRoll) {
       return;
     }
@@ -65,18 +69,24 @@ export class HeroAttackMonster extends EventTarget {
     }
 
     this.spentRoll = true;
-    const firstFace = this.die.roll();
-    const secondFace = this.die.roll();
+    const die = this.gameContext.die;
+    const firstFace = die.roll();
+    const secondFace = die.roll();
     const total = firstFace + secondFace;
-    const numberToBeat = combatNumber(values, this.characterClass);
+    const numberToBeat = combatNumber(values, characterClass);
     if (total >= numberToBeat) {
       this.dispatchEvent(
         new MonsterKilled(monsterName, spaceIdentifier, total, numberToBeat),
       );
       return;
     }
-    this.dispatchEvent(
-      new HeroAttackFailed(monsterName, spaceIdentifier, total, numberToBeat),
+    const missed = new HeroAttackFailed(
+      monsterName,
+      spaceIdentifier,
+      total,
+      numberToBeat,
     );
+    const eventBus = this.gameContext.eventBus;
+    eventBus.publish(missed);
   }
 }

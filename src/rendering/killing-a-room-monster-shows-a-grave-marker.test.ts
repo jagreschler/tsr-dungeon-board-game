@@ -18,6 +18,7 @@ describe("killing a room monster", () => {
     armed.fight.call({
       monsterName: armed.monsterName,
       spaceIdentifier: roomIdentifier,
+      characterClass: "hero",
     });
 
     const marker = svg.querySelector(
