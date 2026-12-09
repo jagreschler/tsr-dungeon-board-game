@@ -10,6 +10,7 @@ import type { ClearedRoomStore } from "../repositories/cleared-room-repository.t
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import type { Die } from "../secret-doors/die.ts";
+import type { Turn } from "../turns/turn.ts";
 
 export type GameContext = {
   die: Die;
@@ -24,4 +25,6 @@ export type GameContext = {
   droppedTreasure: DroppedTreasure;
   clearedRooms: ClearedRooms;
   secretDoorsFound: SecretDoorsFound;
+  turn: Turn;
+  events: EventTarget;
 };

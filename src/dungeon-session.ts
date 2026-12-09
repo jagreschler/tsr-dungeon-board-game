@@ -2,6 +2,7 @@ import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
+import { EndTurn } from "./commands/end-turn.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
 import type { CharacterClass } from "./models/character-class.ts";
@@ -115,6 +116,7 @@ export class DungeonSession extends EventTarget {
     recordSecretDoorSearch({
       ...this.buildHeroState(),
       door,
+      gameContext: this.gameContext,
     });
   }
 
@@ -155,6 +157,7 @@ export class DungeonSession extends EventTarget {
   }
 
   private finishTurnAfterFight(): void {
-    this.preparedDungeonSession.turn.end();
+    const endTurnCommand = new EndTurn(this.gameContext);
+    endTurnCommand.execute();
   }
 }

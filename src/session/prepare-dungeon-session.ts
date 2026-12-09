@@ -7,6 +7,7 @@ import {
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
+import { EndTurn } from "../commands/end-turn.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
@@ -17,6 +18,7 @@ import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-a
 import { RetreatHeroToCorridorListener } from "../event-handlers/retreat-hero-to-corridor-listener.ts";
 import { SendHeroToStartListener } from "../event-handlers/send-hero-to-start-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
+import { StopAtUnfoundSecretDoor } from "../event-handlers/stop-at-unfound-secret-door.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
@@ -77,6 +79,7 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
+  const turn = new Turn(session);
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -90,6 +93,8 @@ export function prepareDungeonSession(
     droppedTreasure,
     clearedRooms,
     secretDoorsFound,
+    turn,
+    events: session,
   };
   const changePieceLocationCommand = new ChangePieceLocation(gameContext);
   changePieceLocationCommand.execute(
@@ -103,10 +108,10 @@ export function prepareDungeonSession(
     gameContext,
     options.foundSecretDoors,
   );
-  const turn = new Turn(session);
   secretDoors.listenForTurnBegan(session);
   if (secretDoors.hasSearchedThisTurn() === true) {
-    turn.end();
+    const endTurnCommand = new EndTurn(gameContext);
+    endTurnCommand.execute();
   }
   const supplies = openFightSupplies({
     session,
@@ -139,6 +144,8 @@ export function prepareDungeonSession(
   forgetSecretDoorsListener.listenForHeroKilled(session, piece.identifier);
   const skippedTurn = new SkippedTurnListener(turn, session);
   skippedTurn.listenForHeroLightlyWounded();
+  const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
+  stopAtUnfoundSecretDoor.listenForHeroMoved(session);
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
   sendHeroToStartListener.listenForHeroDefeatEvents(session, piece.identifier);
   const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
