@@ -1639,3 +1639,7 @@ App logic lives in commands. Event handlers are thin wrappers that only call a c
 ## 2026-12-09 — Reads go through queries and writes through commands
 
 App code is a command or a query. `FindPieceLocation` reads one piece's space from the store. `ChangePieceLocation` writes one piece's space and publishes nothing, because nothing else listens for that write. The repository functions stay under those two. A normal step receives `ChangePieceLocation` and calls it.
+
+## 2026-12-09 — A move publishes HeroMoved
+
+`ChangePieceLocation` reads the space the piece is leaving, writes the new one, and publishes `HeroMoved` with both spaces and the cause. It publishes nothing when the piece had no space yet, so opening the session does not look like a move. A kill, a serious wound, and a light wound call that command with cause `monsterAttack`. A normal step calls it with cause `step` and still publishes `PlayChanged` so the token is drawn again. `MoveHero` and `SpaceLeft` are gone. `PlayOverlay` also redraws when it hears `HeroMoved`, so a kill, a serious wound, and a light wound draw the token on the new space. A search, a new turn, and a fight still redraw on `PlayChanged`.

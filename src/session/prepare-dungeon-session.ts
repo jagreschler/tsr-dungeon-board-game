@@ -92,7 +92,12 @@ export function prepareDungeonSession(
     secretDoorsFound,
   };
   const changePieceLocationCommand = new ChangePieceLocation(gameContext);
-  changePieceLocationCommand.execute(placed.identifier, placed.spaceIdentifier);
+  changePieceLocationCommand.execute(
+    placed.identifier,
+    placed.spaceIdentifier,
+    session,
+    "step",
+  );
   const secretDoors = SecretDoorDiscoveries.open(
     piece.identifier,
     gameContext,

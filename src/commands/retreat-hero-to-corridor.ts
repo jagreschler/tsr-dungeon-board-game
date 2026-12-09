@@ -2,15 +2,15 @@ import { nearestEmptyCorridorIdentifier } from "../combat/nearest-empty-corridor
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { FindPieceLocation } from "../queries/find-piece-location.ts";
-import { MoveHero } from "./move-hero.ts";
+import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class RetreatHeroToCorridor {
   private readonly findPieceLocationQuery: FindPieceLocation;
-  private readonly moveHeroCommand: MoveHero;
+  private readonly changePieceLocationCommand: ChangePieceLocation;
 
   constructor(private readonly gameContext: GameContext) {
     this.findPieceLocationQuery = new FindPieceLocation(gameContext);
-    this.moveHeroCommand = new MoveHero(gameContext);
+    this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
   }
 
   execute(
@@ -33,7 +33,12 @@ export class RetreatHeroToCorridor {
     if (destination === undefined) {
       return;
     }
-    this.moveHeroCommand.execute(pieceIdentifier, destination, events);
+    this.changePieceLocationCommand.execute(
+      pieceIdentifier,
+      destination,
+      events,
+      "monsterAttack",
+    );
   }
 }
 

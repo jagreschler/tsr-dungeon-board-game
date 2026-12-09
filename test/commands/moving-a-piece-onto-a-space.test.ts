@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MoveHero } from "../../src/commands/move-hero.ts";
-import { PlayChanged } from "../../src/events/play-changed.ts";
-import { SpaceLeft } from "../../src/events/space-left.ts";
+import { ChangePieceLocation } from "../../src/commands/change-piece-location.ts";
+import { HeroMoved } from "../../src/events/hero-moved.ts";
 import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
@@ -10,35 +9,31 @@ import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 describe("moving a piece", () => {
-  it("records the new space and asks the board to draw again", () => {
+  it("announces the old space and the new space", () => {
     const gameContext = buildGameContextForTest(new FairDie());
     writeBoardPositionsToStore(gameContext.boardPositionStore, {
       pawn: "hall",
     });
     const events = new EventTarget();
-    let drawnAgain = false;
-    let left: SpaceLeft | undefined;
-    events.addEventListener(PlayChanged.eventName, () => {
-      drawnAgain = true;
-    });
-    events.addEventListener(SpaceLeft.eventName, (event) => {
-      if ((event instanceof SpaceLeft) === false) {
+    let moved: HeroMoved | undefined;
+    events.addEventListener(HeroMoved.eventName, (event) => {
+      if ((event instanceof HeroMoved) === false) {
         return;
       }
-      left = event;
+      moved = event;
     });
-    const moveHeroCommand = new MoveHero(gameContext);
+    const changePieceLocationCommand = new ChangePieceLocation(gameContext);
 
-    moveHeroCommand.execute("pawn", "gate", events);
+    changePieceLocationCommand.execute("pawn", "gate", events, "step");
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     expect(positions.pawn).toBe("gate");
-    expect(drawnAgain).toBe(true);
-    expect(left === undefined).toBe(false);
-    if (left === undefined) {
+    expect(moved === undefined).toBe(false);
+    if (moved === undefined) {
       return;
     }
-    expect(left.spaceIdentifier).toBe("hall");
-    expect(left.cause).toBe("monsterAttack");
+    expect(moved.previousSpaceIdentifier).toBe("hall");
+    expect(moved.spaceIdentifier).toBe("gate");
+    expect(moved.cause).toBe("step");
   });
 });

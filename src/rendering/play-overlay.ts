@@ -3,6 +3,7 @@ import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../models/deck.ts";
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
+import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { PlayChanged } from "../events/play-changed.ts";
@@ -34,7 +35,7 @@ export class PlayOverlay {
   ) {}
 
   element(): SVGSVGElement {
-    this.listenForPlayChanged();
+    this.listenForRedraw();
     this.ensureSvg();
     this.paint();
     this.mountFight();
@@ -46,12 +47,15 @@ export class PlayOverlay {
     return this.svg;
   }
 
-  private listenForPlayChanged(): void {
+  private listenForRedraw(): void {
     if (this.listening === true) {
       return;
     }
     this.listening = true;
     listen(this.session, PlayChanged, () => {
+      this.paint();
+    });
+    listen(this.session, HeroMoved, () => {
       this.paint();
     });
   }
