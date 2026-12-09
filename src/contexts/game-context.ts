@@ -4,6 +4,7 @@ import type { EventBus } from "../events/event-bus.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
+import type { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
@@ -20,4 +21,5 @@ export type GameContext = {
   heroTreasure: HeroTreasure;
   droppedTreasure: DroppedTreasure;
   clearedRooms: ClearedRooms;
+  secretDoorsFound: SecretDoorsFound;
 };

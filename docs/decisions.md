@@ -1619,3 +1619,7 @@ App logic lives in commands. Event handlers are thin wrappers that only call a c
 ## 2026-12-09 — A reclaimed card is a treasure card
 
 `ReclaimedCard` was the same `{ name, gold }` shape as `TreasureCard`. `TreasureReclaimed` now carries the treasure cards themselves.
+
+## 2026-12-09 — Found secret doors are a shared map
+
+`SecretDoorsFound` is the map of each door to the players who found it. It lives on `GameContext` as `secretDoorsFound` and loads and saves through the discoverers repository. `SecretDoorDiscoveries` still answers one player's turn: whether they may search, and which finds stay shut until the next turn. It reads that shared map for the finds, and it writes only the turn record.
