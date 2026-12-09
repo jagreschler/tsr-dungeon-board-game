@@ -4,7 +4,7 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../../src/combat/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
-import type { SecretDoor } from "../../src/movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../../src/models/secret-door.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";

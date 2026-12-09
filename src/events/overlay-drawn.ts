@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 
 export const EVENT_OVERLAY_DRAWN = "OverlayDrawn";
 

@@ -3,7 +3,7 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { SecretDoorFound } from "../events/secret-door-found.ts";
 import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import type { Die } from "./die.ts";
 import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";

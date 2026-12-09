@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import type { Piece } from "../pieces/piece.ts";
 import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { ListSecretDoorsBorderingSpace } from "./list-secret-doors-bordering-space.ts";

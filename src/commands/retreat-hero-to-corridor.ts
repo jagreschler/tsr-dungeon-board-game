@@ -1,6 +1,6 @@
 import { nearestEmptyCorridorIdentifier } from "../combat/nearest-empty-corridor.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import { FindPieceLocation } from "../queries/find-piece-location.ts";
 import { ChangePieceLocation } from "./change-piece-location.ts";
 

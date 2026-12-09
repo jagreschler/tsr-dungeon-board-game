@@ -4,7 +4,7 @@ import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { SecretDoorFound } from "../events/secret-door-found.ts";
 import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import {
   foundSecretDoorList,
   note,

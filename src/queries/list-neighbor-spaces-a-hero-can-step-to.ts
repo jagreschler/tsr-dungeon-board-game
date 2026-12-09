@@ -2,11 +2,7 @@ import type { Board } from "../board/board.ts";
 import type { Connection } from "../board/connection.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
-
-export type SecretDoor = {
-  fromSpaceIdentifier: string;
-  toSpaceIdentifier: string;
-};
+import type { SecretDoor } from "../models/secret-door.ts";
 
 export function listNeighborSpacesAHeroCanStepTo(
   board: Board,

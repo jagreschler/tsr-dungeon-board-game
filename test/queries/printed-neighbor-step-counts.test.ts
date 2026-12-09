@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { boxFromPlacement } from "../../src/board/placement-box.ts";
 import {
   REFERENCE_BOARD_IMAGE_PATH,
   readReferenceBoardLuminance,
   type ReferenceBoardLuminance,
-} from "../debug-tools/read-reference-board-luminance.ts";
-import { listStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
+} from "../../src/debug-tools/read-reference-board-luminance.ts";
+import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 
 const hasReferenceBoard = existsSync(REFERENCE_BOARD_IMAGE_PATH);
 

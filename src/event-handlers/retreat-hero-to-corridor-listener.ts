@@ -2,7 +2,7 @@ import { RetreatHeroToCorridor } from "../commands/retreat-hero-to-corridor.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { listen } from "../events/listen.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 
 export class RetreatHeroToCorridorListener {
   private readonly retreatHeroToCorridorCommand: RetreatHeroToCorridor;
