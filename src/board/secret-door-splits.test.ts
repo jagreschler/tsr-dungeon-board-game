@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listConnectedSpaceIdentifiers } from "../movement/list-connected-space-identifiers.ts";
+import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 

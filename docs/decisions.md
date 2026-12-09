@@ -1663,3 +1663,7 @@ Play was a vague name. `HeroTurnState` says what it is: the current hero's state
 ## 2026-12-09 — Feature names are not folder names
 
 Folders are named by role. A feature name such as movement or combat is not a folder. The features themselves are listed in `docs/features.md`. `move-hero-to.ts` now lives with the commands, `current-hero-turn-state.ts` with the queries, and `wall-separated-space-pairs.ts` with the catalogs. The `list-*` files stay in `src/movement/` until their own changes.
+
+## 2026-12-09 — Two list functions are queries
+
+`listConnectedSpaceIdentifiers` and `listReachableSpaceIdentifiers` only read. They now live in `src/queries/`, with their tests.

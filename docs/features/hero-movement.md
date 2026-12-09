@@ -12,7 +12,7 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 - `src/pieces/piece.ts` is the small record: who, what kind, and which space.
 - `src/movement/list-spaces-a-hero-can-move-to.ts` applies the five-space rules.
 - `src/movement/list-neighbor-spaces-a-hero-can-step-to.ts` walks open halls and doors, and found secret doors.
-- `src/movement/list-reachable-space-identifiers.ts` is the step search.
+- `src/queries/list-reachable-space-identifiers.ts` is the step search.
 - `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
 - `src/rendering/generate-hero-piece.ts` draws the token.
 - `src/repositories/board-position-repository.ts` stores each piece id and the space it stands on.
