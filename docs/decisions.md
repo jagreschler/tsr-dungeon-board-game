@@ -1687,3 +1687,7 @@ Folders are named by role. `src/movement/` is empty and removed. The neighbor li
 ## 2026-12-09 — The nearest empty corridor is a query
 
 The nearest-empty-corridor lookup only reads the board, so it lives in `src/queries/`.
+
+## 2026-12-09 — AttackHero is a command
+
+`AttackHero` changes game state, so it lives in `src/commands/`.

@@ -1,4 +1,4 @@
-import { AttackHero } from "../combat/attack-hero.ts";
+import { AttackHero } from "../commands/attack-hero.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
 import { listen } from "../events/listen.ts";

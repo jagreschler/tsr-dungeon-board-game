@@ -15,7 +15,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/hero-attack-monster.ts` — the constructor takes `GameContext`. `call` takes the hero's class and rolls 2d6. A hit publishes `MonsterKilled` on the event bus. A miss publishes `HeroAttackFailed` on the event bus.
 - `src/events/event-bus.ts` is that shared bus.
 - `src/events/hero-attack-failed.ts` is the hero's missed swing.
-- `src/combat/attack-hero.ts` — the constructor takes `GameContext`. `AttackHero.call` rolls the monster's 2d6.
+- `src/commands/attack-hero.ts` — the constructor takes `GameContext`. `AttackHero.call` rolls the monster's 2d6.
 - `src/factories/hero-attacked-event-factory.ts` builds the wound event for that roll.
 - `src/contexts/game-context.ts` is the die and the event bus. It holds services only, not commands.
 - `src/event-handlers/respond-to-hero-attack-listener.ts` — `RespondToHeroAttackListener` takes that context, builds `AttackHero`, hears `HeroAttackFailed` on the bus, and calls the command. The wound still goes to the session. `test/event-handlers/a-miss-rolls-the-monsters-strike.test.ts` proves a miss rolls that strike.
