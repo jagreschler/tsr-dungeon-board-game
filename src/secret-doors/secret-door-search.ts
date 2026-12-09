@@ -1,6 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import { ListSecretDoorsBorderingSpace } from "../queries/list-secret-doors-bordering-space.ts";
 import { characterFindsSecretDoor } from "./character-finds-secret-door.ts";
 import type { Die } from "./die.ts";

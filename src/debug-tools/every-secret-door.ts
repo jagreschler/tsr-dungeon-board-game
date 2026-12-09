@@ -1,5 +1,5 @@
 import type { Board } from "../board/board.ts";
-import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 
 export function everySecretDoor(board: Board): SecretDoor[] {
   const doors: SecretDoor[] = [];

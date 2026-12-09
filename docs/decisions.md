@@ -1682,4 +1682,4 @@ The glow only needs the spaces a hero can move to. `HeroTurnState` keeps that se
 
 ## 2026-12-09 — The movement folder is gone
 
-Folders are named by role. `src/movement/` is empty and removed. The neighbor list only reads the board, so it is a query, and its test moved with it.
+Folders are named by role. `src/movement/` is empty and removed. The neighbor list only reads the board, so it is a query, and its test moved with it. The `SecretDoor` type now lives in `src/models/` because it is a game model, not a query.

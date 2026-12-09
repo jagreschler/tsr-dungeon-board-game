@@ -1,4 +1,4 @@
-import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
 import type { StoredSecretDoorDiscoverers } from "../repositories/secret-door-discoverers-repository.ts";
 import { secretDoorFromIdentifier } from "./secret-door-list.ts";
 
