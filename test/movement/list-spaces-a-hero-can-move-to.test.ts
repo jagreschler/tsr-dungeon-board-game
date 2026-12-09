@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { listReachableSpaceStepCounts } from "../../src/movement/list-reachable-space-identifiers.ts";
+import { listReachableSpaceStepCounts } from "../../src/queries/list-reachable-space-identifiers.ts";
 import {
   heroMoveReachabilityRules,
   listMoveStepCounts,

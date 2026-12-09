@@ -4,7 +4,7 @@ import { dungeonLayout } from "./dungeon-layout.ts";
 import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
-import { listConnectedSpaceIdentifiers } from "../movement/list-connected-space-identifiers.ts";
+import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 import type { OutlinePoint } from "./traced-space.ts";

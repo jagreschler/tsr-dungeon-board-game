@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listConnectedSpaceIdentifiers } from "../../src/movement/list-connected-space-identifiers.ts";
+import { listConnectedSpaceIdentifiers } from "../../src/queries/list-connected-space-identifiers.ts";
 
 function neighborsFrom(
   edges: Record<string, readonly string[]>,

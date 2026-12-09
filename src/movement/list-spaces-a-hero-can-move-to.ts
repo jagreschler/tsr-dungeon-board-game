@@ -1,11 +1,11 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
-import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   listReachableSpaceStepCounts,
   type SpaceReachabilityRules,
-} from "./list-reachable-space-identifiers.ts";
+} from "../queries/list-reachable-space-identifiers.ts";
+import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
+import { listNeighborSpacesAHeroCanStepTo } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 
 export const SPACES_A_HERO_MAY_MOVE = 5;
 
