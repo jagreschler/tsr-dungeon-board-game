@@ -11,13 +11,14 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
+import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
 import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
@@ -71,6 +72,7 @@ export function prepareDungeonSession(
   const heroTreasure = new HeroTreasure();
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
+  const clearedRooms = new ClearedRooms(clearedRoomStore);
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -81,6 +83,7 @@ export function prepareDungeonSession(
     treasureDecks,
     heroTreasure,
     droppedTreasure,
+    clearedRooms,
   };
   const secretDoors = SecretDoorDiscoveries.open(
     piece.identifier,
@@ -102,6 +105,8 @@ export function prepareDungeonSession(
   reclaimDroppedTreasureHandler.listenForMonsterKilled();
   const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
   discoverNewTreasureHandler.listenForMonsterKilled();
+  const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
+  markRoomClearedListener.listenForMonsterKilled();
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
@@ -120,7 +125,7 @@ export function prepareDungeonSession(
   const safeSpaceFinder = new SafeSpaceFinder(
     board,
     secretDoors,
-    supplies.clearedRooms,
+    gameContext.clearedRooms,
     hooks.heroSpaceIdentifier,
   );
   const heroRelocationListener = new HeroRelocationListener(
@@ -138,7 +143,7 @@ export function prepareDungeonSession(
     monsterDeck: supplies.monsterDeck,
     fight: supplies.fight,
     heroTreasure: gameContext.heroTreasure,
-    clearedRooms: supplies.clearedRooms,
+    clearedRooms: gameContext.clearedRooms,
     gameContext,
   };
 }

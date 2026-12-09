@@ -12,6 +12,7 @@ export function placeBoard(
   const graveMarkers = new GraveMarkers(session.board, session.layout);
   graveMarkers.listenForGraveEvents(
     session.clearedRooms,
+    session.gameContext.eventBus,
     session,
   );
   const playOverlay = new PlayOverlay(

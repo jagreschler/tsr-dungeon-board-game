@@ -6,7 +6,7 @@ A miss ends the turn, then the monster rolls 2d6. 2 kills the hero: the same paw
 
 When the monster strikes back, the hero drops treasure cards they hold. A kill (2) drops every card. A serious wound (3) drops half, rounded up. A light wound or a stun (4–8) drops one card. A miss drops nothing. The cheapest cards go first. A special card counts only by its gold value. Those cards stay in that room, under that monster, until the next kill there. That kill collects the dropped cards and, in a room, the usual treasure draw. A chamber kill collects only the dropped cards. Drops are not saved across a reload.
 
-The attack publishes one event per roll: `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed`. A drop publishes `TreasureDropped`. Picking those cards back up publishes `TreasureReclaimed`, listing each card and the new gold total. `TreasureFound` is only the newly drawn card. A room kill with drops publishes both. A chamber kill publishes only `TreasureReclaimed`. The two handlers do not depend on which one runs first. A hit publishes `MonsterKilled`. A miss publishes `HeroAttackFailed`. A cleared room publishes `RoomCleared`. The card overlay keeps the hero's miss, such as "You missed (4)", and the monster's answer in plain words: "You were killed (2)", "Serious wound (3)", "Light wound (5)", "You are stunned (7)", or "The monster missed you (10)". That result stays up until the next turn starts. The treasure overlay says the hero picked the dropped cards back up and lists them.
+The attack publishes one event per roll: `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, or `HeroUnharmed`. A drop publishes `TreasureDropped`. Picking those cards back up publishes `TreasureReclaimed`, listing each card and the new gold total. `TreasureFound` is only the newly drawn card. A room kill with drops publishes both. A chamber kill publishes only `TreasureReclaimed`. The two handlers do not depend on which one runs first. A hit publishes `MonsterKilled`. A miss publishes `HeroAttackFailed`. `MarkRoomCleared` records a space that was not already cleared and publishes `RoomCleared`. `MarkRoomClearedListener` hears the kill and calls that command. A second kill there publishes nothing more. The card overlay keeps the hero's miss, such as "You missed (4)", and the monster's answer in plain words: "You were killed (2)", "Serious wound (3)", "Light wound (5)", "You are stunned (7)", or "The monster missed you (10)". That result stays up until the next turn starts. The treasure overlay says the hero picked the dropped cards back up and lists them.
 
 A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets none. See the grave marker note.
 
@@ -26,13 +26,15 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
 - `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
-- `src/session/prepare-dungeon-session.ts` puts the board, the treasure decks, the hero's cards, and the dropped pile on `GameContext`. It builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. `ReclaimDroppedTreasure` and `DiscoverNewTreasure` each hear `MonsterKilled`. With no store passed in, each save uses a `MemoryStore`.
+- `src/session/prepare-dungeon-session.ts` puts the board, the treasure decks, the hero's cards, the dropped pile, and the cleared-room list on `GameContext`. It builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. `ReclaimDroppedTreasure` and `DiscoverNewTreasure` each hear `MonsterKilled`. `MarkRoomClearedListener` hears that kill and calls `MarkRoomCleared`. With no store passed in, each save uses a `MemoryStore`.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
-- `src/combat/fight-supplies.ts` wires the monster deck, the fight, and cleared rooms.
+- `src/combat/fight-supplies.ts` wires the monster deck and the fight.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
-- `src/models/cleared-rooms.ts` remembers a killed room. It reads `clearedRoomStore` from `GameContext`.
+- `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
+- `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
+- `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
 - `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.

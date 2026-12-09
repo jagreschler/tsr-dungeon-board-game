@@ -2,6 +2,7 @@ import type { Board } from "../board/board.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
+import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
@@ -20,6 +21,7 @@ export type TestGameContextOverrides = {
   treasureDecks?: TreasureDecks;
   heroTreasure?: HeroTreasure;
   droppedTreasure?: DroppedTreasure;
+  clearedRooms?: ClearedRooms;
 };
 
 export function buildGameContextForTest(
@@ -36,6 +38,8 @@ export function buildGameContextForTest(
   const heroTreasure = overrides.heroTreasure ?? new HeroTreasure();
   const droppedTreasure =
     overrides.droppedTreasure ?? new DroppedTreasure(droppedTreasureStore);
+  const clearedRooms =
+    overrides.clearedRooms ?? new ClearedRooms(clearedRoomStore);
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -46,6 +50,7 @@ export function buildGameContextForTest(
     treasureDecks,
     heroTreasure,
     droppedTreasure,
+    clearedRooms,
   };
   return gameContext;
 }
