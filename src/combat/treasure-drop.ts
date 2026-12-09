@@ -15,7 +15,7 @@ export class TreasureDrop {
     const held = this.heroTreasure.heldCards();
     const count = droppedCardCount(cardsDropped, held.length);
     const released = this.heroTreasure.surrenderCheapest(count);
-    this.droppedTreasure.place(spaceIdentifier, released);
+    this.droppedTreasure.dropTreasure(spaceIdentifier, released);
     if (released.length === 0) {
       return;
     }

@@ -40,7 +40,7 @@ describe("showing reclaimed cards", () => {
       heroTreasure: hero,
     });
     const dropped = gameContext.droppedTreasure;
-    dropped.place(roomIdentifier, [droppedCard]);
+    dropped.dropTreasure(roomIdentifier, [droppedCard]);
     const eventBus = gameContext.eventBus;
     const overlay = new TreasureCardOverlay(document.body);
     const presenter = new TreasureCardPresenter(overlay);

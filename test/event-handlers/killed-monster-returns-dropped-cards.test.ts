@@ -15,7 +15,7 @@ describe("a killed monster", () => {
       heroTreasure: hero,
     });
     const dropped = gameContext.droppedTreasure;
-    dropped.place(roomIdentifier, [card]);
+    dropped.dropTreasure(roomIdentifier, [card]);
     const eventBus = gameContext.eventBus;
     const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
       gameContext,

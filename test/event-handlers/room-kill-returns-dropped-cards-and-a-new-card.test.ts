@@ -59,7 +59,7 @@ describe("a room kill with dropped cards", () => {
       heroTreasure: hero,
     });
     const dropped = gameContext.droppedTreasure;
-    dropped.place(roomIdentifier, [cheap, low]);
+    dropped.dropTreasure(roomIdentifier, [cheap, low]);
     const eventBus = gameContext.eventBus;
     const published: string[] = [];
     const reclaimedNames: string[] = [];

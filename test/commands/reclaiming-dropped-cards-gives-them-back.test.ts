@@ -17,7 +17,7 @@ describe("reclaiming dropped cards", () => {
       heroTreasure: hero,
     });
     const dropped = gameContext.droppedTreasure;
-    dropped.place(roomIdentifier, [cheap, low]);
+    dropped.dropTreasure(roomIdentifier, [cheap, low]);
     const eventBus = gameContext.eventBus;
     const published: string[] = [];
     listen(eventBus, TreasureReclaimed, (event) => {

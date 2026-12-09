@@ -19,7 +19,7 @@ export class DroppedTreasure {
     }
   }
 
-  place(spaceIdentifier: string, cards: readonly TreasureCard[]): void {
+  dropTreasure(spaceIdentifier: string, cards: readonly TreasureCard[]): void {
     if (cards.length === 0) {
       return;
     }
@@ -32,15 +32,15 @@ export class DroppedTreasure {
     this.write();
   }
 
-  collect(spaceIdentifier: string): TreasureCard[] {
+  pickUpTreasure(spaceIdentifier: string): TreasureCard[] {
     const pile = this.cardsByRoom.get(spaceIdentifier);
     if (pile === undefined) {
       return [];
     }
     this.cardsByRoom.delete(spaceIdentifier);
     this.write();
-    const collected = Array.from(pile);
-    return collected;
+    const pickedUp = Array.from(pile);
+    return pickedUp;
   }
 
   private write(): void {

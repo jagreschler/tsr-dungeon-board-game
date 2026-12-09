@@ -11,7 +11,7 @@ export class ReclaimDroppedTreasure {
   execute(spaceIdentifier: string): void {
     const droppedTreasure = this.gameContext.droppedTreasure;
     const heroTreasure = this.gameContext.heroTreasure;
-    const recovered = droppedTreasure.collect(spaceIdentifier);
+    const recovered = droppedTreasure.pickUpTreasure(spaceIdentifier);
     for (const card of recovered) {
       heroTreasure.receive(card);
     }
