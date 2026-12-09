@@ -5,16 +5,16 @@ import {
   type FightSupplyOptions,
 } from "../combat/fight-supplies.ts";
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
-import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
 import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
-import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
 import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
+import { RetreatHeroToCorridorListener } from "../event-handlers/retreat-hero-to-corridor-listener.ts";
+import { SendHeroToStartListener } from "../event-handlers/send-hero-to-start-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import type { CharacterClass } from "../models/character-class.ts";
@@ -129,18 +129,17 @@ export function prepareDungeonSession(
   forgetSecretDoorsListener.listenForHeroKilled(session, piece.identifier);
   const skippedTurn = new SkippedTurnListener(turn, session);
   skippedTurn.listenForHeroLightlyWounded();
-  const safeSpaceFinder = new SafeSpaceFinder(
-    board,
-    secretDoors,
-    gameContext.clearedRooms,
-    hooks.heroSpaceIdentifier,
+  const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
+  sendHeroToStartListener.listenForHeroDefeatEvents(session, hooks.moveHero);
+  const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
+    gameContext,
   );
-  const heroRelocationListener = new HeroRelocationListener(
-    safeSpaceFinder,
-    hooks.moveHero,
+  retreatHeroToCorridorListener.listenForHeroLightlyWounded(
     session,
+    hooks.moveHero,
+    hooks.heroSpaceIdentifier,
+    () => secretDoors.usable(),
   );
-  heroRelocationListener.listenForHeroRelocationEvents();
   return {
     piece: placed,
     characterClass,
