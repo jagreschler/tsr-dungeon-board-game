@@ -2,7 +2,7 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listReachableSpaceStepCounts } from "../queries/list-reachable-space-identifiers.ts";
-import { heroMoveReachabilityRules } from "../movement/list-spaces-a-hero-can-move-to.ts";
+import { heroMoveReachabilityRules } from "../queries/list-spaces-a-hero-can-move-to.ts";
 
 export function nearestEmptyCorridorIdentifier(
   board: Board,

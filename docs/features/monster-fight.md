@@ -37,7 +37,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
-- `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
+- `src/queries/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
 - `test/combat/killing-a-monster-clears-the-room.test.ts` proves a kill.
 - `test/combat/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
 - `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
@@ -53,5 +53,5 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
 - `test/event-handlers/room-kill-returns-dropped-cards-and-a-new-card.test.ts` proves a room kill returns the dropped cards and the new card, and publishes both events.
 - `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill collects only the drop.
-- `test/movement/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
+- `test/queries/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
 - `src/rendering/grave-markers.ts` draws the brown marker. The grave marker note lists its tests.

@@ -6,7 +6,7 @@ import {
   heroMoveReachabilityRules,
   listMoveStepCounts,
   listSpacesAHeroCanMoveTo,
-} from "../../src/movement/list-spaces-a-hero-can-move-to.ts";
+} from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 import { wallSeparatedSpacePairs } from "../../src/catalogs/wall-separated-space-pairs.ts";
 
 describe("listSpacesAHeroCanMoveTo", () => {
