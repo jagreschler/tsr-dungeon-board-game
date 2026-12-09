@@ -65,6 +65,16 @@ export class SecretDoorDiscoveries {
     return this.searchedThisTurn === false;
   }
 
+  canSearch(door: SecretDoor): boolean {
+    if (this.hasFound(door) === true) {
+      return false;
+    }
+    if (this.maySearch() === false) {
+      return false;
+    }
+    return true;
+  }
+
   hasSearchedThisTurn(): boolean {
     return this.searchedThisTurn;
   }

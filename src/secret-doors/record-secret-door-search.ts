@@ -1,4 +1,3 @@
-import type { Board } from "../board/board.ts";
 import { EndTurn } from "../commands/end-turn.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { SecretDoorFound } from "../events/secret-door-found.ts";
@@ -10,7 +9,6 @@ import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
 
 export function recordSecretDoorSearch(input: {
-  board: Board;
   characterClass: CharacterClass;
   die: Die;
   doors: SecretDoorDiscoveries;
@@ -21,7 +19,7 @@ export function recordSecretDoorSearch(input: {
   events: EventTarget;
 }): void {
   const result = searchSecretDoor({
-    board: input.board,
+    gameContext: input.gameContext,
     characterClass: input.characterClass,
     die: input.die,
     doors: input.doors,

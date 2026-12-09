@@ -18,12 +18,15 @@ describe("a found secret door", () => {
     const store = new MemoryDoorStore();
     const events = new EventTarget();
     const die = new FairDie();
-    const gameContext = buildGameContextForTest(die, { doorStore: store });
+    const gameContext = buildGameContextForTest(die, {
+      doorStore: store,
+      board,
+    });
     const hero = SecretDoorDiscoveries.open("hero", gameContext);
     hero.listenForTurnBegan(events);
     const turn = new Turn(events);
     searchSecretDoor({
-      board,
+      gameContext,
       characterClass: "hero",
       die: new FixedDie(2),
       doors: hero,

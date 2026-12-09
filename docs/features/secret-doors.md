@@ -9,7 +9,7 @@ Chamber fights, death, and the Secret Door treasure card are not in the game yet
 ## Files
 
 - `src/secret-doors/character-finds-secret-door.ts` is the die rule: Elf 1–4, everyone else 1–2.
-- `src/secret-doors/secret-door-search.ts` rolls for one door and hands the result to the player's record.
+- `src/queries/list-secret-doors-bordering-space.ts` lists the secret doors on the edge of a space. `src/secret-doors/secret-door-search.ts` rolls for one of them and hands the result to the player's record. `canSearch` says whether that player may still search it.
 - `src/models/secret-doors-found.ts` is the shared map of each door to the players who found it. It sits on `GameContext` as `secretDoorsFound` and saves through the discoverers repository.
 - `src/secret-doors/secret-door-discoveries.ts` is still one player's turn: whether they already searched, and which finds stay shut until `TurnBegan`. It reads that shared map and writes only the turn record.
 - `src/secret-doors/secret-door-search-panel.ts` shows the Search button, the roll, and doors this player has found.
