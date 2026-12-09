@@ -18,7 +18,7 @@ export function recordSecretDoorSearch(input: {
   playerIdentifier: string;
   turn: Turn;
   events: EventTarget;
-}): boolean {
+}): void {
   const result = searchSecretDoor({
     board: input.board,
     characterClass: input.characterClass,
@@ -28,7 +28,7 @@ export function recordSecretDoorSearch(input: {
     door: input.door,
   });
   if (result === undefined) {
-    return false;
+    return;
   }
   input.turn.end();
   input.events.dispatchEvent(
@@ -40,7 +40,6 @@ export function recordSecretDoorSearch(input: {
       result.door.toSpaceIdentifier,
     ),
   );
-  return true;
 }
 
 function secretDoorRolled(

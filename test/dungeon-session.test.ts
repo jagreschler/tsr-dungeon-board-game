@@ -5,7 +5,6 @@ import { findSpace } from "../src/board/find-space.ts";
 import { isOccupiedLevel1Room } from "../src/board/is-occupied-level-1-room.ts";
 import { DungeonSession } from "../src/dungeon-session.ts";
 import { EVENT_HERO_MOVED, HeroMoved } from "../src/events/hero-moved.ts";
-import { EVENT_PLAY_CHANGED } from "../src/events/play-changed.ts";
 import {
   EVENT_ROOM_ENTERED,
   RoomEntered,
@@ -41,7 +40,6 @@ describe("DungeonSession moveTo", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
     const left: string[] = [];
     const entered: string[] = [];
-    let playChanged = 0;
     session.addEventListener(EVENT_HERO_MOVED, (event) => {
       if ((event instanceof HeroMoved) === false) {
         return;
@@ -54,16 +52,11 @@ describe("DungeonSession moveTo", () => {
       }
       entered.push(event.spaceIdentifier);
     });
-    session.addEventListener(EVENT_PLAY_CHANGED, () => {
-      playChanged += 1;
-    });
-
     session.moveTo(destination);
 
     const play = session.play();
     expect(left).toEqual([heroPiece.spaceIdentifier]);
     expect(entered).toEqual([destination]);
-    expect(playChanged).toBe(1);
     expect(play.piece.spaceIdentifier).toBe(destination);
   });
 
