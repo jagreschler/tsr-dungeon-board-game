@@ -2,13 +2,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { TreasureCardDealer } from "./treasure-card-dealer.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { TreasureCardOverlay } from "./treasure-card-overlay.ts";
 import { TreasureCardPresenter } from "./treasure-card-presenter.ts";
 
@@ -33,23 +33,21 @@ describe("showing reclaimed cards", () => {
       5: empty,
       6: empty,
     };
-    const droppedContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(droppedContext);
-    dropped.place(roomIdentifier, [droppedCard]);
-    const gameContext = buildGameContextForTest();
-    const dealer = new TreasureCardDealer(
-      gameContext,
+    const hero = new HeroTreasure();
+    const gameContext = buildGameContextForTest(new FairDie(), {
       board,
-      decks,
-      new HeroTreasure(),
-      dropped,
-    );
+      treasureDecks: decks,
+      heroTreasure: hero,
+    });
+    const dropped = gameContext.droppedTreasure;
+    dropped.place(roomIdentifier, [droppedCard]);
+    const eventBus = gameContext.eventBus;
     const overlay = new TreasureCardOverlay(document.body);
     const presenter = new TreasureCardPresenter(overlay);
-    presenter.listenForTreasureReclaimed(dealer);
-    dealer.listenForMonsterKilled();
+    presenter.listenForTreasureReclaimed(eventBus);
+    const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
+    reclaimDroppedTreasureHandler.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
-    const eventBus = gameContext.eventBus;
     eventBus.publish(killed);
 
     const notice = document.querySelector("[data-treasure-reclaimed]");

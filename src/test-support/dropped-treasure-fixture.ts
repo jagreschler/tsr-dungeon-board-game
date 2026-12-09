@@ -1,12 +1,13 @@
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
-import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
+import { FairDie } from "../secret-doors/die.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 export const roomIdentifier = "green-room";
@@ -15,15 +16,14 @@ export function treasureHeldAfterNextKill(
   dropped: DroppedTreasure,
 ): HeroTreasure {
   const heldTreasure = new HeroTreasure();
-  const gameContext = buildGameContextForTest();
-  const dealer = new TreasureCardDealer(
-    gameContext,
-    oneRoom(),
-    emptyDecks(),
-    heldTreasure,
-    dropped,
-  );
-  dealer.listenForMonsterKilled();
+  const gameContext = buildGameContextForTest(new FairDie(), {
+    board: oneRoom(),
+    treasureDecks: emptyDecks(),
+    heroTreasure: heldTreasure,
+    droppedTreasure: dropped,
+  });
+  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
+  reclaimDroppedTreasureHandler.listenForMonsterKilled();
   const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
   const eventBus = gameContext.eventBus;
   eventBus.publish(killed);

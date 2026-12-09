@@ -35,10 +35,11 @@ export class PlayersPanel {
   }
 
   private listenForTreasureChanges(): void {
-    listen(this.session.treasureDealer, TreasureFound, () => {
+    const eventBus = this.session.gameContext.eventBus;
+    listen(eventBus, TreasureFound, () => {
       this.render();
     });
-    listen(this.session.treasureDealer, TreasureReclaimed, () => {
+    listen(eventBus, TreasureReclaimed, () => {
       this.render();
     });
     listen(this.session, TreasureDropped, () => {

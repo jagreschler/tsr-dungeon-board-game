@@ -1,5 +1,5 @@
 import type { Board } from "../board/board.ts";
-import type { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
+import { shuffledTreasureDecks } from "../catalogs/treasure-decks.ts";
 import {
   openFightSupplies,
   type FightSupplyOptions,
@@ -9,7 +9,9 @@ import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
+import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
+import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
 import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
@@ -17,7 +19,8 @@ import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.t
 import type { CharacterClass } from "../models/character-class.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
-import type { HeroTreasure } from "../models/hero-treasure.ts";
+import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
@@ -42,7 +45,6 @@ export type PreparedDungeonSession = {
   monsterDeck: Deck<string>;
   fight: HeroAttackMonster;
   heroTreasure: HeroTreasure;
-  treasureDealer: TreasureCardDealer;
   clearedRooms: ClearedRooms;
   gameContext: GameContext;
 };
@@ -66,12 +68,19 @@ export function prepareDungeonSession(
   const clearedRoomStore = options.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore = options.droppedTreasureStore ?? new MemoryStore();
   const doorStore = options.doorStore ?? new MemoryStore();
+  const heroTreasure = new HeroTreasure();
+  const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
+  const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const gameContext: GameContext = {
     die,
     eventBus,
     clearedRoomStore,
     droppedTreasureStore,
     doorStore,
+    board,
+    treasureDecks,
+    heroTreasure,
+    droppedTreasure,
   };
   const secretDoors = SecretDoorDiscoveries.open(
     piece.identifier,
@@ -85,18 +94,21 @@ export function prepareDungeonSession(
   }
   const supplies = openFightSupplies({
     session,
-    board,
     gameContext,
     onFightResolved: hooks.onFightResolved,
     options,
   });
+  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
+  reclaimDroppedTreasureHandler.listenForMonsterKilled();
+  const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
+  discoverNewTreasureHandler.listenForMonsterKilled();
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
   respondToHeroAttackListener.listenForHeroAttackFailed(session);
   const treasureDrop = new TreasureDrop(
-    supplies.heroTreasure,
-    supplies.droppedTreasure,
+    gameContext.heroTreasure,
+    gameContext.droppedTreasure,
     session,
   );
   const treasureDrops = new TreasureDropListener(treasureDrop, session);
@@ -125,8 +137,7 @@ export function prepareDungeonSession(
     turn,
     monsterDeck: supplies.monsterDeck,
     fight: supplies.fight,
-    heroTreasure: supplies.heroTreasure,
-    treasureDealer: supplies.treasureDealer,
+    heroTreasure: gameContext.heroTreasure,
     clearedRooms: supplies.clearedRooms,
     gameContext,
   };

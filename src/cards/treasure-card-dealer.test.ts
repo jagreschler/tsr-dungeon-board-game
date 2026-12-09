@@ -2,18 +2,20 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import type { GameContext } from "../contexts/game-context.ts";
+import { DiscoverNewTreasure } from "../event-handlers/discover-new-treasure.ts";
+import { ReclaimDroppedTreasure } from "../event-handlers/reclaim-dropped-treasure.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { Deck } from "../models/deck.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
-import { HeroTreasure } from "../models/hero-treasure.ts";
-import type { TreasureCard } from "../models/treasure-card.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { TreasureCardDealer } from "./treasure-card-dealer.ts";
 import {
   EVENT_TREASURE_FOUND,
   TreasureFound,
 } from "../events/treasure-found.ts";
+import { Deck } from "../models/deck.ts";
+import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
+import { FairDie } from "../secret-doors/die.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 const chamberIdentifier = "deep-chamber";
@@ -55,23 +57,35 @@ function kill(eventBus: EventBus, spaceIdentifier: string): void {
   eventBus.publish(killed);
 }
 
-describe("TreasureCardDealer", () => {
+function hearKills(gameContext: GameContext): EventBus {
+  const reclaimDroppedTreasureHandler = new ReclaimDroppedTreasure(gameContext);
+  reclaimDroppedTreasureHandler.listenForMonsterKilled();
+  const discoverNewTreasureHandler = new DiscoverNewTreasure(gameContext);
+  discoverNewTreasureHandler.listenForMonsterKilled();
+  const eventBus = gameContext.eventBus;
+  return eventBus;
+}
+
+function contextFor(
+  hero: HeroTreasure,
+  decks: TreasureDecks,
+): GameContext {
+  const gameContext = buildGameContextForTest(new FairDie(), {
+    board: board(),
+    treasureDecks: decks,
+    heroTreasure: hero,
+  });
+  return gameContext;
+}
+
+describe("dealing a treasure card", () => {
   it("gives the hero a card from that room's level and adds its gold", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const gameContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(gameContext);
-    const dealer = new TreasureCardDealer(
-      gameContext,
-      board(),
-      ordered.decks,
-      hero,
-      dropped,
-    );
-    const eventBus = gameContext.eventBus;
+    const gameContext = contextFor(hero, ordered.decks);
+    const eventBus = hearKills(gameContext);
     const foundNames: string[] = [];
-    dealer.listenForMonsterKilled();
-    dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
+    eventBus.addEventListener(EVENT_TREASURE_FOUND, (event) => {
       if ((event instanceof TreasureFound) === false) {
         return;
       }
@@ -100,19 +114,10 @@ describe("TreasureCardDealer", () => {
   it("gives nothing when the kill is in a chamber", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const gameContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(gameContext);
-    const dealer = new TreasureCardDealer(
-      gameContext,
-      board(),
-      ordered.decks,
-      hero,
-      dropped,
-    );
-    const eventBus = gameContext.eventBus;
+    const gameContext = contextFor(hero, ordered.decks);
+    const eventBus = hearKills(gameContext);
     const foundNames: string[] = [];
-    dealer.listenForMonsterKilled();
-    dealer.addEventListener(EVENT_TREASURE_FOUND, (event) => {
+    eventBus.addEventListener(EVENT_TREASURE_FOUND, (event) => {
       if ((event instanceof TreasureFound) === false) {
         return;
       }
@@ -135,17 +140,8 @@ describe("TreasureCardDealer", () => {
   it("takes each drawn card out of that level's deck", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
-    const gameContext = buildGameContextForTest();
-    const dropped = new DroppedTreasure(gameContext);
-    const dealer = new TreasureCardDealer(
-      gameContext,
-      board(),
-      ordered.decks,
-      hero,
-      dropped,
-    );
-    const eventBus = gameContext.eventBus;
-    dealer.listenForMonsterKilled();
+    const gameContext = contextFor(hero, ordered.decks);
+    const eventBus = hearKills(gameContext);
 
     kill(eventBus, roomIdentifier);
     kill(eventBus, roomIdentifier);

@@ -1,17 +1,16 @@
-import type { GameContext } from "../contexts/game-context.ts";
 import {
   readDroppedTreasureFromStore,
   writeDroppedTreasureToStore,
+  type DroppedTreasureStore,
 } from "../repositories/dropped-treasure-repository.ts";
 import type { TreasureCard } from "./treasure-card.ts";
 
 export class DroppedTreasure {
   private readonly cardsByRoom = new Map<string, TreasureCard[]>();
 
-  constructor(private readonly gameContext: GameContext) {
-    const droppedTreasureStore = gameContext.droppedTreasureStore;
+  constructor(private readonly droppedTreasureStore: DroppedTreasureStore) {
     const storedDroppedTreasure = readDroppedTreasureFromStore(
-      droppedTreasureStore,
+      this.droppedTreasureStore,
     );
     for (const [spaceIdentifier, cards] of Object.entries(
       storedDroppedTreasure.rooms,
@@ -49,7 +48,6 @@ export class DroppedTreasure {
     for (const [spaceIdentifier, cards] of this.cardsByRoom) {
       rooms[spaceIdentifier] = Array.from(cards);
     }
-    const droppedTreasureStore = this.gameContext.droppedTreasureStore;
-    writeDroppedTreasureToStore(droppedTreasureStore, rooms);
+    writeDroppedTreasureToStore(this.droppedTreasureStore, rooms);
   }
 }
