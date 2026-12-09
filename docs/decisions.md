@@ -1651,3 +1651,7 @@ App code is a command or a query. `FindPieceLocation` reads one piece's space fr
 ## 2026-12-09 — A step beside an unfound secret door ends the turn
 
 `moveHeroTo` no longer ends the turn. `StopAtUnfoundSecretDoor` hears `HeroMoved` and ignores a monster attack. `HeroMoved` names the piece that moved. `SpaceBordersSecretDoor` opens that piece's secret doors and calls `unfoundSecretDoorsBeside`. A door seeded at the start and a door found by searching are already in the door store, so the new record sees them. When a door is still unfound, `EndTurn` ends the turn. It records that the turn is over and publishes `TurnEnded` on the session. `Turn` no longer ends itself. The turn, and the session event target that `TurnEnded` is sent on, are required fields on the game context. The turn is built first, with that same target.
+
+## 2026-12-09 — Bordering secret doors are a query
+
+`ListSecretDoorsBorderingSpace` reads the board and lists the secret doors on the edge of one space, with each door once. It does not know who found a door or whether this turn already searched. `SecretDoorDiscoveries.canSearch` answers that. The play, the search, and the step that ends the turn all ask the query and then keep only the doors that player can still search. `unfoundSecretDoorsBeside` is gone.

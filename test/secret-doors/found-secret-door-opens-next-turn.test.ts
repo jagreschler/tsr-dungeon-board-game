@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FairDie } from "../../src/secret-doors/die.ts";
 import { Turn } from "../../src/turns/turn.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
@@ -14,13 +15,13 @@ describe("secret door search", () => {
   it("opens a found secret door on the next turn", () => {
     const board = hallAndNook();
     const events = new EventTarget();
-    const gameContext = buildGameContextForTest();
+    const gameContext = buildGameContextForTest(new FairDie(), { board });
     const doors = SecretDoorDiscoveries.open("hero", gameContext);
     doors.listenForTurnBegan(events);
     const turn = new Turn(events);
 
     const result = searchSecretDoor({
-      board,
+      gameContext,
       characterClass: "hero",
       die: new FixedDie(1),
       doors,

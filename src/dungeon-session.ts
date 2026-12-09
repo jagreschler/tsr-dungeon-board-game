@@ -85,10 +85,12 @@ export class DungeonSession extends EventTarget {
   }
 
   play(): Play {
-    return currentPlay({
+    const play = currentPlay({
       ...this.buildHeroState(),
       turnHasEnded: this.preparedDungeonSession.turn.hasEnded(),
+      gameContext: this.gameContext,
     });
+    return play;
   }
 
   players(): readonly SeatedPlayer[] {

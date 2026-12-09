@@ -1,10 +1,11 @@
 import type { Board } from "../board/board.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
-import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
-import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { Piece } from "../pieces/piece.ts";
+import { ListSecretDoorsBorderingSpace } from "../queries/list-secret-doors-bordering-space.ts";
 import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { unfoundSecretDoorsBeside } from "../secret-doors/secret-door-search.ts";
+import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
+import { listMoveStepCounts } from "./list-spaces-a-hero-can-move-to.ts";
 
 export type Play = {
   piece: Piece;
@@ -21,6 +22,7 @@ export function currentPlay(input: {
   secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turnHasEnded: boolean;
+  gameContext: GameContext;
 }): Play {
   const stepCounts = input.turnHasEnded
     ? new Map<string, number>()
@@ -31,16 +33,22 @@ export function currentPlay(input: {
         [],
         input.clearedRooms.spaceIdentifiers(),
       );
-  return {
+  const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
+    input.gameContext,
+  );
+  const bordering = listSecretDoorsBorderingSpaceQuery.execute(
+    input.piece.spaceIdentifier,
+  );
+  const secretDoorsToSearch = bordering.filter((door) =>
+    input.secretDoors.canSearch(door),
+  );
+  const play: Play = {
     piece: input.piece,
     stepCounts,
     playerIdentifier: input.piece.identifier,
-    secretDoorsToSearch: unfoundSecretDoorsBeside(
-      input.board,
-      input.secretDoors,
-      input.piece.spaceIdentifier,
-    ),
+    secretDoorsToSearch,
     foundSecretDoors: input.secretDoors.known(),
     turnHasEnded: input.turnHasEnded,
   };
+  return play;
 }
