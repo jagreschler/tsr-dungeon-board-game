@@ -1,5 +1,5 @@
+import type { TreasureCard } from "../models/treasure-card.ts";
 import { lookupTreasureCard } from "./lookup-treasure-card.ts";
-import type { ReclaimedCard } from "../events/treasure-reclaimed.ts";
 
 export class TreasureCardOverlay {
   constructor(private readonly host: HTMLElement) {}
@@ -13,7 +13,7 @@ export class TreasureCardOverlay {
     overlay.append(step);
   }
 
-  showReclaimed(cards: readonly ReclaimedCard[]): void {
+  showReclaimed(cards: readonly TreasureCard[]): void {
     const overlay = this.overlayElement();
     const notice = reclaimedNotice(cards);
     overlay.append(notice);
@@ -71,7 +71,7 @@ function caption(name: string, gold: number): HTMLElement {
   return box;
 }
 
-function reclaimedNotice(cards: readonly ReclaimedCard[]): HTMLElement {
+function reclaimedNotice(cards: readonly TreasureCard[]): HTMLElement {
   const step = document.createElement("div");
   step.className = "card-overlay-step";
   step.setAttribute("data-treasure-reclaimed", "true");

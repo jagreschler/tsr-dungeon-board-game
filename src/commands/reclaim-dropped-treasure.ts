@@ -1,8 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import {
-  type ReclaimedCard,
-  TreasureReclaimed,
-} from "../events/treasure-reclaimed.ts";
+import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 
 export class ReclaimDroppedTreasure {
@@ -22,13 +19,9 @@ export class ReclaimDroppedTreasure {
   }
 
   private publishReclaimed(cards: readonly TreasureCard[]): void {
-    const listed: ReclaimedCard[] = [];
-    for (const card of cards) {
-      listed.push({ name: card.name, gold: card.gold });
-    }
     const heroTreasure = this.gameContext.heroTreasure;
     const eventBus = this.gameContext.eventBus;
-    const reclaimed = new TreasureReclaimed(listed, heroTreasure.goldTotal());
+    const reclaimed = new TreasureReclaimed(cards, heroTreasure.goldTotal());
     eventBus.publish(reclaimed);
   }
 }
