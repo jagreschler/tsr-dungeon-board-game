@@ -1,10 +1,10 @@
+import type { GameContext } from "../contexts/game-context.ts";
 import { HeroAttackedEventFactory } from "../factories/hero-attacked-event-factory.ts";
-import type { Die } from "../secret-doors/die.ts";
 
 export class AttackHero {
   private readonly heroAttackedEventFactory = new HeroAttackedEventFactory();
 
-  constructor(private readonly die: Die) {}
+  constructor(private readonly gameContext: GameContext) {}
 
   call(strike: {
     monsterName: string;
@@ -16,8 +16,9 @@ export class AttackHero {
     const spaceIdentifier = strike.spaceIdentifier;
     const heroTotal = strike.heroTotal;
     const events = strike.events;
-    const firstFace = this.die.roll();
-    const secondFace = this.die.roll();
+    const die = this.gameContext.die;
+    const firstFace = die.roll();
+    const secondFace = die.roll();
     const total = firstFace + secondFace;
     const heroEvent = this.heroAttackedEventFactory.createEvent(
       monsterName,

@@ -140,11 +140,13 @@ export class PlayOverlay {
     }
     this.fightMounted = true;
     const host = overlayHost(this.svg);
+    const characterClass = this.session.characterClass;
     mountMonsterFight({
       session: this.session,
       host,
       deck: this.monsterDeck,
       fight: this.fight,
+      characterClass,
     });
   }
 

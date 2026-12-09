@@ -1591,3 +1591,7 @@ The event fires when the hero's swing misses. `MonsterMissed` can read as the mo
 ## 2026-12-08 — Strike-back listens outside AttackHero
 
 A command holds the domain logic and runs with one `call`. An event handler is a few lines that hears one event and calls that command. `AttackHero` no longer listens for `HeroAttackFailed`. `RespondToHeroAttackListener` hears the miss and calls `AttackHero.call`. The monster still rolls 2d6 on a miss. `HeroAttackedEventFactory` is a class whose only job is building the right wound event from that total, and the thresholds are unchanged.
+
+## 2026-12-08 — One event bus
+
+Publishers and listeners do not know each other. They share one `EventBus`. `GameContext` holds shared services only, the die and that bus, and never a command. A command's constructor takes that one `gameContext`, so every command has the same shape. `HeroAttackFailed` is the first event on the bus. The other events move in later small pull requests, and the last one drops `extends EventTarget`.

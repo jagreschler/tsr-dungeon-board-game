@@ -1,6 +1,5 @@
 import type { Board } from "../board/board.ts";
 import type { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
-import { AttackHero } from "../combat/attack-hero.ts";
 import {
   openFightSupplies,
   type FightSupplyOptions,
@@ -8,6 +7,8 @@ import {
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { SafeSpaceFinder } from "../combat/safe-space-finder.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
+import type { GameContext } from "../contexts/game-context.ts";
+import { EventBus } from "../events/event-bus.ts";
 import { HeroRelocationListener } from "../event-handlers/hero-relocation-listener.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { SecretDoorLossListener } from "../event-handlers/secret-door-loss-listener.ts";
@@ -68,21 +69,22 @@ export function prepareDungeonSession(
   if (secretDoors.hasSearchedThisTurn() === true) {
     turn.end();
   }
+  const eventBus = options.eventBus ?? new EventBus();
+  const gameContext: GameContext = {
+    die,
+    eventBus,
+  };
   const supplies = openFightSupplies({
     session,
     board,
-    characterClass,
-    die,
+    gameContext,
     onFightResolved: hooks.onFightResolved,
     options,
   });
-  const attackHeroCommand = new AttackHero(die);
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
-    attackHeroCommand,
-    supplies.fight,
-    session,
+    gameContext,
   );
-  respondToHeroAttackListener.listenForHeroAttackFailed();
+  respondToHeroAttackListener.listenForHeroAttackFailed(session);
   const treasureDrop = new TreasureDrop(
     supplies.heroTreasure,
     supplies.droppedTreasure,

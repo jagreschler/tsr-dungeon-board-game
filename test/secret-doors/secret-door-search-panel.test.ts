@@ -4,7 +4,7 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { HeroAttackMonster } from "../../src/combat/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 import { createPiece } from "../../src/pieces/piece.ts";
 import type { Die } from "../../src/secret-doors/die.ts";
@@ -33,20 +33,23 @@ describe("secret door search panel", () => {
     }
 
     const hero = createPiece("hero", "hero", secret.fromSpaceIdentifier);
+    const searchDie = new FixedDie(6);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, hero, {
-      die: new FixedDie(6),
+      die: searchDie,
       characterClass: "hero",
     });
     const panel = document.createElement("section");
     document.body.append(panel);
     const view = new SecretDoorSearchPanel(panel, session);
     view.listenForSearchEvents();
+    const gameContext = buildGameContextForTest();
+    const fight = new HeroAttackMonster(gameContext);
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      new HeroAttackMonster("hero", new FairDie()),
+      fight,
     );
 
     const search = panel.querySelector("[data-search-secret-door]");

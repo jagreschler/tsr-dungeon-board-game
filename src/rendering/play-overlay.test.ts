@@ -6,14 +6,15 @@ import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
 import { createPiece } from "../pieces/piece.ts";
-import { FairDie } from "../secret-doors/die.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 
 function show(
   session: DungeonSession,
   monsterDeck: Deck<string>,
 ): SVGSVGElement {
-  const fight = new HeroAttackMonster("hero", new FairDie());
+  const gameContext = buildGameContextForTest();
+  const fight = new HeroAttackMonster(gameContext);
   return drawPlayOverlay(
     session,
     dungeonBoard,

@@ -4,7 +4,7 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
-import { FairDie } from "../secret-doors/die.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { monsterSlug } from "./lookup-monster-card.ts";
 import { Deck } from "../models/deck.ts";
@@ -16,7 +16,8 @@ afterEach(() => {
 describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
     const monsterDeck = new Deck(["Skeleton"]);
-    const fight = new HeroAttackMonster("hero", new FairDie());
+    const gameContext = buildGameContextForTest();
+    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });

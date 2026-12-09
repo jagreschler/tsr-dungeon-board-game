@@ -10,6 +10,7 @@ import type { CharacterClass } from "../models/character-class.ts";
 import { Deck } from "../models/deck.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 import { heroPiece } from "../pieces/hero-piece.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
@@ -50,7 +51,8 @@ describe("players panel", () => {
     const names = twoMonsterNames(characterClass);
     const numberToBeat = numberForClass(names.fought, characterClass);
     const die = new ScriptedDie(meetingFaces(numberToBeat));
-    const fight = new HeroAttackMonster(characterClass, die);
+    const gameContext = buildGameContextForTest(die);
+    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: new Deck([names.fought]),
       characterClass,
@@ -73,6 +75,7 @@ describe("players panel", () => {
     fight.call({
       monsterName: names.fought,
       spaceIdentifier: level1RoomIdentifier(dungeonBoard),
+      characterClass,
     });
 
     const card = session.heroTreasure.heldCards()[0];
