@@ -1,10 +1,10 @@
 import type { Board } from "../board/board.ts";
-import { shuffledLevel1MonsterDeck } from "../cards/level-1-monster-deck.ts";
 import { TreasureCardDealer } from "../cards/treasure-card-dealer.ts";
+import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import {
   shuffledTreasureDecks,
   type TreasureDecks,
-} from "../cards/treasure-decks.ts";
+} from "../catalogs/treasure-decks.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { Deck } from "../models/deck.ts";

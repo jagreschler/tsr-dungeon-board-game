@@ -1575,3 +1575,7 @@ Each release's notes are the merged pull request's "What this does and why" sect
 ## 2026-12-06 — Cleared rooms live in models
 
 `ClearedRooms` is a domain model, so it moves from `src/combat/cleared-rooms.ts` to `src/models/cleared-rooms.ts`. `src/cards` and `src/combat` are feature folders being emptied into role folders.
+
+## 2026-12-08 — Card lists live in catalogs
+
+`src/cards` is a feature folder being emptied into role folders. The 1981 monster names, the level 1 monster deck, the treasure lists, the treasure decks, the combat numbers, and the helpers that build those piles are fixed game data. They live in `src/catalogs/`. `treasure-card-pile.ts` builds those lists. It does not keep state, so it stays with the catalogs.

@@ -1,4 +1,4 @@
-import { MONSTER_CARD_NAMES } from "./monster-card-names.ts";
+import { MONSTER_CARD_NAMES } from "../catalogs/monster-card-names.ts";
 
 export type CaptionInk = "dark" | "parchment";
 

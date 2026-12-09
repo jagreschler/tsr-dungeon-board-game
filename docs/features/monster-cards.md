@@ -8,12 +8,12 @@ The pieces talk with events. `DungeonSession` publishes `RoomEntered` with the r
 
 ## Files
 
-- `src/models/deck.ts` shuffles and draws. Level 1 monster names are in `src/cards/level-1-monster-deck.ts`.
+- `src/models/deck.ts` shuffles and draws. Level 1 monster names are in `src/catalogs/level-1-monster-deck.ts`.
 - `src/cards/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
 - `src/cards/monster-card-presenter.ts` turns a drawn name into a picture.
-- `src/cards/monster-card-names.ts` is the 1981 monster card list.
+- `src/catalogs/monster-card-names.ts` is the 1981 monster card list.
 - `src/cards/lookup-monster-card.ts` finds the picture and the clip by name.
-- `src/cards/monster-combat-values.ts` holds the 1981 numbers.
+- `src/catalogs/monster-combat-values.ts` holds the 1981 numbers. `test/catalogs/monster-combat-values.test.ts` checks those numbers.
 - `src/cards/monster-card-overlay.ts` shows the clip, then the card and Roll.
 - `src/event-handlers/monster-card-preview-listener.ts` hears `OverlayDrawn` and binds the debug card preview keys. `test/event-handlers/monster-card-preview-listener.test.ts` proves G opens a preview.
 - Pictures and clips live in `public/cards/`.

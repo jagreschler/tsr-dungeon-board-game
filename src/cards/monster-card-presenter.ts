@@ -1,8 +1,8 @@
+import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
-import { monsterCombatValues } from "./monster-combat-values.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 
 export class MonsterCardPresenter {

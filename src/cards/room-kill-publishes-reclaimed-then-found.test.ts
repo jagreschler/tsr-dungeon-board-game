@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
@@ -15,7 +16,6 @@ import {
   EVENT_TREASURE_RECLAIMED,
   TreasureReclaimed,
 } from "../events/treasure-reclaimed.ts";
-import type { TreasureDecks } from "./treasure-decks.ts";
 
 const roomIdentifier = "green-room";
 

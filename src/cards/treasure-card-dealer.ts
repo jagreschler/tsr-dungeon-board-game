@@ -1,12 +1,12 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import type { TreasureDecks } from "./treasure-decks.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
 import {
   type ReclaimedCard,
