@@ -33,7 +33,8 @@ describe("showing reclaimed cards", () => {
       5: empty,
       6: empty,
     };
-    const dropped = new DroppedTreasure();
+    const droppedContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(droppedContext);
     dropped.place(roomIdentifier, [droppedCard]);
     const gameContext = buildGameContextForTest();
     const dealer = new TreasureCardDealer(

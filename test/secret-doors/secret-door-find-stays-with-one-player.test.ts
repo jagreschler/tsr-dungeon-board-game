@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Turn } from "../../src/turns/turn.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
   FixedDie,
@@ -13,8 +14,10 @@ describe("secret door search", () => {
   it("does not share a found secret door with another player", () => {
     const board = hallAndNook();
     const events = new EventTarget();
-    const elfDoors = SecretDoorDiscoveries.open("elf", {});
-    const heroDoors = SecretDoorDiscoveries.open("hero", {});
+    const elfContext = buildGameContextForTest();
+    const heroContext = buildGameContextForTest();
+    const elfDoors = SecretDoorDiscoveries.open("elf", elfContext);
+    const heroDoors = SecretDoorDiscoveries.open("hero", heroContext);
     elfDoors.listenForTurnBegan(events);
     const turn = new Turn(events);
 

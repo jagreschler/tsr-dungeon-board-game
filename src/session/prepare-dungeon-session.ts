@@ -20,8 +20,9 @@ import type { Deck } from "../models/deck.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
-import { FairDie, type Die } from "../secret-doors/die.ts";
+import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import { FairDie, type Die } from "../secret-doors/die.ts";
 import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
 import { Turn } from "../turns/turn.ts";
 
@@ -61,20 +62,27 @@ export function prepareDungeonSession(
   const characterClass =
     options.characterClass === undefined ? "hero" : options.characterClass;
   const die = options.die === undefined ? new FairDie() : options.die;
-  const secretDoors = SecretDoorDiscoveries.open(piece.identifier, {
-    doorStore: options.doorStore,
-    foundSecretDoors: options.foundSecretDoors,
-  });
+  const eventBus = options.eventBus ?? new EventBus();
+  const clearedRoomStore = options.clearedRoomStore ?? new MemoryStore();
+  const droppedTreasureStore = options.droppedTreasureStore ?? new MemoryStore();
+  const doorStore = options.doorStore ?? new MemoryStore();
+  const gameContext: GameContext = {
+    die,
+    eventBus,
+    clearedRoomStore,
+    droppedTreasureStore,
+    doorStore,
+  };
+  const secretDoors = SecretDoorDiscoveries.open(
+    piece.identifier,
+    gameContext,
+    options.foundSecretDoors,
+  );
   const turn = new Turn(session);
   secretDoors.listenForTurnBegan(session);
   if (secretDoors.hasSearchedThisTurn() === true) {
     turn.end();
   }
-  const eventBus = options.eventBus ?? new EventBus();
-  const gameContext: GameContext = {
-    die,
-    eventBus,
-  };
   const supplies = openFightSupplies({
     session,
     board,

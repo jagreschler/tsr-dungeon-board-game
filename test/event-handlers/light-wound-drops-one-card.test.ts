@@ -5,6 +5,7 @@ import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { TreasureDrop } from "../../src/combat/treasure-drop.ts";
 import { TreasureDropListener } from "../../src/event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 
@@ -28,7 +29,9 @@ describe("light wound", () => {
     hero.receive(cheap);
     hero.receive(low);
     const events = new EventTarget();
-    const treasureDrop = new TreasureDrop(hero, new DroppedTreasure(), events);
+    const gameContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(gameContext);
+    const treasureDrop = new TreasureDrop(hero, dropped, events);
     const listener = new TreasureDropListener(treasureDrop, events);
     listener.listenForHeroHarmEvents();
 

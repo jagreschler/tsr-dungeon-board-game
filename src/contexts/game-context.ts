@@ -1,7 +1,13 @@
 import type { EventBus } from "../events/event-bus.ts";
+import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
+import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
+import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import type { Die } from "../secret-doors/die.ts";
 
 export type GameContext = {
   die: Die;
   eventBus: EventBus;
+  clearedRoomStore: ClearedRoomStore;
+  droppedTreasureStore: DroppedTreasureStore;
+  doorStore: DoorStore;
 };

@@ -28,7 +28,8 @@ describe("treasure events", () => {
     const drawn = { name: "Silver Cup", gold: 1000 };
     const hero = new HeroTreasure();
     hero.receive(kept);
-    const dropped = new DroppedTreasure();
+    const droppedContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(droppedContext);
     dropped.place(roomIdentifier, [cheap, low]);
     const level2 = new Deck<TreasureCard>([drawn]);
     const empty = new Deck<TreasureCard>([]);

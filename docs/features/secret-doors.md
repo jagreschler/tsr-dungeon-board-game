@@ -10,7 +10,7 @@ Chamber fights, death, and the Secret Door treasure card are not in the game yet
 
 - `src/secret-doors/character-finds-secret-door.ts` is the die rule: Elf 1–4, everyone else 1–2.
 - `src/secret-doors/secret-door-search.ts` rolls for one door and hands the result to the player's record.
-- `src/secret-doors/secret-door-discoveries.ts` is the secret doors one player has discovered. One search writes that they searched and any door found for next turn. On `TurnBegan` it promotes those finds and clears the search.
+- `src/secret-doors/secret-door-discoveries.ts` is the secret doors one player has discovered. It reads `doorStore` from `GameContext`. One search writes that they searched and any door found for next turn. On `TurnBegan` it promotes those finds and clears the search. The same store holds the turn record.
 - `src/secret-doors/secret-door-search-panel.ts` shows the Search button, the roll, and doors this player has found.
 - `src/secret-doors/found-secret-door-marks.ts` draws a found door on the board for the current player.
 - `src/turns/turn.ts` is the turn. The session ends it beside a secret door or after a search, and the Next turn button starts another.

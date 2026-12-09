@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/board/board.ts";
+import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
+import { FairDie } from "../../src/secret-doors/die.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
   hallAndNook,
   MemoryDoorStore,
 } from "../../src/test-support/secret-door-search-fixture.ts";
-import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
 
 describe("a secret-door discoverers save", () => {
   it("starts with no discovered doors when the save is missing, corrupt, or old", () => {
@@ -28,6 +30,8 @@ describe("a secret-door discoverers save", () => {
 });
 
 function heroCanEnterTheNook(board: Board, store: MemoryDoorStore): boolean {
-  const hero = SecretDoorDiscoveries.open("hero", { doorStore: store });
+  const die = new FairDie();
+  const gameContext = buildGameContextForTest(die, { doorStore: store });
+  const hero = SecretDoorDiscoveries.open("hero", gameContext);
   return canStepIntoNook(board, hero.usable());
 }

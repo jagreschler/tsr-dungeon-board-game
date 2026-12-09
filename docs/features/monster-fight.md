@@ -26,13 +26,13 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
 - `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
-- `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`.
+- `src/session/prepare-dungeon-session.ts` builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. With no store passed in, each save uses a `MemoryStore`.
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
-- `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there.
+- `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/combat/fight-supplies.ts` wires the monster deck, the fight, the treasure dealer, dropped cards, and cleared rooms.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
-- `src/models/cleared-rooms.ts` remembers a killed room.
+- `src/models/cleared-rooms.ts` remembers a killed room. It reads `clearedRoomStore` from `GameContext`.
 - `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
 - `src/movement/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.

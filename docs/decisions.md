@@ -1599,3 +1599,7 @@ Publishers and listeners do not know each other. They share one `EventBus`. `Gam
 ## 2026-12-08 — A kill is published on the bus
 
 `MonsterKilled` rides the same event bus as the hero's miss. The fight publishes it there, and the cleared rooms, both card dealers, the fight result, and the end of the turn listen there. None of them has to know the fight object.
+
+## 2026-12-08 — Stores are services on GameContext
+
+The die, the event bus, and the save stores are injected through one `GameContext`, the way Angular injects services. Cleared rooms, dropped treasure, and secret doors read their store from that object. A session with no store passed in keeps its saves in memory. The entry file is what passes `localStorage`.

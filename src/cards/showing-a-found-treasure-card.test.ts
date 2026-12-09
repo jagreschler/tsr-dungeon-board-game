@@ -35,12 +35,13 @@ describe("showing a found treasure card", () => {
     };
     const hero = new HeroTreasure();
     const gameContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(gameContext);
     const dealer = new TreasureCardDealer(
       gameContext,
       board,
       decks,
       hero,
-      new DroppedTreasure(),
+      dropped,
     );
     const overlay = new TreasureCardOverlay(document.body);
     const presenter = new TreasureCardPresenter(overlay);

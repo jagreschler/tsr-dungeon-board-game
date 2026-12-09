@@ -5,21 +5,15 @@ import { RoomCleared } from "../events/room-cleared.ts";
 import {
   readClearedRoomsFromStore,
   writeClearedRoomsToStore,
-  type ClearedRoomStore,
 } from "../repositories/cleared-room-repository.ts";
 
 export class ClearedRooms extends EventTarget {
   private readonly identifiers = new Set<string>();
 
-  constructor(
-    private readonly gameContext: GameContext,
-    private readonly store?: ClearedRoomStore,
-  ) {
+  constructor(private readonly gameContext: GameContext) {
     super();
-    if (store === undefined) {
-      return;
-    }
-    for (const spaceIdentifier of readClearedRoomsFromStore(store)) {
+    const clearedRoomStore = gameContext.clearedRoomStore;
+    for (const spaceIdentifier of readClearedRoomsFromStore(clearedRoomStore)) {
       this.identifiers.add(spaceIdentifier);
     }
   }
@@ -51,9 +45,7 @@ export class ClearedRooms extends EventTarget {
   }
 
   private write(): void {
-    if (this.store === undefined) {
-      return;
-    }
-    writeClearedRoomsToStore(this.store, this.spaceIdentifiers());
+    const clearedRoomStore = this.gameContext.clearedRoomStore;
+    writeClearedRoomsToStore(clearedRoomStore, this.spaceIdentifiers());
   }
 }

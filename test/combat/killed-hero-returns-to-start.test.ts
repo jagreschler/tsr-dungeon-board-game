@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { FairDie } from "../../src/secret-doors/die.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
 import { EVENT_HERO_KILLED } from "../../src/events/hero-killed.ts";
@@ -35,9 +37,13 @@ describe("a monster roll of 2", () => {
     if (fight.doorStore === undefined) {
       return;
     }
-    const reloaded = SecretDoorDiscoveries.open(heroPiece.identifier, {
-      doorStore: fight.doorStore,
-    });
+    const doorStore = fight.doorStore;
+    const die = new FairDie();
+    const gameContext = buildGameContextForTest(die, { doorStore });
+    const reloaded = SecretDoorDiscoveries.open(
+      heroPiece.identifier,
+      gameContext,
+    );
     expect(reloaded.usable().length).toBe(0);
     expect(reloaded.known().length).toBe(0);
 
