@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { listMoveStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 
 function spacesAreLinked(
   fromSpaceIdentifier: string,
@@ -16,7 +16,7 @@ function spacesAreLinked(
 }
 
 function listStartCorridorStepViolations(): string[] {
-  const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+  const steps = listStepCounts(dungeonBoard, "main-staircase", []);
   const seen = new Set<string>();
   const violations: string[] = [];
 
@@ -60,7 +60,7 @@ function listStartCorridorStepViolations(): string[] {
 
 describe("Start corridor step counts", () => {
   it("does not link Start to the second northeast square", () => {
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
 
     expect(
       spacesAreLinked("main-staircase", "corridor-1319-730"),
@@ -72,7 +72,7 @@ describe("Start corridor step counts", () => {
   });
 
   it("does not link the west stub to the north bump", () => {
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
 
     expect(
       spacesAreLinked("corridor-1045-800", "corridor-1011-741"),
@@ -84,7 +84,7 @@ describe("Start corridor step counts", () => {
   });
 
   it("does not link the corner-only 1358-918 to 1385-982", () => {
-    const steps = listMoveStepCounts(dungeonBoard, "main-staircase", []);
+    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
 
     expect(
       spacesAreLinked("corridor-1358-918", "corridor-1385-982"),

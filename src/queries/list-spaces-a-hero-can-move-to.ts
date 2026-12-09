@@ -16,7 +16,7 @@ export function listSpacesAHeroCanMoveTo(
   occupiedSpaceIdentifiers: readonly string[] = [],
   clearedRoomIdentifiers: readonly string[] = [],
 ): Set<string> {
-  const stepCounts = listMoveStepCounts(
+  const stepCounts = listStepCounts(
     board,
     fromSpaceIdentifier,
     foundSecretDoors,
@@ -26,7 +26,7 @@ export function listSpacesAHeroCanMoveTo(
   return new Set(stepCounts.keys());
 }
 
-export function listMoveStepCounts(
+export function listStepCounts(
   board: Board,
   fromSpaceIdentifier: string,
   foundSecretDoors: readonly SecretDoor[] = [],
