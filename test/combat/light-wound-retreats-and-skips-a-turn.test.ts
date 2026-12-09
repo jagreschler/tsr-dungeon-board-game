@@ -40,13 +40,13 @@ describe("a light wound", () => {
       fight.session.beginNextTurn();
       const skipped = fight.session.heroTurnState();
       expect(skipped.turnHasEnded).toBe(true);
-      expect(skipped.stepCounts.size).toBe(0);
+      expect(skipped.spacesHeroCanMoveTo.size).toBe(0);
       expect(skipped.piece.spaceIdentifier).toBe(heroTurnState.piece.spaceIdentifier);
 
       fight.session.beginNextTurn();
       const resumed = fight.session.heroTurnState();
       expect(resumed.turnHasEnded).toBe(false);
-      expect(resumed.stepCounts.size > 0).toBe(true);
+      expect(resumed.spacesHeroCanMoveTo.size > 0).toBe(true);
 
       resumedMoveDrawsTheNextMonster(fight);
     },

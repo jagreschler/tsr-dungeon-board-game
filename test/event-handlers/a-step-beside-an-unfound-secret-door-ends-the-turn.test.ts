@@ -45,7 +45,7 @@ function secretDoorsFrom(spaceIdentifier: string): SecretDoor[] {
 
 function stepBesideSecretDoor(session: DungeonSession): string | undefined {
   const heroTurnState = session.heroTurnState();
-  for (const spaceIdentifier of heroTurnState.stepCounts.keys()) {
+  for (const spaceIdentifier of heroTurnState.spacesHeroCanMoveTo) {
     if (secretDoorsFrom(spaceIdentifier).length > 0) {
       return spaceIdentifier;
     }

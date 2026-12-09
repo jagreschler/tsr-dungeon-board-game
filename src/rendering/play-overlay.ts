@@ -87,7 +87,7 @@ export class PlayOverlay {
     const highlights = new GenerateMoveHighlights(
       this.board,
       this.layout,
-      new Set(heroTurnState.stepCounts.keys()),
+      heroTurnState.spacesHeroCanMoveTo,
     );
     const glow = highlights.element();
     glow.addEventListener("click", (event) => {
@@ -127,7 +127,6 @@ export class PlayOverlay {
         this.overlay,
         this.board,
         this.layout,
-        heroTurnState.stepCounts,
         heroTurnState.playerIdentifier,
         heroTurnState.secretDoorsToSearch,
         heroTurnState.foundSecretDoors,

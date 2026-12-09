@@ -1,3 +1,4 @@
+import type { DungeonSession } from "../dungeon-session.ts";
 import { MonsterCardPreviewListener } from "../event-handlers/monster-card-preview-listener.ts";
 import { listen } from "../events/listen.ts";
 import { BoardDrawing } from "../events/board-drawing.ts";
@@ -9,7 +10,7 @@ import { ReferenceImagePicker } from "./reference-image-picker.ts";
 export class DebugTools {
   constructor(private readonly debugMode: DebugMode) {}
 
-  listenForBoardEvents(session: EventTarget): void {
+  listenForBoardEvents(session: DungeonSession): void {
     listen(
       session,
       BoardDrawing,

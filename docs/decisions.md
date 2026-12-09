@@ -1675,3 +1675,7 @@ Folders are named by role. A feature name such as movement or combat is not a fo
 ## 2026-12-09 — Step counts are listed, not moved
 
 `listMoveStepCounts` started with two verbs, so it was unclear whether the function listed counts or moved the hero. The file is already about hero moves, so the name is `listStepCounts`.
+
+## 2026-12-09 — Step numbers stay in the debug tools
+
+The glow only needs the spaces a hero can move to. `HeroTurnState` keeps that set and no longer keeps a step count for each one. `OverlayDrawn` no longer carries those counts. The debug step labels call `listStepCounts` themselves, so the game does not compute numbers just for a debug tool.

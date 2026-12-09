@@ -12,7 +12,6 @@ export class OverlayDrawn extends Event {
     readonly overlay: SVGGElement,
     readonly board: Board,
     readonly layout: BoardLayout,
-    readonly stepCounts: ReadonlyMap<string, number>,
     readonly playerIdentifier: string,
     readonly secretDoorsToSearch: readonly SecretDoor[],
     readonly foundSecretDoors: readonly SecretDoor[],
