@@ -2,9 +2,9 @@ import {
   monsterCombatValues,
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
+import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { MonsterMissed } from "../events/monster-missed.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { Die } from "../secret-doors/die.ts";
@@ -32,7 +32,7 @@ export function listenForResolvedFight(
   listen(fight, MonsterKilled, () => {
     onResolved();
   });
-  listen(fight, MonsterMissed, () => {
+  listen(fight, HeroAttackFailed, () => {
     onResolved();
   });
 }
@@ -76,7 +76,7 @@ export class HeroAttackMonster extends EventTarget {
       return;
     }
     this.dispatchEvent(
-      new MonsterMissed(monsterName, spaceIdentifier, total, numberToBeat),
+      new HeroAttackFailed(monsterName, spaceIdentifier, total, numberToBeat),
     );
   }
 }
