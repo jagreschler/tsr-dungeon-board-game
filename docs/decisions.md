@@ -1691,3 +1691,7 @@ The nearest-empty-corridor lookup only reads the board, so it lives in `src/quer
 ## 2026-12-09 — AttackHero is a command
 
 `AttackHero` changes game state, so it lives in `src/commands/`.
+
+## 2026-12-09 — The hero's attack is a command
+
+The hero's attack changes game state, so it lives in `src/commands/`.

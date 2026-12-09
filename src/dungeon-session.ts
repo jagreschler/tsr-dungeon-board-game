@@ -1,8 +1,8 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
-import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import { EndTurn } from "./commands/end-turn.ts";
+import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";

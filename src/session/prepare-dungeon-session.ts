@@ -4,10 +4,10 @@ import {
   openFightSupplies,
   type FightSupplyOptions,
 } from "../combat/fight-supplies.ts";
-import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import { EndTurn } from "../commands/end-turn.ts";
+import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";

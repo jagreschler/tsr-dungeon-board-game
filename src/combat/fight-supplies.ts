@@ -1,14 +1,14 @@
 import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import {
+  HeroAttackMonster,
+  listenForResolvedFight,
+} from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { Deck } from "../models/deck.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
-import {
-  HeroAttackMonster,
-  listenForResolvedFight,
-} from "./hero-attack-monster.ts";
 
 export type FightSupplyOptions = {
   monsterDeck?: Deck<string>;

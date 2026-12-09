@@ -1,8 +1,8 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../models/deck.ts";
-import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
+import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";

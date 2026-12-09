@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { Deck } from "../models/deck.ts";
-import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
