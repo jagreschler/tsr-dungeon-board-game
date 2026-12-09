@@ -4,7 +4,7 @@ import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { treasureCards } from "../catalogs/treasure-cards.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
+import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { Deck } from "../models/deck.ts";
