@@ -54,7 +54,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const fight = options.fight ?? new HeroAttackMonster(gameContext);
   const heroTreasure = new HeroTreasure();
-  const droppedTreasure = new DroppedTreasure(options.droppedTreasureStore);
+  const droppedTreasure = new DroppedTreasure(gameContext);
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const treasureDealer = new TreasureCardDealer(
     gameContext,
@@ -65,7 +65,7 @@ export function openFightSupplies(request: FightSupplyRequest): FightSupplies {
   );
   treasureDealer.listenForMonsterKilled();
   fight.listenForTurnBegan(session);
-  const clearedRooms = new ClearedRooms(gameContext, options.clearedRoomStore);
+  const clearedRooms = new ClearedRooms(gameContext);
   clearedRooms.listenForMonsterKilled();
   listenForResolvedFight(eventBus, onFightResolved);
   return {

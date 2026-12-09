@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   FixedDie,
   hallAndNook,
@@ -10,7 +11,8 @@ import {
 
 function roll(characterClass: CharacterClass, face: number) {
   const board = hallAndNook();
-  const doors = SecretDoorDiscoveries.open(characterClass, {});
+  const gameContext = buildGameContextForTest();
+  const doors = SecretDoorDiscoveries.open(characterClass, gameContext);
   return searchSecretDoor({
     board,
     characterClass,

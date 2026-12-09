@@ -1,3 +1,4 @@
+import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
@@ -20,20 +21,14 @@ export class SecretDoorDiscoveries {
 
   static open(
     playerIdentifier: string,
-    options: {
-      doorStore?: DoorStore;
-      foundSecretDoors?: readonly SecretDoor[];
-    } = {},
+    gameContext: GameContext,
+    foundSecretDoors?: readonly SecretDoor[],
   ): SecretDoorDiscoveries {
-    const discoveries = new SecretDoorDiscoveries(
-      playerIdentifier,
-      options.doorStore,
-    );
-    if (options.doorStore !== undefined) {
-      discoveries.load(options.doorStore, playerIdentifier);
-    }
-    if (options.foundSecretDoors !== undefined) {
-      for (const door of options.foundSecretDoors) {
+    const doorStore = gameContext.doorStore;
+    const discoveries = new SecretDoorDiscoveries(playerIdentifier, doorStore);
+    discoveries.load(doorStore, playerIdentifier);
+    if (foundSecretDoors !== undefined) {
+      for (const door of foundSecretDoors) {
         discoveries.rememberUsable(door);
       }
     }

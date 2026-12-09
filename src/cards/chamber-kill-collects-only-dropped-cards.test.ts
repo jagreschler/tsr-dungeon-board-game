@@ -6,11 +6,11 @@ import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { Deck } from "../models/deck.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
+import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { TreasureCardDealer } from "./treasure-card-dealer.ts";
 
 const chamberIdentifier = "deep-chamber";
@@ -46,7 +46,8 @@ describe("dropped treasure in a chamber", () => {
     hero.receive(cheap);
     hero.receive(low);
     const goldBefore = hero.goldTotal();
-    const dropped = new DroppedTreasure();
+    const droppedContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(droppedContext);
     const events = new EventTarget();
     const treasureDrop = new TreasureDrop(hero, dropped, events);
     const listener = new TreasureDropListener(treasureDrop, events);

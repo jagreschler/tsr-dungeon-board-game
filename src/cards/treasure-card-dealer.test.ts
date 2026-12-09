@@ -60,12 +60,13 @@ describe("TreasureCardDealer", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
     const gameContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(gameContext);
     const dealer = new TreasureCardDealer(
       gameContext,
       board(),
       ordered.decks,
       hero,
-      new DroppedTreasure(),
+      dropped,
     );
     const eventBus = gameContext.eventBus;
     const foundNames: string[] = [];
@@ -100,12 +101,13 @@ describe("TreasureCardDealer", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
     const gameContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(gameContext);
     const dealer = new TreasureCardDealer(
       gameContext,
       board(),
       ordered.decks,
       hero,
-      new DroppedTreasure(),
+      dropped,
     );
     const eventBus = gameContext.eventBus;
     const foundNames: string[] = [];
@@ -134,12 +136,13 @@ describe("TreasureCardDealer", () => {
     const ordered = orderedDecks();
     const hero = new HeroTreasure();
     const gameContext = buildGameContextForTest();
+    const dropped = new DroppedTreasure(gameContext);
     const dealer = new TreasureCardDealer(
       gameContext,
       board(),
       ordered.decks,
       hero,
-      new DroppedTreasure(),
+      dropped,
     );
     const eventBus = gameContext.eventBus;
     dealer.listenForMonsterKilled();

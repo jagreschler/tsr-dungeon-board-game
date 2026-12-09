@@ -19,7 +19,7 @@ describe("a killed hero", () => {
     const clearedRooms = new ClearedRooms(gameContext);
     const safeSpaceFinder = new SafeSpaceFinder(
       dungeonBoard,
-      SecretDoorDiscoveries.open("hero"),
+      SecretDoorDiscoveries.open("hero", gameContext),
       clearedRooms,
       () => heroSpace,
     );
