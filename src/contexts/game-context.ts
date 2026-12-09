@@ -5,6 +5,7 @@ import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SecretDoorsFound } from "../models/secret-doors-found.ts";
+import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
@@ -13,6 +14,7 @@ import type { Die } from "../secret-doors/die.ts";
 export type GameContext = {
   die: Die;
   eventBus: EventBus;
+  boardPositionStore: BoardPositionStore;
   clearedRoomStore: ClearedRoomStore;
   droppedTreasureStore: DroppedTreasureStore;
   doorStore: DoorStore;

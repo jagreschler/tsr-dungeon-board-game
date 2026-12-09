@@ -15,5 +15,7 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 - `src/movement/list-reachable-space-identifiers.ts` is the step search.
 - `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
 - `src/rendering/generate-hero-piece.ts` draws the token.
-- `src/dungeon-session.ts` is the live rules: move, turn, doors, and the events.
+- `src/repositories/board-position-repository.ts` stores each piece id and the space it stands on.
+- `src/commands/move-hero.ts` writes that space and publishes `SpaceLeft` and `PlayChanged`. A clicked step still uses `moveHeroTo`.
+- `src/dungeon-session.ts` is the live rules: move, turn, doors, and the events. It reads the stored space back onto the piece.
 - `src/rendering/play-overlay.ts` draws the board, the glow, and the hero, and a highlight click calls `moveTo`.

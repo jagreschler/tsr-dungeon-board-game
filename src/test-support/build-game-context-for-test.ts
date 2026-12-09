@@ -8,6 +8,7 @@ import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
+import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
@@ -15,6 +16,7 @@ import type { DoorStore } from "../repositories/secret-door-discoverers-reposito
 import { FairDie, type Die } from "../secret-doors/die.ts";
 
 export type TestGameContextOverrides = {
+  boardPositionStore?: BoardPositionStore;
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
   doorStore?: DoorStore;
@@ -31,6 +33,7 @@ export function buildGameContextForTest(
   overrides: TestGameContextOverrides = {},
 ): GameContext {
   const eventBus = new EventBus();
+  const boardPositionStore = overrides.boardPositionStore ?? new MemoryStore();
   const clearedRoomStore = overrides.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore =
     overrides.droppedTreasureStore ?? new MemoryStore();
@@ -47,6 +50,7 @@ export function buildGameContextForTest(
   const gameContext: GameContext = {
     die,
     eventBus,
+    boardPositionStore,
     clearedRoomStore,
     droppedTreasureStore,
     doorStore,

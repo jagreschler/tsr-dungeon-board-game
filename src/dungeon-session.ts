@@ -11,8 +11,9 @@ import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { currentPlay, type Play } from "./movement/current-play.ts";
 import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { moveHeroTo } from "./movement/move-hero-to.ts";
-import type { Piece } from "./pieces/piece.ts";
+import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
+import { readBoardPositionsFromStore } from "./repositories/board-position-repository.ts";
 import type { Die } from "./secret-doors/die.ts";
 import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
 import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
@@ -51,9 +52,6 @@ export class DungeonSession extends EventTarget {
     super();
     this.preparedDungeonSession = prepareDungeonSession(this, piece, this.board, options, {
       onFightResolved: () => this.finishTurnAfterFight(),
-      heroSpaceIdentifier: () => this.preparedDungeonSession.piece.spaceIdentifier,
-      moveHero: (spaceIdentifier) =>
-        this.moveTo(spaceIdentifier, "monsterAttack"),
     });
   }
 
@@ -102,6 +100,7 @@ export class DungeonSession extends EventTarget {
       ...this.buildHeroState(),
       spaceIdentifier,
       cause,
+      boardPositionStore: this.gameContext.boardPositionStore,
       storePiece: (moved) => {
         this.preparedDungeonSession.piece = moved;
       },
@@ -125,9 +124,10 @@ export class DungeonSession extends EventTarget {
   }
 
   private buildHeroState(): HeroState {
+    const piece = this.pieceOnBoard();
     const heroState: HeroState = {
       board: this.board,
-      piece: this.preparedDungeonSession.piece,
+      piece,
       secretDoors: this.preparedDungeonSession.secretDoors,
       clearedRooms: this.preparedDungeonSession.clearedRooms,
       turn: this.preparedDungeonSession.turn,
@@ -135,10 +135,27 @@ export class DungeonSession extends EventTarget {
       characterClass: this.preparedDungeonSession.characterClass,
       die: this.preparedDungeonSession.die,
       doors: this.preparedDungeonSession.secretDoors,
-      spaceIdentifier: this.preparedDungeonSession.piece.spaceIdentifier,
-      playerIdentifier: this.preparedDungeonSession.piece.identifier,
+      spaceIdentifier: piece.spaceIdentifier,
+      playerIdentifier: piece.identifier,
     };
     return heroState;
+  }
+
+  private pieceOnBoard(): Piece {
+    const piece = this.preparedDungeonSession.piece;
+    const positions = readBoardPositionsFromStore(
+      this.gameContext.boardPositionStore,
+    );
+    const spaceIdentifier = positions[piece.identifier];
+    if (spaceIdentifier === undefined || spaceIdentifier === "") {
+      return piece;
+    }
+    if (spaceIdentifier === piece.spaceIdentifier) {
+      return piece;
+    }
+    const placed = placePieceOnSpace(piece, spaceIdentifier);
+    this.preparedDungeonSession.piece = placed;
+    return placed;
   }
 
   private publishPlay(): void {

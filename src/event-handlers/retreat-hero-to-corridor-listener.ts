@@ -13,16 +13,15 @@ export class RetreatHeroToCorridorListener {
 
   listenForHeroLightlyWounded(
     events: EventTarget,
-    moveHero: (spaceIdentifier: string) => void,
-    heroSpaceIdentifier: () => string,
+    pieceIdentifier: string,
     usableSecretDoors: () => readonly SecretDoor[],
   ): void {
     listen(events, HeroLightlyWounded, (event) => {
       this.retreatHeroToCorridorCommand.execute(
         event.spaceIdentifier,
-        moveHero,
-        heroSpaceIdentifier,
+        pieceIdentifier,
         usableSecretDoors,
+        events,
       );
     });
   }
