@@ -6,7 +6,8 @@ import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
-import { PlayChanged } from "../events/play-changed.ts";
+import { TurnBegan } from "../events/turn-began.ts";
+import { TurnEnded } from "../events/turn-ended.ts";
 import {
   type DungeonSession,
   type Play,
@@ -52,10 +53,13 @@ export class PlayOverlay {
       return;
     }
     this.listening = true;
-    listen(this.session, PlayChanged, () => {
+    listen(this.session, HeroMoved, () => {
       this.paint();
     });
-    listen(this.session, HeroMoved, () => {
+    listen(this.session, TurnBegan, () => {
+      this.paint();
+    });
+    listen(this.session, TurnEnded, () => {
       this.paint();
     });
   }

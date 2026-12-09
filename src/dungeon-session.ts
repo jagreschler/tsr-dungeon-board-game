@@ -3,7 +3,6 @@ import type { BoardLayout } from "./board/space-placement.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { GameContext } from "./contexts/game-context.ts";
-import { PlayChanged } from "./events/play-changed.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
 import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
@@ -113,19 +112,14 @@ export class DungeonSession extends EventTarget {
   }
 
   searchForSecretDoor(door: SecretDoor): void {
-    const searched = recordSecretDoorSearch({
+    recordSecretDoorSearch({
       ...this.buildHeroState(),
       door,
     });
-    if (searched === false) {
-      return;
-    }
-    this.publishPlay();
   }
 
   beginNextTurn(): void {
     this.preparedDungeonSession.turn.begin();
-    this.publishPlay();
   }
 
   private buildHeroState(): HeroState {
@@ -160,12 +154,7 @@ export class DungeonSession extends EventTarget {
     return placed;
   }
 
-  private publishPlay(): void {
-    this.dispatchEvent(new PlayChanged());
-  }
-
   private finishTurnAfterFight(): void {
     this.preparedDungeonSession.turn.end();
-    this.publishPlay();
   }
 }

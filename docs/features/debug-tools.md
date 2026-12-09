@@ -6,7 +6,7 @@ These tools inspect the map and the card art. They are not part of a turn.
 
 While debug mode is on, every secret door is treated as already found, so the Hero can walk the whole map. `DungeonSession` only stores that list. It does not know about debug mode.
 
-`DebugTools` listens to the board events. On `BoardDrawing` it attaches `DebugOverlayListener` and `MonsterCardPreviewListener`, once. On `BoardDrawn` it places the **Load reference image** button, once. The session publishes `PlayChanged` when the play state changes. `PlayOverlay` reads `play()`, draws the glow, and then publishes `OverlayDrawn`. The listeners hear that and do their own work.
+`DebugTools` listens to the board events. On `BoardDrawing` it attaches `DebugOverlayListener` and `MonsterCardPreviewListener`, once. On `BoardDrawn` it places the **Load reference image** button, once. `PlayOverlay` redraws when the hero moves, a turn begins or ends, or a secret door search finishes. It reads `play()`, draws the glow, and then publishes `OverlayDrawn`. The listeners hear that and do their own work.
 
 - **B** shows a fan line drawing of the board, 2200 by 1702, over the spaces. The picture is not in the repo. Locally it can come from `local-reference/reference-board-map.png`. The button loads a file from the player's computer and publishes `ReferenceImageLoaded`. Nothing is uploaded.
 - **L** draws each stored link once: open halls in green, ordinary doors in yellow, secret doors in purple dashes.

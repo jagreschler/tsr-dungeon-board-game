@@ -4,7 +4,6 @@ import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
 import type { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
-import { PlayChanged } from "../events/play-changed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import type { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
@@ -39,7 +38,6 @@ export function moveHeroTo(input: {
   if (beside.length > 0) {
     input.turn.end();
   }
-  input.events.dispatchEvent(new PlayChanged());
   publishMonsterRoom(input);
 }
 
