@@ -22,7 +22,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
 - `src/combat/nearest-empty-corridor.ts` picks the light-wound retreat.
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
-- `src/event-handlers/secret-door-loss-listener.ts` forgets found secret doors on `HeroKilled`.
+- `src/commands/forget-secret-doors.ts` clears the killed hero's finds and that hero's turn record. `src/event-handlers/forget-secret-doors-listener.ts` hears `HeroKilled` and calls that command.
 - `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
 - `src/combat/safe-space-finder.ts` chooses Start or the nearest empty corridor.
 - `src/event-handlers/hero-relocation-listener.ts` moves the hero on a kill, a serious wound, or a light wound.
