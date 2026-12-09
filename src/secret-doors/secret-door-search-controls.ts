@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { describeSpace } from "../board/describe-space.ts";
 import { findSpace } from "../board/find-space.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 
 export function searchPrompt(
   doorCount: number,

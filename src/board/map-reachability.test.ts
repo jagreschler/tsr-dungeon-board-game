@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
 
 describe("map reachability", () => {

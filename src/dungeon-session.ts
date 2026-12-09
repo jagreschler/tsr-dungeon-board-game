@@ -10,13 +10,13 @@ import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
-import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
 import {
   currentHeroTurnState,
   type HeroTurnState,
 } from "./queries/current-hero-turn-state.ts";
+import type { SecretDoor } from "./queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { FindPieceLocation } from "./queries/find-piece-location.ts";
 import type { Die } from "./secret-doors/die.ts";
 import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";

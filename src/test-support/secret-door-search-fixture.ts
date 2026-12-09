@@ -2,8 +2,8 @@ import { buildBoard } from "../board/build-board.ts";
 import type { Board } from "../board/board.ts";
 import { createConnection } from "../board/connection.ts";
 import { createSpace } from "../board/space.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import type { Die } from "../secret-doors/die.ts";
 

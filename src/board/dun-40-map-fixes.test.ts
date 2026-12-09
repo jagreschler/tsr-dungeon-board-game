@@ -6,7 +6,7 @@ import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { OutlinePoint } from "./traced-space.ts";
 
 const MERGED_SOUTH_SQUARE = "corridor-1004-1495";

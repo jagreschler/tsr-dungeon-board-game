@@ -1,6 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
 
 export class ListSecretDoorsBorderingSpace {
   private readonly board: Board;

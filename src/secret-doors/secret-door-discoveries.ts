@@ -1,7 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { TurnBegan } from "../events/turn-began.ts";
-import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
+import type { SecretDoor } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import {
   readSecretDoorTurnRecordFromStore,
   writeSecretDoorTurnRecordToStore,
