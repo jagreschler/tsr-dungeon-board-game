@@ -1,6 +1,7 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import type { HeroAttackMonster } from "./combat/hero-attack-monster.ts";
+import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import { PlayChanged } from "./events/play-changed.ts";
 import type { SpaceLeftCause } from "./events/space-left.ts";
@@ -13,7 +14,7 @@ import type { SecretDoor } from "./movement/list-neighbor-spaces-a-hero-can-step
 import { moveHeroTo } from "./movement/move-hero-to.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
-import { readBoardPositionsFromStore } from "./repositories/board-position-repository.ts";
+import { FindPieceLocation } from "./queries/find-piece-location.ts";
 import type { Die } from "./secret-doors/die.ts";
 import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
 import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
@@ -42,6 +43,8 @@ type HeroState = {
 
 export class DungeonSession extends EventTarget {
   private readonly preparedDungeonSession: PreparedDungeonSession;
+  private readonly findPieceLocationQuery: FindPieceLocation;
+  private readonly changePieceLocationCommand: ChangePieceLocation;
 
   constructor(
     readonly board: Board,
@@ -53,6 +56,8 @@ export class DungeonSession extends EventTarget {
     this.preparedDungeonSession = prepareDungeonSession(this, piece, this.board, options, {
       onFightResolved: () => this.finishTurnAfterFight(),
     });
+    this.findPieceLocationQuery = new FindPieceLocation(this.gameContext);
+    this.changePieceLocationCommand = new ChangePieceLocation(this.gameContext);
   }
 
   get monsterDeck(): Deck<string> {
@@ -100,7 +105,7 @@ export class DungeonSession extends EventTarget {
       ...this.buildHeroState(),
       spaceIdentifier,
       cause,
-      boardPositionStore: this.gameContext.boardPositionStore,
+      changePieceLocationCommand: this.changePieceLocationCommand,
       storePiece: (moved) => {
         this.preparedDungeonSession.piece = moved;
       },
@@ -143,11 +148,8 @@ export class DungeonSession extends EventTarget {
 
   private pieceOnBoard(): Piece {
     const piece = this.preparedDungeonSession.piece;
-    const positions = readBoardPositionsFromStore(
-      this.gameContext.boardPositionStore,
-    );
-    const spaceIdentifier = positions[piece.identifier];
-    if (spaceIdentifier === undefined || spaceIdentifier === "") {
+    const spaceIdentifier = this.findPieceLocationQuery.execute(piece.identifier);
+    if (spaceIdentifier === undefined) {
       return piece;
     }
     if (spaceIdentifier === piece.spaceIdentifier) {

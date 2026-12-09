@@ -6,6 +6,7 @@ import {
 } from "../combat/fight-supplies.ts";
 import type { HeroAttackMonster } from "../combat/hero-attack-monster.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
@@ -25,10 +26,7 @@ import { HeroTreasure } from "../models/hero-treasure.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { SecretDoor } from "../movement/list-neighbor-spaces-a-hero-can-step-to.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
-import {
-  writeBoardPositionToStore,
-  type BoardPositionStore,
-} from "../repositories/board-position-repository.ts";
+import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
@@ -79,11 +77,6 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
-  writeBoardPositionToStore(
-    boardPositionStore,
-    placed.identifier,
-    placed.spaceIdentifier,
-  );
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -98,6 +91,8 @@ export function prepareDungeonSession(
     clearedRooms,
     secretDoorsFound,
   };
+  const changePieceLocationCommand = new ChangePieceLocation(gameContext);
+  changePieceLocationCommand.execute(placed.identifier, placed.spaceIdentifier);
   const secretDoors = SecretDoorDiscoveries.open(
     piece.identifier,
     gameContext,
