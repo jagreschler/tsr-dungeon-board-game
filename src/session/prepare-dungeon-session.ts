@@ -10,7 +10,6 @@ import { EndTurn } from "../commands/end-turn.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
-import { AllowAnotherAttackListener } from "../event-handlers/allow-another-attack-listener.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
 import { EndTurnAfterFightListener } from "../event-handlers/end-turn-after-fight-listener.ts";
 import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
@@ -71,9 +70,6 @@ export function prepareDungeonSession(
   piece: Piece,
   board: Board,
   options: DungeonSessionOptions,
-  hooks: {
-    onFightResolved: () => void;
-  },
 ): PreparedDungeonSession {
   const placed = placePieceOnSpace(piece, piece.spaceIdentifier);
   const characterClass =
@@ -126,12 +122,8 @@ export function prepareDungeonSession(
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const heroAttackMonsterCommand =
     options.fight ?? new HeroAttackMonster(gameContext);
-  const allowAnotherAttackListener = new AllowAnotherAttackListener(
-    gameContext,
-  );
-  allowAnotherAttackListener.listenForTurnBegan(heroAttackMonsterCommand);
   const endTurnAfterFightListener = new EndTurnAfterFightListener(gameContext);
-  endTurnAfterFightListener.listenForResolvedFight(hooks.onFightResolved);
+  endTurnAfterFightListener.listenForResolvedFight();
   const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
     gameContext,
   );

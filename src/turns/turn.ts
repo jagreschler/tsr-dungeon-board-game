@@ -2,6 +2,7 @@ import { TurnBegan } from "../events/turn-began.ts";
 
 export class Turn {
   private ended = false;
+  private attacked = false;
   private turnsToSkip = 0;
 
   constructor(private readonly events: EventTarget) {}
@@ -12,6 +13,14 @@ export class Turn {
 
   recordEnded(): void {
     this.ended = true;
+  }
+
+  hasAttacked(): boolean {
+    return this.attacked;
+  }
+
+  recordAttack(): void {
+    this.attacked = true;
   }
 
   skipNextTurn(): void {
@@ -25,6 +34,7 @@ export class Turn {
       return;
     }
     this.ended = false;
+    this.attacked = false;
     this.events.dispatchEvent(new TurnBegan());
   }
 }

@@ -12,7 +12,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 
 ## Files
 
-- `src/commands/hero-attack-monster.ts` — the constructor takes `GameContext`. `call` takes the hero's class and rolls 2d6. A hit publishes `MonsterKilled` on the event bus. A miss publishes `HeroAttackFailed` on the event bus. It does not listen.
+- `src/commands/hero-attack-monster.ts` — the constructor takes `GameContext`. `call` takes the hero's class and rolls 2d6. A hit publishes `MonsterKilled` on the event bus. A miss publishes `HeroAttackFailed` on the event bus. It asks the turn whether the hero already attacked.
 - `src/events/event-bus.ts` is that shared bus.
 - `src/events/hero-attack-failed.ts` is the hero's missed swing.
 - `src/commands/attack-hero.ts` — the constructor takes `GameContext`. `AttackHero.call` rolls the monster's 2d6.
@@ -30,8 +30,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
-- `src/event-handlers/allow-another-attack-listener.ts` hears `TurnBegan` and lets the hero attack again. `test/event-handlers/the-next-turn-allows-another-attack.test.ts` proves the next turn allows another attack.
-- `src/event-handlers/end-turn-after-fight-listener.ts` hears `MonsterKilled` and `HeroAttackFailed` and ends the turn.
+- `src/turns/turn.ts` remembers that this turn already attacked, and clears that when the turn begins. `test/commands/the-next-turn-allows-another-attack.test.ts` proves the next turn allows another attack.
+- `src/event-handlers/end-turn-after-fight-listener.ts` builds `EndTurn` and calls it on `MonsterKilled` and `HeroAttackFailed`.
 - `src/turns/turn.ts` skips the wounded hero's next turn.
 - `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.

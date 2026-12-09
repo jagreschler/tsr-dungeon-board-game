@@ -1698,4 +1698,4 @@ The hero's attack changes game state, so it lives in `src/commands/`.
 
 ## 2026-12-09 — Fight supplies are gone
 
-`openFightSupplies` only handed back a monster deck and the hero's attack, so the session builds those itself. The attack no longer listens for its own events: one listener allows another roll when the turn begins, and another ends the turn when the fight is resolved.
+`openFightSupplies` only handed back a monster deck and the hero's attack, so the session builds those itself. Whether the hero already attacked lives on the turn and clears when the next turn begins, and a listener ends the turn when the fight is resolved.

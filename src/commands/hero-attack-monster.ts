@@ -24,14 +24,8 @@ export function combatNumber(
 }
 
 export class HeroAttackMonster extends EventTarget {
-  private spentRoll = false;
-
   constructor(private readonly gameContext: GameContext) {
     super();
-  }
-
-  allowAnotherAttack(): void {
-    this.spentRoll = false;
   }
 
   call(attack: {
@@ -42,7 +36,8 @@ export class HeroAttackMonster extends EventTarget {
     const monsterName = attack.monsterName;
     const spaceIdentifier = attack.spaceIdentifier;
     const characterClass = attack.characterClass;
-    if (this.spentRoll) {
+    const turn = this.gameContext.turn;
+    if (turn.hasAttacked() === true) {
       return;
     }
     const values = monsterCombatValues(monsterName);
@@ -50,7 +45,7 @@ export class HeroAttackMonster extends EventTarget {
       return;
     }
 
-    this.spentRoll = true;
+    turn.recordAttack();
     const die = this.gameContext.die;
     const firstFace = die.roll();
     const secondFace = die.roll();
