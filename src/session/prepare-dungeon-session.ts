@@ -1,16 +1,18 @@
 import type { Board } from "../board/board.ts";
-import { shuffledTreasureDecks } from "../catalogs/treasure-decks.ts";
+import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import {
-  openFightSupplies,
-  type FightSupplyOptions,
-} from "../combat/fight-supplies.ts";
+  shuffledTreasureDecks,
+  type TreasureDecks,
+} from "../catalogs/treasure-decks.ts";
 import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import { EndTurn } from "../commands/end-turn.ts";
-import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
+import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
+import { AllowAnotherAttackListener } from "../event-handlers/allow-another-attack-listener.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
+import { EndTurnAfterFightListener } from "../event-handlers/end-turn-after-fight-listener.ts";
 import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
 import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
@@ -29,6 +31,8 @@ import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
+import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
+import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
@@ -41,7 +45,13 @@ export type DungeonSessionOptions = {
   die?: Die;
   doorStore?: DoorStore;
   boardPositionStore?: BoardPositionStore;
-} & FightSupplyOptions;
+  monsterDeck?: Deck<string>;
+  fight?: HeroAttackMonster;
+  eventBus?: EventBus;
+  treasureDecks?: TreasureDecks;
+  clearedRoomStore?: ClearedRoomStore;
+  droppedTreasureStore?: DroppedTreasureStore;
+};
 
 export type PreparedDungeonSession = {
   piece: Piece;
@@ -113,12 +123,15 @@ export function prepareDungeonSession(
     const endTurnCommand = new EndTurn(gameContext);
     endTurnCommand.execute();
   }
-  const supplies = openFightSupplies({
-    session,
+  const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
+  const heroAttackMonsterCommand =
+    options.fight ?? new HeroAttackMonster(gameContext);
+  const allowAnotherAttackListener = new AllowAnotherAttackListener(
     gameContext,
-    onFightResolved: hooks.onFightResolved,
-    options,
-  });
+  );
+  allowAnotherAttackListener.listenForTurnBegan(heroAttackMonsterCommand);
+  const endTurnAfterFightListener = new EndTurnAfterFightListener(gameContext);
+  endTurnAfterFightListener.listenForResolvedFight(hooks.onFightResolved);
   const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
     gameContext,
   );
@@ -162,8 +175,8 @@ export function prepareDungeonSession(
     die,
     secretDoors,
     turn,
-    monsterDeck: supplies.monsterDeck,
-    fight: supplies.fight,
+    monsterDeck,
+    fight: heroAttackMonsterCommand,
     heroTreasure: gameContext.heroTreasure,
     clearedRooms: gameContext.clearedRooms,
     gameContext,

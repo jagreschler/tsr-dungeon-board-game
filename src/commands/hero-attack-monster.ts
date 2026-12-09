@@ -3,11 +3,8 @@ import {
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import type { EventBus } from "../events/event-bus.ts";
 import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
-import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { TurnBegan } from "../events/turn-began.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 
 export function combatNumber(
@@ -26,18 +23,6 @@ export function combatNumber(
   return values.hero;
 }
 
-export function listenForResolvedFight(
-  eventBus: EventBus,
-  onResolved: () => void,
-): void {
-  listen(eventBus, MonsterKilled, () => {
-    onResolved();
-  });
-  listen(eventBus, HeroAttackFailed, () => {
-    onResolved();
-  });
-}
-
 export class HeroAttackMonster extends EventTarget {
   private spentRoll = false;
 
@@ -45,10 +30,8 @@ export class HeroAttackMonster extends EventTarget {
     super();
   }
 
-  listenForTurnBegan(session: EventTarget): void {
-    listen(session, TurnBegan, () => {
-      this.spentRoll = false;
-    });
+  allowAnotherAttack(): void {
+    this.spentRoll = false;
   }
 
   call(attack: {
