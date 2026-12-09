@@ -77,13 +77,6 @@ export class SecretDoorDiscoveries {
     this.writeTurn();
   }
 
-  forget(): void {
-    const found = this.gameContext.secretDoorsFound;
-    found.forget(this.playerIdentifier);
-    this.doorsFoundThisTurn.length = 0;
-    this.writeTurn();
-  }
-
   hasFound(door: SecretDoor): boolean {
     const found = this.gameContext.secretDoorsFound;
     return found.hasFound(this.playerIdentifier, door);
