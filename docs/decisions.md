@@ -1583,3 +1583,7 @@ Each release's notes are the merged pull request's "What this does and why" sect
 ## 2026-12-08 — The monster's strike is AttackHero
 
 A command name starts with its verb. The actor is left off when only one kind of piece can do the action. Only a monster strikes a hero, so the class is `AttackHero`, in `src/combat/attack-hero.ts`. It still rolls when the monster misses. Moving command classes into `src/commands/` comes later.
+
+## 2026-12-08 — A missed swing is HeroAttackFailed
+
+The event fires when the hero's swing misses. `MonsterMissed` can read as the monster missing the hero. Event names keep whose action it was, because every listener hears every event with that name. The event is `HeroAttackFailed`, in `src/events/hero-attack-failed.ts`. `AttackHero` still listens for it and still rolls the monster's strike. Moving that listen out of `AttackHero` comes later.

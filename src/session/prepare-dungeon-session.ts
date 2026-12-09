@@ -76,7 +76,7 @@ export function prepareDungeonSession(
     options,
   });
   const attackHero = new AttackHero(die);
-  attackHero.listenForMonsterMissed(supplies.fight, session);
+  attackHero.listenForHeroAttackFailed(supplies.fight, session);
   const treasureDrop = new TreasureDrop(
     supplies.heroTreasure,
     supplies.droppedTreasure,
