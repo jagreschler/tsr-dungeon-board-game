@@ -7,21 +7,36 @@ export class BeginTurn {
   constructor(private readonly gameContext: GameContext) {}
 
   run(): void {
-    const player = this.gameContext.player;
-    if (player.turnsToSkip > 0) {
+    if (this.shouldSkipTurn() === true) {
+      const player = this.gameContext.player;
       player.turnsToSkip -= 1;
-      const skipped = new Turn();
-      skipped.ended = true;
-      this.gameContext.turn = skipped;
-      this.save();
+      this.createSkippedTurn();
       return;
     }
-    const turn = new Turn();
-    this.gameContext.turn = turn;
-    this.save();
+
+    this.createNewTurn();
+
     const eventBus = this.gameContext.eventBus;
     const began = new TurnBegan();
     eventBus.publish(began);
+  }
+
+  private shouldSkipTurn(): boolean {
+    const player = this.gameContext.player;
+    return player.turnsToSkip > 0;
+  }
+
+  private createNewTurn(): void {
+    const turn = new Turn();
+    this.gameContext.turn = turn;
+    this.save();
+  }
+
+  private createSkippedTurn(): void {
+    const skipped = new Turn();
+    skipped.ended = true;
+    this.gameContext.turn = skipped;
+    this.save();
   }
 
   private save(): void {
