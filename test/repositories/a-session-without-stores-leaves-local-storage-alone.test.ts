@@ -33,10 +33,15 @@ describe("a session built without stores", () => {
     const names = twoMonsterNames("hero");
     const numberToBeat = numberForClass(names.fought, "hero");
     const killFaces = meetingFaces(numberToBeat);
-    const die = new ScriptedDie([6, killFaces[0], killFaces[1]]);
+    const die = new ScriptedDie([killFaces[0], killFaces[1], 6]);
     const hero = createPiece("hero", "hero", secret.fromSpaceIdentifier);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, hero, {
       die,
+      characterClass: "hero",
+    });
+    session.fight.call({
+      monsterName: names.fought,
+      spaceIdentifier: secret.fromSpaceIdentifier,
       characterClass: "hero",
     });
     session.searchForSecretDoor({
@@ -53,11 +58,6 @@ describe("a session built without stores", () => {
     session.dispatchEvent(wound);
     const heldAfterDrop = session.heroTreasure.heldCards();
     expect(heldAfterDrop.length).toBe(0);
-    session.fight.call({
-      monsterName: names.fought,
-      spaceIdentifier: secret.fromSpaceIdentifier,
-      characterClass: "hero",
-    });
 
     const heroTurnState = session.heroTurnState();
     expect(heroTurnState.turnHasEnded).toBe(true);

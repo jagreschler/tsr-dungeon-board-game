@@ -1,4 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
+import { BattleConcluded } from "../events/battle-concluded.ts";
 import { HeroAttackedEventFactory } from "../factories/hero-attacked-event-factory.ts";
 
 export class AttackHero {
@@ -27,5 +28,8 @@ export class AttackHero {
       total,
     );
     events.dispatchEvent(heroEvent);
+    const eventBus = this.gameContext.eventBus;
+    const concluded = new BattleConcluded();
+    eventBus.publish(concluded);
   }
 }

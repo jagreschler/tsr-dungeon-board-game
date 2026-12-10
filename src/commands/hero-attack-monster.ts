@@ -3,11 +3,9 @@ import {
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import type { EventBus } from "../events/event-bus.ts";
+import { BattleConcluded } from "../events/battle-concluded.ts";
 import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
-import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
-import { TurnBegan } from "../events/turn-began.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 
 export function combatNumber(
@@ -26,29 +24,9 @@ export function combatNumber(
   return values.hero;
 }
 
-export function listenForResolvedFight(
-  eventBus: EventBus,
-  onResolved: () => void,
-): void {
-  listen(eventBus, MonsterKilled, () => {
-    onResolved();
-  });
-  listen(eventBus, HeroAttackFailed, () => {
-    onResolved();
-  });
-}
-
 export class HeroAttackMonster extends EventTarget {
-  private spentRoll = false;
-
   constructor(private readonly gameContext: GameContext) {
     super();
-  }
-
-  listenForTurnBegan(session: EventTarget): void {
-    listen(session, TurnBegan, () => {
-      this.spentRoll = false;
-    });
   }
 
   call(attack: {
@@ -59,7 +37,8 @@ export class HeroAttackMonster extends EventTarget {
     const monsterName = attack.monsterName;
     const spaceIdentifier = attack.spaceIdentifier;
     const characterClass = attack.characterClass;
-    if (this.spentRoll) {
+    const turn = this.gameContext.turn;
+    if (turn.hasEnded() === true) {
       return;
     }
     const values = monsterCombatValues(monsterName);
@@ -67,7 +46,6 @@ export class HeroAttackMonster extends EventTarget {
       return;
     }
 
-    this.spentRoll = true;
     const die = this.gameContext.die;
     const firstFace = die.roll();
     const secondFace = die.roll();
@@ -82,6 +60,8 @@ export class HeroAttackMonster extends EventTarget {
         numberToBeat,
       );
       eventBus.publish(killed);
+      const concluded = new BattleConcluded();
+      eventBus.publish(concluded);
       return;
     }
     const missed = new HeroAttackFailed(

@@ -1,7 +1,6 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
-import { EndTurn } from "./commands/end-turn.ts";
 import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
 import type { GameContext } from "./contexts/game-context.ts";
@@ -56,9 +55,12 @@ export class DungeonSession extends EventTarget {
     options: DungeonSessionOptions = {},
   ) {
     super();
-    this.preparedDungeonSession = prepareDungeonSession(this, piece, this.board, options, {
-      onFightResolved: () => this.finishTurnAfterFight(),
-    });
+    this.preparedDungeonSession = prepareDungeonSession(
+      this,
+      piece,
+      this.board,
+      options,
+    );
     this.findPieceLocationQuery = new FindPieceLocation(this.gameContext);
     this.changePieceLocationCommand = new ChangePieceLocation(this.gameContext);
   }
@@ -159,10 +161,5 @@ export class DungeonSession extends EventTarget {
     const placed = placePieceOnSpace(piece, spaceIdentifier);
     this.preparedDungeonSession.piece = placed;
     return placed;
-  }
-
-  private finishTurnAfterFight(): void {
-    const endTurnCommand = new EndTurn(this.gameContext);
-    endTurnCommand.execute();
   }
 }
