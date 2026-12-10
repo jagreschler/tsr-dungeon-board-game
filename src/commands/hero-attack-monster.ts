@@ -37,7 +37,7 @@ export class HeroAttackMonster extends EventTarget {
     const spaceIdentifier = attack.spaceIdentifier;
     const characterClass = attack.characterClass;
     const turn = this.gameContext.turn;
-    if (turn.hasAttacked() === true) {
+    if (turn.hasEnded() === true) {
       return;
     }
     const values = monsterCombatValues(monsterName);
@@ -45,7 +45,6 @@ export class HeroAttackMonster extends EventTarget {
       return;
     }
 
-    turn.recordAttack();
     const die = this.gameContext.die;
     const firstFace = die.roll();
     const secondFace = die.roll();
