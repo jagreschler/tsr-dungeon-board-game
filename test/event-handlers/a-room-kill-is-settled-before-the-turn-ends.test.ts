@@ -4,12 +4,12 @@ import { createRoom } from "../../src/board/space.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";
+import { prepareDungeonSession } from "../../src/factories/prepare-dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { createPiece } from "../../src/models/piece.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
-import { prepareDungeonSession } from "../../src/session/prepare-dungeon-session.ts";
 import { roomIdentifier } from "../../src/test-support/dropped-treasure-fixture.ts";
 import {
   meetingFaces,

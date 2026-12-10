@@ -6,6 +6,11 @@ import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
+import {
+  prepareDungeonSession,
+  type DungeonSessionOptions,
+  type PreparedDungeonSession,
+} from "./factories/prepare-dungeon-session.ts";
 import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
@@ -22,11 +27,6 @@ import { FindPieceLocation } from "./queries/find-piece-location.ts";
 import type { Die } from "./secret-doors/die.ts";
 import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
 import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
-import {
-  prepareDungeonSession,
-  type DungeonSessionOptions,
-  type PreparedDungeonSession,
-} from "./session/prepare-dungeon-session.ts";
 
 export type { HeroTurnState };
 

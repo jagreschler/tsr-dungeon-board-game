@@ -1719,3 +1719,7 @@ Folders are named by role, never by feature. `Turn` only holds state, so it live
 ## 2026-12-10 — The players and pieces folders are empty
 
 These only hold state, so they live in models. `SeatedPlayer` is the pawn, the class, and the treasure. `Piece` is who, what kind, and which space. The Hero starts as that record on the Main Staircase. Their tests moved with them.
+
+## 2026-12-10 — The session folder is empty
+
+Preparing the session builds the game at startup, so it lives in factories. `prepareDungeonSession` wires the board, the decks, the listeners, and one `GameContext`. `DungeonSession` calls it. There is no `test/session/` folder.
