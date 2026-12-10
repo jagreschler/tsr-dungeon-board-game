@@ -3,6 +3,7 @@ import {
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
 import type { GameContext } from "../contexts/game-context.ts";
+import { BattleConcluded } from "../events/battle-concluded.ts";
 import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import type { CharacterClass } from "../models/character-class.ts";
@@ -59,6 +60,8 @@ export class HeroAttackMonster extends EventTarget {
         numberToBeat,
       );
       eventBus.publish(killed);
+      const concluded = new BattleConcluded();
+      eventBus.publish(concluded);
       return;
     }
     const missed = new HeroAttackFailed(

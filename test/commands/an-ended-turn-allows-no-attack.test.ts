@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
-import { EndTurnAfterFightListener } from "../../src/event-handlers/end-turn-after-fight-listener.ts";
+import { EndTurnAfterBattleListener } from "../../src/event-handlers/end-turn-after-battle-listener.ts";
 import { listen } from "../../src/events/listen.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
@@ -22,10 +22,10 @@ describe("an ended turn", () => {
     const die = new ScriptedDie([faces[0], faces[1], faces[0], faces[1]]);
     const gameContext = buildGameContextForTest(die);
     const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
-    const endTurnAfterFightListener = new EndTurnAfterFightListener(
+    const endTurnAfterBattleListener = new EndTurnAfterBattleListener(
       gameContext,
     );
-    endTurnAfterFightListener.listenForResolvedFight();
+    endTurnAfterBattleListener.listenForBattleConcluded();
     const turn = gameContext.turn;
     const eventBus = gameContext.eventBus;
     const kills: MonsterKilled[] = [];

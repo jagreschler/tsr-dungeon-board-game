@@ -11,7 +11,7 @@ import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
-import { EndTurnAfterFightListener } from "../event-handlers/end-turn-after-fight-listener.ts";
+import { EndTurnAfterBattleListener } from "../event-handlers/end-turn-after-battle-listener.ts";
 import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
 import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
@@ -122,8 +122,10 @@ export function prepareDungeonSession(
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const heroAttackMonsterCommand =
     options.fight ?? new HeroAttackMonster(gameContext);
-  const endTurnAfterFightListener = new EndTurnAfterFightListener(gameContext);
-  endTurnAfterFightListener.listenForResolvedFight();
+  const endTurnAfterBattleListener = new EndTurnAfterBattleListener(
+    gameContext,
+  );
+  endTurnAfterBattleListener.listenForBattleConcluded();
   const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
     gameContext,
   );

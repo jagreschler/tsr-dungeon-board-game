@@ -1698,4 +1698,4 @@ The hero's attack changes game state, so it lives in `src/commands/`.
 
 ## 2026-12-09 — Fight supplies are gone
 
-`openFightSupplies` only handed back a monster deck and the hero's attack, so the session builds those itself. There is no separate attack flag, because an attack always ends the turn.
+`openFightSupplies` only handed back a monster deck and the hero's attack, so the session builds those itself. There is no separate attack flag, because an attack always ends the turn. The turn ends on `BattleConcluded`, after the monster's strike back, not on `HeroAttackFailed`.
