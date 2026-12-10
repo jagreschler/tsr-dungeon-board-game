@@ -1699,3 +1699,7 @@ The hero's attack changes game state, so it lives in `src/commands/`.
 ## 2026-12-09 — Fight supplies are gone
 
 `openFightSupplies` only handed back a monster deck and the hero's attack, so the session builds those itself. There is no separate attack flag, because an attack always ends the turn. The turn ends on `BattleConcluded`, after the monster's strike back, not on `HeroAttackFailed`.
+
+## 2026-12-09 — The turn panel listens for the turn
+
+The Next turn button was waiting for the board to repaint. It hears `TurnEnded` and `TurnBegan` itself. The search panel and the debug step labels already redraw on `OverlayDrawn`, so they read `heroTurnState().turnHasEnded` instead of keeping their own copy. `OverlayDrawn` no longer carries that flag.

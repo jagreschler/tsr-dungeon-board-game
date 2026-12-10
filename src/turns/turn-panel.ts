@@ -1,6 +1,7 @@
 import type { DungeonSession } from "../dungeon-session.ts";
 import { listen } from "../events/listen.ts";
-import { OverlayDrawn } from "../events/overlay-drawn.ts";
+import { TurnBegan } from "../events/turn-began.ts";
+import { TurnEnded } from "../events/turn-ended.ts";
 
 export function mountTurnPanel(
   app: HTMLElement,
@@ -24,13 +25,14 @@ class TurnPanel {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });
-    listen(this.session, OverlayDrawn, (event) => {
-      this.onOverlay(event);
+    const heroTurnState = this.session.heroTurnState();
+    this.render(heroTurnState.turnHasEnded);
+    listen(this.session, TurnEnded, () => {
+      this.render(true);
     });
-  }
-
-  private onOverlay(event: OverlayDrawn): void {
-    this.render(event.turnHasEnded);
+    listen(this.session, TurnBegan, () => {
+      this.render(false);
+    });
   }
 
   private onClick(event: Event): void {

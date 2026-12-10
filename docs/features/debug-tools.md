@@ -10,7 +10,7 @@ While debug mode is on, every secret door is treated as already found, so the He
 
 - **B** shows a fan line drawing of the board, 2200 by 1702, over the spaces. The picture is not in the repo. Locally it can come from `local-reference/reference-board-map.png`. The button loads a file from the player's computer and publishes `ReferenceImageLoaded`. Nothing is uploaded.
 - **L** draws each stored link once: open halls in green, ordinary doors in yellow, secret doors in purple dashes.
-- **D** prints the step count on each glowing space. The listener calls `listStepCounts` from the drawn board, the hero's space, the found secret doors, and the cleared rooms the session already exposes. The turn state does not keep the numbers.
+- **D** prints the step count on each glowing space. The listener calls `listStepCounts` from the drawn board, the hero's space, the found secret doors, and the cleared rooms the session already exposes. When the overlay is drawn it reads `heroTurnState().turnHasEnded`, and it prints nothing after the turn ends. The turn state does not keep the numbers.
 - **G**, **H**, and **R** preview Goblins, Hobgoblins, and Giant Rats. **Shift** with those keys, or **Shift+L**, shows the card and skips the clip. Plain **L** stays the link overlay.
 
 With debug mode off, none of these keys or the button are wired. The board events still fire.
@@ -19,7 +19,7 @@ With debug mode off, none of these keys or the button are wired. The board event
 
 - `src/debug-tools/debug-mode.ts` reads the address and the `isDev` flag.
 - `src/debug-tools/debug-tools.ts` wires the listeners from the board events.
-- `src/debug-tools/debug-overlay-listener.ts` hears `OverlayDrawn` and sets up B, L, and D.
+- `src/debug-tools/debug-overlay-listener.ts` hears `OverlayDrawn` and sets up B, L, and D. It reads `heroTurnState().turnHasEnded` to decide whether the step numbers should show.
 - `src/debug-tools/every-secret-door.ts` lists secret doors for a debug walk.
 - `src/debug-tools/reference-image-picker.ts` loads a local reference image.
 - `src/event-handlers/monster-card-preview-listener.ts` binds the card preview keys. `test/event-handlers/monster-card-preview-listener.test.ts` proves G opens a preview.

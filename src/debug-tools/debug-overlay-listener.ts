@@ -55,11 +55,11 @@ function stepCountsForOverlay(
   session: DungeonSession,
   event: OverlayDrawn,
 ): Map<string, number> {
-  if (event.turnHasEnded === true) {
+  const heroTurnState = session.heroTurnState();
+  if (heroTurnState.turnHasEnded === true) {
     return new Map();
   }
 
-  const heroTurnState = session.heroTurnState();
   const piece = heroTurnState.piece;
   const clearedRooms = session.clearedRooms;
   const stepCounts = listStepCounts(
