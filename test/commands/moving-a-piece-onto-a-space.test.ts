@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { ChangePieceLocation } from "../../src/commands/change-piece-location.ts";
 import { HeroMoved } from "../../src/events/hero-moved.ts";
+import { FairDie } from "../../src/models/die.ts";
 import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
 } from "../../src/repositories/board-position-repository.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 describe("moving a piece", () => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
-import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
-import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
+import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
+import { FairDie } from "../../src/models/die.ts";
+import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,

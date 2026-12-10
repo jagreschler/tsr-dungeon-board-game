@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { ForgetSecretDoors } from "../../src/commands/forget-secret-doors.ts";
+import { FairDie } from "../../src/models/die.ts";
+import { secretDoorIdentifier } from "../../src/models/secret-door-list.ts";
 import {
   readSecretDoorTurnRecordFromStore,
   writeSecretDoorTurnRecordToStore,
 } from "../../src/repositories/secret-door-turn-record-repository.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
-import { secretDoorIdentifier } from "../../src/secret-doors/secret-door-list.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   MemoryDoorStore,

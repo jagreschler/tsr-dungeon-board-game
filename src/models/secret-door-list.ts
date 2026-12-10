@@ -1,4 +1,4 @@
-import type { SecretDoor } from "../models/secret-door.ts";
+import type { SecretDoor } from "./secret-door.ts";
 
 export function copyDoor(door: SecretDoor): SecretDoor {
   const copy: SecretDoor = {

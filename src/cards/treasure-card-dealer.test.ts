@@ -12,9 +12,9 @@ import {
   TreasureFound,
 } from "../events/treasure-found.ts";
 import { Deck } from "../models/deck.ts";
+import { FairDie } from "../models/die.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { FairDie } from "../secret-doors/die.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";

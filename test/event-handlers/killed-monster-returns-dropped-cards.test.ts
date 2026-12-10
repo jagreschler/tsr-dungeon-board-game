@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim-dropped-treasure-listener.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";

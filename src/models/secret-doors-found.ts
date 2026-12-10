@@ -1,12 +1,12 @@
-import type { SecretDoor } from "../models/secret-door.ts";
+import { listDoorsFoundByPlayer } from "../queries/secret-door-discoverers.ts";
 import {
   readSecretDoorDiscoverersFromStore,
   writeSecretDoorDiscoverersToStore,
   type DoorStore,
   type StoredSecretDoorDiscoverers,
 } from "../repositories/secret-door-discoverers-repository.ts";
-import { listDoorsFoundByPlayer } from "../secret-doors/secret-door-discoverers.ts";
-import { secretDoorIdentifier } from "../secret-doors/secret-door-list.ts";
+import { secretDoorIdentifier } from "./secret-door-list.ts";
+import type { SecretDoor } from "./secret-door.ts";
 
 export class SecretDoorsFound {
   private discoverers: StoredSecretDoorDiscoverers;

@@ -4,6 +4,7 @@ import { BeginTurn } from "./commands/begin-turn.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
+import { recordSecretDoorSearch } from "./commands/record-secret-door-search.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
 import {
@@ -14,9 +15,11 @@ import {
 import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
+import type { Die } from "./models/die.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "./models/piece.ts";
 import type { SeatedPlayer } from "./models/seated-player.ts";
+import type { SecretDoorDiscoveries } from "./models/secret-door-discoveries.ts";
 import type { SecretDoor } from "./models/secret-door.ts";
 import type { Turn } from "./models/turn.ts";
 import {
@@ -24,9 +27,6 @@ import {
   type HeroTurnState,
 } from "./queries/current-hero-turn-state.ts";
 import { FindPieceLocation } from "./queries/find-piece-location.ts";
-import type { Die } from "./secret-doors/die.ts";
-import type { SecretDoorDiscoveries } from "./secret-doors/secret-door-discoveries.ts";
-import { recordSecretDoorSearch } from "./secret-doors/record-secret-door-search.ts";
 
 export type { HeroTurnState };
 

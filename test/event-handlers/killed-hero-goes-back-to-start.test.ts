@@ -3,8 +3,8 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { SendHeroToStartListener } from "../../src/event-handlers/send-hero-to-start-listener.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 

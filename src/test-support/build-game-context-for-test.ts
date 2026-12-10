@@ -4,6 +4,7 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
 import { Deck } from "../models/deck.ts";
+import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
@@ -14,7 +15,6 @@ import type { ClearedRoomStore } from "../repositories/cleared-room-repository.t
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
-import { FairDie, type Die } from "../secret-doors/die.ts";
 
 export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;

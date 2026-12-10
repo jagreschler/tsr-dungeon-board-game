@@ -1,11 +1,11 @@
-import { EndTurn } from "../commands/end-turn.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { SecretDoorFound } from "../events/secret-door-found.ts";
 import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { CharacterClass } from "../models/character-class.ts";
+import type { Die } from "../models/die.ts";
+import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import type { Die } from "./die.ts";
-import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
+import { EndTurn } from "./end-turn.ts";
 import { searchSecretDoor } from "./secret-door-search.ts";
 
 export function recordSecretDoorSearch(input: {

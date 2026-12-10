@@ -2,10 +2,10 @@ import { buildBoard } from "../board/build-board.ts";
 import type { Board } from "../board/board.ts";
 import { createConnection } from "../board/connection.ts";
 import { createSpace } from "../board/space.ts";
+import type { Die } from "../models/die.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
-import type { Die } from "../secret-doors/die.ts";
 
 export const SECRET_DOOR: SecretDoor = {
   fromSpaceIdentifier: "hall",

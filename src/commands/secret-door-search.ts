@@ -1,10 +1,10 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
+import type { Die } from "../models/die.ts";
+import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { characterFindsSecretDoor } from "../queries/character-finds-secret-door.ts";
 import { ListSecretDoorsBorderingSpace } from "../queries/list-secret-doors-bordering-space.ts";
-import { characterFindsSecretDoor } from "./character-finds-secret-door.ts";
-import type { Die } from "./die.ts";
-import type { SecretDoorDiscoveries } from "./secret-door-discoveries.ts";
 
 export type SecretDoorSearchResult = {
   roll: number;

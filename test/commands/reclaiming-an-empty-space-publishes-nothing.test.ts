@@ -5,8 +5,8 @@ import {
   EVENT_TREASURE_RECLAIMED,
   TreasureReclaimed,
 } from "../../src/events/treasure-reclaimed.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 describe("reclaiming an empty space", () => {
