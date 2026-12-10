@@ -9,7 +9,8 @@ describe("a killed hero", () => {
   it("forgets the secret doors it found", () => {
     const events = new EventTarget();
     const gameContext = buildGameContextForTest();
-    const secretDoors = SecretDoorDiscoveries.open("hero", gameContext, [
+    const found = gameContext.secretDoorsFound;
+    const secretDoors = SecretDoorDiscoveries.open("hero", found, [
       SECRET_DOOR,
     ]);
     const knownBefore = secretDoors.known().length;

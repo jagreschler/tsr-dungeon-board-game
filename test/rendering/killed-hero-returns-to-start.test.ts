@@ -40,10 +40,8 @@ describe("a monster roll of 2", () => {
     const doorStore = fight.doorStore;
     const die = new FairDie();
     const gameContext = buildGameContextForTest(die, { doorStore });
-    const reloaded = SecretDoorDiscoveries.open(
-      heroPiece.identifier,
-      gameContext,
-    );
+    const found = gameContext.secretDoorsFound;
+    const reloaded = SecretDoorDiscoveries.open(heroPiece.identifier, found);
     expect(reloaded.usable().length).toBe(0);
     expect(reloaded.known().length).toBe(0);
 

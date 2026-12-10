@@ -15,6 +15,7 @@ import type { ClearedRoomStore } from "../repositories/cleared-room-repository.t
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import { openSecretDoorDiscoveries } from "../repositories/secret-door-turn-record-repository.ts";
 
 export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;
@@ -48,6 +49,11 @@ export function buildGameContextForTest(
     overrides.clearedRooms ?? new ClearedRooms(clearedRoomStore);
   const secretDoorsFound =
     overrides.secretDoorsFound ?? new SecretDoorsFound(doorStore);
+  const secretDoorDiscoveries = openSecretDoorDiscoveries(
+    "hero",
+    secretDoorsFound,
+    doorStore,
+  );
   const events = new EventTarget();
   const turn = new Turn();
   const gameContext: GameContext = {
@@ -62,6 +68,7 @@ export function buildGameContextForTest(
     heroTreasure,
     droppedTreasure,
     clearedRooms,
+    secretDoorDiscoveries,
     secretDoorsFound,
     turn,
     events,

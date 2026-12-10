@@ -1,5 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
+import { openSecretDoorDiscoveries } from "../repositories/secret-door-turn-record-repository.ts";
 import { ListSecretDoorsBorderingSpace } from "./list-secret-doors-bordering-space.ts";
 
 export class SpaceBordersSecretDoor {
@@ -12,9 +12,12 @@ export class SpaceBordersSecretDoor {
   }
 
   execute(pieceIdentifier: string, spaceIdentifier: string): boolean {
-    const doors = SecretDoorDiscoveries.open(
+    const found = this.gameContext.secretDoorsFound;
+    const doorStore = this.gameContext.doorStore;
+    const doors = openSecretDoorDiscoveries(
       pieceIdentifier,
-      this.gameContext,
+      found,
+      doorStore,
     );
     const listed = this.listSecretDoorsBorderingSpaceQuery.execute(
       spaceIdentifier,

@@ -1730,3 +1730,7 @@ Preparing the session builds the game at startup, so it lives in factories. `pre
 - Commands: searching rolls the die and records the result.
 - Models: the turn's discoveries, the door identity helpers, and the die only hold state.
 - Rendering: the search panel, its controls, and the found-door marks are display.
+
+## 2026-12-10 — SecretDoorDiscoveries only holds this turn
+
+The model remembers whether this player already searched and which finds stay shut. The turn-record repository saves that record and loads it back. Searching writes the record after it changes the turn. `ResetSecretDoorTurn` clears it, and a listener runs that command when `TurnBegan` is heard.
