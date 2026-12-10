@@ -27,7 +27,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/commands/send-hero-to-start.ts` moves the hero to Start. `src/event-handlers/send-hero-to-start-listener.ts` hears `HeroKilled` and `HeroSeriouslyWounded` and calls that command.
 - `src/commands/retreat-hero-to-corridor.ts` moves the hero to the nearest empty corridor. `src/event-handlers/retreat-hero-to-corridor-listener.ts` hears `HeroLightlyWounded` and calls that command.
 - `src/session/prepare-dungeon-session.ts` puts the board, the treasure decks, the hero's cards, the dropped pile, and the cleared-room list on `GameContext`. It builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. `ReclaimDroppedTreasureListener` and `DiscoverNewTreasureListener` hear `MonsterKilled` and call `ReclaimDroppedTreasure` and `DiscoverNewTreasure`. `MarkRoomClearedListener` hears that kill and calls `MarkRoomCleared`. With no store passed in, each save uses a `MemoryStore`.
-- `src/combat/treasure-drop.ts` takes the cheapest cards from the hero.
+- `src/commands/treasure-drop.ts` takes the cheapest cards from the hero.
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/events/battle-concluded.ts` fires when the battle is over: after a kill, or after the monster's strike back. `src/event-handlers/end-turn-after-battle-listener.ts` builds `EndTurn` and calls it on `BattleConcluded`. `test/commands/an-ended-turn-allows-no-attack.test.ts` proves an ended turn allows no attack. `test/event-handlers/a-miss-ends-the-turn-after-the-monster-strikes.test.ts` proves the strike is heard before the turn ends. `test/event-handlers/a-room-kill-is-settled-before-the-turn-ends.test.ts` proves the room, the new card, and the dropped cards are settled first.
@@ -35,19 +35,19 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.
-- `src/combat/mount-monster-fight.ts` wires the roll, the deck, and the overlay.
+- `src/rendering/mount-monster-fight.ts` wires the roll, the deck, and the overlay. `src/rendering/monster-attack-words.ts` builds the result sentence.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
 - `src/queries/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
-- `test/combat/killing-a-monster-clears-the-room.test.ts` proves a kill.
-- `test/combat/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
+- `test/rendering/killing-a-monster-clears-the-room.test.ts` proves a kill.
+- `test/rendering/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
 - `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
 - `test/event-handlers/killed-hero-forgets-secret-doors.test.ts` proves a killed hero forgets found doors.
 - `test/event-handlers/wounded-hero-skips-the-next-turn.test.ts` proves a light wound skips the next turn.
 - `test/event-handlers/light-wound-retreats-to-a-corridor.test.ts` proves a light wound retreats to the nearest empty corridor.
-- `test/combat/killed-hero-returns-to-start.test.ts` proves a roll of 2.
-- `test/combat/serious-wound-returns-to-start.test.ts` proves a serious wound.
-- `test/combat/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
-- `test/combat/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
+- `test/rendering/killed-hero-returns-to-start.test.ts` proves a roll of 2.
+- `test/rendering/serious-wound-returns-to-start.test.ts` proves a serious wound.
+- `test/rendering/light-wound-retreats-and-skips-a-turn.test.ts` proves a light wound.
+- `test/rendering/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
 - `test/event-handlers/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
 - `test/event-handlers/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
 - `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
