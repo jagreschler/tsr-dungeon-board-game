@@ -1,6 +1,6 @@
+import { secretDoorFromIdentifier } from "../models/secret-door-list.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import type { StoredSecretDoorDiscoverers } from "../repositories/secret-door-discoverers-repository.ts";
-import { secretDoorFromIdentifier } from "./secret-door-list.ts";
 
 export function listDoorsFoundByPlayer(
   discoverers: StoredSecretDoorDiscoverers,

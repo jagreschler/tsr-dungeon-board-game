@@ -4,10 +4,10 @@ import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { Deck } from "../models/deck.ts";
+import { FairDie } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { FairDie } from "../secret-doors/die.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 export const roomIdentifier = "green-room";

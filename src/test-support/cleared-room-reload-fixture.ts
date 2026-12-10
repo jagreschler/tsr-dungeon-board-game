@@ -2,10 +2,10 @@ import { buildBoard } from "../board/build-board.ts";
 import type { Board } from "../board/board.ts";
 import { createConnection } from "../board/connection.ts";
 import { createRoom, createSpace } from "../board/space.ts";
-import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import { FairDie } from "../models/die.ts";
 import { listSpacesAHeroCanMoveTo } from "../queries/list-spaces-a-hero-can-move-to.ts";
-import { FairDie } from "../secret-doors/die.ts";
+import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 const roomIdentifier = "gold-room";

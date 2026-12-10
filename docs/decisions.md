@@ -1723,3 +1723,10 @@ These only hold state, so they live in models. `SeatedPlayer` is the pawn, the c
 ## 2026-12-10 — The session folder is empty
 
 Preparing the session builds the game at startup, so it lives in factories. `prepareDungeonSession` wires the board, the decks, the listeners, and one `GameContext`. `DungeonSession` calls it. There is no `test/session/` folder.
+
+## 2026-12-10 — The secret-doors folder is empty
+
+- Queries: the find rule and the list of doors a player has found are reads.
+- Commands: searching rolls the die and records the result.
+- Models: the turn's discoveries, the door identity helpers, and the die only hold state.
+- Rendering: the search panel, its controls, and the found-door marks are display.

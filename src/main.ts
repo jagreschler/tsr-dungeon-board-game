@@ -2,9 +2,9 @@ import "./style.css";
 import { DebugMode } from "./debug-tools/debug-mode.ts";
 import { DebugTools } from "./debug-tools/debug-tools.ts";
 import { openDungeon } from "./open-dungeon.ts";
+import { mountSecretDoorSearch } from "./rendering/mount-secret-door-search.ts";
 import { placeBoard } from "./rendering/place-board.ts";
 import { mountTurnPanel } from "./rendering/turn-panel.ts";
-import { mountSecretDoorSearch } from "./secret-doors/mount-secret-door-search.ts";
 
 const app = document.querySelector("#app");
 

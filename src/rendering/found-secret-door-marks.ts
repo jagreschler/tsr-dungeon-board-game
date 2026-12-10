@@ -1,8 +1,8 @@
 import { findPlacement } from "../board/find-placement.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
-import { pointForDoor } from "../rendering/append-door-markers.ts";
-import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+import { pointForDoor } from "./append-door-markers.ts";
+import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 const FOUND_FILL = "#e6c15a";
 const FOUND_STROKE = "#f3e2c4";

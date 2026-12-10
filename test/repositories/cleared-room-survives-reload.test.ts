@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FairDie } from "../../src/secret-doors/die.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canWalkThroughTheRoom,

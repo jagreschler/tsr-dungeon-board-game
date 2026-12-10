@@ -5,9 +5,9 @@ import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import { DiscoverNewTreasureListener } from "../../src/event-handlers/discover-new-treasure-listener.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { Deck } from "../../src/models/deck.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 describe("a killed room monster", () => {

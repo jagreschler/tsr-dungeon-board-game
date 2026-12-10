@@ -14,9 +14,9 @@ import {
   TreasureReclaimed,
 } from "../../src/events/treasure-reclaimed.ts";
 import { Deck } from "../../src/models/deck.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";

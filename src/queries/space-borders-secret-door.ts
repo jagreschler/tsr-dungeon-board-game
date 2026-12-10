@@ -1,5 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
+import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import { ListSecretDoorsBorderingSpace } from "./list-secret-doors-bordering-space.ts";
 
 export class SpaceBordersSecretDoor {

@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { RetreatHeroToCorridor } from "../../src/commands/retreat-hero-to-corridor.ts";
+import { FairDie } from "../../src/models/die.ts";
 import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
 } from "../../src/repositories/board-position-repository.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 

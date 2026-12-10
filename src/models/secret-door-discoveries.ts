@@ -1,7 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { TurnBegan } from "../events/turn-began.ts";
-import type { SecretDoor } from "../models/secret-door.ts";
 import {
   readSecretDoorTurnRecordFromStore,
   writeSecretDoorTurnRecordToStore,
@@ -12,6 +11,7 @@ import {
   listHasDoor,
   secretDoorIdentifier,
 } from "./secret-door-list.ts";
+import type { SecretDoor } from "./secret-door.ts";
 
 export class SecretDoorDiscoveries {
   private readonly doorsFoundThisTurn: SecretDoor[] = [];

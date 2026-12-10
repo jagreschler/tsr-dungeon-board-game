@@ -3,12 +3,12 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { RetreatHeroToCorridorListener } from "../../src/event-handlers/retreat-hero-to-corridor-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
 } from "../../src/repositories/board-position-repository.ts";
-import { FairDie } from "../../src/secret-doors/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 

@@ -2,13 +2,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
-import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
+import { Deck } from "../../src/models/deck.ts";
+import type { Die } from "../../src/models/die.ts";
+import { createPiece } from "../../src/models/piece.ts";
+import { SecretDoorSearchPanel } from "../../src/rendering/secret-door-search-panel.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
-import { createPiece } from "../../src/models/piece.ts";
-import type { Die } from "../../src/secret-doors/die.ts";
-import { SecretDoorSearchPanel } from "../../src/secret-doors/secret-door-search-panel.ts";
 
 class FixedDie implements Die {
   constructor(private readonly face: number) {}

@@ -1,7 +1,7 @@
 import { LEVEL_1_MONSTER_NAMES } from "../catalogs/level-1-monster-deck.ts";
 import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { Die } from "../secret-doors/die.ts";
+import type { Die } from "../models/die.ts";
 
 export class ScriptedDie implements Die {
   private index = 0;

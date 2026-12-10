@@ -1,12 +1,12 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { everySecretDoor } from "../debug-tools/every-secret-door.ts";
 import { heroPiece } from "../models/hero-piece.ts";
+import { secretDoorIdentifier } from "../models/secret-door-list.ts";
 import {
   writeSecretDoorDiscoverersToStore,
   type DoorStore,
   type StoredSecretDoorDiscoverers,
 } from "../repositories/secret-door-discoverers-repository.ts";
-import { secretDoorIdentifier } from "../secret-doors/secret-door-list.ts";
 import { MemoryDoorStore } from "./secret-door-search-fixture.ts";
 
 export function seededDoorStore(): DoorStore {
