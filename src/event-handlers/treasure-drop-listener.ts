@@ -1,4 +1,4 @@
-import type { TreasureDrop } from "../combat/treasure-drop.ts";
+import type { TreasureDrop } from "../commands/treasure-drop.ts";
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";

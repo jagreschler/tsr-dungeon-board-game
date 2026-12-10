@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../board/board.ts";
 import { createRoom } from "../board/space.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { TreasureDrop } from "../combat/treasure-drop.ts";
+import { TreasureDrop } from "../commands/treasure-drop.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
 import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";

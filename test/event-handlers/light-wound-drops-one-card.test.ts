@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { TreasureDrop } from "../../src/combat/treasure-drop.ts";
+import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
 import { TreasureDropListener } from "../../src/event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";

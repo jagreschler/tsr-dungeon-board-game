@@ -1,7 +1,6 @@
 import type { Board } from "../board/board.ts";
 import type { BoardLayout } from "../board/space-placement.ts";
 import type { Deck } from "../models/deck.ts";
-import { mountMonsterFight } from "../combat/mount-monster-fight.ts";
 import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
@@ -12,6 +11,7 @@ import type { DungeonSession, HeroTurnState } from "../dungeon-session.ts";
 import { GenerateBoard } from "./generate-board.ts";
 import { GenerateHeroPiece } from "./generate-hero-piece.ts";
 import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
+import { mountMonsterFight } from "./mount-monster-fight.ts";
 import { mountPlayersPanel } from "./mount-players-panel.ts";
 import { mountTreasureCards } from "./mount-treasure-cards.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";

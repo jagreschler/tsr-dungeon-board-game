@@ -4,10 +4,10 @@ import {
   shuffledTreasureDecks,
   type TreasureDecks,
 } from "../catalogs/treasure-decks.ts";
-import { TreasureDrop } from "../combat/treasure-drop.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import { EndTurn } from "../commands/end-turn.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
+import { TreasureDrop } from "../commands/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
