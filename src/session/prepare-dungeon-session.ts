@@ -28,6 +28,7 @@ import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
+import { Turn } from "../models/turn.ts";
 import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
@@ -36,7 +37,6 @@ import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { FairDie, type Die } from "../secret-doors/die.ts";
 import { SecretDoorDiscoveries } from "../secret-doors/secret-door-discoveries.ts";
-import { Turn } from "../turns/turn.ts";
 
 export type DungeonSessionOptions = {
   foundSecretDoors?: readonly SecretDoor[];
