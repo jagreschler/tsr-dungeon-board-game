@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
-import { EndTurnAfterBattleListener } from "../../src/event-handlers/end-turn-after-battle-listener.ts";
-import { RespondToHeroAttackListener } from "../../src/event-handlers/respond-to-hero-attack-listener.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";
-import type { CharacterClass } from "../../src/models/character-class.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import type { TreasureCard } from "../../src/models/treasure-card.ts";
+import { createPiece } from "../../src/pieces/piece.ts";
+import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
+import { readDroppedTreasureFromStore } from "../../src/repositories/dropped-treasure-repository.ts";
+import { prepareDungeonSession } from "../../src/session/prepare-dungeon-session.ts";
 import {
   attackFaces,
   missingFaces,
@@ -14,13 +16,21 @@ import {
   ScriptedDie,
   twoMonsterNames,
 } from "../../src/test-support/monster-fight-fixture.ts";
+import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
 
-const characterClass: CharacterClass = "hero";
+function holds(cards: readonly TreasureCard[], name: string): boolean {
+  for (const card of cards) {
+    if (card.name === name) {
+      return true;
+    }
+  }
+  return false;
+}
 
 describe("a missed attack", () => {
   it("ends the turn after the monster strikes back", () => {
-    const names = twoMonsterNames(characterClass);
-    const numberToBeat = numberForClass(names.fought, characterClass);
+    const names = twoMonsterNames("hero");
+    const numberToBeat = numberForClass(names.fought, "hero");
     const heroMiss = missingFaces(numberToBeat);
     const monsterWound = attackFaces(5);
     const die = new ScriptedDie([
@@ -29,29 +39,44 @@ describe("a missed attack", () => {
       monsterWound[0],
       monsterWound[1],
     ]);
-    const gameContext = buildGameContextForTest(die);
-    const sessionEvents = gameContext.events;
+    const roomIdentifier = reachableMonsterRoom();
+    const session = new EventTarget();
+    const prepared = prepareDungeonSession(
+      session,
+      createPiece("hero", "hero", roomIdentifier),
+      dungeonBoard,
+      { die, characterClass: "hero" },
+    );
+    const carried: TreasureCard = { name: "Sack of Gold", gold: 250 };
+    prepared.heroTreasure.receive(carried);
+    const gameContext = prepared.gameContext;
     const heard: string[] = [];
-    listen(sessionEvents, HeroLightlyWounded, () => {
+    let heroWasInACorridor = false;
+    let treasureWasDropped = false;
+    listen(session, HeroLightlyWounded, () => {
       heard.push(HeroLightlyWounded.eventName);
     });
-    listen(sessionEvents, TurnEnded, () => {
+    listen(session, TurnEnded, () => {
       heard.push(TurnEnded.eventName);
+      const boardPositionStore = gameContext.boardPositionStore;
+      const positions = readBoardPositionsFromStore(boardPositionStore);
+      const destination = positions.hero ?? "";
+      const space = findSpace(dungeonBoard, destination);
+      if (space !== undefined) {
+        heroWasInACorridor = space.kind === "corridor";
+      }
+      const droppedTreasureStore = gameContext.droppedTreasureStore;
+      const stored = readDroppedTreasureFromStore(droppedTreasureStore);
+      const pile = stored.rooms[roomIdentifier];
+      if (pile !== undefined) {
+        treasureWasDropped = holds(pile, carried.name);
+      }
     });
-    const endTurnAfterBattleListener = new EndTurnAfterBattleListener(
-      gameContext,
-    );
-    endTurnAfterBattleListener.listenForBattleConcluded();
-    const respondToHeroAttackListener = new RespondToHeroAttackListener(
-      gameContext,
-    );
-    respondToHeroAttackListener.listenForHeroAttackFailed(sessionEvents);
-    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
 
-    heroAttackMonsterCommand.call({
+    prepared.fight.call({
       monsterName: names.fought,
-      spaceIdentifier: "room",
-      characterClass,
+      spaceIdentifier: roomIdentifier,
+      characterClass: "hero",
     });
 
     const turn = gameContext.turn;
@@ -60,5 +85,7 @@ describe("a missed attack", () => {
       HeroLightlyWounded.eventName,
       TurnEnded.eventName,
     ]);
+    expect(heroWasInACorridor).toBe(true);
+    expect(treasureWasDropped).toBe(true);
   });
 });
