@@ -39,10 +39,11 @@ export function mountMonsterFight(input: {
     }
     overlay.dismiss();
   });
-  listen(input.session, TurnBegan, () => {
+  const eventBus = gameContext.eventBus;
+  listen(eventBus, TurnBegan, () => {
     overlay.dismiss();
   });
-  dealer.listenForTurnBegan(input.session);
+  dealer.listenForTurnBegan(eventBus);
   presenter.listenForMonsterCardDrawn(dealer);
   presenter.listenForMonsterCardReplayed(dealer);
   rollWhenAttackClicked(input.host, input.fight, dealer, input.characterClass);

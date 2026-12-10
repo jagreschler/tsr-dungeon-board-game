@@ -49,7 +49,7 @@ export function buildGameContextForTest(
   const secretDoorsFound =
     overrides.secretDoorsFound ?? new SecretDoorsFound(doorStore);
   const events = new EventTarget();
-  const turn = new Turn(events);
+  const turn = new Turn();
   const gameContext: GameContext = {
     die,
     eventBus,

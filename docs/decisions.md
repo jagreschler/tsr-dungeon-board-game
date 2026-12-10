@@ -1703,3 +1703,7 @@ The hero's attack changes game state, so it lives in `src/commands/`.
 ## 2026-12-09 — The turn panel listens for the turn
 
 The Next turn button was waiting for the board to repaint. It hears `TurnEnded` and `TurnBegan` itself. The search panel and the debug step labels already redraw on `OverlayDrawn`, so they read `heroTurnState().turnHasEnded` instead of keeping their own copy. `OverlayDrawn` no longer carries that flag.
+
+## 2026-12-09 — BeginTurn owns starting a turn
+
+`Turn` only remembers whether the turn has ended and whether the next one is skipped. `BeginTurn` uses up a skipped turn without an event, or marks the turn begun and publishes `TurnBegan` on the event bus. The Next turn button runs that command.

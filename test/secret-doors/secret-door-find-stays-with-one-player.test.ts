@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
-import { Turn } from "../../src/turns/turn.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { searchSecretDoor } from "../../src/secret-doors/secret-door-search.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
@@ -14,13 +14,12 @@ import {
 describe("secret door search", () => {
   it("does not share a found secret door with another player", () => {
     const board = hallAndNook();
-    const events = new EventTarget();
     const elfContext = buildGameContextForTest(new FairDie(), { board });
     const heroContext = buildGameContextForTest();
     const elfDoors = SecretDoorDiscoveries.open("elf", elfContext);
     const heroDoors = SecretDoorDiscoveries.open("hero", heroContext);
-    elfDoors.listenForTurnBegan(events);
-    const turn = new Turn(events);
+    const eventBus = elfContext.eventBus;
+    elfDoors.listenForTurnBegan(eventBus);
 
     searchSecretDoor({
       gameContext: elfContext,
@@ -30,7 +29,8 @@ describe("secret door search", () => {
       spaceIdentifier: "hall",
       door: SECRET_DOOR,
     });
-    turn.begin();
+    const beginTurnCommand = new BeginTurn(elfContext);
+    beginTurnCommand.run();
 
     expect(canStepIntoNook(board, elfDoors.usable())).toBe(true);
     expect(canStepIntoNook(board, heroDoors.usable())).toBe(false);

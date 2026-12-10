@@ -31,7 +31,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/events/battle-concluded.ts` fires when the battle is over: after a kill, or after the monster's strike back. `src/event-handlers/end-turn-after-battle-listener.ts` builds `EndTurn` and calls it on `BattleConcluded`. `test/commands/an-ended-turn-allows-no-attack.test.ts` proves an ended turn allows no attack. `test/event-handlers/a-miss-ends-the-turn-after-the-monster-strikes.test.ts` proves the strike is heard before the turn ends. `test/event-handlers/a-room-kill-is-settled-before-the-turn-ends.test.ts` proves the room, the new card, and the dropped cards are settled first.
-- `src/turns/turn.ts` skips the wounded hero's next turn.
+- `src/turns/turn.ts` remembers a skipped turn. `src/commands/begin-turn.ts` uses that skip up, or starts the turn and publishes `TurnBegan`. `test/commands/begin-turn.test.ts` proves both.
 - `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.

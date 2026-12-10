@@ -50,10 +50,12 @@ export class PlayOverlay {
       return;
     }
     this.listening = true;
+    const gameContext = this.session.gameContext;
+    const eventBus = gameContext.eventBus;
     listen(this.session, HeroMoved, () => {
       this.paint();
     });
-    listen(this.session, TurnBegan, () => {
+    listen(eventBus, TurnBegan, () => {
       this.paint();
     });
     listen(this.session, TurnEnded, () => {

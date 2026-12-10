@@ -85,7 +85,7 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
-  const turn = new Turn(session);
+  const turn = new Turn();
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -114,7 +114,7 @@ export function prepareDungeonSession(
     gameContext,
     options.foundSecretDoors,
   );
-  secretDoors.listenForTurnBegan(session);
+  secretDoors.listenForTurnBegan(eventBus);
   if (secretDoors.hasSearchedThisTurn() === true) {
     const endTurnCommand = new EndTurn(gameContext);
     endTurnCommand.execute();
