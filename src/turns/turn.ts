@@ -1,10 +1,6 @@
-import { TurnBegan } from "../events/turn-began.ts";
-
 export class Turn {
   private ended = false;
   private turnsToSkip = 0;
-
-  constructor(private readonly events: EventTarget) {}
 
   hasEnded(): boolean {
     return this.ended;
@@ -14,17 +10,22 @@ export class Turn {
     this.ended = true;
   }
 
+  recordBegun(): void {
+    this.ended = false;
+  }
+
   skipNextTurn(): void {
     this.turnsToSkip += 1;
   }
 
-  begin(): void {
-    if (this.turnsToSkip > 0) {
-      this.turnsToSkip -= 1;
-      this.ended = true;
+  hasSkipPending(): boolean {
+    return this.turnsToSkip > 0;
+  }
+
+  clearSkipPending(): void {
+    if (this.turnsToSkip === 0) {
       return;
     }
-    this.ended = false;
-    this.events.dispatchEvent(new TurnBegan());
+    this.turnsToSkip -= 1;
   }
 }

@@ -27,10 +27,12 @@ class TurnPanel {
     });
     const heroTurnState = this.session.heroTurnState();
     this.render(heroTurnState.turnHasEnded);
+    const gameContext = this.session.gameContext;
+    const eventBus = gameContext.eventBus;
     listen(this.session, TurnEnded, () => {
       this.render(true);
     });
-    listen(this.session, TurnBegan, () => {
+    listen(eventBus, TurnBegan, () => {
       this.render(false);
     });
   }

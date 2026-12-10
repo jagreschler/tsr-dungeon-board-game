@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { EndTurnAfterBattleListener } from "../../src/event-handlers/end-turn-after-battle-listener.ts";
 import { listen } from "../../src/events/listen.ts";
@@ -44,7 +45,8 @@ describe("an ended turn", () => {
     expect(turn.hasEnded()).toBe(true);
     expect(kills).toHaveLength(1);
 
-    turn.begin();
+    const beginTurnCommand = new BeginTurn(gameContext);
+    beginTurnCommand.run();
     heroAttackMonsterCommand.call(attack);
 
     expect(kills).toHaveLength(2);

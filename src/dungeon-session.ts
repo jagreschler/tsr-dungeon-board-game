@@ -1,5 +1,6 @@
 import type { Board } from "./board/board.ts";
 import type { BoardLayout } from "./board/space-placement.ts";
+import { BeginTurn } from "./commands/begin-turn.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
@@ -128,7 +129,9 @@ export class DungeonSession extends EventTarget {
   }
 
   beginNextTurn(): void {
-    this.preparedDungeonSession.turn.begin();
+    const gameContext = this.gameContext;
+    const beginTurnCommand = new BeginTurn(gameContext);
+    beginTurnCommand.run();
   }
 
   private buildHeroState(): HeroState {

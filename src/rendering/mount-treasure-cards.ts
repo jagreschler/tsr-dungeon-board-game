@@ -20,7 +20,7 @@ export function mountTreasureCards(
   goldTotal.listenForTreasureReclaimed(eventBus);
   goldTotal.listenForTreasureFound(eventBus);
   goldTotal.listenForTreasureDropped(session);
-  listen(session, TurnBegan, () => {
+  listen(eventBus, TurnBegan, () => {
     overlay.dismiss();
   });
   listen(session, HeroMoved, () => {
