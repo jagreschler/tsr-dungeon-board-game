@@ -2,10 +2,10 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
 import type { ChangePieceLocation } from "../commands/change-piece-location.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
-import { placePieceOnSpace, type Piece } from "../pieces/piece.ts";
+import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 
 export function moveHeroTo(input: {
   board: Board;

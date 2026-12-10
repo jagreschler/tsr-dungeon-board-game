@@ -3,7 +3,7 @@ import { TreasureDropped } from "../events/treasure-dropped.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
 import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
-import type { SeatedPlayer } from "../players/seated-player.ts";
+import type { SeatedPlayer } from "../models/seated-player.ts";
 import { labelForCharacterClass } from "./character-class-label.ts";
 import { playerDetails } from "./players-panel-details.ts";
 

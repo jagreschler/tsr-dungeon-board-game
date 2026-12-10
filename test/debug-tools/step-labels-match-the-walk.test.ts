@@ -6,7 +6,7 @@ import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 import { DebugOverlayListener } from "../../src/debug-tools/debug-overlay-listener.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
-import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";

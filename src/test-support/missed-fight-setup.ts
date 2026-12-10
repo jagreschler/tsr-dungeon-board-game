@@ -4,7 +4,7 @@ import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { Deck } from "../models/deck.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 import { drawPlayOverlay } from "./draw-play-overlay.ts";

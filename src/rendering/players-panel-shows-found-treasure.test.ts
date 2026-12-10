@@ -9,7 +9,7 @@ import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { Deck } from "../models/deck.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import {
   meetingFaces,

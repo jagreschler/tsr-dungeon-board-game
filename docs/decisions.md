@@ -1715,3 +1715,7 @@ The Next turn button was waiting for the board to repaint. It hears `TurnEnded` 
 ## 2026-12-10 — The turns folder is empty
 
 Folders are named by role, never by feature. `Turn` only holds state, so it lives in `src/models/`. The Next turn button is display, so it lives in `src/rendering/`. Its test moved with it.
+
+## 2026-12-10 — The players and pieces folders are empty
+
+These only hold state, so they live in models. `SeatedPlayer` is the pawn, the class, and the treasure. `Piece` is who, what kind, and which space. The Hero starts as that record on the Main Staircase. Their tests moved with them.

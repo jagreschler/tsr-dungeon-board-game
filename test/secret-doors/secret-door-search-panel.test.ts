@@ -6,7 +6,7 @@ import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
-import { createPiece } from "../../src/pieces/piece.ts";
+import { createPiece } from "../../src/models/piece.ts";
 import type { Die } from "../../src/secret-doors/die.ts";
 import { SecretDoorSearchPanel } from "../../src/secret-doors/secret-door-search-panel.ts";
 

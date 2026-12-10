@@ -3,7 +3,7 @@ import { dungeonBoard } from "../board/dungeon-board.ts";
 import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 import { monsterSlug } from "./lookup-monster-card.ts";

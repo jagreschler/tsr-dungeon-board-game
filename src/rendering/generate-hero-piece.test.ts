@@ -4,7 +4,7 @@ import { boxFromPlacement } from "../board/placement-box.ts";
 import { findPlacement } from "../board/find-placement.ts";
 import { centerOfBox } from "../board/board-grid.ts";
 import { GenerateHeroPiece } from "./generate-hero-piece.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 
 describe("GenerateHeroPiece", () => {
   it("draws the Hero token at the center of the space it sits on", () => {

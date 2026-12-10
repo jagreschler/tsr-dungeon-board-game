@@ -8,8 +8,8 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 
 ## Files
 
-- `src/pieces/hero-piece.ts` is the Hero on `main-staircase`.
-- `src/pieces/piece.ts` is the small record: who, what kind, and which space.
+- `src/models/hero-piece.ts` is the Hero on `main-staircase`.
+- `src/models/piece.ts` is the small record: who, what kind, and which space.
 - `src/queries/list-spaces-a-hero-can-move-to.ts` applies the five-space rules.
 - `src/queries/list-neighbor-spaces-a-hero-can-step-to.ts` walks open halls and doors, and found secret doors.
 - `src/queries/list-reachable-space-identifiers.ts` is the step search.

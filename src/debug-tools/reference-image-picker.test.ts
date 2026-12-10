@@ -6,7 +6,7 @@ import { Deck } from "../models/deck.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
 import {
   EVENT_REFERENCE_IMAGE_LOADED,

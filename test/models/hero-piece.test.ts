@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 
 describe("hero piece", () => {
   it("starts the Hero on the Main Staircase", () => {

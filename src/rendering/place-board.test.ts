@@ -4,7 +4,7 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { EVENT_BOARD_DRAWING } from "../events/board-drawing.ts";
 import { EVENT_BOARD_DRAWN, BoardDrawn } from "../events/board-drawn.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { placeBoard } from "./place-board.ts";
 
 afterEach(() => {

@@ -7,7 +7,7 @@ import { DungeonSession } from "../dungeon-session.ts";
 import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { DebugMode } from "./debug-mode.ts";
 import { DebugOverlayListener } from "./debug-overlay-listener.ts";
 
