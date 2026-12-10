@@ -32,6 +32,7 @@ describe("a secret-door discoverers save", () => {
 function heroCanEnterTheNook(board: Board, store: MemoryDoorStore): boolean {
   const die = new FairDie();
   const gameContext = buildGameContextForTest(die, { doorStore: store });
-  const hero = SecretDoorDiscoveries.open("hero", gameContext);
+  const found = gameContext.secretDoorsFound;
+  const hero = SecretDoorDiscoveries.open("hero", found);
   return canStepIntoNook(board, hero.usable());
 }

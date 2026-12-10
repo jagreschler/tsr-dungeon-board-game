@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
+import { ResetSecretDoorTurnListener } from "../../src/event-handlers/reset-secret-door-turn-listener.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
@@ -16,10 +17,13 @@ describe("secret door search", () => {
     const board = hallAndNook();
     const elfContext = buildGameContextForTest(new FairDie(), { board });
     const heroContext = buildGameContextForTest();
-    const elfDoors = SecretDoorDiscoveries.open("elf", elfContext);
-    const heroDoors = SecretDoorDiscoveries.open("hero", heroContext);
-    const eventBus = elfContext.eventBus;
-    elfDoors.listenForTurnBegan(eventBus);
+    const elfFound = elfContext.secretDoorsFound;
+    const heroFound = heroContext.secretDoorsFound;
+    const elfDoors = SecretDoorDiscoveries.open("elf", elfFound);
+    const heroDoors = SecretDoorDiscoveries.open("hero", heroFound);
+    elfContext.secretDoorDiscoveries = elfDoors;
+    const listener = new ResetSecretDoorTurnListener(elfContext);
+    listener.listenForTurnBegan();
 
     searchSecretDoor({
       gameContext: elfContext,

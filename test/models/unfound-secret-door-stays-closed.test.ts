@@ -10,7 +10,8 @@ describe("secret door search", () => {
   it("keeps an unfound secret door closed", () => {
     const board = hallAndNook();
     const gameContext = buildGameContextForTest();
-    const doors = SecretDoorDiscoveries.open("hero", gameContext);
+    const found = gameContext.secretDoorsFound;
+    const doors = SecretDoorDiscoveries.open("hero", found);
 
     expect(canStepIntoNook(board, doors.usable())).toBe(false);
   });

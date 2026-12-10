@@ -1,17 +1,16 @@
-import type { GameContext } from "../contexts/game-context.ts";
-import { listen } from "../events/listen.ts";
-import { TurnBegan } from "../events/turn-began.ts";
-import {
-  readSecretDoorTurnRecordFromStore,
-  writeSecretDoorTurnRecordToStore,
-  type StoredSecretDoorTurnRecord,
-} from "../repositories/secret-door-turn-record-repository.ts";
 import {
   copyDoor,
   listHasDoor,
   secretDoorIdentifier,
 } from "./secret-door-list.ts";
 import type { SecretDoor } from "./secret-door.ts";
+import type { SecretDoorsFound } from "./secret-doors-found.ts";
+
+export type SecretDoorTurnSnapshot = {
+  playerIdentifier: string;
+  alreadySearched: boolean;
+  unopenedDoorIdentifiers: string[];
+};
 
 export class SecretDoorDiscoveries {
   private readonly doorsFoundThisTurn: SecretDoor[] = [];
@@ -19,30 +18,24 @@ export class SecretDoorDiscoveries {
 
   private constructor(
     private readonly playerIdentifier: string,
-    private readonly gameContext: GameContext,
+    private readonly secretDoorsFound: SecretDoorsFound,
   ) {}
 
   static open(
     playerIdentifier: string,
-    gameContext: GameContext,
+    secretDoorsFound: SecretDoorsFound,
     foundSecretDoors?: readonly SecretDoor[],
   ): SecretDoorDiscoveries {
-    const discoveries = new SecretDoorDiscoveries(playerIdentifier, gameContext);
-    discoveries.load();
+    const discoveries = new SecretDoorDiscoveries(
+      playerIdentifier,
+      secretDoorsFound,
+    );
     if (foundSecretDoors !== undefined) {
       for (const door of foundSecretDoors) {
         discoveries.rememberUsable(door);
       }
     }
     return discoveries;
-  }
-
-  listenForTurnBegan(events: EventTarget): void {
-    listen(events, TurnBegan, () => {
-      this.doorsFoundThisTurn.length = 0;
-      this.searchedThisTurn = false;
-      this.writeTurn();
-    });
   }
 
   usable(): readonly SecretDoor[] {
@@ -84,18 +77,47 @@ export class SecretDoorDiscoveries {
     if (outcome.found === true) {
       this.rememberForNextTurn(outcome.door);
     }
-    this.writeTurn();
   }
 
-  hasFound(door: SecretDoor): boolean {
-    const found = this.gameContext.secretDoorsFound;
-    return found.hasFound(this.playerIdentifier, door);
+  turnSnapshot(): SecretDoorTurnSnapshot {
+    const unopenedDoorIdentifiers: string[] = [];
+    for (const door of this.doorsFoundThisTurn) {
+      unopenedDoorIdentifiers.push(secretDoorIdentifier(door));
+    }
+    const snapshot: SecretDoorTurnSnapshot = {
+      playerIdentifier: this.playerIdentifier,
+      alreadySearched: this.searchedThisTurn,
+      unopenedDoorIdentifiers,
+    };
+    return snapshot;
+  }
+
+  restoreTurn(
+    alreadySearched: boolean,
+    unopenedDoorIdentifiers: readonly string[],
+  ): void {
+    this.searchedThisTurn = alreadySearched;
+    this.doorsFoundThisTurn.length = 0;
+    for (const door of this.foundDoors()) {
+      const identifier = secretDoorIdentifier(door);
+      if (unopenedDoorIdentifiers.includes(identifier) === true) {
+        this.doorsFoundThisTurn.push(copyDoor(door));
+      }
+    }
+  }
+
+  clearTurn(): void {
+    this.doorsFoundThisTurn.length = 0;
+    this.searchedThisTurn = false;
+  }
+
+  private hasFound(door: SecretDoor): boolean {
+    return this.secretDoorsFound.hasFound(this.playerIdentifier, door);
   }
 
   private rememberForNextTurn(door: SecretDoor): void {
     const alreadyOpen = listHasDoor(this.usable(), door);
-    const found = this.gameContext.secretDoorsFound;
-    found.recordFound(this.playerIdentifier, door);
+    this.secretDoorsFound.recordFound(this.playerIdentifier, door);
     if (alreadyOpen === true) {
       return;
     }
@@ -106,43 +128,10 @@ export class SecretDoorDiscoveries {
   }
 
   private rememberUsable(door: SecretDoor): void {
-    const found = this.gameContext.secretDoorsFound;
-    found.recordFound(this.playerIdentifier, door);
+    this.secretDoorsFound.recordFound(this.playerIdentifier, door);
   }
 
   private foundDoors(): readonly SecretDoor[] {
-    const found = this.gameContext.secretDoorsFound;
-    const doors = found.doorsFoundBy(this.playerIdentifier);
-    return doors;
-  }
-
-  private load(): void {
-    const turnRecord = readSecretDoorTurnRecordFromStore(
-      this.gameContext.doorStore,
-      this.playerIdentifier,
-    );
-    this.searchedThisTurn = turnRecord.alreadySearched;
-    for (const door of this.foundDoors()) {
-      const identifier = secretDoorIdentifier(door);
-      if (turnRecord.unopenedDoorIdentifiers.includes(identifier) === true) {
-        this.doorsFoundThisTurn.push(copyDoor(door));
-      }
-    }
-  }
-
-  private writeTurn(): void {
-    const unopenedDoorIdentifiers: string[] = [];
-    for (const door of this.doorsFoundThisTurn) {
-      unopenedDoorIdentifiers.push(secretDoorIdentifier(door));
-    }
-    const turnRecord: StoredSecretDoorTurnRecord = {
-      alreadySearched: this.searchedThisTurn,
-      unopenedDoorIdentifiers,
-    };
-    writeSecretDoorTurnRecordToStore(
-      this.gameContext.doorStore,
-      this.playerIdentifier,
-      turnRecord,
-    );
+    return this.secretDoorsFound.doorsFoundBy(this.playerIdentifier);
   }
 }

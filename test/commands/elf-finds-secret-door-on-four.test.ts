@@ -13,7 +13,8 @@ import {
 function roll(characterClass: CharacterClass, face: number) {
   const board = hallAndNook();
   const gameContext = buildGameContextForTest(new FairDie(), { board });
-  const doors = SecretDoorDiscoveries.open(characterClass, gameContext);
+  const found = gameContext.secretDoorsFound;
+  const doors = SecretDoorDiscoveries.open(characterClass, found);
   return searchSecretDoor({
     gameContext,
     characterClass,
