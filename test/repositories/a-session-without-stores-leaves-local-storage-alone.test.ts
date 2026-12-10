@@ -3,7 +3,7 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
-import { createPiece } from "../../src/pieces/piece.ts";
+import { createPiece } from "../../src/models/piece.ts";
 import { CLEARED_ROOMS_STORAGE_KEY } from "../../src/repositories/cleared-room-repository.ts";
 import { DROPPED_TREASURE_STORAGE_KEY } from "../../src/repositories/dropped-treasure-repository.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";

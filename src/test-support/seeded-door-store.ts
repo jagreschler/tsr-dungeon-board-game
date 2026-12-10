@@ -1,6 +1,6 @@
 import { dungeonBoard } from "../board/dungeon-board.ts";
 import { everySecretDoor } from "../debug-tools/every-secret-door.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import {
   writeSecretDoorDiscoverersToStore,
   type DoorStore,

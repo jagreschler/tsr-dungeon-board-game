@@ -5,7 +5,7 @@ import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { Deck } from "../models/deck.ts";
 import { DungeonSession } from "../dungeon-session.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
 import { placeBoard } from "../rendering/place-board.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";

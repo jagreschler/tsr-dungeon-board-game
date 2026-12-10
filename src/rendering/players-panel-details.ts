@@ -1,4 +1,4 @@
-import type { SeatedPlayer } from "../players/seated-player.ts";
+import type { SeatedPlayer } from "../models/seated-player.ts";
 
 export function playerDetails(player: SeatedPlayer): HTMLElement {
   const details = document.createElement("div");

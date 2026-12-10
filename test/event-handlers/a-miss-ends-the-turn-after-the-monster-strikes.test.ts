@@ -5,7 +5,7 @@ import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { createPiece } from "../../src/pieces/piece.ts";
+import { createPiece } from "../../src/models/piece.ts";
 import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
 import { readDroppedTreasureFromStore } from "../../src/repositories/dropped-treasure-repository.ts";
 import { prepareDungeonSession } from "../../src/session/prepare-dungeon-session.ts";

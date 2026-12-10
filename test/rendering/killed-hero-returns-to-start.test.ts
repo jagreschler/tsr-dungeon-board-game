@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 import { FairDie } from "../../src/secret-doors/die.ts";
 import { SecretDoorDiscoveries } from "../../src/secret-doors/secret-door-discoveries.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";

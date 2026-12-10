@@ -2,7 +2,7 @@ import type { BoardLayout } from "../board/space-placement.ts";
 import { boxFromPlacement } from "../board/placement-box.ts";
 import { findPlacement } from "../board/find-placement.ts";
 import { centerOfBox } from "../board/board-grid.ts";
-import type { Piece } from "../pieces/piece.ts";
+import type { Piece } from "../models/piece.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 
 const TOKEN_FILL = "#1f4f8a";

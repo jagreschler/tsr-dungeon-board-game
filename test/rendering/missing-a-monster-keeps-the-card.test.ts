@@ -6,7 +6,7 @@ import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
-import { heroPiece } from "../../src/pieces/hero-piece.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import {
   attackFaces,

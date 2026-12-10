@@ -4,8 +4,8 @@ import { dungeonLayout } from "../board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { Deck } from "../models/deck.ts";
 import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../pieces/hero-piece.ts";
-import { createPiece } from "../pieces/piece.ts";
+import { heroPiece } from "../models/hero-piece.ts";
+import { createPiece } from "../models/piece.ts";
 import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
 
