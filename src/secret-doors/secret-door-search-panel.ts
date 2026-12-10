@@ -17,7 +17,6 @@ export class SecretDoorSearchPanel {
   private board: Board | undefined;
   private doorsToSearch: readonly SecretDoor[] = [];
   private knownDoors: readonly SecretDoor[] = [];
-  private turnHasEnded = false;
   private rollText = "";
 
   constructor(
@@ -44,8 +43,8 @@ export class SecretDoorSearchPanel {
     this.board = event.board;
     this.doorsToSearch = event.secretDoorsToSearch;
     this.knownDoors = event.foundSecretDoors;
-    this.turnHasEnded = event.turnHasEnded;
-    if (event.turnHasEnded === false) {
+    const heroTurnState = this.session.heroTurnState();
+    if (heroTurnState.turnHasEnded === false) {
       this.rollText = "";
     }
     this.render();
@@ -87,7 +86,11 @@ export class SecretDoorSearchPanel {
 
   private render(): void {
     const children: Node[] = [];
-    const prompt = searchPrompt(this.doorsToSearch.length, this.turnHasEnded);
+    const heroTurnState = this.session.heroTurnState();
+    const prompt = searchPrompt(
+      this.doorsToSearch.length,
+      heroTurnState.turnHasEnded,
+    );
     if (prompt !== "") {
       children.push(note("data-secret-door-prompt", prompt));
     }

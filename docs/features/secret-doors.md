@@ -14,5 +14,5 @@ Chamber fights, death, and the Secret Door treasure card are not in the game yet
 - `src/secret-doors/secret-door-discoveries.ts` is still one player's turn: whether they already searched, and which finds stay shut until `TurnBegan`. It reads that shared map and writes only the turn record.
 - `src/secret-doors/secret-door-search-panel.ts` shows the Search button, the roll, and doors this player has found.
 - `src/secret-doors/found-secret-door-marks.ts` draws a found door on the board for the current player.
-- `src/turns/turn.ts` remembers whether the turn is over. `EndTurn` records that and publishes `TurnEnded`. A step beside an unfound secret door does that, and so does a search. The Next turn button starts another.
+- `src/turns/turn.ts` remembers whether the turn is over. `EndTurn` records that and publishes `TurnEnded`. A step beside an unfound secret door does that, and so does a search. `src/turns/turn-panel.ts` hears `TurnEnded` and shows Next turn, then hears `TurnBegan` and hides it. `test/turns/the-next-turn-button-follows-the-turn.test.ts` proves that.
 - `src/dungeon-session.ts` publishes `SecretDoorFound` or `SecretDoorSearchFailed`, and passes only this player's open doors into movement.

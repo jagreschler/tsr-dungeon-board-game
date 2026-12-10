@@ -15,7 +15,6 @@ export class OverlayDrawn extends Event {
     readonly playerIdentifier: string,
     readonly secretDoorsToSearch: readonly SecretDoor[],
     readonly foundSecretDoors: readonly SecretDoor[],
-    readonly turnHasEnded: boolean,
   ) {
     super(OverlayDrawn.eventName);
   }

@@ -64,17 +64,25 @@ describe("secret door search", () => {
       new Deck([]),
       reloadedFight,
     );
-    reloaded.beginNextTurn();
 
-    expect(drawn.length).toBe(2);
-    const loadedTurn = drawn[0];
-    const nextTurn = drawn[1];
-    if (loadedTurn === undefined || nextTurn === undefined) {
+    const loadedTurn = reloaded.heroTurnState();
+    expect(loadedTurn.turnHasEnded).toBe(true);
+    expect(drawn.length).toBe(1);
+    const loadedOverlay = drawn[0];
+    if (loadedOverlay === undefined) {
       return;
     }
-    expect(loadedTurn.turnHasEnded).toBe(true);
-    expect(loadedTurn.secretDoorsToSearch.length).toBe(0);
+    expect(loadedOverlay.secretDoorsToSearch.length).toBe(0);
+
+    reloaded.beginNextTurn();
+
+    const nextTurn = reloaded.heroTurnState();
     expect(nextTurn.turnHasEnded).toBe(false);
-    expect(nextTurn.secretDoorsToSearch.length > 0).toBe(true);
+    expect(drawn.length).toBe(2);
+    const nextOverlay = drawn[1];
+    if (nextOverlay === undefined) {
+      return;
+    }
+    expect(nextOverlay.secretDoorsToSearch.length > 0).toBe(true);
   });
 });

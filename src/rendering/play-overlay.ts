@@ -130,7 +130,6 @@ export class PlayOverlay {
         heroTurnState.playerIdentifier,
         heroTurnState.secretDoorsToSearch,
         heroTurnState.foundSecretDoors,
-        heroTurnState.turnHasEnded,
       ),
     );
   }
