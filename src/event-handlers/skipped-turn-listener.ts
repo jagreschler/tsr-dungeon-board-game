@@ -1,6 +1,6 @@
 import { listen } from "../events/listen.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
-import type { Turn } from "../turns/turn.ts";
+import type { Turn } from "../models/turn.ts";
 
 export class SkippedTurnListener {
   constructor(

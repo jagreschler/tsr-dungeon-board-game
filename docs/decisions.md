@@ -1711,3 +1711,7 @@ The Next turn button was waiting for the board to repaint. It hears `TurnEnded` 
 ## 2026-12-09 — The combat folder is empty
 
 `src/combat/` was a feature folder. Mounting the fight and the attack sentence are display, so they live in `src/rendering/`. Dropping treasure changes the hero's cards, so `TreasureDrop` lives in `src/commands/`. The fight behavior tests moved with the overlay, into `test/rendering/`.
+
+## 2026-12-10 — The turns folder is empty
+
+Folders are named by role, never by feature. `Turn` only holds state, so it lives in `src/models/`. The Next turn button is display, so it lives in `src/rendering/`. Its test moved with it.

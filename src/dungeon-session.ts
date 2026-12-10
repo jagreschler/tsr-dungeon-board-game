@@ -11,6 +11,7 @@ import type { ClearedRooms } from "./models/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
 import type { SecretDoor } from "./models/secret-door.ts";
+import type { Turn } from "./models/turn.ts";
 import { placePieceOnSpace, type Piece } from "./pieces/piece.ts";
 import type { SeatedPlayer } from "./players/seated-player.ts";
 import {
@@ -26,7 +27,6 @@ import {
   type DungeonSessionOptions,
   type PreparedDungeonSession,
 } from "./session/prepare-dungeon-session.ts";
-import type { Turn } from "./turns/turn.ts";
 
 export type { HeroTurnState };
 

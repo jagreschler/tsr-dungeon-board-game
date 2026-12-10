@@ -3,8 +3,8 @@ import { DebugMode } from "./debug-tools/debug-mode.ts";
 import { DebugTools } from "./debug-tools/debug-tools.ts";
 import { openDungeon } from "./open-dungeon.ts";
 import { placeBoard } from "./rendering/place-board.ts";
+import { mountTurnPanel } from "./rendering/turn-panel.ts";
 import { mountSecretDoorSearch } from "./secret-doors/mount-secret-door-search.ts";
-import { mountTurnPanel } from "./turns/turn-panel.ts";
 
 const app = document.querySelector("#app");
 

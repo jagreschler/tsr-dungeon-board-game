@@ -4,7 +4,7 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { EndTurn } from "../../src/commands/end-turn.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/pieces/hero-piece.ts";
-import { mountTurnPanel } from "../../src/turns/turn-panel.ts";
+import { mountTurnPanel } from "../../src/rendering/turn-panel.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

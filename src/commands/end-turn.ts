@@ -1,6 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { TurnEnded } from "../events/turn-ended.ts";
-import type { Turn } from "../turns/turn.ts";
+import type { Turn } from "../models/turn.ts";
 
 export class EndTurn {
   private readonly turn: Turn;
