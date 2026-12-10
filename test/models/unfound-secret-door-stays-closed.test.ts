@@ -13,6 +13,7 @@ describe("secret door search", () => {
     const found = gameContext.secretDoorsFound;
     const doors = SecretDoorDiscoveries.open("hero", found);
 
-    expect(canStepIntoNook(board, doors.usable())).toBe(false);
+    const turn = gameContext.turn;
+    expect(canStepIntoNook(board, doors.usable(turn))).toBe(false);
   });
 });

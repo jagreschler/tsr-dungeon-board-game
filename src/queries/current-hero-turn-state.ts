@@ -24,23 +24,25 @@ export function currentHeroTurnState(input: {
   turnHasEnded: boolean;
   gameContext: GameContext;
 }): HeroTurnState {
+  const gameContext = input.gameContext;
+  const turn = gameContext.turn;
   const spacesHeroCanMoveTo = input.turnHasEnded
     ? new Set<string>()
     : listSpacesAHeroCanMoveTo(
         input.board,
         input.piece.spaceIdentifier,
-        input.secretDoors.usable(),
+        input.secretDoors.usable(turn),
         [],
         input.clearedRooms.spaceIdentifiers(),
       );
   const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
-    input.gameContext,
+    gameContext,
   );
   const bordering = listSecretDoorsBorderingSpaceQuery.execute(
     input.piece.spaceIdentifier,
   );
   const secretDoorsToSearch = bordering.filter((door) =>
-    input.secretDoors.canSearch(door),
+    input.secretDoors.canSearch(door, turn),
   );
   const heroTurnState: HeroTurnState = {
     piece: input.piece,

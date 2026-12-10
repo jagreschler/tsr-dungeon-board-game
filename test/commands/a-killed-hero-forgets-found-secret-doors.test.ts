@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ForgetSecretDoors } from "../../src/commands/forget-secret-doors.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { secretDoorIdentifier } from "../../src/models/secret-door-list.ts";
 import {
-  readSecretDoorTurnRecordFromStore,
-  writeSecretDoorTurnRecordToStore,
-} from "../../src/repositories/secret-door-turn-record-repository.ts";
+  readTurnFromStore,
+  writeTurnToStore,
+} from "../../src/repositories/turn-repository.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   MemoryDoorStore,
@@ -21,20 +20,19 @@ describe("a killed hero", () => {
     const found = gameContext.secretDoorsFound;
     found.recordFound("hero", SECRET_DOOR);
     found.recordFound("elf", SECRET_DOOR);
-    const doorIdentifier = secretDoorIdentifier(SECRET_DOOR);
-    writeSecretDoorTurnRecordToStore(store, "hero", {
-      alreadySearched: true,
-      unopenedDoorIdentifiers: [doorIdentifier],
-    });
+    const turn = gameContext.turn;
+    turn.searchedForSecretDoors = true;
+    turn.secretDoorsFoundThisTurn.push(SECRET_DOOR);
+    writeTurnToStore(store, turn);
     const forgetSecretDoorsCommand = new ForgetSecretDoors(gameContext);
 
     forgetSecretDoorsCommand.execute("hero");
 
     expect(found.hasFound("hero", SECRET_DOOR)).toBe(false);
     expect(found.hasFound("elf", SECRET_DOOR)).toBe(true);
-    const turnRecord = readSecretDoorTurnRecordFromStore(store, "hero");
-    expect(turnRecord.unopenedDoorIdentifiers.length).toBe(0);
-    expect(turnRecord.alreadySearched).toBe(true);
+    const stored = readTurnFromStore(store);
+    expect(stored.secretDoorsFoundThisTurn.length).toBe(0);
+    expect(stored.searchedForSecretDoors).toBe(true);
 
     const reloaded = buildGameContextForTest(new FairDie(), {
       doorStore: store,

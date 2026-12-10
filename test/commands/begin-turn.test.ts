@@ -8,7 +8,7 @@ describe("beginning a turn", () => {
   it("publishes TurnBegan and the turn is not ended", () => {
     const gameContext = buildGameContextForTest();
     const turn = gameContext.turn;
-    turn.recordEnded();
+    turn.ended = true;
     const eventBus = gameContext.eventBus;
     let began = false;
     listen(eventBus, TurnBegan, () => {
@@ -19,14 +19,16 @@ describe("beginning a turn", () => {
     beginTurnCommand.run();
 
     expect(began).toBe(true);
-    expect(turn.hasEnded()).toBe(false);
+    const begun = gameContext.turn;
+    expect(begun.ended).toBe(false);
   });
 
   it("uses up a skipped turn, stays ended, and publishes nothing", () => {
     const gameContext = buildGameContextForTest();
     const turn = gameContext.turn;
-    turn.recordEnded();
-    turn.skipNextTurn();
+    const player = gameContext.player;
+    turn.ended = true;
+    player.turnsToSkip = 1;
     const eventBus = gameContext.eventBus;
     let began = false;
     listen(eventBus, TurnBegan, () => {
@@ -37,11 +39,13 @@ describe("beginning a turn", () => {
     beginTurnCommand.run();
 
     expect(began).toBe(false);
-    expect(turn.hasEnded()).toBe(true);
+    const skipped = gameContext.turn;
+    expect(skipped.ended).toBe(true);
 
     beginTurnCommand.run();
 
     expect(began).toBe(true);
-    expect(turn.hasEnded()).toBe(false);
+    const begun = gameContext.turn;
+    expect(begun.ended).toBe(false);
   });
 });

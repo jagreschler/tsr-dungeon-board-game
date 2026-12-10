@@ -1,21 +1,9 @@
-import {
-  copyDoor,
-  listHasDoor,
-  secretDoorIdentifier,
-} from "./secret-door-list.ts";
+import { copyDoor, listHasDoor } from "./secret-door-list.ts";
 import type { SecretDoor } from "./secret-door.ts";
 import type { SecretDoorsFound } from "./secret-doors-found.ts";
-
-export type SecretDoorTurnSnapshot = {
-  playerIdentifier: string;
-  alreadySearched: boolean;
-  unopenedDoorIdentifiers: string[];
-};
+import type { Turn } from "./turn.ts";
 
 export class SecretDoorDiscoveries {
-  private readonly doorsFoundThisTurn: SecretDoor[] = [];
-  private searchedThisTurn = false;
-
   private constructor(
     private readonly playerIdentifier: string,
     private readonly secretDoorsFound: SecretDoorsFound,
@@ -38,10 +26,11 @@ export class SecretDoorDiscoveries {
     return discoveries;
   }
 
-  usable(): readonly SecretDoor[] {
+  usable(turn: Turn): readonly SecretDoor[] {
     const doors: SecretDoor[] = [];
+    const foundThisTurn = turn.secretDoorsFoundThisTurn;
     for (const door of this.foundDoors()) {
-      if (listHasDoor(this.doorsFoundThisTurn, door) === true) {
+      if (listHasDoor(foundThisTurn, door) === true) {
         continue;
       }
       doors.push(door);
@@ -54,77 +43,45 @@ export class SecretDoorDiscoveries {
     return doors;
   }
 
-  maySearch(): boolean {
-    return this.searchedThisTurn === false;
+  maySearch(turn: Turn): boolean {
+    if (turn.ended === true) {
+      return false;
+    }
+    return turn.searchedForSecretDoors === false;
   }
 
-  canSearch(door: SecretDoor): boolean {
+  canSearch(door: SecretDoor, turn: Turn): boolean {
     if (this.hasFound(door) === true) {
       return false;
     }
-    if (this.maySearch() === false) {
-      return false;
-    }
-    return true;
+    return this.maySearch(turn);
   }
 
-  hasSearchedThisTurn(): boolean {
-    return this.searchedThisTurn;
-  }
-
-  recordSearch(outcome: { found: boolean; door: SecretDoor }): void {
-    this.searchedThisTurn = true;
-    if (outcome.found === true) {
-      this.rememberForNextTurn(outcome.door);
-    }
-  }
-
-  turnSnapshot(): SecretDoorTurnSnapshot {
-    const unopenedDoorIdentifiers: string[] = [];
-    for (const door of this.doorsFoundThisTurn) {
-      unopenedDoorIdentifiers.push(secretDoorIdentifier(door));
-    }
-    const snapshot: SecretDoorTurnSnapshot = {
-      playerIdentifier: this.playerIdentifier,
-      alreadySearched: this.searchedThisTurn,
-      unopenedDoorIdentifiers,
-    };
-    return snapshot;
-  }
-
-  restoreTurn(
-    alreadySearched: boolean,
-    unopenedDoorIdentifiers: readonly string[],
+  recordSearch(
+    outcome: { found: boolean; door: SecretDoor },
+    turn: Turn,
   ): void {
-    this.searchedThisTurn = alreadySearched;
-    this.doorsFoundThisTurn.length = 0;
-    for (const door of this.foundDoors()) {
-      const identifier = secretDoorIdentifier(door);
-      if (unopenedDoorIdentifiers.includes(identifier) === true) {
-        this.doorsFoundThisTurn.push(copyDoor(door));
-      }
+    turn.searchedForSecretDoors = true;
+    if (outcome.found === true) {
+      this.rememberForNextTurn(outcome.door, turn);
     }
-  }
-
-  clearTurn(): void {
-    this.doorsFoundThisTurn.length = 0;
-    this.searchedThisTurn = false;
   }
 
   private hasFound(door: SecretDoor): boolean {
     return this.secretDoorsFound.hasFound(this.playerIdentifier, door);
   }
 
-  private rememberForNextTurn(door: SecretDoor): void {
-    const alreadyOpen = listHasDoor(this.usable(), door);
+  private rememberForNextTurn(door: SecretDoor, turn: Turn): void {
+    const foundThisTurn = turn.secretDoorsFoundThisTurn;
+    const alreadyOpen = listHasDoor(this.usable(turn), door);
     this.secretDoorsFound.recordFound(this.playerIdentifier, door);
     if (alreadyOpen === true) {
       return;
     }
-    if (listHasDoor(this.doorsFoundThisTurn, door) === true) {
+    if (listHasDoor(foundThisTurn, door) === true) {
       return;
     }
-    this.doorsFoundThisTurn.push(copyDoor(door));
+    foundThisTurn.push(copyDoor(door));
   }
 
   private rememberUsable(door: SecretDoor): void {

@@ -9,21 +9,21 @@ import { buildGameContextForTest } from "../../src/test-support/build-game-conte
 describe("a wounded hero", () => {
   it("skips the next turn", () => {
     const gameContext = buildGameContextForTest();
-    const turn = gameContext.turn;
     const events = gameContext.events;
     const eventBus = gameContext.eventBus;
     let turnBegan = false;
     listen(eventBus, TurnBegan, () => {
       turnBegan = true;
     });
-    const listener = new SkippedTurnListener(turn, events);
+    const listener = new SkippedTurnListener(gameContext);
     listener.listenForHeroLightlyWounded();
 
     events.dispatchEvent(new HeroLightlyWounded("monster", "room", 2, 5));
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.run();
 
-    expect(turn.hasEnded()).toBe(true);
+    const skipped = gameContext.turn;
+    expect(skipped.ended).toBe(true);
     expect(turnBegan).toBe(false);
   });
 });

@@ -38,7 +38,7 @@ export class HeroAttackMonster extends EventTarget {
     const spaceIdentifier = attack.spaceIdentifier;
     const characterClass = attack.characterClass;
     const turn = this.gameContext.turn;
-    if (turn.hasEnded() === true) {
+    if (turn.ended === true) {
       return;
     }
     const values = monsterCombatValues(monsterName);

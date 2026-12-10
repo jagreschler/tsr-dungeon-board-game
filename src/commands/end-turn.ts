@@ -1,22 +1,20 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { TurnEnded } from "../events/turn-ended.ts";
-import type { Turn } from "../models/turn.ts";
+import { writeTurnToStore } from "../repositories/turn-repository.ts";
 
 export class EndTurn {
-  private readonly turn: Turn;
-  private readonly events: EventTarget;
-
-  constructor(gameContext: GameContext) {
-    this.turn = gameContext.turn;
-    this.events = gameContext.events;
-  }
+  constructor(private readonly gameContext: GameContext) {}
 
   execute(): void {
-    if (this.turn.hasEnded() === true) {
+    const turn = this.gameContext.turn;
+    if (turn.ended === true) {
       return;
     }
-    this.turn.recordEnded();
+    turn.ended = true;
+    const doorStore = this.gameContext.doorStore;
+    writeTurnToStore(doorStore, turn);
+    const events = this.gameContext.events;
     const ended = new TurnEnded();
-    this.events.dispatchEvent(ended);
+    events.dispatchEvent(ended);
   }
 }

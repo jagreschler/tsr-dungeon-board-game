@@ -1,9 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import {
-  readSecretDoorTurnRecordFromStore,
-  writeSecretDoorTurnRecordToStore,
-  type StoredSecretDoorTurnRecord,
-} from "../repositories/secret-door-turn-record-repository.ts";
+import { writeTurnToStore } from "../repositories/turn-repository.ts";
 
 export class ForgetSecretDoors {
   constructor(private readonly gameContext: GameContext) {}
@@ -11,19 +7,9 @@ export class ForgetSecretDoors {
   execute(playerIdentifier: string): void {
     const found = this.gameContext.secretDoorsFound;
     found.forget(playerIdentifier);
-    this.clearTurnRecord(playerIdentifier);
-  }
-
-  private clearTurnRecord(playerIdentifier: string): void {
+    const turn = this.gameContext.turn;
+    turn.secretDoorsFoundThisTurn.length = 0;
     const doorStore = this.gameContext.doorStore;
-    const stored = readSecretDoorTurnRecordFromStore(
-      doorStore,
-      playerIdentifier,
-    );
-    const turnRecord: StoredSecretDoorTurnRecord = {
-      alreadySearched: stored.alreadySearched,
-      unopenedDoorIdentifiers: [],
-    };
-    writeSecretDoorTurnRecordToStore(doorStore, playerIdentifier, turnRecord);
+    writeTurnToStore(doorStore, turn);
   }
 }
