@@ -22,8 +22,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
 - `src/queries/nearest-empty-corridor.ts` picks the light-wound retreat.
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
-- `src/commands/forget-secret-doors.ts` clears the killed hero's finds and that hero's turn record. `src/event-handlers/forget-secret-doors-listener.ts` hears `HeroKilled` and calls that command.
-- `src/event-handlers/skipped-turn-listener.ts` skips the next turn on `HeroLightlyWounded`.
+- `src/commands/forget-secret-doors.ts` clears the killed hero's finds and the secret doors found this turn. `src/event-handlers/forget-secret-doors-listener.ts` hears `HeroKilled` and calls that command.
+- `src/commands/skip-next-turn.ts` adds one skipped turn. `src/event-handlers/skipped-turn-listener.ts` hears `HeroLightlyWounded` and calls that command.
 - `src/commands/send-hero-to-start.ts` moves the hero to Start. `src/event-handlers/send-hero-to-start-listener.ts` hears `HeroKilled` and `HeroSeriouslyWounded` and calls that command.
 - `src/commands/retreat-hero-to-corridor.ts` moves the hero to the nearest empty corridor. `src/event-handlers/retreat-hero-to-corridor-listener.ts` hears `HeroLightlyWounded` and calls that command.
 - `src/factories/prepare-dungeon-session.ts` puts the board, the treasure decks, the hero's cards, the dropped pile, and the cleared-room list on `GameContext`. It builds the `TreasureDrop`, hands it to the drop listener, and passes one `GameContext` to `RespondToHeroAttackListener`. `ReclaimDroppedTreasureListener` and `DiscoverNewTreasureListener` hear `MonsterKilled` and call `ReclaimDroppedTreasure` and `DiscoverNewTreasure`. `MarkRoomClearedListener` hears that kill and calls `MarkRoomCleared`. With no store passed in, each save uses a `MemoryStore`.
@@ -31,7 +31,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/models/dropped-treasure.ts` keeps dropped cards by room until the next kill there. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards the Players section reads.
 - `src/events/battle-concluded.ts` fires when the battle is over: after a kill, or after the monster's strike back. `src/event-handlers/end-turn-after-battle-listener.ts` builds `EndTurn` and calls it on `BattleConcluded`. `test/commands/an-ended-turn-allows-no-attack.test.ts` proves an ended turn allows no attack. `test/event-handlers/a-miss-ends-the-turn-after-the-monster-strikes.test.ts` proves the strike is heard before the turn ends. `test/event-handlers/a-room-kill-is-settled-before-the-turn-ends.test.ts` proves the room, the new card, and the dropped cards are settled first.
-- `src/models/turn.ts` remembers a skipped turn. `src/commands/begin-turn.ts` uses that skip up, or starts the turn and publishes `TurnBegan`. `test/commands/begin-turn.test.ts` proves both.
+- `src/models/seated-player.ts` remembers how many turns to skip. `src/commands/begin-turn.ts` uses one skip up, or starts a new turn and publishes `TurnBegan`. `test/commands/begin-turn.test.ts` proves both.
 - `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.

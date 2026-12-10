@@ -5,4 +5,5 @@ export type SeatedPlayer = {
   identifier: string;
   characterClass: CharacterClass;
   treasure: HeroTreasure;
+  turnsToSkip: number;
 };

@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
-import { ResetSecretDoorTurnListener } from "../../src/event-handlers/reset-secret-door-turn-listener.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
-import { loadSecretDoorDiscoveries } from "../../src/repositories/secret-door-turn-record-repository.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   FixedDie,
@@ -16,15 +13,12 @@ import {
 describe("a searched secret door", () => {
   it("can be searched again on the next turn, and a reload keeps that", () => {
     const store = new MemoryDoorStore();
+    const board = hallAndNook();
     const gameContext = buildGameContextForTest(new FairDie(), {
-      board: hallAndNook(),
+      board,
       doorStore: store,
     });
-    const found = gameContext.secretDoorsFound;
-    const doors = SecretDoorDiscoveries.open("hero", found);
-    gameContext.secretDoorDiscoveries = doors;
-    const listener = new ResetSecretDoorTurnListener(gameContext);
-    listener.listenForTurnBegan();
+    const doors = gameContext.secretDoorDiscoveries;
 
     searchSecretDoor({
       gameContext,
@@ -34,14 +28,30 @@ describe("a searched secret door", () => {
       spaceIdentifier: "hall",
       door: SECRET_DOOR,
     });
-    expect(doors.maySearch()).toBe(false);
+    const turn = gameContext.turn;
+    expect(doors.maySearch(turn)).toBe(false);
+
+    const duringTheTurn = buildGameContextForTest(new FairDie(), {
+      board,
+      doorStore: store,
+    });
+    const savedTurn = duringTheTurn.turn;
+    const savedDoors = duringTheTurn.secretDoorDiscoveries;
+    expect(savedTurn.searchedForSecretDoors).toBe(true);
+    expect(savedDoors.maySearch(savedTurn)).toBe(false);
 
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.run();
-    expect(doors.maySearch()).toBe(true);
+    const nextTurn = gameContext.turn;
+    expect(doors.maySearch(nextTurn)).toBe(true);
 
-    const loaded = SecretDoorDiscoveries.open("hero", found);
-    loadSecretDoorDiscoveries(store, loaded);
-    expect(loaded.maySearch()).toBe(true);
+    const loaded = buildGameContextForTest(new FairDie(), {
+      board,
+      doorStore: store,
+    });
+    const loadedTurn = loaded.turn;
+    const loadedDoors = loaded.secretDoorDiscoveries;
+    expect(loadedTurn.searchedForSecretDoors).toBe(false);
+    expect(loadedDoors.maySearch(loadedTurn)).toBe(true);
   });
 });

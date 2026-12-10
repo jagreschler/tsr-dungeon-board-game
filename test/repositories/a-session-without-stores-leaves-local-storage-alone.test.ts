@@ -7,7 +7,7 @@ import { createPiece } from "../../src/models/piece.ts";
 import { CLEARED_ROOMS_STORAGE_KEY } from "../../src/repositories/cleared-room-repository.ts";
 import { DROPPED_TREASURE_STORAGE_KEY } from "../../src/repositories/dropped-treasure-repository.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
-import { SECRET_DOOR_TURN_RECORDS_STORAGE_KEY } from "../../src/repositories/secret-door-turn-record-repository.ts";
+import { TURN_STORAGE_KEY } from "../../src/repositories/turn-repository.ts";
 import {
   meetingFaces,
   numberForClass,
@@ -67,8 +67,6 @@ describe("a session built without stores", () => {
     expect(window.localStorage.getItem(SECRET_DOOR_DISCOVERERS_STORAGE_KEY)).toBe(
       null,
     );
-    expect(window.localStorage.getItem(SECRET_DOOR_TURN_RECORDS_STORAGE_KEY)).toBe(
-      null,
-    );
+    expect(window.localStorage.getItem(TURN_STORAGE_KEY)).toBe(null);
   });
 });

@@ -80,7 +80,7 @@ describe("a missed attack", () => {
     });
 
     const turn = gameContext.turn;
-    expect(turn.hasEnded()).toBe(true);
+    expect(turn.ended).toBe(true);
     expect(heard).toEqual([
       HeroLightlyWounded.eventName,
       TurnEnded.eventName,

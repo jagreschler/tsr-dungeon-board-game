@@ -7,15 +7,16 @@ import { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { SeatedPlayer } from "../models/seated-player.ts";
+import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { Turn } from "../models/turn.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
-import { openSecretDoorDiscoveries } from "../repositories/secret-door-turn-record-repository.ts";
+import { readTurnFromStore } from "../repositories/turn-repository.ts";
 
 export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;
@@ -49,13 +50,18 @@ export function buildGameContextForTest(
     overrides.clearedRooms ?? new ClearedRooms(clearedRoomStore);
   const secretDoorsFound =
     overrides.secretDoorsFound ?? new SecretDoorsFound(doorStore);
-  const secretDoorDiscoveries = openSecretDoorDiscoveries(
+  const secretDoorDiscoveries = SecretDoorDiscoveries.open(
     "hero",
     secretDoorsFound,
-    doorStore,
   );
   const events = new EventTarget();
-  const turn = new Turn();
+  const turn = readTurnFromStore(doorStore);
+  const player: SeatedPlayer = {
+    identifier: "hero",
+    characterClass: "hero",
+    treasure: heroTreasure,
+    turnsToSkip: 0,
+  };
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -70,6 +76,7 @@ export function buildGameContextForTest(
     clearedRooms,
     secretDoorDiscoveries,
     secretDoorsFound,
+    player,
     turn,
     events,
   };

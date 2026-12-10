@@ -34,5 +34,6 @@ function heroCanEnterTheNook(board: Board, store: MemoryDoorStore): boolean {
   const gameContext = buildGameContextForTest(die, { doorStore: store });
   const found = gameContext.secretDoorsFound;
   const hero = SecretDoorDiscoveries.open("hero", found);
-  return canStepIntoNook(board, hero.usable());
+  const turn = gameContext.turn;
+  return canStepIntoNook(board, hero.usable(turn));
 }

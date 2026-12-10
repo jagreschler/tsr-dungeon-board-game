@@ -5,7 +5,6 @@ import {
   type TreasureDecks,
 } from "../catalogs/treasure-decks.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
-import { EndTurn } from "../commands/end-turn.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { TreasureDrop } from "../commands/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
@@ -15,7 +14,6 @@ import { EndTurnAfterBattleListener } from "../event-handlers/end-turn-after-bat
 import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
 import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
-import { ResetSecretDoorTurnListener } from "../event-handlers/reset-secret-door-turn-listener.ts";
 import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
 import { RetreatHeroToCorridorListener } from "../event-handlers/retreat-hero-to-corridor-listener.ts";
 import { SendHeroToStartListener } from "../event-handlers/send-hero-to-start-listener.ts";
@@ -29,16 +27,17 @@ import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
-import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
+import type { SeatedPlayer } from "../models/seated-player.ts";
+import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
-import { Turn } from "../models/turn.ts";
+import type { Turn } from "../models/turn.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
-import { openSecretDoorDiscoveries } from "../repositories/secret-door-turn-record-repository.ts";
+import { readTurnFromStore } from "../repositories/turn-repository.ts";
 
 export type DungeonSessionOptions = {
   foundSecretDoors?: readonly SecretDoor[];
@@ -87,13 +86,18 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
-  const secretDoorDiscoveries = openSecretDoorDiscoveries(
+  const secretDoorDiscoveries = SecretDoorDiscoveries.open(
     placed.identifier,
     secretDoorsFound,
-    doorStore,
     options.foundSecretDoors,
   );
-  const turn = new Turn();
+  const turn = readTurnFromStore(doorStore);
+  const player: SeatedPlayer = {
+    identifier: placed.identifier,
+    characterClass,
+    treasure: heroTreasure,
+    turnsToSkip: 0,
+  };
   const gameContext: GameContext = {
     die,
     eventBus,
@@ -108,6 +112,7 @@ export function prepareDungeonSession(
     clearedRooms,
     secretDoorDiscoveries,
     secretDoorsFound,
+    player,
     turn,
     events: session,
   };
@@ -118,14 +123,6 @@ export function prepareDungeonSession(
     session,
     "step",
   );
-  const resetSecretDoorTurnListener = new ResetSecretDoorTurnListener(
-    gameContext,
-  );
-  resetSecretDoorTurnListener.listenForTurnBegan();
-  if (secretDoorDiscoveries.hasSearchedThisTurn() === true) {
-    const endTurnCommand = new EndTurn(gameContext);
-    endTurnCommand.execute();
-  }
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const heroAttackMonsterCommand =
     options.fight ?? new HeroAttackMonster(gameContext);
@@ -156,7 +153,7 @@ export function prepareDungeonSession(
   treasureDrops.listenForHeroHarmEvents();
   const forgetSecretDoorsListener = new ForgetSecretDoorsListener(gameContext);
   forgetSecretDoorsListener.listenForHeroKilled(session, piece.identifier);
-  const skippedTurn = new SkippedTurnListener(turn, session);
+  const skippedTurn = new SkippedTurnListener(gameContext);
   skippedTurn.listenForHeroLightlyWounded();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
   stopAtUnfoundSecretDoor.listenForHeroMoved(session);
@@ -168,7 +165,10 @@ export function prepareDungeonSession(
   retreatHeroToCorridorListener.listenForHeroLightlyWounded(
     session,
     piece.identifier,
-    () => secretDoorDiscoveries.usable(),
+    () => {
+      const openTurn = gameContext.turn;
+      return secretDoorDiscoveries.usable(openTurn);
+    },
   );
   return {
     piece: placed,

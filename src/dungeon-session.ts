@@ -93,18 +93,14 @@ export class DungeonSession extends EventTarget {
   heroTurnState(): HeroTurnState {
     const heroTurnState = currentHeroTurnState({
       ...this.buildHeroState(),
-      turnHasEnded: this.preparedDungeonSession.turn.hasEnded(),
+      turnHasEnded: this.gameContext.turn.ended,
       gameContext: this.gameContext,
     });
     return heroTurnState;
   }
 
   players(): readonly SeatedPlayer[] {
-    const seated: SeatedPlayer = {
-      identifier: this.preparedDungeonSession.piece.identifier,
-      characterClass: this.preparedDungeonSession.characterClass,
-      treasure: this.preparedDungeonSession.heroTreasure,
-    };
+    const seated = this.gameContext.player;
     return [seated];
   }
 
@@ -141,7 +137,7 @@ export class DungeonSession extends EventTarget {
       piece,
       secretDoors: this.preparedDungeonSession.secretDoors,
       clearedRooms: this.preparedDungeonSession.clearedRooms,
-      turn: this.preparedDungeonSession.turn,
+      turn: this.gameContext.turn,
       events: this,
       characterClass: this.preparedDungeonSession.characterClass,
       die: this.preparedDungeonSession.die,

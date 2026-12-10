@@ -1734,3 +1734,11 @@ Preparing the session builds the game at startup, so it lives in factories. `pre
 ## 2026-12-10 — SecretDoorDiscoveries only holds this turn
 
 The model remembers whether this player already searched and which finds stay shut. The turn-record repository saves that record and loads it back. Searching writes the record after it changes the turn. `ResetSecretDoorTurn` clears it, and a listener runs that command when `TurnBegan` is heard.
+
+## 2026-12-10 — Each turn is a new Turn
+
+`Turn` holds only that turn: whether it has ended, whether the player searched for a secret door, and the secret doors found this turn. It has no rules and publishes nothing. `turnsToSkip` lasts across turns, so it moved onto `SeatedPlayer`.
+
+The current turn is saved under `dungeon.turn`. That replaces `dungeon.secret-door-turn-records`. Searching writes it. Ending the turn writes it and publishes `TurnEnded`. A reload reads that turn back and does not start another one. `BeginTurn` is what replaces it: a normal begin saves a new turn that has not ended and publishes `TurnBegan`. A skipped begin saves a new turn that has ended and publishes nothing. A new turn is ended only in that skip.
+
+`SecretDoorDiscoveries` keeps who found which doors. The caller passes the current `Turn` into the methods that need this turn's search. `ResetSecretDoorTurn` is gone. `SkipNextTurn` adds one to `turnsToSkip`. Its listener only calls that command.

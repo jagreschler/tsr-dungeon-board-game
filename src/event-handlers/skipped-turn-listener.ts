@@ -1,16 +1,19 @@
-import { listen } from "../events/listen.ts";
+import { SkipNextTurn } from "../commands/skip-next-turn.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
-import type { Turn } from "../models/turn.ts";
+import { listen } from "../events/listen.ts";
 
 export class SkippedTurnListener {
-  constructor(
-    private readonly turn: Turn,
-    private readonly events: EventTarget,
-  ) {}
+  private readonly skipNextTurnCommand: SkipNextTurn;
+
+  constructor(private readonly gameContext: GameContext) {
+    this.skipNextTurnCommand = new SkipNextTurn(gameContext);
+  }
 
   listenForHeroLightlyWounded(): void {
-    listen(this.events, HeroLightlyWounded, () => {
-      this.turn.skipNextTurn();
+    const events = this.gameContext.events;
+    listen(events, HeroLightlyWounded, () => {
+      this.skipNextTurnCommand.execute();
     });
   }
 }
