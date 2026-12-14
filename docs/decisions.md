@@ -1745,4 +1745,4 @@ The current turn is saved under `dungeon.turn`. That replaces `dungeon.secret-do
 
 ## 2026-12-14 — A miss is MonsterSurvived
 
-Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened. It pairs with `MonsterKilled` and `HeroWounded`.
+Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened. It pairs with `MonsterKilled`, the way the monster's strike ends in results like `HeroKilled`, `HeroSeriouslyWounded`, and `HeroLightlyWounded`.
