@@ -1742,3 +1742,7 @@ The model remembers whether this player already searched and which finds stay sh
 The current turn is saved under `dungeon.turn`. That replaces `dungeon.secret-door-turn-records`. Searching writes it. Ending the turn writes it and publishes `TurnEnded`. A reload reads that turn back and does not start another one. `BeginTurn` is what replaces it: a normal begin saves a new turn that has not ended and publishes `TurnBegan`. A skipped begin saves a new turn that has ended and publishes nothing. A new turn is ended only in that skip.
 
 `SecretDoorDiscoveries` keeps who found which doors. The caller passes the current `Turn` into the methods that need this turn's search. `ResetSecretDoorTurn` is gone. `SkipNextTurn` adds one to `turnsToSkip`. Its listener only calls that command.
+
+## 2026-12-14 — A miss is MonsterSurvived
+
+Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened. It pairs with `MonsterKilled`, the way the monster's strike ends in results like `HeroKilled`, `HeroSeriouslyWounded`, and `HeroLightlyWounded`.

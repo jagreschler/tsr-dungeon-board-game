@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RespondToHeroAttackListener } from "../../src/event-handlers/respond-to-hero-attack-listener.ts";
-import { HeroAttackFailed } from "../../src/events/hero-attack-failed.ts";
+import { MonsterSurvived } from "../../src/events/monster-survived.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
@@ -19,10 +19,10 @@ describe("a missed swing", () => {
     const respondToHeroAttackListener = new RespondToHeroAttackListener(
       gameContext,
     );
-    respondToHeroAttackListener.listenForHeroAttackFailed(sessionEvents);
+    respondToHeroAttackListener.listenForMonsterSurvived(sessionEvents);
     const attacks = recordAttacks(sessionEvents);
-    const missed = new HeroAttackFailed("monster", "room", 3, 5);
-    eventBus.publish(missed);
+    const survived = new MonsterSurvived("monster", "room", 3, 5);
+    eventBus.publish(survived);
 
     expect(attacks).toHaveLength(1);
     const attack = attacks[0];

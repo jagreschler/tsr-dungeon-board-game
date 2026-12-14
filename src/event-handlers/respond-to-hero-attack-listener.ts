@@ -1,6 +1,6 @@
 import { AttackHero } from "../commands/attack-hero.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import { HeroAttackFailed } from "../events/hero-attack-failed.ts";
+import { MonsterSurvived } from "../events/monster-survived.ts";
 import { listen } from "../events/listen.ts";
 
 export class RespondToHeroAttackListener {
@@ -10,14 +10,14 @@ export class RespondToHeroAttackListener {
     this.attackHeroCommand = new AttackHero(gameContext);
   }
 
-  listenForHeroAttackFailed(sessionEvents: EventTarget): void {
-    listen(this.gameContext.eventBus, HeroAttackFailed, (event) => {
+  listenForMonsterSurvived(sessionEvents: EventTarget): void {
+    listen(this.gameContext.eventBus, MonsterSurvived, (event) => {
       this.rollStrike(event, sessionEvents);
     });
   }
 
   private rollStrike(
-    event: HeroAttackFailed,
+    event: MonsterSurvived,
     sessionEvents: EventTarget,
   ): void {
     const monsterName = event.monsterName;
