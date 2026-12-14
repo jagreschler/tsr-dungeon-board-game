@@ -143,7 +143,7 @@ export function prepareDungeonSession(
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
-  respondToHeroAttackListener.listenForHeroAttackFailed(session);
+  respondToHeroAttackListener.listenForMonsterSurvived(session);
   const treasureDrop = new TreasureDrop(
     gameContext.heroTreasure,
     gameContext.droppedTreasure,
