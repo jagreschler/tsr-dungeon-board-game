@@ -10,7 +10,7 @@ export class ChangePieceLocation {
     this.findPieceLocationQuery = new FindPieceLocation(gameContext);
   }
 
-  execute(
+  call(
     pieceIdentifier: string,
     spaceIdentifier: string,
     events: EventTarget,

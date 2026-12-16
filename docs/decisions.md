@@ -1760,3 +1760,5 @@ Commands run with one method name, `call`, because it is short and easy to say. 
 `ReclaimDroppedTreasure`, `ForgetSecretDoors`, and `SendHeroToStart` now use `call`.
 
 `RetreatHeroToCorridor` and `EndTurn` now use `call`.
+
+`ChangePieceLocation` now uses `call`, so every command runs with `call`.

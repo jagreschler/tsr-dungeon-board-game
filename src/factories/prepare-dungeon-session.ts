@@ -117,7 +117,7 @@ export function prepareDungeonSession(
     events: session,
   };
   const changePieceLocationCommand = new ChangePieceLocation(gameContext);
-  changePieceLocationCommand.execute(
+  changePieceLocationCommand.call(
     placed.identifier,
     placed.spaceIdentifier,
     session,
