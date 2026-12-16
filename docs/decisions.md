@@ -1750,3 +1750,7 @@ Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened
 ## 2026-12-15 — A map of the design patterns
 
 `docs/design-patterns.md` names each pattern this game already uses, what it is for, and a real file to open. New code can follow those same shapes.
+
+## 2026-12-15 — Commands run with one method name
+
+Commands run with one method name, `call`, because it is short and easy to say. `AttackHero` and `HeroAttackMonster` already use it. This PR moves `BeginTurn`. The `execute` commands follow in small PRs.

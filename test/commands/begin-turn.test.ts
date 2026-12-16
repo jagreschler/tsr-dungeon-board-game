@@ -16,7 +16,7 @@ describe("beginning a turn", () => {
     });
     const beginTurnCommand = new BeginTurn(gameContext);
 
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     expect(began).toBe(true);
     const begun = gameContext.turn;
@@ -36,13 +36,13 @@ describe("beginning a turn", () => {
     });
     const beginTurnCommand = new BeginTurn(gameContext);
 
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     expect(began).toBe(false);
     const skipped = gameContext.turn;
     expect(skipped.ended).toBe(true);
 
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     expect(began).toBe(true);
     const begun = gameContext.turn;

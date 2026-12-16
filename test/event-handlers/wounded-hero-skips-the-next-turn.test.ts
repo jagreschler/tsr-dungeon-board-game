@@ -20,7 +20,7 @@ describe("a wounded hero", () => {
 
     events.dispatchEvent(new HeroLightlyWounded("monster", "room", 2, 5));
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     const skipped = gameContext.turn;
     expect(skipped.ended).toBe(true);

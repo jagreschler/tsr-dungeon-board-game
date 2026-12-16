@@ -31,7 +31,7 @@ describe("secret door search", () => {
       door: SECRET_DOOR,
     });
     const beginTurnCommand = new BeginTurn(elfContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     const elfTurn = elfContext.turn;
     const heroTurn = heroContext.turn;

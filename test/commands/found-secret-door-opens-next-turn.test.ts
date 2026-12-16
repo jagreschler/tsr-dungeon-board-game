@@ -32,7 +32,7 @@ describe("secret door search", () => {
     const turn = gameContext.turn;
     expect(canStepIntoNook(board, doors.usable(turn))).toBe(false);
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
     const nextTurn = gameContext.turn;
     expect(canStepIntoNook(board, doors.usable(nextTurn))).toBe(true);
   });
