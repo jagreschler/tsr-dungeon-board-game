@@ -16,10 +16,10 @@ export class SendHeroToStartListener {
     pieceIdentifier: string,
   ): void {
     listen(events, HeroKilled, () => {
-      this.sendHeroToStartCommand.execute(pieceIdentifier, events);
+      this.sendHeroToStartCommand.call(pieceIdentifier, events);
     });
     listen(events, HeroSeriouslyWounded, () => {
-      this.sendHeroToStartCommand.execute(pieceIdentifier, events);
+      this.sendHeroToStartCommand.call(pieceIdentifier, events);
     });
   }
 }

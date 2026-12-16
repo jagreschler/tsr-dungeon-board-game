@@ -9,7 +9,7 @@ export class SendHeroToStart {
     this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
   }
 
-  execute(pieceIdentifier: string, events: EventTarget): void {
+  call(pieceIdentifier: string, events: EventTarget): void {
     const board = this.gameContext.board;
     const destination = startSpaceIdentifier(board);
     if (destination === undefined) {

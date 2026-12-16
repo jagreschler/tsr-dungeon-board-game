@@ -15,7 +15,7 @@ export class ReclaimDroppedTreasureListener {
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
-      this.reclaimDroppedTreasureCommand.execute(event.spaceIdentifier);
+      this.reclaimDroppedTreasureCommand.call(event.spaceIdentifier);
     });
   }
 }

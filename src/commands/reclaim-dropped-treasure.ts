@@ -5,7 +5,7 @@ import type { TreasureCard } from "../models/treasure-card.ts";
 export class ReclaimDroppedTreasure {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(spaceIdentifier: string): void {
+  call(spaceIdentifier: string): void {
     const droppedTreasure = this.gameContext.droppedTreasure;
     const heroTreasure = this.gameContext.heroTreasure;
     const recovered = droppedTreasure.collect(spaceIdentifier);

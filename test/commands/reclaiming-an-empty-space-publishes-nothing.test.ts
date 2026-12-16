@@ -23,7 +23,7 @@ describe("reclaiming an empty space", () => {
     const reclaimDroppedTreasureCommand = new ReclaimDroppedTreasure(
       gameContext,
     );
-    reclaimDroppedTreasureCommand.execute("green-room");
+    reclaimDroppedTreasureCommand.call("green-room");
 
     const held = hero.heldCards();
     expect(held.length).toBe(0);

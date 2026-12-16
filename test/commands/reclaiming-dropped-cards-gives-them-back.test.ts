@@ -28,7 +28,7 @@ describe("reclaiming dropped cards", () => {
     const reclaimDroppedTreasureCommand = new ReclaimDroppedTreasure(
       gameContext,
     );
-    reclaimDroppedTreasureCommand.execute(roomIdentifier);
+    reclaimDroppedTreasureCommand.call(roomIdentifier);
 
     const held = hero.heldCards();
     expect(held.length).toBe(2);

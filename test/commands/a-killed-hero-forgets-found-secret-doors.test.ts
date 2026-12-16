@@ -26,7 +26,7 @@ describe("a killed hero", () => {
     writeTurnToStore(store, turn);
     const forgetSecretDoorsCommand = new ForgetSecretDoors(gameContext);
 
-    forgetSecretDoorsCommand.execute("hero");
+    forgetSecretDoorsCommand.call("hero");
 
     expect(found.hasFound("hero", SECRET_DOOR)).toBe(false);
     expect(found.hasFound("elf", SECRET_DOOR)).toBe(true);

@@ -14,7 +14,7 @@ describe("sending a hero to Start", () => {
     const events = new EventTarget();
     const sendHeroToStartCommand = new SendHeroToStart(gameContext);
 
-    sendHeroToStartCommand.execute("hero", events);
+    sendHeroToStartCommand.call("hero", events);
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const space = findSpace(dungeonBoard, positions.hero ?? "");
