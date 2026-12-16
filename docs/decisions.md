@@ -1746,3 +1746,7 @@ The current turn is saved under `dungeon.turn`. That replaces `dungeon.secret-do
 ## 2026-12-14 — A miss is MonsterSurvived
 
 Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened. It pairs with `MonsterKilled`, the way the monster's strike ends in results like `HeroKilled`, `HeroSeriouslyWounded`, and `HeroLightlyWounded`.
+
+## 2026-12-15 — A map of the design patterns
+
+`docs/design-patterns.md` names each pattern this game already uses, what it is for, and a real file to open. New code can follow those same shapes.
