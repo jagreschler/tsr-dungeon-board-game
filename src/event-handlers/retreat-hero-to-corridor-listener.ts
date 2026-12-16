@@ -17,7 +17,7 @@ export class RetreatHeroToCorridorListener {
     usableSecretDoors: () => readonly SecretDoor[],
   ): void {
     listen(events, HeroLightlyWounded, (event) => {
-      this.retreatHeroToCorridorCommand.execute(
+      this.retreatHeroToCorridorCommand.call(
         event.spaceIdentifier,
         pieceIdentifier,
         usableSecretDoors,

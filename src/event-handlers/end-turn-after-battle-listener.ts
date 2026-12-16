@@ -13,7 +13,7 @@ export class EndTurnAfterBattleListener {
   listenForBattleConcluded(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, BattleConcluded, () => {
-      this.endTurnCommand.execute();
+      this.endTurnCommand.call();
     });
   }
 }

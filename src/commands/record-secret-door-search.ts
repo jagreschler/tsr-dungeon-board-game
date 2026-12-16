@@ -30,7 +30,7 @@ export function recordSecretDoorSearch(input: {
     return;
   }
   const endTurnCommand = new EndTurn(input.gameContext);
-  endTurnCommand.execute();
+  endTurnCommand.call();
   input.events.dispatchEvent(
     secretDoorRolled(
       result.found,
