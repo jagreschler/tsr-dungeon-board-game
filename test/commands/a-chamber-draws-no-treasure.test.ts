@@ -45,7 +45,7 @@ describe("a chamber", () => {
       published.push(EVENT_TREASURE_FOUND);
     });
     const discoverNewTreasureCommand = new DiscoverNewTreasure(gameContext);
-    discoverNewTreasureCommand.execute(chamberIdentifier);
+    discoverNewTreasureCommand.call(chamberIdentifier);
 
     const held = hero.heldCards();
     expect(held.length).toBe(0);

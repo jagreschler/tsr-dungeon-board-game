@@ -13,7 +13,7 @@ export class DiscoverNewTreasureListener {
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
-      this.discoverNewTreasureCommand.execute(event.spaceIdentifier);
+      this.discoverNewTreasureCommand.call(event.spaceIdentifier);
     });
   }
 }

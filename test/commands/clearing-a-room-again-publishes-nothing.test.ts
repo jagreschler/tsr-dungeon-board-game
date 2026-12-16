@@ -15,8 +15,8 @@ describe("clearing a room again", () => {
       published.push(event.spaceIdentifier);
     });
     const markRoomClearedCommand = new MarkRoomCleared(gameContext);
-    markRoomClearedCommand.execute(roomIdentifier);
-    markRoomClearedCommand.execute(roomIdentifier);
+    markRoomClearedCommand.call(roomIdentifier);
+    markRoomClearedCommand.call(roomIdentifier);
 
     expect(published).toEqual([roomIdentifier]);
   });

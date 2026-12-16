@@ -8,7 +8,7 @@ A command changes the game. It does one action, then it stops.
 
 `src/commands/mark-room-cleared.ts` marks a room cleared and publishes `RoomCleared` (`src/events/room-cleared.ts`). `src/commands/attack-hero.ts` rolls the monster's strike. `src/commands/begin-turn.ts` saves a new turn and publishes `TurnBegan` (`src/events/turn-began.ts`). When the hero must skip, that command saves a turn that is already over and publishes nothing.
 
-A command class takes the game context in `src/contexts/game-context.ts` and runs with one method. `MarkRoomCleared` uses `execute`. `AttackHero` uses `call`. `BeginTurn` uses `call`. `src/commands/move-hero-to.ts` is a function that does the same job: it moves the hero, and it publishes `RoomEntered` (`src/events/room-entered.ts`) for an uncleared level 1 room.
+A command class takes the game context in `src/contexts/game-context.ts` and runs with one method. `MarkRoomCleared` uses `call`. `AttackHero` uses `call`. `BeginTurn` uses `call`. `src/commands/move-hero-to.ts` is a function that does the same job: it moves the hero, and it publishes `RoomEntered` (`src/events/room-entered.ts`) for an uncleared level 1 room.
 
 ## Query
 

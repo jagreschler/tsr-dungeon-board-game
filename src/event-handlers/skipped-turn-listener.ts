@@ -13,7 +13,7 @@ export class SkippedTurnListener {
   listenForHeroLightlyWounded(): void {
     const events = this.gameContext.events;
     listen(events, HeroLightlyWounded, () => {
-      this.skipNextTurnCommand.execute();
+      this.skipNextTurnCommand.call();
     });
   }
 }

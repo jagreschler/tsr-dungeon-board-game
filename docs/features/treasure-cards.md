@@ -11,7 +11,7 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 - `src/models/deck.ts` shuffles and draws for monsters and treasure.
 - `src/catalogs/treasure-cards.ts` is the 1981 list by level. `src/catalogs/treasure-card-pile.ts` builds those lists, and `src/catalogs/treasure-decks.ts` shuffles one deck per level.
 - `src/commands/reclaim-dropped-treasure.ts` gives back cards dropped in that space and publishes `TreasureReclaimed` when there are any. `execute` takes the space id.
-- `src/commands/discover-new-treasure.ts` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. `execute` takes the space id. The two commands do not call each other.
+- `src/commands/discover-new-treasure.ts` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. `call` takes the space id. The two commands do not call each other.
 - `src/event-handlers/reclaim-dropped-treasure-listener.ts` and `src/event-handlers/discover-new-treasure-listener.ts` hear `MonsterKilled` and call those commands.
 - `src/events/treasure-found.ts`, `src/events/treasure-dropped.ts`, and `src/events/treasure-reclaimed.ts` are those events.
 - `src/models/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.

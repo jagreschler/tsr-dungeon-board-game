@@ -6,7 +6,7 @@ import type { TreasureCard } from "../models/treasure-card.ts";
 export class DiscoverNewTreasure {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(spaceIdentifier: string): void {
+  call(spaceIdentifier: string): void {
     const board = this.gameContext.board;
     const space = findSpace(board, spaceIdentifier);
     if (space === undefined) {

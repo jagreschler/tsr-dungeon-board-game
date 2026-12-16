@@ -4,7 +4,7 @@ import { RoomCleared } from "../events/room-cleared.ts";
 export class MarkRoomCleared {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(spaceIdentifier: string): void {
+  call(spaceIdentifier: string): void {
     const clearedRooms = this.gameContext.clearedRooms;
     if (clearedRooms.has(spaceIdentifier) === true) {
       return;
