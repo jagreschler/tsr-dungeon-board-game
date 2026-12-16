@@ -19,7 +19,7 @@ export function moveHeroTo(input: {
 }): void {
   const piece = placePieceOnSpace(input.piece, input.spaceIdentifier);
   input.storePiece(piece);
-  input.changePieceLocationCommand.execute(
+  input.changePieceLocationCommand.call(
     piece.identifier,
     piece.spaceIdentifier,
     input.events,

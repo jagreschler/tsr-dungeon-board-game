@@ -24,7 +24,7 @@ describe("moving a piece", () => {
     });
     const changePieceLocationCommand = new ChangePieceLocation(gameContext);
 
-    changePieceLocationCommand.execute("pawn", "gate", events, "step");
+    changePieceLocationCommand.call("pawn", "gate", events, "step");
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     expect(positions.pawn).toBe("gate");

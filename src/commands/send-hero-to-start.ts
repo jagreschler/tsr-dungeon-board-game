@@ -15,7 +15,7 @@ export class SendHeroToStart {
     if (destination === undefined) {
       return;
     }
-    this.changePieceLocationCommand.execute(
+    this.changePieceLocationCommand.call(
       pieceIdentifier,
       destination,
       events,
