@@ -27,7 +27,7 @@ describe("the next turn button", () => {
 
     const gameContext = session.gameContext;
     const endTurnCommand = new EndTurn(gameContext);
-    endTurnCommand.execute();
+    endTurnCommand.call();
 
     const button = app.querySelector("[data-begin-next-turn]");
     expect(button instanceof HTMLButtonElement).toBe(true);

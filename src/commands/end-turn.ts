@@ -5,7 +5,7 @@ import { writeTurnToStore } from "../repositories/turn-repository.ts";
 export class EndTurn {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(): void {
+  call(): void {
     const turn = this.gameContext.turn;
     if (turn.ended === true) {
       return;

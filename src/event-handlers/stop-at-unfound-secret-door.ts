@@ -27,7 +27,7 @@ export class StopAtUnfoundSecretDoor {
       if (beside === false) {
         return;
       }
-      this.endTurnCommand.execute();
+      this.endTurnCommand.call();
     });
   }
 }

@@ -13,7 +13,7 @@ export class RetreatHeroToCorridor {
     this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
   }
 
-  execute(
+  call(
     roomIdentifier: string,
     pieceIdentifier: string,
     usableSecretDoors: () => readonly SecretDoor[],

@@ -22,7 +22,7 @@ describe("retreating a lightly wounded hero", () => {
     const events = new EventTarget();
     const retreatHeroToCorridorCommand = new RetreatHeroToCorridor(gameContext);
 
-    retreatHeroToCorridorCommand.execute(
+    retreatHeroToCorridorCommand.call(
       roomIdentifier,
       "hero",
       () => [],
