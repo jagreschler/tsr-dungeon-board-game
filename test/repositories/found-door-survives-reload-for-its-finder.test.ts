@@ -32,7 +32,7 @@ describe("a found secret door", () => {
       door: SECRET_DOOR,
     });
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
 
     const loadedHero = SecretDoorDiscoveries.open("hero", found);
     const loadedElf = SecretDoorDiscoveries.open("elf", found);

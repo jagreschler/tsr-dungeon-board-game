@@ -41,7 +41,7 @@ describe("a searched secret door", () => {
     expect(savedDoors.maySearch(savedTurn)).toBe(false);
 
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
     const nextTurn = gameContext.turn;
     expect(doors.maySearch(nextTurn)).toBe(true);
 

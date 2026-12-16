@@ -46,7 +46,7 @@ describe("an ended turn", () => {
     expect(kills).toHaveLength(1);
 
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
     heroAttackMonsterCommand.call(attack);
 
     expect(kills).toHaveLength(2);

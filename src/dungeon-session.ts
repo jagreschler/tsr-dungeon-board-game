@@ -127,7 +127,7 @@ export class DungeonSession extends EventTarget {
   beginNextTurn(): void {
     const gameContext = this.gameContext;
     const beginTurnCommand = new BeginTurn(gameContext);
-    beginTurnCommand.run();
+    beginTurnCommand.call();
   }
 
   private buildHeroState(): HeroState {

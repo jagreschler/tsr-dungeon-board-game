@@ -6,7 +6,7 @@ import { writeTurnToStore } from "../repositories/turn-repository.ts";
 export class BeginTurn {
   constructor(private readonly gameContext: GameContext) {}
 
-  run(): void {
+  call(): void {
     if (this.shouldSkipTurn() === true) {
       const player = this.gameContext.player;
       player.turnsToSkip -= 1;
