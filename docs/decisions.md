@@ -1756,3 +1756,5 @@ Renamed `HeroAttackFailed` to `MonsterSurvived` so event names say what happened
 Commands run with one method name, `call`, because it is short and easy to say. `AttackHero` and `HeroAttackMonster` already use it. This PR moves `BeginTurn`. The `execute` commands follow in small PRs.
 
 `SkipNextTurn`, `MarkRoomCleared`, and `DiscoverNewTreasure` now use `call`.
+
+`ReclaimDroppedTreasure`, `ForgetSecretDoors`, and `SendHeroToStart` now use `call`.

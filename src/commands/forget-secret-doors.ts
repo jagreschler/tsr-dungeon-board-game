@@ -4,7 +4,7 @@ import { writeTurnToStore } from "../repositories/turn-repository.ts";
 export class ForgetSecretDoors {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(playerIdentifier: string): void {
+  call(playerIdentifier: string): void {
     const found = this.gameContext.secretDoorsFound;
     found.forget(playerIdentifier);
     const turn = this.gameContext.turn;

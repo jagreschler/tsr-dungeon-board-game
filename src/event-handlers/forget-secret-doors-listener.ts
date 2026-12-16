@@ -12,7 +12,7 @@ export class ForgetSecretDoorsListener {
 
   listenForHeroKilled(events: EventTarget, playerIdentifier: string): void {
     listen(events, HeroKilled, () => {
-      this.forgetSecretDoorsCommand.execute(playerIdentifier);
+      this.forgetSecretDoorsCommand.call(playerIdentifier);
     });
   }
 }
