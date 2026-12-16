@@ -42,7 +42,7 @@ describe("discovering treasure in a room", () => {
       published.push(event.name);
     });
     const discoverNewTreasureCommand = new DiscoverNewTreasure(gameContext);
-    discoverNewTreasureCommand.execute(roomIdentifier);
+    discoverNewTreasureCommand.call(roomIdentifier);
 
     const held = hero.heldCards();
     expect(held.length).toBe(1);

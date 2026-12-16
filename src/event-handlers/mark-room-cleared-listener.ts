@@ -13,7 +13,7 @@ export class MarkRoomClearedListener {
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
-      this.markRoomClearedCommand.execute(event.spaceIdentifier);
+      this.markRoomClearedCommand.call(event.spaceIdentifier);
     });
   }
 }
