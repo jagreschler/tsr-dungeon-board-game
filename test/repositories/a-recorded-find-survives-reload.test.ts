@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FairDie } from "../../src/models/die.ts";
+import { writeSecretDoorDiscoverersToStore } from "../../src/repositories/secret-door-discoverers-repository.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   MemoryDoorStore,
@@ -14,6 +15,7 @@ describe("a recorded secret door find", () => {
     });
     const found = gameContext.secretDoorsFound;
     found.recordFound("hero", SECRET_DOOR);
+    writeSecretDoorDiscoverersToStore(store, found.discoverers);
 
     const reloaded = buildGameContextForTest(new FairDie(), {
       doorStore: store,

@@ -2,6 +2,7 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { copyDoor, listHasDoor } from "../models/secret-door-list.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoors } from "../queries/known-secret-doors.ts";
+import { writeSecretDoorDiscoverersToStore } from "../repositories/secret-door-discoverers-repository.ts";
 
 export class SaveSecretDoorSearch {
   private readonly gameContext: GameContext;
@@ -27,6 +28,8 @@ export class SaveSecretDoorSearch {
     const foundEarlierThisTurn = listHasDoor(foundThisTurn, outcome.door);
     const alreadyUsable = listed === true && foundEarlierThisTurn === false;
     secretDoorsFound.recordFound(pieceIdentifier, outcome.door);
+    const doorStore = this.gameContext.doorStore;
+    writeSecretDoorDiscoverersToStore(doorStore, secretDoorsFound.discoverers);
     if (alreadyUsable === true) {
       return;
     }

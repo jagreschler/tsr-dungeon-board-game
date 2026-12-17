@@ -1,18 +1,13 @@
 import { listDoorsFoundByPlayer } from "../queries/secret-door-discoverers.ts";
-import {
-  readSecretDoorDiscoverersFromStore,
-  writeSecretDoorDiscoverersToStore,
-  type DoorStore,
-  type StoredSecretDoorDiscoverers,
-} from "../repositories/secret-door-discoverers-repository.ts";
+import type { StoredSecretDoorDiscoverers } from "../repositories/secret-door-discoverers-repository.ts";
 import { secretDoorIdentifier } from "./secret-door-list.ts";
 import type { SecretDoor } from "./secret-door.ts";
 
 export class SecretDoorsFound {
   readonly discoverers: StoredSecretDoorDiscoverers;
 
-  constructor(private readonly doorStore: DoorStore) {
-    this.discoverers = readSecretDoorDiscoverersFromStore(doorStore);
+  constructor(discoverers: StoredSecretDoorDiscoverers = {}) {
+    this.discoverers = discoverers;
   }
 
   hasFound(playerIdentifier: string, door: SecretDoor): boolean {
@@ -35,7 +30,6 @@ export class SecretDoorsFound {
     } else {
       current.push(playerIdentifier);
     }
-    this.write();
   }
 
   forget(playerIdentifier: string): void {
@@ -60,15 +54,10 @@ export class SecretDoorsFound {
     for (const [identifier, finders] of Object.entries(remaining)) {
       discoverers[identifier] = finders;
     }
-    this.write();
   }
 
   doorsFoundBy(playerIdentifier: string): readonly SecretDoor[] {
     const doors = listDoorsFoundByPlayer(this.discoverers, playerIdentifier);
     return doors;
-  }
-
-  private write(): void {
-    writeSecretDoorDiscoverersToStore(this.doorStore, this.discoverers);
   }
 }

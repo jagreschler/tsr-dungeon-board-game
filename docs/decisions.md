@@ -1800,3 +1800,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — SecretDoorDiscoveries is gone
 
 Every question it answered now has its own command or query. `CanSearchSecretDoor`, `KnownSecretDoors`, `UsableSecretDoors`, and `SaveSecretDoorSearch` read the turn and `secretDoorsFound` directly. The class is gone.
+
+## 2026-12-16 — SecretDoorsFound does not touch storage
+
+`SecretDoorsFound` holds the map of who found each door. It no longer reads or writes the store. `prepareDungeonSession` and the test context load that map with `readSecretDoorDiscoverersFromStore`. `SaveSecretDoorSearch` and `ForgetSecretDoors` write it back with `writeSecretDoorDiscoverersToStore`, the same way commands save `Turn`.
