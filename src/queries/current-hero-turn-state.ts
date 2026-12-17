@@ -4,6 +4,7 @@ import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { KnownSecretDoors } from "./known-secret-doors.ts";
 import { ListAdjacentSecretDoors } from "./list-adjacent-secret-doors.ts";
 import { listSpacesAHeroCanMoveTo } from "./list-spaces-a-hero-can-move-to.ts";
 import { UsableSecretDoors } from "./usable-secret-doors.ts";
@@ -48,12 +49,14 @@ export function currentHeroTurnState(input: {
   const secretDoorsToSearch = bordering.filter((door) =>
     input.secretDoors.canSearch(door, turn),
   );
+  const knownSecretDoorsQuery = new KnownSecretDoors(gameContext);
+  const knownDoors = knownSecretDoorsQuery.call(input.piece.identifier);
   const heroTurnState: HeroTurnState = {
     piece: input.piece,
     spacesHeroCanMoveTo,
     playerIdentifier: input.piece.identifier,
     secretDoorsToSearch,
-    foundSecretDoors: input.secretDoors.known(),
+    foundSecretDoors: knownDoors,
     turnHasEnded: input.turnHasEnded,
   };
   return heroTurnState;
