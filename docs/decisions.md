@@ -1812,3 +1812,7 @@ Every question it answered now has its own command or query. `CanSearchSecretDoo
 ## 2026-12-17 — Searching a secret door is one command
 
 `searchSecretDoor` rolled the die and saved the result. `recordSecretDoorSearch` then ended the turn and published the roll. Those two steps were one player action, so `SearchSecretDoor` does both. `characterFindsSecretDoor` is still the die rule.
+
+## 2026-12-17 — The discoverers helper is gone
+
+`listDoorsFoundByPlayer` only walked the map of who found each door. That map already lives on `SecretDoorsFound`, so `doorsFoundBy` does the walk. `KnownSecretDoors` asks `doorsFoundBy`. The helper file is gone.

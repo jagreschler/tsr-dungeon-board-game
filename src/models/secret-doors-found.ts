@@ -1,6 +1,8 @@
-import { listDoorsFoundByPlayer } from "../queries/secret-door-discoverers.ts";
 import type { StoredSecretDoorDiscoverers } from "../repositories/secret-door-discoverers-repository.ts";
-import { secretDoorIdentifier } from "./secret-door-list.ts";
+import {
+  secretDoorFromIdentifier,
+  secretDoorIdentifier,
+} from "./secret-door-list.ts";
 import type { SecretDoor } from "./secret-door.ts";
 
 export class SecretDoorsFound {
@@ -57,7 +59,17 @@ export class SecretDoorsFound {
   }
 
   doorsFoundBy(playerIdentifier: string): readonly SecretDoor[] {
-    const doors = listDoorsFoundByPlayer(this.discoverers, playerIdentifier);
+    const doors: SecretDoor[] = [];
+    for (const [identifier, finders] of Object.entries(this.discoverers)) {
+      if (finders.includes(playerIdentifier) === false) {
+        continue;
+      }
+      const door = secretDoorFromIdentifier(identifier);
+      if (door === undefined) {
+        continue;
+      }
+      doors.push(door);
+    }
     return doors;
   }
 }
