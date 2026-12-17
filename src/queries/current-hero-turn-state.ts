@@ -6,6 +6,7 @@ import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts
 import type { SecretDoor } from "../models/secret-door.ts";
 import { ListAdjacentSecretDoors } from "./list-adjacent-secret-doors.ts";
 import { listSpacesAHeroCanMoveTo } from "./list-spaces-a-hero-can-move-to.ts";
+import { UsableSecretDoors } from "./usable-secret-doors.ts";
 
 export type HeroTurnState = {
   piece: Piece;
@@ -26,15 +27,18 @@ export function currentHeroTurnState(input: {
 }): HeroTurnState {
   const gameContext = input.gameContext;
   const turn = gameContext.turn;
-  const spacesHeroCanMoveTo = input.turnHasEnded
-    ? new Set<string>()
-    : listSpacesAHeroCanMoveTo(
-        input.board,
-        input.piece.spaceIdentifier,
-        input.secretDoors.usable(turn),
-        [],
-        input.clearedRooms.spaceIdentifiers(),
-      );
+  let spacesHeroCanMoveTo = new Set<string>();
+  if (input.turnHasEnded === false) {
+    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
+    const openDoors = usableSecretDoorsQuery.call(input.piece.identifier);
+    spacesHeroCanMoveTo = listSpacesAHeroCanMoveTo(
+      input.board,
+      input.piece.spaceIdentifier,
+      openDoors,
+      [],
+      input.clearedRooms.spaceIdentifiers(),
+    );
+  }
   const listAdjacentSecretDoorsQuery = new ListAdjacentSecretDoors(
     gameContext,
   );
