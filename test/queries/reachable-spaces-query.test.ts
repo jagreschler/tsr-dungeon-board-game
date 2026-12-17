@@ -1,18 +1,37 @@
 import { describe, expect, it } from "vitest";
 import {
-  listReachableSpaceIdentifiers,
-  listReachableSpaceStepCounts,
-} from "../../src/queries/list-reachable-space-identifiers.ts";
+  ReachableSpacesQuery,
+  type ReachableSpacesRules,
+} from "../../src/queries/reachable-spaces-query.ts";
 
 function neighborsFrom(
   edges: Record<string, readonly string[]>,
 ): (spaceIdentifier: string) => readonly string[] {
-  return (spaceIdentifier) => edges[spaceIdentifier] ?? [];
+  return (spaceIdentifier) => {
+    const neighbors = edges[spaceIdentifier];
+    if (neighbors === undefined) {
+      return [];
+    }
+    return neighbors;
+  };
 }
 
-describe("listReachableSpaceIdentifiers", () => {
+function reachableSpaces(
+  startSpaceIdentifier: string,
+  maximumStepCount: number,
+  rules: ReachableSpacesRules,
+): Set<string> {
+  const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+  const stepCounts = reachableSpacesQuery.call(
+    startSpaceIdentifier,
+    maximumStepCount,
+  );
+  return new Set(stepCounts.keys());
+}
+
+describe("ReachableSpacesQuery", () => {
   it("counts each space as one step and does not charge extra for a door-like edge", () => {
-    const reachable = listReachableSpaceIdentifiers("hall", 1, {
+    const reachable = reachableSpaces("hall", 1, {
       neighborsOf: neighborsFrom({
         hall: ["room"],
         room: ["hall"],
@@ -23,7 +42,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("does not include a space six steps away when the limit is five", () => {
-    const reachable = listReachableSpaceIdentifiers("a", 5, {
+    const reachable = reachableSpaces("a", 5, {
       neighborsOf: neighborsFrom({
         a: ["b"],
         b: ["a", "c"],
@@ -41,7 +60,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("omits a neighbor the rules mark as blocked", () => {
-    const reachable = listReachableSpaceIdentifiers("a", 5, {
+    const reachable = reachableSpaces("a", 5, {
       neighborsOf: neighborsFrom({
         a: ["secret-room"],
         "secret-room": ["a"],
@@ -53,7 +72,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("can stop in a room without continuing past it", () => {
-    const reachable = listReachableSpaceIdentifiers("hall", 5, {
+    const reachable = reachableSpaces("hall", 5, {
       neighborsOf: neighborsFrom({
         hall: ["room"],
         room: ["hall", "beyond"],
@@ -67,7 +86,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("can leave a stopping space the piece already sits in", () => {
-    const reachable = listReachableSpaceIdentifiers("room", 5, {
+    const reachable = reachableSpaces("room", 5, {
       neighborsOf: neighborsFrom({
         room: ["hall"],
         hall: ["room", "beyond"],
@@ -81,7 +100,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("can pass through Start and the Main Gallery", () => {
-    const reachable = listReachableSpaceIdentifiers("west-stub", 5, {
+    const reachable = reachableSpaces("west-stub", 5, {
       neighborsOf: neighborsFrom({
         "west-stub": ["start"],
         start: ["west-stub", "gallery"],
@@ -97,14 +116,16 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("records how many steps each reachable space is from start", () => {
-    const steps = listReachableSpaceStepCounts("a", 5, {
+    const rules: ReachableSpacesRules = {
       neighborsOf: neighborsFrom({
         a: ["b"],
         b: ["a", "c"],
         c: ["b", "d"],
         d: ["c"],
       }),
-    });
+    };
+    const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+    const steps = reachableSpacesQuery.call("a", 5);
 
     expect(steps.get("b")).toBe(1);
     expect(steps.get("c")).toBe(2);
@@ -113,7 +134,7 @@ describe("listReachableSpaceIdentifiers", () => {
   });
 
   it("does not include the space the piece already sits on", () => {
-    const reachable = listReachableSpaceIdentifiers("start", 5, {
+    const reachable = reachableSpaces("start", 5, {
       neighborsOf: neighborsFrom({
         start: ["hall"],
         hall: ["start"],

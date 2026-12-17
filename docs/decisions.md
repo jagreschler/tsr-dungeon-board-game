@@ -1836,3 +1836,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-17 — Neighbor steps are a query
 
 `listNeighborSpacesAHeroCanStepTo` is now `NeighborSpacesAHeroCanStepTo`. It keeps the board and answers with `call`. A secret door opens only after that door has been found, in either direction.
+
+## 2026-12-17 — Reachable spaces answer with step counts
+
+`listReachableSpaceStepCounts` is now `ReachableSpacesQuery`. It keeps `ReachableSpacesRules` and answers with `call`. Callers that only need the space names build a set from those step counts. `listReachableSpaceIdentifiers` is gone.
