@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  ReachableSpaceStepCounts,
-  type SpaceReachabilityRules,
-} from "../../src/queries/reachable-space-step-counts.ts";
+  ReachableSpacesQuery,
+  type ReachableSpacesRules,
+} from "../../src/queries/reachable-spaces-query.ts";
 
 function neighborsFrom(
   edges: Record<string, readonly string[]>,
@@ -19,17 +19,17 @@ function neighborsFrom(
 function reachableSpaces(
   startSpaceIdentifier: string,
   maximumStepCount: number,
-  rules: SpaceReachabilityRules,
+  rules: ReachableSpacesRules,
 ): Set<string> {
-  const reachableStepCountsQuery = new ReachableSpaceStepCounts(rules);
-  const stepCounts = reachableStepCountsQuery.call(
+  const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+  const stepCounts = reachableSpacesQuery.call(
     startSpaceIdentifier,
     maximumStepCount,
   );
   return new Set(stepCounts.keys());
 }
 
-describe("ReachableSpaceStepCounts", () => {
+describe("ReachableSpacesQuery", () => {
   it("counts each space as one step and does not charge extra for a door-like edge", () => {
     const reachable = reachableSpaces("hall", 1, {
       neighborsOf: neighborsFrom({
@@ -116,7 +116,7 @@ describe("ReachableSpaceStepCounts", () => {
   });
 
   it("records how many steps each reachable space is from start", () => {
-    const rules: SpaceReachabilityRules = {
+    const rules: ReachableSpacesRules = {
       neighborsOf: neighborsFrom({
         a: ["b"],
         b: ["a", "c"],
@@ -124,8 +124,8 @@ describe("ReachableSpaceStepCounts", () => {
         d: ["c"],
       }),
     };
-    const reachableStepCountsQuery = new ReachableSpaceStepCounts(rules);
-    const steps = reachableStepCountsQuery.call("a", 5);
+    const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+    const steps = reachableSpacesQuery.call("a", 5);
 
     expect(steps.get("b")).toBe(1);
     expect(steps.get("c")).toBe(2);

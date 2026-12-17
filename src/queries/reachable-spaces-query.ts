@@ -1,13 +1,13 @@
-export type SpaceReachabilityRules = {
+export type ReachableSpacesRules = {
   neighborsOf: (spaceIdentifier: string) => readonly string[];
   isBlocked?: (spaceIdentifier: string) => boolean;
   isStoppingSpace?: (spaceIdentifier: string) => boolean;
 };
 
-export class ReachableSpaceStepCounts {
-  private readonly rules: SpaceReachabilityRules;
+export class ReachableSpacesQuery {
+  private readonly rules: ReachableSpacesRules;
 
-  constructor(rules: SpaceReachabilityRules) {
+  constructor(rules: ReachableSpacesRules) {
     this.rules = rules;
   }
 

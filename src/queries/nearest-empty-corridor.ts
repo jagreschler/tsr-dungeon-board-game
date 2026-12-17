@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { ReachableSpaceStepCounts } from "./reachable-space-step-counts.ts";
+import { ReachableSpacesQuery } from "./reachable-spaces-query.ts";
 import { heroMoveReachabilityRules } from "./list-spaces-a-hero-can-move-to.ts";
 
 export class NearestEmptyCorridor {
@@ -24,8 +24,8 @@ export class NearestEmptyCorridor {
       occupiedSpaceIdentifiers,
       clearedRoomIdentifiers,
     );
-    const reachableStepCountsQuery = new ReachableSpaceStepCounts(rules);
-    const stepCounts = reachableStepCountsQuery.call(
+    const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+    const stepCounts = reachableSpacesQuery.call(
       fromSpaceIdentifier,
       this.board.spaces.length,
     );
