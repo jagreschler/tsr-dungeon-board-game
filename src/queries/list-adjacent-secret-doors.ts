@@ -2,7 +2,7 @@ import type { Board } from "../board/board.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
-export class ListSecretDoorsBorderingSpace {
+export class ListAdjacentSecretDoors {
   private readonly board: Board;
 
   constructor(gameContext: GameContext) {

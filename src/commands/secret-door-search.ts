@@ -4,7 +4,7 @@ import type { Die } from "../models/die.ts";
 import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { characterFindsSecretDoor } from "../queries/character-finds-secret-door.ts";
-import { ListSecretDoorsBorderingSpace } from "../queries/list-secret-doors-bordering-space.ts";
+import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
 
 export type SecretDoorSearchResult = {
@@ -23,10 +23,10 @@ export function searchSecretDoor(search: {
 }): SecretDoorSearchResult | undefined {
   const gameContext = search.gameContext;
   const turn = gameContext.turn;
-  const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
+  const listAdjacentSecretDoorsQuery = new ListAdjacentSecretDoors(
     gameContext,
   );
-  const bordering = listSecretDoorsBorderingSpaceQuery.call(
+  const bordering = listAdjacentSecretDoorsQuery.call(
     search.spaceIdentifier,
   );
   const match = bordering.find((candidate) => {

@@ -1,6 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
-import { SpaceBordersSecretDoor } from "../queries/space-borders-secret-door.ts";
+import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
+import { SearchableSecretDoors } from "../queries/searchable-secret-doors.ts";
 import { EndTurn } from "./end-turn.ts";
 
 export class StopAtSecretDoor {
@@ -16,15 +17,22 @@ export class StopAtSecretDoor {
     cause: HeroMovedCause,
   ): void {
     if (cause !== "step") { return; }
-    const query = this.spaceBordersSecretDoorQuery();
-    const beside = query.call(pieceIdentifier, spaceIdentifier);
-    if (beside === false) { return; }
+    const listQuery = this.listAdjacentSecretDoorsQuery();
+    const adjacentDoors = listQuery.call(spaceIdentifier);
+    if (adjacentDoors.length === 0) { return; }
+    const searchableQuery = this.searchableSecretDoorsQuery();
+    const searchableDoors = searchableQuery.call(pieceIdentifier, adjacentDoors);
+    if (searchableDoors.length === 0) { return; }
     const endTurn = this.endTurnCommand();
     endTurn.call();
   }
 
-  private spaceBordersSecretDoorQuery(): SpaceBordersSecretDoor {
-    return new SpaceBordersSecretDoor(this.gameContext);
+  private listAdjacentSecretDoorsQuery(): ListAdjacentSecretDoors {
+    return new ListAdjacentSecretDoors(this.gameContext);
+  }
+
+  private searchableSecretDoorsQuery(): SearchableSecretDoors {
+    return new SearchableSecretDoors(this.gameContext);
   }
 
   private endTurnCommand(): EndTurn {
