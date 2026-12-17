@@ -1,16 +1,17 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { FindPieceLocation } from "../queries/find-piece-location.ts";
-import { nearestEmptyCorridorIdentifier } from "../queries/nearest-empty-corridor.ts";
+import { NearestEmptyCorridor } from "../queries/nearest-empty-corridor.ts";
 import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class RetreatHeroToCorridor {
-  private readonly findPieceLocationQuery: FindPieceLocation;
-  private readonly changePieceLocationCommand: ChangePieceLocation;
+  private readonly gameContext: GameContext;
+  private findPieceLocationQueryCache: FindPieceLocation | undefined;
+  private changePieceLocationCommandCache: ChangePieceLocation | undefined;
+  private nearestEmptyCorridorQueryCache: NearestEmptyCorridor | undefined;
 
-  constructor(private readonly gameContext: GameContext) {
-    this.findPieceLocationQuery = new FindPieceLocation(gameContext);
-    this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
   }
 
   call(
@@ -19,12 +20,13 @@ export class RetreatHeroToCorridor {
     usableSecretDoors: () => readonly SecretDoor[],
     events: EventTarget,
   ): void {
-    const spaceIdentifier = this.findPieceLocationQuery.call(pieceIdentifier);
+    const findPieceLocationQuery = this.findPieceLocationQuery();
+    const spaceIdentifier = findPieceLocationQuery.call(pieceIdentifier);
     const occupied = standingSpace(spaceIdentifier);
     const doors = usableSecretDoors();
     const clearedRooms = this.gameContext.clearedRooms.spaceIdentifiers();
-    const destination = nearestEmptyCorridorIdentifier(
-      this.gameContext.board,
+    const nearestEmptyCorridorQuery = this.nearestEmptyCorridorQuery();
+    const destination = nearestEmptyCorridorQuery.call(
       roomIdentifier,
       doors,
       occupied,
@@ -33,12 +35,39 @@ export class RetreatHeroToCorridor {
     if (destination === undefined) {
       return;
     }
-    this.changePieceLocationCommand.call(
+    const changePieceLocationCommand = this.changePieceLocationCommand();
+    changePieceLocationCommand.call(
       pieceIdentifier,
       destination,
       events,
       "monsterAttack",
     );
+  }
+
+  private findPieceLocationQuery(): FindPieceLocation {
+    if (this.findPieceLocationQueryCache === undefined) {
+      this.findPieceLocationQueryCache = new FindPieceLocation(
+        this.gameContext,
+      );
+    }
+    return this.findPieceLocationQueryCache;
+  }
+
+  private nearestEmptyCorridorQuery(): NearestEmptyCorridor {
+    if (this.nearestEmptyCorridorQueryCache === undefined) {
+      const board = this.gameContext.board;
+      this.nearestEmptyCorridorQueryCache = new NearestEmptyCorridor(board);
+    }
+    return this.nearestEmptyCorridorQueryCache;
+  }
+
+  private changePieceLocationCommand(): ChangePieceLocation {
+    if (this.changePieceLocationCommandCache === undefined) {
+      this.changePieceLocationCommandCache = new ChangePieceLocation(
+        this.gameContext,
+      );
+    }
+    return this.changePieceLocationCommandCache;
   }
 }
 

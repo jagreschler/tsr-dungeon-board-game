@@ -4,42 +4,49 @@ import type { SecretDoor } from "../models/secret-door.ts";
 import { listReachableSpaceStepCounts } from "./list-reachable-space-identifiers.ts";
 import { heroMoveReachabilityRules } from "./list-spaces-a-hero-can-move-to.ts";
 
-export function nearestEmptyCorridorIdentifier(
-  board: Board,
-  fromSpaceIdentifier: string,
-  foundSecretDoors: readonly SecretDoor[],
-  occupiedSpaceIdentifiers: readonly string[],
-  clearedRoomIdentifiers: readonly string[],
-): string | undefined {
-  const rules = heroMoveReachabilityRules(
-    board,
-    fromSpaceIdentifier,
-    foundSecretDoors,
-    occupiedSpaceIdentifiers,
-    clearedRoomIdentifiers,
-  );
-  const stepCounts = listReachableSpaceStepCounts(
-    fromSpaceIdentifier,
-    board.spaces.length,
-    rules,
-  );
-  let chosenIdentifier: string | undefined;
-  let chosenSteps = 0;
+export class NearestEmptyCorridor {
+  private readonly board: Board;
 
-  for (const [spaceIdentifier, steps] of stepCounts) {
-    const space = findSpace(board, spaceIdentifier);
-    if (space === undefined || space.kind !== "corridor") {
-      continue;
-    }
-    if (chosenIdentifier === undefined || steps < chosenSteps) {
-      chosenIdentifier = spaceIdentifier;
-      chosenSteps = steps;
-      continue;
-    }
-    if (steps === chosenSteps && spaceIdentifier < chosenIdentifier) {
-      chosenIdentifier = spaceIdentifier;
-    }
+  constructor(board: Board) {
+    this.board = board;
   }
 
-  return chosenIdentifier;
+  call(
+    fromSpaceIdentifier: string,
+    foundSecretDoors: readonly SecretDoor[],
+    occupiedSpaceIdentifiers: readonly string[],
+    clearedRoomIdentifiers: readonly string[],
+  ): string | undefined {
+    const rules = heroMoveReachabilityRules(
+      this.board,
+      fromSpaceIdentifier,
+      foundSecretDoors,
+      occupiedSpaceIdentifiers,
+      clearedRoomIdentifiers,
+    );
+    const stepCounts = listReachableSpaceStepCounts(
+      fromSpaceIdentifier,
+      this.board.spaces.length,
+      rules,
+    );
+    let chosenIdentifier: string | undefined;
+    let chosenSteps = 0;
+
+    for (const [spaceIdentifier, steps] of stepCounts) {
+      const space = findSpace(this.board, spaceIdentifier);
+      if (space === undefined || space.kind !== "corridor") {
+        continue;
+      }
+      if (chosenIdentifier === undefined || steps < chosenSteps) {
+        chosenIdentifier = spaceIdentifier;
+        chosenSteps = steps;
+        continue;
+      }
+      if (steps === chosenSteps && spaceIdentifier < chosenIdentifier) {
+        chosenIdentifier = spaceIdentifier;
+      }
+    }
+
+    return chosenIdentifier;
+  }
 }
