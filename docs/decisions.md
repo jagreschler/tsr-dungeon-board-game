@@ -1816,3 +1816,7 @@ Every question it answered now has its own command or query. `CanSearchSecretDoo
 ## 2026-12-17 — The discoverers helper is gone
 
 `listDoorsFoundByPlayer` only walked the map of who found each door. That map already lives on `SecretDoorsFound`, so `doorsFoundBy` does the walk. `KnownSecretDoors` asks `doorsFoundBy`. The helper file is gone.
+
+## 2026-12-17 — SecretDoorsFound lives with the repositories
+
+A model is one game thing, such as a `SecretDoor` or a hero. `SecretDoorsFound` is the in-memory collection of those finds: it adds a finder, removes one, and looks doors up. That is a repository's job, so the class now lives in `src/repositories/`. The save file is still `secret-door-discoverers-repository.ts`.

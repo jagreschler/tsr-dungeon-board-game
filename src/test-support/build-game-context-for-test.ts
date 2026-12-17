@@ -8,7 +8,7 @@ import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
-import { SecretDoorsFound } from "../models/secret-doors-found.ts";
+import { SecretDoorsFound } from "../repositories/secret-doors-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
