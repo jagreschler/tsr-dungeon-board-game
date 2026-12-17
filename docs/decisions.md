@@ -1832,3 +1832,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-17 — The nearest empty corridor is a query
 
 `nearestEmptyCorridorIdentifier` is now `NearestEmptyCorridor`. It keeps the board and answers with `call`. `RetreatHeroToCorridor` asks it for the light-wound retreat.
+
+## 2026-12-17 — Neighbor steps are a query
+
+`listNeighborSpacesAHeroCanStepTo` is now `NeighborSpacesAHeroCanStepTo`. It keeps the board and answers with `call`. A secret door opens only after that door has been found, in either direction.

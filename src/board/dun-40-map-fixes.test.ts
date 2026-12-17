@@ -6,7 +6,7 @@ import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import type { OutlinePoint } from "./traced-space.ts";
 
 const MERGED_SOUTH_SQUARE = "corridor-1004-1495";
@@ -178,16 +178,28 @@ describe("DUN-40 map fixes", () => {
     expect(connectionKind("main-staircase", "corridor-1304-898")).toBe("open");
     expect(connectionKind("main-staircase", "corridor-1197-970")).toBe("open");
 
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const foundSecretDoors: {
+      fromSpaceIdentifier: string;
+      toSpaceIdentifier: string;
+    }[] = [];
+    for (const connection of dungeonBoard.connections) {
+      if (connection.kind === "secretDoor") {
+        foundSecretDoors.push(connection);
+      }
+    }
     const reachable = listConnectedSpaceIdentifiers(
       "main-staircase",
       (spaceIdentifier) => {
-        return listNeighborSpacesAHeroCanStepTo(
-          dungeonBoard,
+        const neighbors = neighborSpacesQuery.call(
           spaceIdentifier,
-          dungeonBoard.connections.filter((connection) => {
-            return connection.kind === "secretDoor";
-          }),
-        ).map((space) => space.identifier);
+          foundSecretDoors,
+        );
+        const identifiers: string[] = [];
+        for (const space of neighbors) {
+          identifiers.push(space.identifier);
+        }
+        return identifiers;
       },
     );
 

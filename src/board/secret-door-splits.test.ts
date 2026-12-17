@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 
 function connectionKind(from: string, to: string) {
@@ -38,12 +38,14 @@ function reachableWhenSecretsAreFound(): Set<string> {
     return connection.kind === "secretDoor";
   });
 
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
   return listConnectedSpaceIdentifiers("main-staircase", (spaceIdentifier) => {
-    return listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      spaceIdentifier,
-      found,
-    ).map((space) => space.identifier);
+    const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
+    const identifiers: string[] = [];
+    for (const space of neighbors) {
+      identifiers.push(space.identifier);
+    }
+    return identifiers;
   });
 }
 
@@ -74,7 +76,8 @@ describe("torture chamber secret-door split", () => {
   });
 
   it("hides the alcove until the secret door is found, then both are reachable from Start", () => {
-    const before = listNeighborSpacesAHeroCanStepTo(dungeonBoard, chamber, []);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const before = neighborSpacesQuery.call(chamber, []);
 
     expect(
       before.some((space) => space.identifier === alcove),
@@ -156,8 +159,9 @@ describe("west stairs secret-door split", () => {
   });
 
   it("blocks the north flagstone from the stairs until the secret door is found", () => {
-    const before = listNeighborSpacesAHeroCanStepTo(dungeonBoard, stairs, []);
-    const after = listNeighborSpacesAHeroCanStepTo(dungeonBoard, stairs, [
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const before = neighborSpacesQuery.call(stairs, []);
+    const after = neighborSpacesQuery.call(stairs, [
       { fromSpaceIdentifier: stairs, toSpaceIdentifier: north },
     ]);
 

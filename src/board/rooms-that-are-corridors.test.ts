@@ -5,7 +5,7 @@ import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 
 function connectionKind(from: string, to: string) {
@@ -120,16 +120,24 @@ function markCrossesSharedVerticalEdge(
 }
 
 function canStep(from: string, to: string, found: { from: string; to: string }[]) {
-  return listNeighborSpacesAHeroCanStepTo(
-    dungeonBoard,
-    from,
-    found.map((door) => {
-      return {
-        fromSpaceIdentifier: door.from,
-        toSpaceIdentifier: door.to,
-      };
-    }),
-  ).some((space) => space.identifier === to);
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+  const doors: {
+    fromSpaceIdentifier: string;
+    toSpaceIdentifier: string;
+  }[] = [];
+  for (const door of found) {
+    doors.push({
+      fromSpaceIdentifier: door.from,
+      toSpaceIdentifier: door.to,
+    });
+  }
+  const neighbors = neighborSpacesQuery.call(from, doors);
+  for (const space of neighbors) {
+    if (space.identifier === to) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function reachableWhenSecretsAreFound(): Set<string> {
@@ -137,12 +145,14 @@ function reachableWhenSecretsAreFound(): Set<string> {
     return connection.kind === "secretDoor";
   });
 
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
   return listConnectedSpaceIdentifiers("main-staircase", (spaceIdentifier) => {
-    return listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      spaceIdentifier,
-      found,
-    ).map((space) => space.identifier);
+    const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
+    const identifiers: string[] = [];
+    for (const space of neighbors) {
+      identifiers.push(space.identifier);
+    }
+    return identifiers;
   });
 }
 

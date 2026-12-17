@@ -1,7 +1,7 @@
 import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "./list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "./neighbor-spaces-a-hero-can-step-to.ts";
 import {
   listReachableSpaceStepCounts,
   type SpaceReachabilityRules,
@@ -54,10 +54,10 @@ export function heroMoveReachabilityRules(
   occupiedSpaceIdentifiers: readonly string[] = [],
   clearedRoomIdentifiers: readonly string[] = [],
 ): SpaceReachabilityRules {
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(board);
   return {
     neighborsOf: (spaceIdentifier) => {
-      const neighbors = listNeighborSpacesAHeroCanStepTo(
-        board,
+      const neighbors = neighborSpacesQuery.call(
         spaceIdentifier,
         foundSecretDoors,
       );
