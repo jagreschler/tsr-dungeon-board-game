@@ -19,7 +19,6 @@ import type { Die } from "./models/die.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "./models/piece.ts";
 import type { SeatedPlayer } from "./models/seated-player.ts";
-import type { SecretDoorDiscoveries } from "./models/secret-door-discoveries.ts";
 import type { SecretDoor } from "./models/secret-door.ts";
 import type { Turn } from "./models/turn.ts";
 import {
@@ -33,13 +32,11 @@ export type { HeroTurnState };
 type HeroState = {
   board: Board;
   piece: Piece;
-  secretDoors: SecretDoorDiscoveries;
   clearedRooms: ClearedRooms;
   turn: Turn;
   events: EventTarget;
   characterClass: CharacterClass;
   die: Die;
-  doors: SecretDoorDiscoveries;
   spaceIdentifier: string;
   playerIdentifier: string;
 };
@@ -135,13 +132,11 @@ export class DungeonSession extends EventTarget {
     const heroState: HeroState = {
       board: this.board,
       piece,
-      secretDoors: this.preparedDungeonSession.secretDoors,
       clearedRooms: this.preparedDungeonSession.clearedRooms,
       turn: this.gameContext.turn,
       events: this,
       characterClass: this.preparedDungeonSession.characterClass,
       die: this.preparedDungeonSession.die,
-      doors: this.preparedDungeonSession.secretDoors,
       spaceIdentifier: piece.spaceIdentifier,
       playerIdentifier: piece.identifier,
     };

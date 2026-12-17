@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
+import { UsableSecretDoors } from "../../src/queries/usable-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
@@ -20,9 +20,7 @@ describe("a found secret door", () => {
       doorStore: store,
       board,
     });
-    const found = gameContext.secretDoorsFound;
-    const hero = SecretDoorDiscoveries.open("hero", found);
-    gameContext.secretDoorDiscoveries = hero;
+    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
     searchSecretDoor({
       gameContext,
       characterClass: "hero",
@@ -34,11 +32,10 @@ describe("a found secret door", () => {
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
 
-    const loadedHero = SecretDoorDiscoveries.open("hero", found);
-    const loadedElf = SecretDoorDiscoveries.open("elf", found);
-    const turn = gameContext.turn;
+    const openForHero = usableSecretDoorsQuery.call("hero");
+    const openForElf = usableSecretDoorsQuery.call("elf");
 
-    expect(canStepIntoNook(board, loadedHero.usable(turn))).toBe(true);
-    expect(canStepIntoNook(board, loadedElf.usable(turn))).toBe(false);
+    expect(canStepIntoNook(board, openForHero)).toBe(true);
+    expect(canStepIntoNook(board, openForElf)).toBe(false);
   });
 });

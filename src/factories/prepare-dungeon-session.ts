@@ -28,7 +28,6 @@ import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
-import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { Turn } from "../models/turn.ts";
@@ -58,7 +57,6 @@ export type PreparedDungeonSession = {
   piece: Piece;
   characterClass: CharacterClass;
   die: Die;
-  secretDoors: SecretDoorDiscoveries;
   turn: Turn;
   monsterDeck: Deck<string>;
   fight: HeroAttackMonster;
@@ -87,11 +85,11 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const secretDoorsFound = new SecretDoorsFound(doorStore);
-  const secretDoorDiscoveries = SecretDoorDiscoveries.open(
-    placed.identifier,
-    secretDoorsFound,
-    options.foundSecretDoors,
-  );
+  if (options.foundSecretDoors !== undefined) {
+    for (const door of options.foundSecretDoors) {
+      secretDoorsFound.recordFound(placed.identifier, door);
+    }
+  }
   const turn = readTurnFromStore(doorStore);
   const player: SeatedPlayer = {
     identifier: placed.identifier,
@@ -111,7 +109,6 @@ export function prepareDungeonSession(
     heroTreasure,
     droppedTreasure,
     clearedRooms,
-    secretDoorDiscoveries,
     secretDoorsFound,
     player,
     turn,
@@ -175,7 +172,6 @@ export function prepareDungeonSession(
     piece: placed,
     characterClass,
     die,
-    secretDoors: secretDoorDiscoveries,
     turn,
     monsterDeck,
     fight: heroAttackMonsterCommand,

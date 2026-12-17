@@ -8,7 +8,6 @@ import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
-import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
@@ -50,10 +49,6 @@ export function buildGameContextForTest(
     overrides.clearedRooms ?? new ClearedRooms(clearedRoomStore);
   const secretDoorsFound =
     overrides.secretDoorsFound ?? new SecretDoorsFound(doorStore);
-  const secretDoorDiscoveries = SecretDoorDiscoveries.open(
-    "hero",
-    secretDoorsFound,
-  );
   const events = new EventTarget();
   const turn = readTurnFromStore(doorStore);
   const player: SeatedPlayer = {
@@ -74,7 +69,6 @@ export function buildGameContextForTest(
     heroTreasure,
     droppedTreasure,
     clearedRooms,
-    secretDoorDiscoveries,
     secretDoorsFound,
     player,
     turn,

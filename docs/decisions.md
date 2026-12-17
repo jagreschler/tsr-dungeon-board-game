@@ -1796,3 +1796,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — Whether a secret door can be searched is its own query
 
 `CanSearchSecretDoor` answers no when the turn has ended, when this turn already searched, or when that piece has already found the door. Otherwise it answers yes. `SearchableSecretDoors` asks it for each door, and the secret-door roll asks it for the door beside the piece. `SecretDoorDiscoveries` is still in the game for the callers that have not moved yet.
+
+## 2026-12-16 — SecretDoorDiscoveries is gone
+
+Every question it answered now has its own command or query. `CanSearchSecretDoor`, `KnownSecretDoors`, `UsableSecretDoors`, and `SaveSecretDoorSearch` read the turn and `secretDoorsFound` directly. The class is gone.

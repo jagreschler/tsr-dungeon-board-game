@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
 import { FairDie } from "../../src/models/die.ts";
+import { CanSearchSecretDoor } from "../../src/queries/can-search-secret-door.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   FixedDie,
@@ -18,7 +19,7 @@ describe("a searched secret door", () => {
       board,
       doorStore: store,
     });
-    const doors = gameContext.secretDoorDiscoveries;
+    const canSearchSecretDoorQuery = new CanSearchSecretDoor(gameContext);
 
     searchSecretDoor({
       gameContext,
@@ -28,30 +29,34 @@ describe("a searched secret door", () => {
       spaceIdentifier: "hall",
       door: SECRET_DOOR,
     });
-    const turn = gameContext.turn;
-    expect(doors.maySearch(turn)).toBe(false);
+    expect(canSearchSecretDoorQuery.call("hero", SECRET_DOOR)).toBe(false);
 
     const duringTheTurn = buildGameContextForTest(new FairDie(), {
       board,
       doorStore: store,
     });
     const savedTurn = duringTheTurn.turn;
-    const savedDoors = duringTheTurn.secretDoorDiscoveries;
+    const savedCanSearchSecretDoorQuery = new CanSearchSecretDoor(
+      duringTheTurn,
+    );
     expect(savedTurn.searchedForSecretDoors).toBe(true);
-    expect(savedDoors.maySearch(savedTurn)).toBe(false);
+    expect(savedCanSearchSecretDoorQuery.call("hero", SECRET_DOOR)).toBe(
+      false,
+    );
 
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
-    const nextTurn = gameContext.turn;
-    expect(doors.maySearch(nextTurn)).toBe(true);
+    expect(canSearchSecretDoorQuery.call("hero", SECRET_DOOR)).toBe(true);
 
     const loaded = buildGameContextForTest(new FairDie(), {
       board,
       doorStore: store,
     });
     const loadedTurn = loaded.turn;
-    const loadedDoors = loaded.secretDoorDiscoveries;
+    const loadedCanSearchSecretDoorQuery = new CanSearchSecretDoor(loaded);
     expect(loadedTurn.searchedForSecretDoors).toBe(false);
-    expect(loadedDoors.maySearch(loadedTurn)).toBe(true);
+    expect(loadedCanSearchSecretDoorQuery.call("hero", SECRET_DOOR)).toBe(
+      true,
+    );
   });
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
+import { UsableSecretDoors } from "../../src/queries/usable-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
@@ -20,9 +20,7 @@ describe("secret door search", () => {
       doorStore: store,
       board,
     });
-    const found = gameContext.secretDoorsFound;
-    const doors = SecretDoorDiscoveries.open("hero", found);
-    gameContext.secretDoorDiscoveries = doors;
+    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
 
     searchSecretDoor({
       gameContext,
@@ -34,10 +32,9 @@ describe("secret door search", () => {
     });
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
-    const loaded = SecretDoorDiscoveries.open("hero", found);
-    const turn = gameContext.turn;
+    const loaded = usableSecretDoorsQuery.call("hero");
 
-    expect(canStepIntoNook(board, loaded.usable(turn))).toBe(true);
+    expect(canStepIntoNook(board, loaded)).toBe(true);
     expect(canStepIntoNook(board, [])).toBe(false);
   });
 });

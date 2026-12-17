@@ -4,7 +4,8 @@ import { findSpace } from "../../src/board/find-space.ts";
 import { EVENT_HERO_KILLED } from "../../src/events/hero-killed.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
+import { KnownSecretDoors } from "../../src/queries/known-secret-doors.ts";
+import { UsableSecretDoors } from "../../src/queries/usable-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
@@ -40,11 +41,12 @@ describe("a monster roll of 2", () => {
     const doorStore = fight.doorStore;
     const die = new FairDie();
     const gameContext = buildGameContextForTest(die, { doorStore });
-    const found = gameContext.secretDoorsFound;
-    const reloaded = SecretDoorDiscoveries.open(heroPiece.identifier, found);
-    const turn = gameContext.turn;
-    expect(reloaded.usable(turn).length).toBe(0);
-    expect(reloaded.known().length).toBe(0);
+    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
+    const knownSecretDoorsQuery = new KnownSecretDoors(gameContext);
+    const usable = usableSecretDoorsQuery.call(heroPiece.identifier);
+    const known = knownSecretDoorsQuery.call(heroPiece.identifier);
+    expect(usable.length).toBe(0);
+    expect(known.length).toBe(0);
 
     fight.session.beginNextTurn();
     fight.session.moveTo(fight.roomIdentifier);
