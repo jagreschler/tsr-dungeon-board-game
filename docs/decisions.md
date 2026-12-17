@@ -1804,3 +1804,7 @@ Every question it answered now has its own command or query. `CanSearchSecretDoo
 ## 2026-12-16 — SecretDoorsFound does not touch storage
 
 `SecretDoorsFound` holds the map of who found each door. It no longer reads or writes the store. `prepareDungeonSession` and the test context load that map with `readSecretDoorDiscoverersFromStore`. `SaveSecretDoorSearch` and `ForgetSecretDoors` write it back with `writeSecretDoorDiscoverersToStore`, the same way commands save `Turn`.
+
+## 2026-12-16 — HeroTurnPresenter builds the turn snapshot
+
+`HeroTurnPresenter` lives in `src/presenters/` because it bundles several queries into one snapshot for the screen. It is not a single game-rule query. `DungeonSession.heroTurnState` asks it for the hero's space, the spaces they can move to, the secret doors they can still search, the secret doors they have found, and whether the turn has ended.
