@@ -22,9 +22,9 @@ import type { SeatedPlayer } from "./models/seated-player.ts";
 import type { SecretDoor } from "./models/secret-door.ts";
 import type { Turn } from "./models/turn.ts";
 import {
-  currentHeroTurnState,
+  HeroTurnPresenter,
   type HeroTurnState,
-} from "./queries/current-hero-turn-state.ts";
+} from "./presenters/hero-turn-presenter.ts";
 import { FindPieceLocation } from "./queries/find-piece-location.ts";
 
 export type { HeroTurnState };
@@ -45,6 +45,7 @@ export class DungeonSession extends EventTarget {
   private readonly preparedDungeonSession: PreparedDungeonSession;
   private readonly findPieceLocationQuery: FindPieceLocation;
   private readonly changePieceLocationCommand: ChangePieceLocation;
+  private heroTurnPresenterCache: HeroTurnPresenter | undefined;
 
   constructor(
     readonly board: Board,
@@ -88,10 +89,13 @@ export class DungeonSession extends EventTarget {
   }
 
   heroTurnState(): HeroTurnState {
-    const heroTurnState = currentHeroTurnState({
-      ...this.buildHeroState(),
+    const piece = this.pieceOnBoard();
+    const heroTurnPresenter = this.heroTurnPresenter();
+    const heroTurnState = heroTurnPresenter.call({
+      board: this.board,
+      piece,
+      clearedRooms: this.preparedDungeonSession.clearedRooms,
       turnHasEnded: this.gameContext.turn.ended,
-      gameContext: this.gameContext,
     });
     return heroTurnState;
   }
@@ -125,6 +129,13 @@ export class DungeonSession extends EventTarget {
     const gameContext = this.gameContext;
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
+  }
+
+  private heroTurnPresenter(): HeroTurnPresenter {
+    if (this.heroTurnPresenterCache === undefined) {
+      this.heroTurnPresenterCache = new HeroTurnPresenter(this.gameContext);
+    }
+    return this.heroTurnPresenterCache;
   }
 
   private buildHeroState(): HeroState {
