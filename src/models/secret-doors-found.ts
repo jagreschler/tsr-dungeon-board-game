@@ -9,7 +9,7 @@ import { secretDoorIdentifier } from "./secret-door-list.ts";
 import type { SecretDoor } from "./secret-door.ts";
 
 export class SecretDoorsFound {
-  private discoverers: StoredSecretDoorDiscoverers;
+  readonly discoverers: StoredSecretDoorDiscoverers;
 
   constructor(private readonly doorStore: DoorStore) {
     this.discoverers = readSecretDoorDiscoverersFromStore(doorStore);
@@ -53,7 +53,13 @@ export class SecretDoorsFound {
       }
       remaining[identifier] = stillFinding;
     }
-    this.discoverers = remaining;
+    const discoverers = this.discoverers;
+    for (const identifier of Object.keys(discoverers)) {
+      delete discoverers[identifier];
+    }
+    for (const [identifier, finders] of Object.entries(remaining)) {
+      discoverers[identifier] = finders;
+    }
     this.write();
   }
 

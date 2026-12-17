@@ -1,6 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { listHasDoor } from "../models/secret-door-list.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { KnownSecretDoors } from "./known-secret-doors.ts";
 
 export class UsableSecretDoors {
   private readonly gameContext: GameContext;
@@ -10,8 +11,8 @@ export class UsableSecretDoors {
   }
 
   call(pieceIdentifier: string): readonly SecretDoor[] {
-    const secretDoorsFound = this.gameContext.secretDoorsFound;
-    const foundByPiece = secretDoorsFound.doorsFoundBy(pieceIdentifier);
+    const knownSecretDoors = this.knownSecretDoorsQuery();
+    const foundByPiece = knownSecretDoors.call(pieceIdentifier);
     const turn = this.gameContext.turn;
     const foundThisTurn = turn.secretDoorsFoundThisTurn;
     const usable: SecretDoor[] = [];
@@ -23,5 +24,9 @@ export class UsableSecretDoors {
       usable.push(door);
     }
     return usable;
+  }
+
+  private knownSecretDoorsQuery(): KnownSecretDoors {
+    return new KnownSecretDoors(this.gameContext);
   }
 }

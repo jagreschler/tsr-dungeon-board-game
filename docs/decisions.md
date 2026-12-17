@@ -1788,3 +1788,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — Usable secret doors are their own query
 
 `UsableSecretDoors` lists the secret doors a piece found on an earlier turn. A door found during this turn stays off that list until the next turn. The hero's move and the retreat after a light wound ask this query. `SecretDoorDiscoveries.usable` remains for the callers that have not moved yet.
+
+## 2026-12-16 — Known secret doors are their own query
+
+`KnownSecretDoors` lists every secret door a piece has found, including one found this turn. `UsableSecretDoors` and `SaveSecretDoorSearch` ask it, and the hero's turn state uses it for the doors already found. `secretDoorsFound` keeps the map. `SecretDoorDiscoveries.known` remains for the callers that have not moved yet.
