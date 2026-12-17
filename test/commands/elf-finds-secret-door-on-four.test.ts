@@ -20,6 +20,7 @@ function roll(characterClass: CharacterClass, face: number) {
     characterClass,
     die: new FixedDie(face),
     doors,
+    pieceIdentifier: characterClass,
     spaceIdentifier: "hall",
     door: SECRET_DOOR,
   });

@@ -23,6 +23,7 @@ export function recordSecretDoorSearch(input: {
     characterClass: input.characterClass,
     die: input.die,
     doors: input.doors,
+    pieceIdentifier: input.playerIdentifier,
     spaceIdentifier: input.spaceIdentifier,
     door: input.door,
   });
