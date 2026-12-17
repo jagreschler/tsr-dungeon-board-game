@@ -30,7 +30,7 @@ A listener is thin. It hears one event and calls a command. The command holds th
 
 `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls `MarkRoomCleared`. `src/event-handlers/end-turn-after-battle-listener.ts` hears `BattleConcluded` (`src/events/battle-concluded.ts`) and calls `EndTurn`. `src/event-handlers/skipped-turn-listener.ts` hears `HeroLightlyWounded` (`src/events/hero-lightly-wounded.ts`) and calls `SkipNextTurn`.
 
-`src/factories/prepare-dungeon-session.ts` turns these listeners on when the game starts. `src/event-handlers/stop-at-unfound-secret-door.ts` asks whether a secret door is still unfound, then calls `EndTurn`.
+`src/factories/prepare-dungeon-session.ts` turns these listeners on when the game starts. `src/event-handlers/stop-at-unfound-secret-door.ts` hears `HeroMoved` and calls `StopAtSecretDoor`.
 
 ## Repository
 
