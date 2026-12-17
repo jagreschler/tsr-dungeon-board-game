@@ -1820,3 +1820,7 @@ Every question it answered now has its own command or query. `CanSearchSecretDoo
 ## 2026-12-17 — SecretDoorsFound lives with the repositories
 
 A model is one game thing, such as a `SecretDoor` or a hero. `SecretDoorsFound` is the in-memory collection of those finds: it adds a finder, removes one, and looks doors up. That is a repository's job, so the class now lives in `src/repositories/`. The save file is still `secret-door-discoverers-repository.ts`.
+
+## 2026-12-17 — The collection is SecretDoorsFoundRepository
+
+The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `GameContext` still calls the field `secretDoorsFound`, the same way it calls the other collections `clearedRooms` and `droppedTreasure`. The save file is still `secret-door-discoverers-repository.ts`.

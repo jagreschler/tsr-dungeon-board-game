@@ -5,7 +5,7 @@ import {
 import type { SecretDoor } from "../models/secret-door.ts";
 import type { StoredSecretDoorDiscoverers } from "./secret-door-discoverers-repository.ts";
 
-export class SecretDoorsFound {
+export class SecretDoorsFoundRepository {
   readonly discoverers: StoredSecretDoorDiscoverers;
 
   constructor(discoverers: StoredSecretDoorDiscoverers = {}) {
