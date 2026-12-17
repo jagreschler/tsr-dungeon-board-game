@@ -5,7 +5,6 @@ import type { CharacterClass } from "../models/character-class.ts";
 import type { Die } from "../models/die.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { CanSearchSecretDoor } from "../queries/can-search-secret-door.ts";
-import { characterFindsSecretDoor } from "../queries/character-finds-secret-door.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
 import { EndTurn } from "./end-turn.ts";
@@ -47,7 +46,7 @@ export class SearchSecretDoor {
     }
 
     const roll = search.die.roll();
-    const found = characterFindsSecretDoor(search.characterClass, roll);
+    const found = this.rollFindsDoor(search.characterClass, roll);
     const saveSecretDoorSearchCommand = this.saveSecretDoorSearchCommand();
     saveSecretDoorSearchCommand.call(search.pieceIdentifier, {
       found,
@@ -79,6 +78,15 @@ export class SearchSecretDoor {
     return result;
   }
 
+  private rollFindsDoor(characterClass: CharacterClass, roll: number): boolean {
+    if (roll < 1 || roll > 6) {
+      return false;
+    }
+    if (characterClass === "elf") {
+      return roll <= 4;
+    }
+    return roll <= 2;
+  }
 
   private matchingDoor(
     bordering: readonly SecretDoor[],

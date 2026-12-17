@@ -1824,3 +1824,7 @@ A model is one game thing, such as a `SecretDoor` or a hero. `SecretDoorsFound` 
 ## 2026-12-17 — The collection is SecretDoorsFoundRepository
 
 The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `GameContext` still calls the field `secretDoorsFound`, the same way it calls the other collections `clearedRooms` and `droppedTreasure`. The save file is still `secret-door-discoverers-repository.ts`.
+
+## 2026-12-17 — The secret-door die rule stays inside the search
+
+`characterFindsSecretDoor` was only called by `SearchSecretDoor`. The roll check is now a private method on that command, so the stray function file is gone from `src/queries/`.
