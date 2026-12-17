@@ -1765,6 +1765,6 @@ Commands run with one method name, `call`, because it is short and easy to say. 
 
 The remaining queries now also run with `call`, so commands and queries share one short method name.
 
-## 2026-12-17 — The secret-door stop is a command
+## 2026-12-16 — The secret-door stop is a command
 
 `StopAtSecretDoor` decides whether a step beside an unfound secret door ends the turn, so `StopAtUnfoundSecretDoor` stays a thin listener.
