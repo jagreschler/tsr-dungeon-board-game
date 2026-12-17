@@ -1,9 +1,9 @@
-import type { StoredSecretDoorDiscoverers } from "../repositories/secret-door-discoverers-repository.ts";
 import {
   secretDoorFromIdentifier,
   secretDoorIdentifier,
-} from "./secret-door-list.ts";
-import type { SecretDoor } from "./secret-door.ts";
+} from "../models/secret-door-list.ts";
+import type { SecretDoor } from "../models/secret-door.ts";
+import type { StoredSecretDoorDiscoverers } from "./secret-door-discoverers-repository.ts";
 
 export class SecretDoorsFound {
   readonly discoverers: StoredSecretDoorDiscoverers;

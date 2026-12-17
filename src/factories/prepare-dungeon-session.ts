@@ -29,7 +29,7 @@ import { HeroTreasure } from "../models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { SecretDoorsFound } from "../models/secret-doors-found.ts";
+import { SecretDoorsFound } from "../repositories/secret-doors-found.ts";
 import type { Turn } from "../models/turn.ts";
 import { UsableSecretDoors } from "../queries/usable-secret-doors.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
