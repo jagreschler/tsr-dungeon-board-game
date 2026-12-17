@@ -19,7 +19,7 @@ export class RetreatHeroToCorridor {
     usableSecretDoors: () => readonly SecretDoor[],
     events: EventTarget,
   ): void {
-    const spaceIdentifier = this.findPieceLocationQuery.execute(pieceIdentifier);
+    const spaceIdentifier = this.findPieceLocationQuery.call(pieceIdentifier);
     const occupied = standingSpace(spaceIdentifier);
     const doors = usableSecretDoors();
     const clearedRooms = this.gameContext.clearedRooms.spaceIdentifiers();

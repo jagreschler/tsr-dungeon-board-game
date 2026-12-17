@@ -17,7 +17,7 @@ export class ChangePieceLocation {
     cause: HeroMovedCause,
   ): void {
     const previousSpaceIdentifier =
-      this.findPieceLocationQuery.execute(pieceIdentifier);
+      this.findPieceLocationQuery.call(pieceIdentifier);
     const store = this.gameContext.boardPositionStore;
     writeBoardPositionToStore(store, pieceIdentifier, spaceIdentifier);
     if (previousSpaceIdentifier === undefined) {

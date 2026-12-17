@@ -150,7 +150,7 @@ export class DungeonSession extends EventTarget {
 
   private pieceOnBoard(): Piece {
     const piece = this.preparedDungeonSession.piece;
-    const spaceIdentifier = this.findPieceLocationQuery.execute(piece.identifier);
+    const spaceIdentifier = this.findPieceLocationQuery.call(piece.identifier);
     if (spaceIdentifier === undefined) {
       return piece;
     }

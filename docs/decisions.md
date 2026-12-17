@@ -1762,3 +1762,5 @@ Commands run with one method name, `call`, because it is short and easy to say. 
 `RetreatHeroToCorridor` and `EndTurn` now use `call`.
 
 `ChangePieceLocation` now uses `call`, so every command runs with `call`.
+
+The remaining queries now also run with `call`, so commands and queries share one short method name.

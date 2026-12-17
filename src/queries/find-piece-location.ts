@@ -4,7 +4,7 @@ import { readBoardPositionsFromStore } from "../repositories/board-position-repo
 export class FindPieceLocation {
   constructor(private readonly gameContext: GameContext) {}
 
-  execute(pieceIdentifier: string): string | undefined {
+  call(pieceIdentifier: string): string | undefined {
     const positions = readBoardPositionsFromStore(
       this.gameContext.boardPositionStore,
     );

@@ -11,7 +11,7 @@ describe("a placed piece", () => {
     changePieceLocationCommand.call("pawn", "hall", events, "step");
     const findPieceLocationQuery = new FindPieceLocation(gameContext);
 
-    const spaceIdentifier = findPieceLocationQuery.execute("pawn");
+    const spaceIdentifier = findPieceLocationQuery.call("pawn");
 
     expect(spaceIdentifier).toBe("hall");
   });

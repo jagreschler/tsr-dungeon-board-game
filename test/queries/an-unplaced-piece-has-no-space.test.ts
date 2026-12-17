@@ -7,7 +7,7 @@ describe("an unplaced piece", () => {
     const gameContext = buildGameContextForTest();
     const findPieceLocationQuery = new FindPieceLocation(gameContext);
 
-    const spaceIdentifier = findPieceLocationQuery.execute("pawn");
+    const spaceIdentifier = findPieceLocationQuery.call("pawn");
 
     expect(spaceIdentifier).toBe(undefined);
   });

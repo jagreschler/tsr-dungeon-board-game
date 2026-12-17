@@ -26,7 +26,7 @@ export function searchSecretDoor(search: {
   const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
     gameContext,
   );
-  const bordering = listSecretDoorsBorderingSpaceQuery.execute(
+  const bordering = listSecretDoorsBorderingSpaceQuery.call(
     search.spaceIdentifier,
   );
   const match = bordering.find((candidate) => {
