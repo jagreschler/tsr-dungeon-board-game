@@ -4,7 +4,7 @@ import { BeginTurn } from "./commands/begin-turn.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
 import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
-import { recordSecretDoorSearch } from "./commands/record-secret-door-search.ts";
+import { SearchSecretDoor } from "./commands/search-secret-door.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
 import {
@@ -46,6 +46,7 @@ export class DungeonSession extends EventTarget {
   private readonly findPieceLocationQuery: FindPieceLocation;
   private readonly changePieceLocationCommand: ChangePieceLocation;
   private heroTurnPresenterCache: HeroTurnPresenter | undefined;
+  private searchSecretDoorCommandCache: SearchSecretDoor | undefined;
 
   constructor(
     readonly board: Board,
@@ -118,10 +119,14 @@ export class DungeonSession extends EventTarget {
   }
 
   searchForSecretDoor(door: SecretDoor): void {
-    recordSecretDoorSearch({
-      ...this.buildHeroState(),
+    const heroState = this.buildHeroState();
+    const searchSecretDoorCommand = this.searchSecretDoorCommand();
+    searchSecretDoorCommand.call({
+      characterClass: heroState.characterClass,
+      die: heroState.die,
+      pieceIdentifier: heroState.playerIdentifier,
+      spaceIdentifier: heroState.spaceIdentifier,
       door,
-      gameContext: this.gameContext,
     });
   }
 
@@ -129,6 +134,15 @@ export class DungeonSession extends EventTarget {
     const gameContext = this.gameContext;
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
+  }
+
+  private searchSecretDoorCommand(): SearchSecretDoor {
+    if (this.searchSecretDoorCommandCache === undefined) {
+      this.searchSecretDoorCommandCache = new SearchSecretDoor(
+        this.gameContext,
+      );
+    }
+    return this.searchSecretDoorCommandCache;
   }
 
   private heroTurnPresenter(): HeroTurnPresenter {

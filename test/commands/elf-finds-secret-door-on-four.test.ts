@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
+import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
@@ -12,8 +12,8 @@ import {
 function roll(characterClass: CharacterClass, face: number) {
   const board = hallAndNook();
   const gameContext = buildGameContextForTest(new FairDie(), { board });
-  return searchSecretDoor({
-    gameContext,
+  const searchSecretDoorCommand = new SearchSecretDoor(gameContext);
+  return searchSecretDoorCommand.call({
     characterClass,
     die: new FixedDie(face),
     pieceIdentifier: characterClass,

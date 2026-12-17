@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
-import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
+import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { CanSearchSecretDoor } from "../../src/queries/can-search-secret-door.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
@@ -21,8 +21,8 @@ describe("a searched secret door", () => {
     });
     const canSearchSecretDoorQuery = new CanSearchSecretDoor(gameContext);
 
-    searchSecretDoor({
-      gameContext,
+    const searchSecretDoorCommand = new SearchSecretDoor(gameContext);
+    searchSecretDoorCommand.call({
       characterClass: "hero",
       die: new FixedDie(6),
       pieceIdentifier: "hero",
