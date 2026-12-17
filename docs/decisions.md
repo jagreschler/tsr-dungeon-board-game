@@ -1772,3 +1772,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — StopAtSecretDoor loads its helpers when it needs them
 
 `StopAtSecretDoor` keeps only the game context. The field is declared on the class, and the constructor assigns `this.gameContext = gameContext`. It does not build `SpaceBordersSecretDoor` or `EndTurn` there. Those are created inside ordinary private methods, `spaceBordersSecretDoorQuery()` and `endTurnCommand()`, and only when `call` needs them. They are methods, not getters. `call` names each one, then uses that local, so the meaning of each step stays on its own line.
+
+## 2026-12-16 — StopAtSecretDoor asks for the adjacent doors itself
+
+`StopAtSecretDoor` calls `ListAdjacentSecretDoors` and checks whether any of those doors is still searchable for that piece on this turn. `SpaceBordersSecretDoor` was only used there, so that wrapper is gone. `ListSecretDoorsBorderingSpace` is now `ListAdjacentSecretDoors`.
