@@ -1776,3 +1776,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — Searchable secret doors are their own query
 
 `ListAdjacentSecretDoors` lists the secret doors beside a space. `SearchableSecretDoors` keeps only the ones that piece can still search on this turn. `StopAtSecretDoor` asks both, and ends the turn when a step still has a searchable door. `SpaceBordersSecretDoor` was only used for that check, so that wrapper is gone. `ListSecretDoorsBorderingSpace` is now `ListAdjacentSecretDoors`.
+
+## 2026-12-16 — SearchableSecretDoors reads the turn and the finds
+
+`SearchableSecretDoors` reads `turn` and `secretDoorsFound` directly. It no longer goes through `SecretDoorDiscoveries`.
