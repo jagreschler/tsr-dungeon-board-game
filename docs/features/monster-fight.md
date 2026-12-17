@@ -20,7 +20,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/contexts/game-context.ts` is the die and the event bus. It holds services only, not commands.
 - `src/event-handlers/respond-to-hero-attack-listener.ts` — `RespondToHeroAttackListener` takes that context, builds `AttackHero`, hears `MonsterSurvived` on the bus, and calls the command. The wound still goes to the session. `test/event-handlers/a-miss-rolls-the-monsters-strike.test.ts` proves a miss rolls that strike.
 - `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts` are those rolls.
-- `src/queries/nearest-empty-corridor.ts` picks the light-wound retreat.
+- `src/queries/nearest-empty-corridor.ts` is `NearestEmptyCorridor`. Its `call` picks the light-wound retreat.
 - `src/event-handlers/treasure-drop-listener.ts` drops cards on a kill, a serious wound, a light wound, or a stun.
 - `src/commands/forget-secret-doors.ts` clears the killed hero's finds and the secret doors found this turn. `src/event-handlers/forget-secret-doors-listener.ts` hears `HeroKilled` and calls that command.
 - `src/commands/skip-next-turn.ts` adds one skipped turn. `src/event-handlers/skipped-turn-listener.ts` hears `HeroLightlyWounded` and calls that command.

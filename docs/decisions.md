@@ -1828,3 +1828,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-17 — The secret-door die rule stays inside the search
 
 `characterFindsSecretDoor` was only called by `SearchSecretDoor`. The roll check is now a private method on that command, so the stray function file is gone from `src/queries/`.
+
+## 2026-12-17 — The nearest empty corridor is a query
+
+`nearestEmptyCorridorIdentifier` is now `NearestEmptyCorridor`. It keeps the board and answers with `call`. `RetreatHeroToCorridor` asks it for the light-wound retreat.
