@@ -36,7 +36,11 @@ import type { BoardPositionStore } from "../repositories/board-position-reposito
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
-import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import {
+  readSecretDoorDiscoverersFromStore,
+  writeSecretDoorDiscoverersToStore,
+  type DoorStore,
+} from "../repositories/secret-door-discoverers-repository.ts";
 import { readTurnFromStore } from "../repositories/turn-repository.ts";
 
 export type DungeonSessionOptions = {
@@ -84,11 +88,13 @@ export function prepareDungeonSession(
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
-  const secretDoorsFound = new SecretDoorsFound(doorStore);
+  const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
+  const secretDoorsFound = new SecretDoorsFound(discoverers);
   if (options.foundSecretDoors !== undefined) {
     for (const door of options.foundSecretDoors) {
       secretDoorsFound.recordFound(placed.identifier, door);
     }
+    writeSecretDoorDiscoverersToStore(doorStore, secretDoorsFound.discoverers);
   }
   const turn = readTurnFromStore(doorStore);
   const player: SeatedPlayer = {
