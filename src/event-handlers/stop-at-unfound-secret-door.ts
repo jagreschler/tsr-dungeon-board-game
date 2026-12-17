@@ -1,33 +1,22 @@
-import { EndTurn } from "../commands/end-turn.ts";
+import { StopAtSecretDoor } from "../commands/stop-at-secret-door.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
-import { SpaceBordersSecretDoor } from "../queries/space-borders-secret-door.ts";
 
 export class StopAtUnfoundSecretDoor {
-  private readonly spaceBordersSecretDoorQuery: SpaceBordersSecretDoor;
-  private readonly endTurnCommand: EndTurn;
+  private readonly stopAtSecretDoorCommand: StopAtSecretDoor;
 
   constructor(gameContext: GameContext) {
-    this.spaceBordersSecretDoorQuery = new SpaceBordersSecretDoor(
-      gameContext,
-    );
-    this.endTurnCommand = new EndTurn(gameContext);
+    this.stopAtSecretDoorCommand = new StopAtSecretDoor(gameContext);
   }
 
   listenForHeroMoved(events: EventTarget): void {
     listen(events, HeroMoved, (event) => {
-      if (event.cause !== "step") {
-        return;
-      }
-      const beside = this.spaceBordersSecretDoorQuery.call(
+      this.stopAtSecretDoorCommand.call(
         event.pieceIdentifier,
         event.spaceIdentifier,
+        event.cause,
       );
-      if (beside === false) {
-        return;
-      }
-      this.endTurnCommand.call();
     });
   }
 }
