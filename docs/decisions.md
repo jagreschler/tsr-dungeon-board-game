@@ -1792,3 +1792,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — Known secret doors are their own query
 
 `KnownSecretDoors` lists every secret door a piece has found, including one found this turn. `UsableSecretDoors` and `SaveSecretDoorSearch` ask it, and the hero's turn state uses it for the doors already found. `secretDoorsFound` keeps the map. `SecretDoorDiscoveries.known` remains for the callers that have not moved yet.
+
+## 2026-12-16 — Whether a secret door can be searched is its own query
+
+`CanSearchSecretDoor` answers no when the turn has ended, when this turn already searched, or when that piece has already found the door. Otherwise it answers yes. `SearchableSecretDoors` asks it for each door, and the secret-door roll asks it for the door beside the piece. `SecretDoorDiscoveries` is still in the game for the callers that have not moved yet.

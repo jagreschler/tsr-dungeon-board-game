@@ -26,7 +26,6 @@ describe("secret door search", () => {
       gameContext: elfContext,
       characterClass: "elf",
       die: new FixedDie(1),
-      doors: elfDoors,
       pieceIdentifier: "elf",
       spaceIdentifier: "hall",
       door: SECRET_DOOR,

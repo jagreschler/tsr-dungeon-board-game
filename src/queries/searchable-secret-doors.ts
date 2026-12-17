@@ -1,5 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { CanSearchSecretDoor } from "./can-search-secret-door.ts";
 
 export class SearchableSecretDoors {
   private readonly gameContext: GameContext;
@@ -12,17 +13,18 @@ export class SearchableSecretDoors {
     pieceIdentifier: string,
     secretDoors: readonly SecretDoor[],
   ): SecretDoor[] {
-    const turn = this.gameContext.turn;
-    if (turn.ended === true) { return []; }
-    if (turn.searchedForSecretDoors === true) { return []; }
-    const secretDoorsFound = this.gameContext.secretDoorsFound;
+    const canSearchSecretDoorQuery = this.canSearchSecretDoorQuery();
     const searchable: SecretDoor[] = [];
     for (const door of secretDoors) {
-      const alreadyFound = secretDoorsFound.hasFound(pieceIdentifier, door);
-      if (alreadyFound === false) {
+      const canSearch = canSearchSecretDoorQuery.call(pieceIdentifier, door);
+      if (canSearch === true) {
         searchable.push(door);
       }
     }
     return searchable;
+  }
+
+  private canSearchSecretDoorQuery(): CanSearchSecretDoor {
+    return new CanSearchSecretDoor(this.gameContext);
   }
 }

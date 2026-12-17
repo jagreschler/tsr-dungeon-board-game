@@ -1,8 +1,8 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { Die } from "../models/die.ts";
-import type { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { CanSearchSecretDoor } from "../queries/can-search-secret-door.ts";
 import { characterFindsSecretDoor } from "../queries/character-finds-secret-door.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
@@ -18,7 +18,6 @@ export function searchSecretDoor(search: {
   gameContext: GameContext;
   characterClass: CharacterClass;
   die: Die;
-  doors: SecretDoorDiscoveries;
   pieceIdentifier: string;
   spaceIdentifier: string;
   door: SecretDoor;
@@ -31,6 +30,7 @@ export function searchSecretDoor(search: {
   const bordering = listAdjacentSecretDoorsQuery.call(
     search.spaceIdentifier,
   );
+  const canSearchSecretDoorQuery = new CanSearchSecretDoor(gameContext);
   const match = bordering.find((candidate) => {
     if (candidate.fromSpaceIdentifier !== search.door.fromSpaceIdentifier) {
       return false;
@@ -38,7 +38,11 @@ export function searchSecretDoor(search: {
     if (candidate.toSpaceIdentifier !== search.door.toSpaceIdentifier) {
       return false;
     }
-    return search.doors.canSearch(candidate, turn);
+    const canSearch = canSearchSecretDoorQuery.call(
+      search.pieceIdentifier,
+      candidate,
+    );
+    return canSearch === true;
   });
   if (match === undefined) {
     return undefined;
