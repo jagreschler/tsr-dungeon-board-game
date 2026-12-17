@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchSecretDoor } from "../../src/commands/secret-door-search.ts";
+import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
@@ -18,8 +18,8 @@ describe("a saved secret-door search", () => {
       doorStore: store,
     });
 
-    searchSecretDoor({
-      gameContext,
+    const searchSecretDoorCommand = new SearchSecretDoor(gameContext);
+    searchSecretDoorCommand.call({
       characterClass: "hero",
       die: new FixedDie(2),
       pieceIdentifier: "hero",
