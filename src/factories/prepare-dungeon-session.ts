@@ -29,7 +29,7 @@ import { HeroTreasure } from "../models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { SecretDoorsFound } from "../repositories/secret-doors-found.ts";
+import { SecretDoorsFoundRepository } from "../repositories/secret-doors-found-repository.ts";
 import type { Turn } from "../models/turn.ts";
 import { UsableSecretDoors } from "../queries/usable-secret-doors.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
@@ -89,7 +89,7 @@ export function prepareDungeonSession(
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
-  const secretDoorsFound = new SecretDoorsFound(discoverers);
+  const secretDoorsFound = new SecretDoorsFoundRepository(discoverers);
   if (options.foundSecretDoors !== undefined) {
     for (const door of options.foundSecretDoors) {
       secretDoorsFound.recordFound(placed.identifier, door);
