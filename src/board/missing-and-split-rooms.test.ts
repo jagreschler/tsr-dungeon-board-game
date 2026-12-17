@@ -5,7 +5,7 @@ import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 import type { OutlinePoint } from "./traced-space.ts";
 
@@ -55,12 +55,14 @@ function reachableWhenSecretsAreFound(): Set<string> {
     return connection.kind === "secretDoor";
   });
 
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
   return listConnectedSpaceIdentifiers("main-staircase", (spaceIdentifier) => {
-    return listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      spaceIdentifier,
-      found,
-    ).map((space) => space.identifier);
+    const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
+    const identifiers: string[] = [];
+    for (const space of neighbors) {
+      identifiers.push(space.identifier);
+    }
+    return identifiers;
   });
 }
 

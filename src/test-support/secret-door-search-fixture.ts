@@ -4,7 +4,7 @@ import { createConnection } from "../board/connection.ts";
 import { createSpace } from "../board/space.ts";
 import type { Die } from "../models/die.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 
 export const SECRET_DOOR: SecretDoor = {
@@ -47,11 +47,8 @@ export function canStepIntoNook(
   board: Board,
   foundSecretDoors: readonly SecretDoor[],
 ): boolean {
-  const neighbors = listNeighborSpacesAHeroCanStepTo(
-    board,
-    "hall",
-    foundSecretDoors,
-  );
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(board);
+  const neighbors = neighborSpacesQuery.call("hall", foundSecretDoors);
   return neighbors.some((space) => {
     return space.identifier === "nook";
   });

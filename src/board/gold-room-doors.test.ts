@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { listSpacesByKind } from "./list-spaces.ts";
 
 const INNER_GOLD_ROOM_DOORS = [
@@ -40,11 +40,8 @@ function spacesReachableWithoutSecretDoors(startIdentifier: string): Set<string>
       continue;
     }
 
-    const neighbors = listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      spaceIdentifier,
-      [],
-    );
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighbors = neighborSpacesQuery.call(spaceIdentifier, []);
 
     for (const neighbor of neighbors) {
       if (visited.has(neighbor.identifier) === false) {
@@ -62,11 +59,10 @@ describe("inner gold room doors", () => {
     for (const [roomIdentifier, stubIdentifier] of INNER_GOLD_ROOM_DOORS) {
       expect(doorNeighborOf(roomIdentifier)).toBe(stubIdentifier);
 
-      const neighbors = listNeighborSpacesAHeroCanStepTo(
+      const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(
         dungeonBoard,
-        stubIdentifier,
-        [],
       );
+      const neighbors = neighborSpacesQuery.call(stubIdentifier, []);
 
       expect(
         neighbors.some((space) => space.identifier === roomIdentifier),

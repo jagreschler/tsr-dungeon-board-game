@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listNeighborSpacesAHeroCanStepTo } from "../queries/list-neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { listSpacesAHeroCanMoveTo } from "../queries/list-spaces-a-hero-can-move-to.ts";
 
 const NORTH = "corridor-1116-162";
@@ -55,16 +55,11 @@ describe("corridor-1116-162 south gap", () => {
   });
 
   it("blocks a hero at corridor-1116-162 from passing the hidden door until it is found", () => {
-    const neighborsBeforeFinding = listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      UPPER,
-      [],
-    );
-    const neighborsAfterFinding = listNeighborSpacesAHeroCanStepTo(
-      dungeonBoard,
-      UPPER,
-      [FOUND_SECRET_DOOR],
-    );
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborsBeforeFinding = neighborSpacesQuery.call(UPPER, []);
+    const neighborsAfterFinding = neighborSpacesQuery.call(UPPER, [
+      FOUND_SECRET_DOOR,
+    ]);
     const beforeFinding = listSpacesAHeroCanMoveTo(dungeonBoard, NORTH, []);
     const afterFinding = listSpacesAHeroCanMoveTo(dungeonBoard, NORTH, [
       FOUND_SECRET_DOOR,
