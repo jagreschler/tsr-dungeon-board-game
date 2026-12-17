@@ -1768,3 +1768,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — The secret-door stop is a command
 
 `StopAtSecretDoor` decides whether a step beside an unfound secret door ends the turn, so `StopAtUnfoundSecretDoor` stays a thin listener.
+
+## 2026-12-16 — StopAtSecretDoor loads its helpers when it needs them
+
+`StopAtSecretDoor` keeps only the game context. The field is declared on the class, and the constructor assigns `this.gameContext = gameContext`. It does not build `SpaceBordersSecretDoor` or `EndTurn` there. Those are created inside ordinary private methods, `spaceBordersSecretDoorQuery()` and `endTurnCommand()`, and only when `call` needs them. They are methods, not getters. `call` names each one, then uses that local, so the meaning of each step stays on its own line.
