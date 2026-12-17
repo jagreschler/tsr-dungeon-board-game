@@ -19,8 +19,8 @@ export class SaveSecretDoorSearch {
     if (outcome.found === false) {
       return;
     }
-    const knownSecretDoors = this.knownSecretDoorsQuery();
-    const foundByPiece = knownSecretDoors.call(pieceIdentifier);
+    const knownSecretDoorsQuery = this.knownSecretDoorsQuery();
+    const foundByPiece = knownSecretDoorsQuery.call(pieceIdentifier);
     const secretDoorsFound = this.gameContext.secretDoorsFound;
     const foundThisTurn = turn.secretDoorsFoundThisTurn;
     const listed = listHasDoor(foundByPiece, outcome.door);

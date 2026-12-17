@@ -11,8 +11,8 @@ export class UsableSecretDoors {
   }
 
   call(pieceIdentifier: string): readonly SecretDoor[] {
-    const knownSecretDoors = this.knownSecretDoorsQuery();
-    const foundByPiece = knownSecretDoors.call(pieceIdentifier);
+    const knownSecretDoorsQuery = this.knownSecretDoorsQuery();
+    const foundByPiece = knownSecretDoorsQuery.call(pieceIdentifier);
     const turn = this.gameContext.turn;
     const foundThisTurn = turn.secretDoorsFoundThisTurn;
     const usable: SecretDoor[] = [];
