@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SecretDoorDiscoveries } from "../../src/models/secret-door-discoveries.ts";
+import { UsableSecretDoors } from "../../src/queries/usable-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
@@ -10,10 +10,10 @@ describe("secret door search", () => {
   it("keeps an unfound secret door closed", () => {
     const board = hallAndNook();
     const gameContext = buildGameContextForTest();
-    const found = gameContext.secretDoorsFound;
-    const doors = SecretDoorDiscoveries.open("hero", found);
+    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
 
-    const turn = gameContext.turn;
-    expect(canStepIntoNook(board, doors.usable(turn))).toBe(false);
+    const usable = usableSecretDoorsQuery.call("hero");
+
+    expect(canStepIntoNook(board, usable)).toBe(false);
   });
 });
