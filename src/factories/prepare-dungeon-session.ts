@@ -32,6 +32,7 @@ import { SecretDoorDiscoveries } from "../models/secret-door-discoveries.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFound } from "../models/secret-doors-found.ts";
 import type { Turn } from "../models/turn.ts";
+import { UsableSecretDoors } from "../queries/usable-secret-doors.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
@@ -166,8 +167,8 @@ export function prepareDungeonSession(
     session,
     piece.identifier,
     () => {
-      const openTurn = gameContext.turn;
-      return secretDoorDiscoveries.usable(openTurn);
+      const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
+      return usableSecretDoorsQuery.call(placed.identifier);
     },
   );
   return {

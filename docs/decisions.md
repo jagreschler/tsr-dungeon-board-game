@@ -1784,3 +1784,7 @@ The remaining queries now also run with `call`, so commands and queries share on
 ## 2026-12-16 — Saving a secret-door search is its own command
 
 `SaveSecretDoorSearch` records that this turn searched. When the roll finds the door, it writes that find on `secretDoorsFound` and keeps the door shut until the next turn, the same way `SecretDoorDiscoveries.recordSearch` did. `searchSecretDoor` calls this command and passes the piece that searched. `SecretDoorDiscoveries` still answers the other questions.
+
+## 2026-12-16 — Usable secret doors are their own query
+
+`UsableSecretDoors` lists the secret doors a piece found on an earlier turn. A door found during this turn stays off that list until the next turn. The hero's move and the retreat after a light wound ask this query. `SecretDoorDiscoveries.usable` remains for the callers that have not moved yet.
