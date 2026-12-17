@@ -38,7 +38,7 @@ export function currentHeroTurnState(input: {
   const listSecretDoorsBorderingSpaceQuery = new ListSecretDoorsBorderingSpace(
     gameContext,
   );
-  const bordering = listSecretDoorsBorderingSpaceQuery.execute(
+  const bordering = listSecretDoorsBorderingSpaceQuery.call(
     input.piece.spaceIdentifier,
   );
   const secretDoorsToSearch = bordering.filter((door) =>

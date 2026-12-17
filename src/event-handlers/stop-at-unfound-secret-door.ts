@@ -20,7 +20,7 @@ export class StopAtUnfoundSecretDoor {
       if (event.cause !== "step") {
         return;
       }
-      const beside = this.spaceBordersSecretDoorQuery.execute(
+      const beside = this.spaceBordersSecretDoorQuery.call(
         event.pieceIdentifier,
         event.spaceIdentifier,
       );

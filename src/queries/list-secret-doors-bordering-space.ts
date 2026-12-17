@@ -9,7 +9,7 @@ export class ListSecretDoorsBorderingSpace {
     this.board = gameContext.board;
   }
 
-  execute(spaceIdentifier: string): SecretDoor[] {
+  call(spaceIdentifier: string): SecretDoor[] {
     const beside: SecretDoor[] = [];
     const seen = new Set<string>();
 

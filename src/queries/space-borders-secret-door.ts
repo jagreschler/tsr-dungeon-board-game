@@ -11,11 +11,11 @@ export class SpaceBordersSecretDoor {
     );
   }
 
-  execute(pieceIdentifier: string, spaceIdentifier: string): boolean {
+  call(pieceIdentifier: string, spaceIdentifier: string): boolean {
     const found = this.gameContext.secretDoorsFound;
     const turn = this.gameContext.turn;
     const doors = SecretDoorDiscoveries.open(pieceIdentifier, found);
-    const listed = this.listSecretDoorsBorderingSpaceQuery.execute(
+    const listed = this.listSecretDoorsBorderingSpaceQuery.call(
       spaceIdentifier,
     );
     const searchable = listed.filter((door) => doors.canSearch(door, turn));
