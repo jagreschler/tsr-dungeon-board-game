@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { listReachableSpaceStepCounts } from "../../src/queries/list-reachable-space-identifiers.ts";
+import { ReachableSpaceStepCounts } from "../../src/queries/reachable-space-step-counts.ts";
 import {
   heroMoveReachabilityRules,
   listStepCounts,
@@ -86,7 +86,8 @@ describe("listSpacesAHeroCanMoveTo", () => {
   it("stops after five spaces when a sixth space is one step further", () => {
     const rules = heroMoveReachabilityRules(dungeonBoard, "main-staircase");
     const steps = listStepCounts(dungeonBoard, "main-staircase", []);
-    const further = listReachableSpaceStepCounts("main-staircase", 6, rules);
+    const reachableStepCountsQuery = new ReachableSpaceStepCounts(rules);
+    const further = reachableStepCountsQuery.call("main-staircase", 6);
     let reachesFive = false;
     let hasSixth = false;
 

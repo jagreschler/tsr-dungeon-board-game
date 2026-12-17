@@ -3,9 +3,9 @@ import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { NeighborSpacesAHeroCanStepTo } from "./neighbor-spaces-a-hero-can-step-to.ts";
 import {
-  listReachableSpaceStepCounts,
+  ReachableSpaceStepCounts,
   type SpaceReachabilityRules,
-} from "./list-reachable-space-identifiers.ts";
+} from "./reachable-space-step-counts.ts";
 
 export const SPACES_A_HERO_MAY_MOVE = 5;
 
@@ -40,10 +40,10 @@ export function listStepCounts(
     occupiedSpaceIdentifiers,
     clearedRoomIdentifiers,
   );
-  return listReachableSpaceStepCounts(
+  const reachableStepCountsQuery = new ReachableSpaceStepCounts(rules);
+  return reachableStepCountsQuery.call(
     fromSpaceIdentifier,
     SPACES_A_HERO_MAY_MOVE,
-    rules,
   );
 }
 
