@@ -1840,3 +1840,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-17 — Reachable spaces answer with step counts
 
 `listReachableSpaceStepCounts` is now `ReachableSpacesQuery`. It keeps `ReachableSpacesRules` and answers with `call`. Callers that only need the space names build a set from those step counts. `listReachableSpaceIdentifiers` is gone.
+
+## 2026-12-17 — Connected spaces are a query
+
+`listConnectedSpaceIdentifiers` is now `ConnectedSpacesQuery`. It keeps the neighbor lookup and answers with `call`. The start space is always in the set. Spaces with no path from the start are left out.

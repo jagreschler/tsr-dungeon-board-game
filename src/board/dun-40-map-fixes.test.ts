@@ -5,7 +5,7 @@ import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
-import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
+import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import type { OutlinePoint } from "./traced-space.ts";
 
@@ -188,8 +188,7 @@ describe("DUN-40 map fixes", () => {
         foundSecretDoors.push(connection);
       }
     }
-    const reachable = listConnectedSpaceIdentifiers(
-      "main-staircase",
+    const connectedSpacesQuery = new ConnectedSpacesQuery(
       (spaceIdentifier) => {
         const neighbors = neighborSpacesQuery.call(
           spaceIdentifier,
@@ -202,6 +201,7 @@ describe("DUN-40 map fixes", () => {
         return identifiers;
       },
     );
+    const reachable = connectedSpacesQuery.call("main-staircase");
 
     expect(reachable.size).toBe(dungeonBoard.spaces.length);
   });
