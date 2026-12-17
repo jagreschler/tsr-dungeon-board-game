@@ -6,6 +6,7 @@ import type { SecretDoor } from "../models/secret-door.ts";
 import { characterFindsSecretDoor } from "../queries/character-finds-secret-door.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
+import { SaveSecretDoorSearch } from "./save-secret-door-search.ts";
 
 export type SecretDoorSearchResult = {
   roll: number;
@@ -18,6 +19,7 @@ export function searchSecretDoor(search: {
   characterClass: CharacterClass;
   die: Die;
   doors: SecretDoorDiscoveries;
+  pieceIdentifier: string;
   spaceIdentifier: string;
   door: SecretDoor;
 }): SecretDoorSearchResult | undefined {
@@ -44,7 +46,8 @@ export function searchSecretDoor(search: {
 
   const roll = search.die.roll();
   const found = characterFindsSecretDoor(search.characterClass, roll);
-  search.doors.recordSearch({ found, door: match }, turn);
+  const saveSecretDoorSearch = new SaveSecretDoorSearch(gameContext);
+  saveSecretDoorSearch.call(search.pieceIdentifier, { found, door: match });
   const doorStore = gameContext.doorStore;
   writeTurnToStore(doorStore, turn);
   const result: SecretDoorSearchResult = { roll, found, door: match };

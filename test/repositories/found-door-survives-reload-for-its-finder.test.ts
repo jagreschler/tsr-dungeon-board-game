@@ -28,6 +28,7 @@ describe("a found secret door", () => {
       characterClass: "hero",
       die: new FixedDie(2),
       doors: hero,
+      pieceIdentifier: "hero",
       spaceIdentifier: "hall",
       door: SECRET_DOOR,
     });
