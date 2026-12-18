@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listHasDoor } from "../../src/models/secret-door-list.ts";
+import { includesDoor } from "../../src/models/secret-door-list.ts";
 import type { SecretDoor } from "../../src/models/secret-door.ts";
 import { KnownSecretDoors } from "../../src/queries/known-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
@@ -24,7 +24,7 @@ describe("known secret doors", () => {
 
     const known = query.call("hero");
 
-    expect(listHasDoor(known, SECRET_DOOR)).toBe(true);
-    expect(listHasDoor(known, other)).toBe(false);
+    expect(includesDoor(known, SECRET_DOOR)).toBe(true);
+    expect(includesDoor(known, other)).toBe(false);
   });
 });

@@ -8,7 +8,7 @@ export function copyDoor(door: SecretDoor): SecretDoor {
   return copy;
 }
 
-export function listHasDoor(
+export function includesDoor(
   doors: readonly SecretDoor[],
   door: SecretDoor,
 ): boolean {

@@ -1,5 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { listHasDoor } from "../models/secret-door-list.ts";
+import { includesDoor } from "../models/secret-door-list.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoors } from "./known-secret-doors.ts";
 
@@ -17,7 +17,7 @@ export class UsableSecretDoors {
     const foundThisTurn = turn.secretDoorsFoundThisTurn;
     const usable: SecretDoor[] = [];
     for (const door of foundByPiece) {
-      const foundEarlierThisTurn = listHasDoor(foundThisTurn, door);
+      const foundEarlierThisTurn = includesDoor(foundThisTurn, door);
       if (foundEarlierThisTurn === true) {
         continue;
       }

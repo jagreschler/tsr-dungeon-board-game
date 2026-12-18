@@ -1848,3 +1848,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — Spaces a hero can move to are a query
 
 `listSpacesAHeroCanMoveTo` and `listStepCounts` are now `SpacesAHeroCanMoveToQuery`. It keeps the board and answers with `call`, which returns the step counts. Callers that only need the space names build a set from those counts. `heroMoveReachabilityRules` stays so a longer walk, such as the nearest empty corridor, can use the same rules.
+
+## 2026-12-18 — A door list includes a door
+
+`listHasDoor` is now `includesDoor`. It still answers whether a secret-door list already holds that door, in either direction.
