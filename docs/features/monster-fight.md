@@ -50,8 +50,8 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `test/rendering/stunned-or-missed-stays-in-the-room.test.ts` proves stunned and missed.
 - `test/event-handlers/serious-wound-drops-the-cheapest-half.test.ts` proves a serious wound drops half, cheapest first.
 - `test/event-handlers/light-wound-drops-one-card.test.ts` proves a light wound drops one card.
-- `src/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
+- `test/cards/next-kill-collects-dropped-cards.test.ts` proves the next room kill collects the drop plus the usual draw.
 - `test/event-handlers/room-kill-returns-dropped-cards-and-a-new-card.test.ts` proves a room kill returns the dropped cards and the new card, and publishes both events.
-- `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill collects only the drop.
+- `test/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill collects only the drop.
 - `test/queries/cleared-room-is-walked-through.test.ts` proves the cleared room acts as a corridor.
 - `src/rendering/grave-markers.ts` draws the brown marker. The grave marker note lists its tests.

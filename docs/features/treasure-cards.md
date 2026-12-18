@@ -17,13 +17,13 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 - `src/models/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards and the gold total. It is a service on `GameContext`, as are the board, the treasure decks, and the dropped pile. A drop takes the cheapest ones out.
 - `src/cards/treasure-card-presenter.ts` shows the new card and the reclaimed-cards message. `src/rendering/hero-gold-total.ts` shows the total.
-- `src/cards/treasure-card-dealer.test.ts` proves a room kill, a chamber kill, and a card leaving the deck.
+- `test/cards/treasure-card-dealer.test.ts` proves a room kill, a chamber kill, and a card leaving the deck.
 - `test/commands/reclaiming-dropped-cards-gives-them-back.test.ts` proves dropped cards come back.
 - `test/commands/discovering-treasure-in-a-room-draws-a-card.test.ts` proves a room draws one card.
 - `test/commands/a-chamber-draws-no-treasure.test.ts` proves a chamber draws nothing.
 - `test/event-handlers/killed-room-monster-deals-a-treasure-card.test.ts` proves a kill deals nothing until the listener is hearing it.
 - `test/event-handlers/killed-monster-returns-dropped-cards.test.ts` proves a kill returns dropped cards.
-- `src/cards/next-kill-collects-dropped-cards.test.ts` proves a room kill also returns dropped cards.
-- `src/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill returns only those cards.
+- `test/cards/next-kill-collects-dropped-cards.test.ts` proves a room kill also returns dropped cards.
+- `test/cards/chamber-kill-collects-only-dropped-cards.test.ts` proves a chamber kill returns only those cards.
 - `test/event-handlers/room-kill-returns-dropped-cards-and-a-new-card.test.ts` proves the hero holds both, and both events are published.
-- `src/cards/showing-a-found-treasure-card.test.ts` proves the picture and the gold total.
+- `test/cards/showing-a-found-treasure-card.test.ts` proves the picture and the gold total.

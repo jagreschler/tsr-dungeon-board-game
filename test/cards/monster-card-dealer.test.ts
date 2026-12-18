@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import type { RoomType } from "../board/room-type.ts";
-import { RoomEntered } from "../events/room-entered.ts";
-import { TurnBegan } from "../events/turn-began.ts";
-import { Deck } from "../models/deck.ts";
+import type { RoomType } from "../../src/board/room-type.ts";
+import { RoomEntered } from "../../src/events/room-entered.ts";
+import { TurnBegan } from "../../src/events/turn-began.ts";
+import { Deck } from "../../src/models/deck.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   MonsterCardDrawn,
-} from "../events/monster-card-drawn.ts";
+} from "../../src/events/monster-card-drawn.ts";
 import {
   EVENT_MONSTER_CARD_REPLAYED,
   MonsterCardReplayed,
-} from "../events/monster-card-replayed.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { MonsterCardDealer } from "./monster-card-dealer.ts";
+} from "../../src/events/monster-card-replayed.ts";
+import { MonsterKilled } from "../../src/events/monster-killed.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { MonsterCardDealer } from "../../src/cards/monster-card-dealer.ts";
 
 function enterRoom(
   session: EventTarget,

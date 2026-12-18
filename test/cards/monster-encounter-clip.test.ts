@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { monsterSlug } from "./lookup-monster-card.ts";
-import { Deck } from "../models/deck.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { monsterSlug } from "../../src/cards/lookup-monster-card.ts";
+import { Deck } from "../../src/models/deck.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

@@ -1884,3 +1884,7 @@ The tests that sat beside `src/rendering/` now live in `test/rendering/`. They s
 ## 2026-12-18 — Board tests live under test
 
 The tests that sat beside `src/board/` now live in `test/board/`. They still check the same behavior.
+
+## 2026-12-18 — Card tests live under test
+
+The tests that sat beside `src/cards/` now live in `test/cards/`. They still check the same behavior.

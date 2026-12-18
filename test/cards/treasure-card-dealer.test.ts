@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
-import type { Board } from "../board/board.ts";
-import { createRoom, createSpace } from "../board/space.ts";
-import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import type { GameContext } from "../contexts/game-context.ts";
-import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
-import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
-import type { EventBus } from "../events/event-bus.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
+import type { Board } from "../../src/board/board.ts";
+import { createRoom, createSpace } from "../../src/board/space.ts";
+import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
+import type { GameContext } from "../../src/contexts/game-context.ts";
+import { DiscoverNewTreasureListener } from "../../src/event-handlers/discover-new-treasure-listener.ts";
+import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim-dropped-treasure-listener.ts";
+import type { EventBus } from "../../src/events/event-bus.ts";
+import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import {
   EVENT_TREASURE_FOUND,
   TreasureFound,
-} from "../events/treasure-found.ts";
-import { Deck } from "../models/deck.ts";
-import { FairDie } from "../models/die.ts";
-import { HeroTreasure } from "../models/hero-treasure.ts";
-import type { TreasureCard } from "../models/treasure-card.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
+} from "../../src/events/treasure-found.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { FairDie } from "../../src/models/die.ts";
+import { HeroTreasure } from "../../src/models/hero-treasure.ts";
+import type { TreasureCard } from "../../src/models/treasure-card.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 const chamberIdentifier = "deep-chamber";

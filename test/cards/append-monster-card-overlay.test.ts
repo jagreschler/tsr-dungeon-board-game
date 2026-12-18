@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
-import { appendMonsterCardOverlay } from "./append-monster-card-overlay.ts";
-import { lookupMonsterCard } from "./lookup-monster-card.ts";
+import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
+import { appendMonsterCardOverlay } from "../../src/cards/append-monster-card-overlay.ts";
+import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
