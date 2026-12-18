@@ -1892,3 +1892,7 @@ The tests that sat beside `src/cards/` now live in `test/cards/`. They still che
 ## 2026-12-18 — Tests and test support live under test
 
 The script tests now live in `test/scripts/`. The helpers that sat in `src/test-support/` now live in `test/support/`. Vitest looks only under `test/`.
+
+## 2026-12-18 — Monster card events use the event bus
+
+`MonsterCardDealer` publishes `MonsterCardDrawn`, `MonsterCardReturned`, and `MonsterCardReplayed` on the event bus. `MonsterCardOverlay` publishes `CardRevealed` there too. Neither class is an event target.

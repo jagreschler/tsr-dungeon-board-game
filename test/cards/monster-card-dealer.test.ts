@@ -31,7 +31,8 @@ describe("MonsterCardDealer", () => {
     const session = new EventTarget();
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
-    dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
+    const eventBus = gameContext.eventBus;
+    eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
         return;
       }
@@ -52,7 +53,8 @@ describe("MonsterCardDealer", () => {
     const session = new EventTarget();
     const drawn: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
-    dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
+    const eventBus = gameContext.eventBus;
+    eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
         return;
       }
@@ -74,13 +76,14 @@ describe("MonsterCardDealer", () => {
     const replayed: string[] = [];
     dealer.listenForRoomEntered(session, "monster");
     dealer.listenForTurnBegan(session);
-    dealer.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
+    const eventBus = gameContext.eventBus;
+    eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
         return;
       }
       drawn.push(event.monsterName);
     });
-    dealer.addEventListener(EVENT_MONSTER_CARD_REPLAYED, (event) => {
+    eventBus.addEventListener(EVENT_MONSTER_CARD_REPLAYED, (event) => {
       if ((event instanceof MonsterCardReplayed) === false) {
         return;
       }

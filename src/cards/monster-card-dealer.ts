@@ -15,14 +15,14 @@ type CardInPlay = {
   spaceIdentifier: string;
 };
 
-export class MonsterCardDealer extends EventTarget {
+export class MonsterCardDealer {
+  private readonly gameContext: GameContext;
+  private readonly deck: Deck<string>;
   private card: CardInPlay | undefined;
 
-  constructor(
-    private readonly gameContext: GameContext,
-    private readonly deck: Deck<string>,
-  ) {
-    super();
+  constructor(gameContext: GameContext, deck: Deck<string>) {
+    this.gameContext = gameContext;
+    this.deck = deck;
   }
 
   cardInPlay(): CardInPlay | undefined {
@@ -68,7 +68,9 @@ export class MonsterCardDealer extends EventTarget {
     }
 
     this.card = { monsterName, spaceIdentifier };
-    this.dispatchEvent(new MonsterCardDrawn(monsterName));
+    const eventBus = this.gameContext.eventBus;
+    const drawn = new MonsterCardDrawn(monsterName);
+    eventBus.publish(drawn);
   }
 
   returnCardInPlay(spaceIdentifier: string): void {
@@ -82,7 +84,9 @@ export class MonsterCardDealer extends EventTarget {
 
     this.deck.putOnBottom(card.monsterName);
     this.card = undefined;
-    this.dispatchEvent(new MonsterCardReturned());
+    const eventBus = this.gameContext.eventBus;
+    const returned = new MonsterCardReturned();
+    eventBus.publish(returned);
   }
 
   private replayCardInPlay(): void {
@@ -91,6 +95,8 @@ export class MonsterCardDealer extends EventTarget {
       return;
     }
 
-    this.dispatchEvent(new MonsterCardReplayed(card.monsterName));
+    const eventBus = this.gameContext.eventBus;
+    const replayed = new MonsterCardReplayed(card.monsterName);
+    eventBus.publish(replayed);
   }
 }

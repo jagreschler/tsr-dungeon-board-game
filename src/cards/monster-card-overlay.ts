@@ -1,13 +1,17 @@
 import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { CardRevealed } from "../events/card-revealed.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { appendMonsterCardOverlay } from "./append-monster-card-overlay.ts";
 import type { MonsterCardAssets } from "./lookup-monster-card.ts";
 
-export class MonsterCardOverlay extends EventTarget {
+export class MonsterCardOverlay {
+  private readonly host: HTMLElement;
+  private readonly eventBus: EventBus;
   private hasPublishedCardRevealed = false;
 
-  constructor(private readonly host: HTMLElement) {
-    super();
+  constructor(host: HTMLElement, eventBus: EventBus) {
+    this.host = host;
+    this.eventBus = eventBus;
   }
 
   show(
@@ -96,12 +100,13 @@ export class MonsterCardOverlay extends EventTarget {
   }
 
   private publishCardRevealed(): void {
-    if (this.hasPublishedCardRevealed) {
+    if (this.hasPublishedCardRevealed === true) {
       return;
     }
 
     this.hasPublishedCardRevealed = true;
-    this.dispatchEvent(new CardRevealed());
+    const revealed = new CardRevealed();
+    this.eventBus.publish(revealed);
   }
 
   private removeOverlay(): void {
