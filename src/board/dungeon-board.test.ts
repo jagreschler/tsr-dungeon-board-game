@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { listSpacesByKind } from "./list-spaces.ts";
 import type { Level } from "./level.ts";
 
@@ -159,7 +159,7 @@ describe("hero steps", () => {
       return;
     }
 
-    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
     const beforeFinding = neighborSpacesQuery.call(
       secret.fromSpaceIdentifier,
       [],
@@ -190,7 +190,7 @@ describe("hero steps", () => {
       return;
     }
 
-    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
     const neighbors = neighborSpacesQuery.call(door.fromSpaceIdentifier, []);
 
     expect(

@@ -4,7 +4,7 @@ import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoorsQuery } from "../queries/known-secret-doors-query.ts";
-import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
+import { AdjacentSecretDoorsQuery } from "../queries/adjacent-secret-doors-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 import { SearchableSecretDoorsQuery } from "../queries/searchable-secret-doors-query.ts";
 import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
@@ -22,7 +22,7 @@ export class HeroTurnPresenter {
   private readonly gameContext: GameContext;
   private usableSecretDoorsQueryCache: UsableSecretDoorsQuery | undefined;
   private listAdjacentSecretDoorsQueryCache:
-    | ListAdjacentSecretDoors
+    | AdjacentSecretDoorsQuery
     | undefined;
   private searchableSecretDoorsQueryCache: SearchableSecretDoorsQuery | undefined;
   private knownSecretDoorsQueryCache: KnownSecretDoorsQuery | undefined;
@@ -83,9 +83,9 @@ export class HeroTurnPresenter {
     return this.usableSecretDoorsQueryCache;
   }
 
-  private listAdjacentSecretDoorsQuery(): ListAdjacentSecretDoors {
+  private listAdjacentSecretDoorsQuery(): AdjacentSecretDoorsQuery {
     if (this.listAdjacentSecretDoorsQueryCache === undefined) {
-      this.listAdjacentSecretDoorsQueryCache = new ListAdjacentSecretDoors(
+      this.listAdjacentSecretDoorsQueryCache = new AdjacentSecretDoorsQuery(
         this.gameContext,
       );
     }

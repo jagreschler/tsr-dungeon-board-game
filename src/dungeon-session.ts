@@ -25,7 +25,7 @@ import {
   HeroTurnPresenter,
   type HeroTurnState,
 } from "./presenters/hero-turn-presenter.ts";
-import { FindPieceLocation } from "./queries/find-piece-location.ts";
+import { PieceLocationQuery } from "./queries/piece-location-query.ts";
 
 export type { HeroTurnState };
 
@@ -43,7 +43,7 @@ type HeroState = {
 
 export class DungeonSession extends EventTarget {
   private readonly preparedDungeonSession: PreparedDungeonSession;
-  private readonly findPieceLocationQuery: FindPieceLocation;
+  private readonly findPieceLocationQuery: PieceLocationQuery;
   private readonly changePieceLocationCommand: ChangePieceLocation;
   private heroTurnPresenterCache: HeroTurnPresenter | undefined;
   private searchSecretDoorCommandCache: SearchSecretDoor | undefined;
@@ -61,7 +61,7 @@ export class DungeonSession extends EventTarget {
       this.board,
       options,
     );
-    this.findPieceLocationQuery = new FindPieceLocation(this.gameContext);
+    this.findPieceLocationQuery = new PieceLocationQuery(this.gameContext);
     this.changePieceLocationCommand = new ChangePieceLocation(this.gameContext);
   }
 

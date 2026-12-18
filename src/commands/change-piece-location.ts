@@ -1,13 +1,13 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroMoved, type HeroMovedCause } from "../events/hero-moved.ts";
-import { FindPieceLocation } from "../queries/find-piece-location.ts";
+import { PieceLocationQuery } from "../queries/piece-location-query.ts";
 import { writeBoardPositionToStore } from "../repositories/board-position-repository.ts";
 
 export class ChangePieceLocation {
-  private readonly findPieceLocationQuery: FindPieceLocation;
+  private readonly findPieceLocationQuery: PieceLocationQuery;
 
   constructor(private readonly gameContext: GameContext) {
-    this.findPieceLocationQuery = new FindPieceLocation(gameContext);
+    this.findPieceLocationQuery = new PieceLocationQuery(gameContext);
   }
 
   call(

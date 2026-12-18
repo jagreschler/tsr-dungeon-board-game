@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
 import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
-import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 
 function connectionKind(from: string, to: string) {
@@ -38,7 +38,7 @@ function reachableWhenSecretsAreFound(): Set<string> {
     return connection.kind === "secretDoor";
   });
 
-  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
   const connectedSpacesQuery = new ConnectedSpacesQuery((spaceIdentifier) => {
     const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
     const identifiers: string[] = [];
@@ -77,7 +77,7 @@ describe("torture chamber secret-door split", () => {
   });
 
   it("hides the alcove until the secret door is found, then both are reachable from Start", () => {
-    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
     const before = neighborSpacesQuery.call(chamber, []);
 
     expect(
@@ -160,7 +160,7 @@ describe("west stairs secret-door split", () => {
   });
 
   it("blocks the north flagstone from the stairs until the secret door is found", () => {
-    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
     const before = neighborSpacesQuery.call(stairs, []);
     const after = neighborSpacesQuery.call(stairs, [
       { fromSpaceIdentifier: stairs, toSpaceIdentifier: north },

@@ -1,14 +1,14 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { FindPieceLocation } from "../queries/find-piece-location.ts";
-import { NearestEmptyCorridor } from "../queries/nearest-empty-corridor.ts";
+import { PieceLocationQuery } from "../queries/piece-location-query.ts";
+import { NearestEmptyCorridorQuery } from "../queries/nearest-empty-corridor-query.ts";
 import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class RetreatHeroToCorridor {
   private readonly gameContext: GameContext;
-  private findPieceLocationQueryCache: FindPieceLocation | undefined;
+  private findPieceLocationQueryCache: PieceLocationQuery | undefined;
   private changePieceLocationCommandCache: ChangePieceLocation | undefined;
-  private nearestEmptyCorridorQueryCache: NearestEmptyCorridor | undefined;
+  private nearestEmptyCorridorQueryCache: NearestEmptyCorridorQuery | undefined;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
@@ -44,19 +44,19 @@ export class RetreatHeroToCorridor {
     );
   }
 
-  private findPieceLocationQuery(): FindPieceLocation {
+  private findPieceLocationQuery(): PieceLocationQuery {
     if (this.findPieceLocationQueryCache === undefined) {
-      this.findPieceLocationQueryCache = new FindPieceLocation(
+      this.findPieceLocationQueryCache = new PieceLocationQuery(
         this.gameContext,
       );
     }
     return this.findPieceLocationQueryCache;
   }
 
-  private nearestEmptyCorridorQuery(): NearestEmptyCorridor {
+  private nearestEmptyCorridorQuery(): NearestEmptyCorridorQuery {
     if (this.nearestEmptyCorridorQueryCache === undefined) {
       const board = this.gameContext.board;
-      this.nearestEmptyCorridorQueryCache = new NearestEmptyCorridor(board);
+      this.nearestEmptyCorridorQueryCache = new NearestEmptyCorridorQuery(board);
     }
     return this.nearestEmptyCorridorQueryCache;
   }

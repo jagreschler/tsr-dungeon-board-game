@@ -14,7 +14,7 @@ A command class takes the game context in `src/contexts/game-context.ts` and run
 
 A query reads the game and answers a question.
 
-`src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` lists the step counts for one move. `src/queries/find-piece-location.ts` reads the saved space for one piece. `src/queries/list-adjacent-secret-doors.ts` lists the secret doors beside one space.
+`src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` lists the step counts for one move. `src/queries/piece-location-query.ts` is `PieceLocationQuery`. Its `call` reads the saved space for one piece. `src/queries/adjacent-secret-doors-query.ts` is `AdjacentSecretDoorsQuery`. Its `call` lists the secret doors beside one space.
 
 ## Event bus
 

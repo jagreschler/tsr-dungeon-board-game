@@ -4,7 +4,7 @@ import type { SecretDoor } from "../models/secret-door.ts";
 import { ReachableSpacesQuery } from "./reachable-spaces-query.ts";
 import { heroMoveReachabilityRules } from "./spaces-a-hero-can-move-to-query.ts";
 
-export class NearestEmptyCorridor {
+export class NearestEmptyCorridorQuery {
   private readonly board: Board;
 
   constructor(board: Board) {

@@ -5,7 +5,7 @@ import { findPlacement } from "./find-placement.ts";
 import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
-import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 
 function connectionKind(from: string, to: string) {
@@ -120,7 +120,7 @@ function markCrossesSharedVerticalEdge(
 }
 
 function canStep(from: string, to: string, found: { from: string; to: string }[]) {
-  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
   const doors: {
     fromSpaceIdentifier: string;
     toSpaceIdentifier: string;
@@ -145,7 +145,7 @@ function reachableWhenSecretsAreFound(): Set<string> {
     return connection.kind === "secretDoor";
   });
 
-  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
   const connectedSpacesQuery = new ConnectedSpacesQuery((spaceIdentifier) => {
     const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
     const identifiers: string[] = [];
