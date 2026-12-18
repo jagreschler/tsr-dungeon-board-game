@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { describeSpace } from "../board/describe-space.ts";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { GenerateMoveHighlights } from "./generate-move-highlights.ts";
+import { describeSpace } from "../../src/board/describe-space.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { GenerateMoveHighlights } from "../../src/rendering/generate-move-highlights.ts";
 
 describe("GenerateMoveHighlights", () => {
   it("draws a green glow on each reachable space", () => {

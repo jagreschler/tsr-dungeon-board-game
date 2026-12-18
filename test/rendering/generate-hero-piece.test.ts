@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { centerOfBox } from "../board/board-grid.ts";
-import { GenerateHeroPiece } from "./generate-hero-piece.ts";
-import { heroPiece } from "../models/hero-piece.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { centerOfBox } from "../../src/board/board-grid.ts";
+import { GenerateHeroPiece } from "../../src/rendering/generate-hero-piece.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 
 describe("GenerateHeroPiece", () => {
   it("draws the Hero token at the center of the space it sits on", () => {

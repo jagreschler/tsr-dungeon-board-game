@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { EVENT_BOARD_DRAWING } from "../events/board-drawing.ts";
-import { EVENT_BOARD_DRAWN, BoardDrawn } from "../events/board-drawn.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { placeBoard } from "./place-board.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { EVENT_BOARD_DRAWING } from "../../src/events/board-drawing.ts";
+import { EVENT_BOARD_DRAWN, BoardDrawn } from "../../src/events/board-drawn.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { placeBoard } from "../../src/rendering/place-board.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

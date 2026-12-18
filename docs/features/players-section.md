@@ -12,7 +12,7 @@ The panel does not keep its own copy of the cards. It reads `HeroTreasure`. `Tre
 - `src/rendering/players-panel.ts` draws the list and hears `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed`.
 - `src/rendering/players-panel-details.ts` draws the gold and the cards. The class stays on the button.
 - `src/rendering/play-overlay.ts` mounts the panel with the rest of the play screen.
-- `src/rendering/players-panel-lists-each-player.test.ts` proves the list.
-- `src/rendering/players-panel-shows-class-and-gold.test.ts` proves a click.
-- `src/rendering/players-panel-toggles-player-details.test.ts` proves a second click closes the details.
-- `src/rendering/players-panel-shows-found-treasure.test.ts` proves a found card shows up.
+- `test/rendering/players-panel-lists-each-player.test.ts` proves the list.
+- `test/rendering/players-panel-shows-class-and-gold.test.ts` proves a click.
+- `test/rendering/players-panel-toggles-player-details.test.ts` proves a second click closes the details.
+- `test/rendering/players-panel-shows-found-treasure.test.ts` proves a found card shows up.

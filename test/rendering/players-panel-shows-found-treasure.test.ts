@@ -1,23 +1,23 @@
 import { afterEach, describe, expect, it } from "vitest";
-import type { Board } from "../board/board.ts";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { treasureCards } from "../catalogs/treasure-cards.ts";
-import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import type { CharacterClass } from "../models/character-class.ts";
-import { Deck } from "../models/deck.ts";
-import type { TreasureCard } from "../models/treasure-card.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
+import type { Board } from "../../src/board/board.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { treasureCards } from "../../src/catalogs/treasure-cards.ts";
+import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import type { CharacterClass } from "../../src/models/character-class.ts";
+import { Deck } from "../../src/models/deck.ts";
+import type { TreasureCard } from "../../src/models/treasure-card.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../test-support/monster-fight-fixture.ts";
-import { PlayersPanel } from "./players-panel.ts";
+} from "../../src/test-support/monster-fight-fixture.ts";
+import { PlayersPanel } from "../../src/rendering/players-panel.ts";
 
 const characterClass: CharacterClass = "hero";
 

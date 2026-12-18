@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GenerateBoxMoveHighlight } from "./generate-box-move-highlight.ts";
+import { GenerateBoxMoveHighlight } from "../../src/rendering/generate-box-move-highlight.ts";
 
 describe("GenerateBoxMoveHighlight", () => {
   it("draws a glowing rounded rectangle from the box", () => {
