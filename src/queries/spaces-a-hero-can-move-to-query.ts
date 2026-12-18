@@ -9,42 +9,32 @@ import {
 
 export const SPACES_A_HERO_MAY_MOVE = 5;
 
-export function listSpacesAHeroCanMoveTo(
-  board: Board,
-  fromSpaceIdentifier: string,
-  foundSecretDoors: readonly SecretDoor[] = [],
-  occupiedSpaceIdentifiers: readonly string[] = [],
-  clearedRoomIdentifiers: readonly string[] = [],
-): Set<string> {
-  const stepCounts = listStepCounts(
-    board,
-    fromSpaceIdentifier,
-    foundSecretDoors,
-    occupiedSpaceIdentifiers,
-    clearedRoomIdentifiers,
-  );
-  return new Set(stepCounts.keys());
-}
+export class SpacesAHeroCanMoveToQuery {
+  private readonly board: Board;
 
-export function listStepCounts(
-  board: Board,
-  fromSpaceIdentifier: string,
-  foundSecretDoors: readonly SecretDoor[] = [],
-  occupiedSpaceIdentifiers: readonly string[] = [],
-  clearedRoomIdentifiers: readonly string[] = [],
-): Map<string, number> {
-  const rules = heroMoveReachabilityRules(
-    board,
-    fromSpaceIdentifier,
-    foundSecretDoors,
-    occupiedSpaceIdentifiers,
-    clearedRoomIdentifiers,
-  );
-  const reachableSpacesQuery = new ReachableSpacesQuery(rules);
-  return reachableSpacesQuery.call(
-    fromSpaceIdentifier,
-    SPACES_A_HERO_MAY_MOVE,
-  );
+  constructor(board: Board) {
+    this.board = board;
+  }
+
+  call(
+    fromSpaceIdentifier: string,
+    foundSecretDoors: readonly SecretDoor[] = [],
+    occupiedSpaceIdentifiers: readonly string[] = [],
+    clearedRoomIdentifiers: readonly string[] = [],
+  ): Map<string, number> {
+    const rules = heroMoveReachabilityRules(
+      this.board,
+      fromSpaceIdentifier,
+      foundSecretDoors,
+      occupiedSpaceIdentifiers,
+      clearedRoomIdentifiers,
+    );
+    const reachableSpacesQuery = new ReachableSpacesQuery(rules);
+    return reachableSpacesQuery.call(
+      fromSpaceIdentifier,
+      SPACES_A_HERO_MAY_MOVE,
+    );
+  }
 }
 
 export function heroMoveReachabilityRules(
@@ -94,14 +84,16 @@ function heroMovementEndsAt(
   if (space === undefined) {
     return false;
   }
-  if (
-    space.kind === "room" &&
-    clearedRoomIdentifiers.includes(spaceIdentifier)
-  ) {
-    return false;
+  if (space.kind === "room") {
+    if (clearedRoomIdentifiers.includes(spaceIdentifier) === true) {
+      return false;
+    }
   }
 
-  return space.kind === "room" || space.kind === "chamber";
+  if (space.kind === "room" || space.kind === "chamber") {
+    return true;
+  }
+  return false;
 }
 
 function spaceIsBlockedByAnotherPawn(
@@ -123,7 +115,7 @@ function spaceIsBlockedByAnotherPawn(
     return true;
   }
 
-  if (space.isStart) {
+  if (space.isStart === true) {
     return false;
   }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 
 function spacesAreLinked(
   fromSpaceIdentifier: string,
@@ -44,7 +44,10 @@ describe("kitchen and guard room corner", () => {
       spacesAreLinked("corridor-480-996", "corridor-478-1032", "open"),
     ).toBe(true);
 
-    const steps = listStepCounts(dungeonBoard, "corridor-522-949", []);
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const steps = spacesAHeroCanMoveToQuery.call("corridor-522-949", []);
 
     expect(steps.get("corridor-480-996")).toBe(1);
     expect(steps.get("corridor-478-1032")).toBe(2);

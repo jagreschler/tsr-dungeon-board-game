@@ -9,7 +9,7 @@ import {
   readReferenceBoardLuminance,
   type ReferenceBoardLuminance,
 } from "../../src/debug-tools/read-reference-board-luminance.ts";
-import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 const hasReferenceBoard = existsSync(REFERENCE_BOARD_IMAGE_PATH);
 
@@ -73,7 +73,8 @@ function violationOf(neighbor: PrintedNeighbor): string[] {
 function listPrintedNeighbors(board: ReferenceBoardLuminance): {
   neighbors: PrintedNeighbor[];
 } {
-  const steps = listStepCounts(dungeonBoard, "main-staircase", []);
+  const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(dungeonBoard);
+  const steps = spacesAHeroCanMoveToQuery.call("main-staircase", []);
   const glow = [...steps.entries()].flatMap(([identifier, stepCount]) => {
     const placement = findPlacement(dungeonLayout, identifier);
     if (placement === undefined) {

@@ -4,7 +4,7 @@ import { createConnection } from "../board/connection.ts";
 import { createRoom, createSpace } from "../board/space.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { FairDie } from "../models/die.ts";
-import { listSpacesAHeroCanMoveTo } from "../queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
@@ -41,13 +41,15 @@ export function corridorRoomCorridor(): Board {
 }
 
 export function canWalkThroughTheRoom(cleared: ClearedRooms): boolean {
-  const open = listSpacesAHeroCanMoveTo(
-    corridorRoomCorridor(),
+  const board = corridorRoomCorridor();
+  const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(board);
+  const stepCounts = spacesAHeroCanMoveToQuery.call(
     "near",
     [],
     [],
     cleared.spaceIdentifiers(),
   );
+  const open = new Set(stepCounts.keys());
   return open.has("far");
 }
 

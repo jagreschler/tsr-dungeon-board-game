@@ -2,7 +2,7 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { ReachableSpacesQuery } from "./reachable-spaces-query.ts";
-import { heroMoveReachabilityRules } from "./list-spaces-a-hero-can-move-to.ts";
+import { heroMoveReachabilityRules } from "./spaces-a-hero-can-move-to-query.ts";
 
 export class NearestEmptyCorridor {
   private readonly board: Board;

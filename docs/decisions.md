@@ -1844,3 +1844,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-17 — Connected spaces are a query
 
 `listConnectedSpaceIdentifiers` is now `ConnectedSpacesQuery`. It keeps the neighbor lookup and answers with `call`. The start space is always in the set. Spaces with no path from the start are left out.
+
+## 2026-12-18 — Spaces a hero can move to are a query
+
+`listSpacesAHeroCanMoveTo` and `listStepCounts` are now `SpacesAHeroCanMoveToQuery`. It keeps the board and answers with `call`, which returns the step counts. Callers that only need the space names build a set from those counts. `heroMoveReachabilityRules` stays so a longer walk, such as the nearest empty corridor, can use the same rules.

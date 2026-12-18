@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
 import { createConnection } from "../../src/board/connection.ts";
 import { createRoom, createSpace } from "../../src/board/space.ts";
-import { listSpacesAHeroCanMoveTo } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 describe("a cleared room", () => {
   it("is walked through like a corridor", () => {
@@ -18,17 +18,19 @@ describe("a cleared room", () => {
       ],
     );
 
-    const blocked = listSpacesAHeroCanMoveTo(board, "near");
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(board);
+    const blockedStepCounts = spacesAHeroCanMoveToQuery.call("near");
+    const blocked = new Set(blockedStepCounts.keys());
     expect(blocked.has("gold-room")).toBe(true);
     expect(blocked.has("far")).toBe(false);
 
-    const open = listSpacesAHeroCanMoveTo(
-      board,
+    const openStepCounts = spacesAHeroCanMoveToQuery.call(
       "near",
       [],
       [],
       ["gold-room"],
     );
+    const open = new Set(openStepCounts.keys());
     expect(open.has("gold-room")).toBe(true);
     expect(open.has("far")).toBe(true);
   });

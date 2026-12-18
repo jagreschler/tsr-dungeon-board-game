@@ -5,7 +5,7 @@ import type { Piece } from "../models/piece.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoors } from "../queries/known-secret-doors.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
-import { listSpacesAHeroCanMoveTo } from "../queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 import { SearchableSecretDoors } from "../queries/searchable-secret-doors.ts";
 import { UsableSecretDoors } from "../queries/usable-secret-doors.ts";
 
@@ -41,13 +41,16 @@ export class HeroTurnPresenter {
     if (input.turnHasEnded === false) {
       const usableSecretDoorsQuery = this.usableSecretDoorsQuery();
       const openDoors = usableSecretDoorsQuery.call(input.piece.identifier);
-      spacesHeroCanMoveTo = listSpacesAHeroCanMoveTo(
+      const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
         input.board,
+      );
+      const stepCounts = spacesAHeroCanMoveToQuery.call(
         input.piece.spaceIdentifier,
         openDoors,
         [],
         input.clearedRooms.spaceIdentifiers(),
       );
+      spacesHeroCanMoveTo = new Set(stepCounts.keys());
     }
     const listAdjacentSecretDoorsQuery = this.listAdjacentSecretDoorsQuery();
     const bordering = listAdjacentSecretDoorsQuery.call(

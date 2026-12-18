@@ -37,7 +37,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.
 - `src/rendering/mount-monster-fight.ts` wires the roll, the deck, and the overlay. `src/rendering/monster-attack-words.ts` builds the result sentence.
 - `src/cards/monster-card-overlay.ts` shows Roll and the result.
-- `src/queries/list-spaces-a-hero-can-move-to.ts` lets a cleared room be walked through.
+- `src/queries/spaces-a-hero-can-move-to-query.ts` lets a cleared room be walked through.
 - `test/rendering/killing-a-monster-clears-the-room.test.ts` proves a kill.
 - `test/rendering/missing-a-monster-keeps-the-card.test.ts` proves a monster miss keeps the card.
 - `test/event-handlers/killed-hero-goes-back-to-start.test.ts` proves a killed hero goes back to Start.
