@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSpace } from "../../src/board/describe-space.ts";
+import { SpaceDescriptionQuery } from "../../src/queries/space-description-query.ts";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { boardDecorations } from "../../src/rendering/board-decorations.ts";
@@ -193,7 +193,9 @@ describe("GenerateBoard", () => {
       const title = group?.querySelector("title");
 
       expect(title === null || title === undefined).toBe(false);
-      expect(title?.textContent).toBe(describeSpace(space));
+      const spaceDescriptionQuery = new SpaceDescriptionQuery();
+      const description = spaceDescriptionQuery.call(space);
+      expect(title?.textContent).toBe(description);
     }
   });
 

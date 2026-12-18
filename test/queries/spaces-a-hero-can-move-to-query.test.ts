@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import type { SecretDoor } from "../../src/models/secret-door.ts";
 import { ReachableSpacesQuery } from "../../src/queries/reachable-spaces-query.ts";
 import {
@@ -109,9 +109,9 @@ describe("SpacesAHeroCanMoveToQuery", () => {
 
     expect(steps.get("corridor-1098-942")).toBe(1);
     expect(steps.get("corridor-1045-800")).toBe(1);
-    expect(findSpace(dungeonBoard, "corridor-855-765") === undefined).toBe(
-      false,
-    );
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const westStair = spaceQuery.call("corridor-855-765");
+    expect(westStair === undefined).toBe(false);
     expect(steps.get("corridor-855-765")).toBe(5);
   });
 
@@ -144,9 +144,9 @@ describe("SpacesAHeroCanMoveToQuery", () => {
   it("reaches the west stair oval in five steps", () => {
     const reachable = reachableSpaces("main-staircase");
 
-    expect(findSpace(dungeonBoard, "corridor-855-765") === undefined).toBe(
-      false,
-    );
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const westStair = spaceQuery.call("corridor-855-765");
+    expect(westStair === undefined).toBe(false);
     expect(reachable.has("corridor-855-765")).toBe(true);
     expect(reachable.has("corridor-909-774")).toBe(true);
   });

@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { createRoom, createSpace } from "../../src/models/space.ts";
-import { describeSpace } from "../../src/board/describe-space.ts";
+import { SpaceDescriptionQuery } from "../../src/queries/space-description-query.ts";
 
-describe("describeSpace", () => {
+describe("SpaceDescriptionQuery", () => {
   it("names a numbered room from its kind and identifier", () => {
     const space = createRoom("room-level-03-orange-14", 3);
 
-    expect(describeSpace(space)).toBe("Room 14, orange, level 3");
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(space);
+    expect(description).toBe("Room 14, orange, level 3");
   });
 
   it("uses the printed name when the space has one", () => {
@@ -15,13 +17,17 @@ describe("describeSpace", () => {
       printedName: "Storeroom",
     });
 
-    expect(describeSpace(space)).toBe("Storeroom");
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(space);
+    expect(description).toBe("Storeroom");
   });
 
   it("names a corridor from its kind and identifier", () => {
     const space = createSpace("corridor-1098-942", "corridor");
 
-    expect(describeSpace(space)).toBe("Corridor 1098-942");
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(space);
+    expect(description).toBe("Corridor 1098-942");
   });
 
   it("names the Main Staircase", () => {
@@ -29,13 +35,17 @@ describe("describeSpace", () => {
       printedName: "Main Staircase",
     });
 
-    expect(describeSpace(staircase)).toBe("Main Staircase");
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(staircase);
+    expect(description).toBe("Main Staircase");
   });
 
   it("a room tooltip names its color", () => {
     const room = createRoom("room-level-02-green-06", 2);
 
-    expect(describeSpace(room)).toBe("Room 06, green, level 2");
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(room);
+    expect(description).toBe("Room 06, green, level 2");
   });
 
   it("a corridor tooltip shows no color or level", () => {
@@ -48,7 +58,8 @@ describe("describeSpace", () => {
       return;
     }
 
-    const description = describeSpace(corridor);
+    const spaceDescriptionQuery = new SpaceDescriptionQuery();
+    const description = spaceDescriptionQuery.call(corridor);
     const lowered = description.toLowerCase();
     expect(lowered.includes("level")).toBe(false);
 

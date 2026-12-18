@@ -1,8 +1,8 @@
 import type { Board } from "../models/board.ts";
 import { boxOutline } from "../models/box-outline.ts";
 import { centerOfBox } from "../models/board-grid.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
 import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
 import type { Space } from "../models/space.ts";
@@ -23,10 +23,12 @@ export function storedDoorMarkEnds(
     return { start: inkGap.start, end: inkGap.end };
   }
 
-  const fromSpace = findSpace(board, fromIdentifier);
-  const toSpace = findSpace(board, toIdentifier);
-  const fromPlacement = findPlacement(layout, fromIdentifier);
-  const toPlacement = findPlacement(layout, toIdentifier);
+  const spaceQuery = new SpaceQuery(board);
+  const fromSpace = spaceQuery.call(fromIdentifier);
+  const toSpace = spaceQuery.call(toIdentifier);
+  const spacePlacementQuery = new SpacePlacementQuery(layout);
+  const fromPlacement = spacePlacementQuery.call(fromIdentifier);
+  const toPlacement = spacePlacementQuery.call(toIdentifier);
   if (
     fromSpace === undefined ||
     toSpace === undefined ||

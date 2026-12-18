@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
 import { appendDoorMarkers } from "./append-door-markers.ts";
 import { appendSpaceShape } from "./append-space-shape.ts";
@@ -24,7 +24,8 @@ export class GenerateBoard {
     this.appendStoneFloor(svg);
 
     for (const space of this.board.spaces) {
-      const placement = findPlacement(this.layout, space.identifier);
+      const spacePlacementQuery = new SpacePlacementQuery(this.layout);
+      const placement = spacePlacementQuery.call(space.identifier);
 
       if (placement !== undefined) {
         appendSpaceShape(svg, space, placement);

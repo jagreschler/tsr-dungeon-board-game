@@ -1,7 +1,7 @@
 import type { Board } from "../models/board.ts";
 import { centerOfBox } from "../models/board-grid.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
 import { storedDoorMarkEnds } from "./stored-door-mark-ends.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
@@ -28,12 +28,13 @@ export function appendStoredLinkMarks(
 
     seen.add(key);
 
-    const fromPlacement = findPlacement(
-      layout,
-      connection.fromSpaceIdentifier,
-    );
-    const toPlacement = findPlacement(layout, connection.toSpaceIdentifier);
-    if (fromPlacement === undefined || toPlacement === undefined) {
+    const spacePlacementQuery = new SpacePlacementQuery(layout);
+    const fromPlacement = spacePlacementQuery.call(connection.fromSpaceIdentifier);
+    const toPlacement = spacePlacementQuery.call(connection.toSpaceIdentifier);
+    if (fromPlacement === undefined) {
+      continue;
+    }
+    if (toPlacement === undefined) {
       continue;
     }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { chordAt, GLYPH_WIDTH } from "../../src/rendering/chamber-label-fit.ts";
 import { GenerateBoard } from "../../src/rendering/generate-board.ts";
 
@@ -25,7 +25,8 @@ describe("long chamber labels", () => {
 
       const group = text.parentElement;
       const identifier = group?.getAttribute("data-space-identifier") ?? "";
-      const placement = findPlacement(dungeonLayout, identifier);
+      const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+      const placement = spacePlacementQuery.call(identifier);
       expect(placement === undefined, name).toBe(false);
       if (placement === undefined) {
         continue;

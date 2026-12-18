@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
@@ -67,14 +67,18 @@ describe("DUN-40 map fixes", () => {
   });
 
   it("keeps one corridor for the square that was split into 989-1495 and 1019-1495", () => {
-    expect(findSpace(dungeonBoard, "corridor-989-1495")).toBeUndefined();
-    expect(findSpace(dungeonBoard, "corridor-1019-1495")).toBeUndefined();
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const splitWest = spaceQuery.call("corridor-989-1495");
+    const splitEast = spaceQuery.call("corridor-1019-1495");
+    expect(splitWest).toBeUndefined();
+    expect(splitEast).toBeUndefined();
     expect(connectionKind("corridor-989-1495", "corridor-1019-1495")).toBe(
       undefined,
     );
 
-    const square = findSpace(dungeonBoard, MERGED_SOUTH_SQUARE);
-    const placement = findPlacement(dungeonLayout, MERGED_SOUTH_SQUARE);
+    const square = spaceQuery.call(MERGED_SOUTH_SQUARE);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const placement = spacePlacementQuery.call(MERGED_SOUTH_SQUARE);
     expect(square?.kind).toBe("corridor");
     expect(placement === undefined).toBe(false);
     if (placement === undefined) {
@@ -109,10 +113,13 @@ describe("DUN-40 map fixes", () => {
   });
 
   it("sets the yellow square by room-level-06-blue-04 on the printed flagstone", () => {
-    expect(findSpace(dungeonBoard, "corridor-1567-755")).toBeUndefined();
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const oldYellowSquare = spaceQuery.call("corridor-1567-755");
+    expect(oldYellowSquare).toBeUndefined();
 
-    const square = findSpace(dungeonBoard, MOVED_YELLOW_SQUARE);
-    const placement = findPlacement(dungeonLayout, MOVED_YELLOW_SQUARE);
+    const square = spaceQuery.call(MOVED_YELLOW_SQUARE);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const placement = spacePlacementQuery.call(MOVED_YELLOW_SQUARE);
     expect(square?.kind).toBe("corridor");
     expect(placement === undefined).toBe(false);
     if (placement === undefined) {
@@ -166,9 +173,11 @@ describe("DUN-40 map fixes", () => {
   });
 
   it("keeps the Main Staircase as the one safe start on the central circle", () => {
-    const staircase = findSpace(dungeonBoard, "main-staircase");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const staircase = spaceQuery.call("main-staircase");
 
-    expect(findSpace(dungeonBoard, "main-gallery")).toBeUndefined();
+    const mainGallery = spaceQuery.call("main-gallery");
+    expect(mainGallery).toBeUndefined();
     expect(staircase?.kind).toBe("mainStaircase");
     expect(staircase?.isStart).toBe(true);
     expect(staircase?.isSafe).toBe(true);
@@ -207,9 +216,11 @@ describe("DUN-40 map fixes", () => {
   });
 
   it("splits the yellow square out of room-level-01-caramel-07", () => {
-    const room = findPlacement(dungeonLayout, "room-level-01-caramel-07");
-    const square = findSpace(dungeonBoard, CARAMEL_WEST_SQUARE);
-    const placement = findPlacement(dungeonLayout, CARAMEL_WEST_SQUARE);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const room = spacePlacementQuery.call("room-level-01-caramel-07");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const square = spaceQuery.call(CARAMEL_WEST_SQUARE);
+    const placement = spacePlacementQuery.call(CARAMEL_WEST_SQUARE);
 
     expect(room === undefined).toBe(false);
     expect(square?.kind).toBe("corridor");

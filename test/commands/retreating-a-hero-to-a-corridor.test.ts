@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { RetreatHeroToCorridor } from "../../src/commands/retreat-hero-to-corridor.ts";
 import { FairDie } from "../../src/models/die.ts";
 import {
@@ -29,7 +29,8 @@ describe("retreating a lightly wounded hero", () => {
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const destination = positions.hero ?? "";
-    const space = findSpace(dungeonBoard, destination);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(destination);
     expect(destination === roomIdentifier).toBe(false);
     expect(space?.kind).toBe("corridor");
   });

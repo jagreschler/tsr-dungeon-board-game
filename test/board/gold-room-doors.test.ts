@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { listSpacesByKind } from "../../src/board/list-spaces.ts";
+import { SpacesByKindQuery } from "../../src/queries/spaces-by-kind-query.ts";
 
 const INNER_GOLD_ROOM_DOORS = [
   ["room-level-01-caramel-05", "corridor-916-921"],
@@ -74,11 +74,14 @@ describe("inner gold room doors", () => {
   });
 
   it("reaches every gold room from Start without a secret door except room-level-01-caramel-04", () => {
-    const start = findSpace(dungeonBoard, "main-staircase");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const start = spaceQuery.call("main-staircase");
     expect(start === undefined).toBe(false);
 
     const reachable = spacesReachableWithoutSecretDoors("main-staircase");
-    const goldRooms = listSpacesByKind(dungeonBoard, "room").filter((space) => {
+    const spacesByKindQuery = new SpacesByKindQuery(dungeonBoard);
+    const rooms = spacesByKindQuery.call("room");
+    const goldRooms = rooms.filter((space) => {
       return space.level === 1;
     });
 

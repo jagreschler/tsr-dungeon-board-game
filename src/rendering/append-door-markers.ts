@@ -1,7 +1,7 @@
 import type { Board } from "../models/board.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
 import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
 import { centerOfBox } from "../models/board-grid.ts";
 import { pointOnSharedWall } from "./shared-wall-point.ts";
@@ -47,10 +47,14 @@ function appendDoorMarker(
   fromIdentifier: string,
   toIdentifier: string,
 ): void {
-  const fromPlacement = findPlacement(layout, fromIdentifier);
-  const toPlacement = findPlacement(layout, toIdentifier);
+  const spacePlacementQuery = new SpacePlacementQuery(layout);
+  const fromPlacement = spacePlacementQuery.call(fromIdentifier);
+  const toPlacement = spacePlacementQuery.call(toIdentifier);
 
-  if (fromPlacement === undefined || toPlacement === undefined) {
+  if (fromPlacement === undefined) {
+    return;
+  }
+  if (toPlacement === undefined) {
     return;
   }
 
@@ -108,7 +112,8 @@ export function pointForDoor(
 }
 
 function spaceHasDoorWall(board: Board, identifier: string): boolean {
-  const space = findSpace(board, identifier);
+  const spaceQuery = new SpaceQuery(board);
+  const space = spaceQuery.call(identifier);
 
   if (space === undefined) {
     return false;

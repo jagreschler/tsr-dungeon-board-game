@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { describeSpace } from "../../src/board/describe-space.ts";
+import { SpaceDescriptionQuery } from "../../src/queries/space-description-query.ts";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { GenerateMoveHighlights } from "../../src/rendering/generate-move-highlights.ts";
 
@@ -40,7 +40,8 @@ describe("GenerateMoveHighlights", () => {
     ).element();
 
     for (const spaceIdentifier of reachable) {
-      const space = findSpace(dungeonBoard, spaceIdentifier);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const space = spaceQuery.call(spaceIdentifier);
       const highlight = group.querySelector(
         `[data-move-highlight='${spaceIdentifier}']`,
       );
@@ -49,7 +50,9 @@ describe("GenerateMoveHighlights", () => {
       expect(space === undefined).toBe(false);
       expect(title === null || title === undefined).toBe(false);
       if (space !== undefined) {
-        expect(title?.textContent).toBe(describeSpace(space));
+        const spaceDescriptionQuery = new SpaceDescriptionQuery();
+        const description = spaceDescriptionQuery.call(space);
+        expect(title?.textContent).toBe(description);
       }
     }
   });

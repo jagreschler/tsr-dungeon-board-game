@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
+import { OccupiedLevel1RoomQuery } from "../queries/occupied-level-1-room-query.ts";
 import type { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
@@ -34,8 +34,10 @@ function publishMonsterRoom(input: {
   eventBus: EventBus;
   spaceIdentifier: string;
 }): void {
-  const space = findSpace(input.board, input.spaceIdentifier);
-  if (isOccupiedLevel1Room(space) === false) {
+  const spaceQuery = new SpaceQuery(input.board);
+  const space = spaceQuery.call(input.spaceIdentifier);
+  const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
+  if (occupiedLevel1RoomQuery.call(space) === false) {
     return;
   }
   if (input.clearedRooms.has(input.spaceIdentifier) === true) {

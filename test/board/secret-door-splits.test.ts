@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
@@ -17,7 +17,8 @@ function connectionKind(from: string, to: string) {
 }
 
 function expectKind(identifier: string, kind: string, level?: number) {
-  const space = findSpace(dungeonBoard, identifier);
+  const spaceQuery = new SpaceQuery(dungeonBoard);
+  const space = spaceQuery.call(identifier);
 
   expect(space === undefined, `${identifier} is missing`).toBe(false);
   expect(space?.kind).toBe(kind);
@@ -56,9 +57,13 @@ describe("torture chamber secret-door split", () => {
 
   it("keeps the named chamber and adds the east alcove as a corridor", () => {
     expectKind(chamber, "chamber");
-    expect(findSpace(dungeonBoard, chamber)?.printedName).toBe(
-      "Torture Chamber",
-    );
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const chamberSpace = spaceQuery.call(chamber);
+    expect(chamberSpace === undefined).toBe(false);
+    if (chamberSpace === undefined) {
+      return;
+    }
+    expect(chamberSpace.printedName).toBe("Torture Chamber");
     expectKind(alcove, "corridor");
   });
 
@@ -142,7 +147,9 @@ describe("west stairs secret-door split", () => {
   const north = "corridor-897-706";
 
   it("keeps the stair oval as a corridor and adds the north flagstone", () => {
-    expect(findSpace(dungeonBoard, "stairs-west")).toBeUndefined();
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const westStairs = spaceQuery.call("stairs-west");
+    expect(westStairs).toBeUndefined();
     expectKind(stairs, "corridor");
     expectKind(north, "corridor");
   });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { SendHeroToStartListener } from "../../src/event-handlers/send-hero-to-start-listener.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
 import { FairDie } from "../../src/models/die.ts";
@@ -22,7 +22,16 @@ describe("a killed hero", () => {
     eventBus.publish(killed);
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
-    const space = findSpace(dungeonBoard, positions.hero ?? "");
-    expect(space?.isStart).toBe(true);
+    let heroSpaceIdentifier = "";
+    if (positions.hero !== undefined) {
+      heroSpaceIdentifier = positions.hero;
+    }
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(heroSpaceIdentifier);
+    expect(space === undefined).toBe(false);
+    if (space === undefined) {
+      return;
+    }
+    expect(space.isStart).toBe(true);
   });
 });

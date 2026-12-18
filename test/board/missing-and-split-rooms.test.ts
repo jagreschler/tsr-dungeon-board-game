@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
@@ -69,9 +69,11 @@ function reachableWhenSecretsAreFound(): Set<string> {
 
 describe("missing and split rooms", () => {
   it("gives the red room inside the Queen's Treasure Room its own level 5 space", () => {
-    const room = findSpace(dungeonBoard, RED_ROOM);
-    const placement = findPlacement(dungeonLayout, RED_ROOM);
-    const queen = findPlacement(dungeonLayout, "queens-treasure-room");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const room = spaceQuery.call(RED_ROOM);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const placement = spacePlacementQuery.call(RED_ROOM);
+    const queen = spacePlacementQuery.call("queens-treasure-room");
 
     expect(room?.kind).toBe("room");
     if (room?.kind === "room") {
@@ -93,7 +95,8 @@ describe("missing and split rooms", () => {
   });
 
   it("adds the green room east of the Kitchen with one door", () => {
-    const room = findSpace(dungeonBoard, GREEN_ROOM);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const room = spaceQuery.call(GREEN_ROOM);
     const links = dungeonBoard.connections.filter((connection) => {
       return connection.fromSpaceIdentifier === GREEN_ROOM;
     });
@@ -109,10 +112,12 @@ describe("missing and split rooms", () => {
   });
 
   it("splits room-level-06-blue-12 into two level 6 rooms joined by the printed secret door", () => {
-    const upper = findSpace(dungeonBoard, UPPER_CYAN_ROOM);
-    const lower = findSpace(dungeonBoard, LOWER_CYAN_ROOM);
-    const upperPlacement = findPlacement(dungeonLayout, UPPER_CYAN_ROOM);
-    const lowerPlacement = findPlacement(dungeonLayout, LOWER_CYAN_ROOM);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const upper = spaceQuery.call(UPPER_CYAN_ROOM);
+    const lower = spaceQuery.call(LOWER_CYAN_ROOM);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const upperPlacement = spacePlacementQuery.call(UPPER_CYAN_ROOM);
+    const lowerPlacement = spacePlacementQuery.call(LOWER_CYAN_ROOM);
 
     expect(upper?.kind).toBe("room");
     expect(lower?.kind).toBe("room");
@@ -137,8 +142,10 @@ describe("missing and split rooms", () => {
   });
 
   it("adds the yellow square between room-level-06-blue-04 and room-level-06-blue-07", () => {
-    const square = findSpace(dungeonBoard, YELLOW_SQUARE);
-    const room = findPlacement(dungeonLayout, "room-level-06-blue-04");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const square = spaceQuery.call(YELLOW_SQUARE);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const room = spacePlacementQuery.call("room-level-06-blue-04");
 
     expect(square?.kind).toBe("corridor");
     expect(room === undefined).toBe(false);
@@ -146,7 +153,7 @@ describe("missing and split rooms", () => {
       return;
     }
 
-    const placement = findPlacement(dungeonLayout, YELLOW_SQUARE);
+    const placement = spacePlacementQuery.call(YELLOW_SQUARE);
     expect(placement === undefined).toBe(false);
     if (placement === undefined) {
       return;

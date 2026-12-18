@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../../../src/board/dungeon-layout.ts";
 import { centerOfBox } from "../../../../src/models/board-grid.ts";
-import { findPlacement } from "../../../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../../../src/models/placement-box.ts";
-import { findSpace } from "../../../../src/board/find-space.ts";
+import { SpaceQuery } from "../../../../src/queries/space-query.ts";
 import { grayGapOpenLinks } from "../../../../src/board/map-data/open-links/gray-gap-open-links.ts";
 import { appendStoredLinkMarks } from "../../../../src/debug-tools/append-stored-link-marks.ts";
 import { storedDoorMarkInkGaps } from "../../../../src/debug-tools/stored-door-mark-ink-gaps.ts";
@@ -153,7 +153,8 @@ describe("merged duplicate corridor squares", () => {
   it("keeps one corridor for each merged hall", () => {
     expect(keptSquares.length > 0).toBe(true);
     for (const kept of keptSquares) {
-      const space = findSpace(dungeonBoard, kept.identifier);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const space = spaceQuery.call(kept.identifier);
 
       expect(space === undefined, kept.identifier).toBe(false);
       expect(space?.kind, kept.identifier).toBe("corridor");
@@ -239,7 +240,8 @@ describe("merged duplicate corridor squares", () => {
     );
 
     expect(line === undefined).toBe(false);
-    const corridor = findPlacement(dungeonLayout, "corridor-338-1048");
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const corridor = spacePlacementQuery.call("corridor-338-1048");
     if (line === undefined || corridor === undefined) {
       return;
     }

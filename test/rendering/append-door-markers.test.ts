@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { GenerateBoard } from "../../src/rendering/generate-board.ts";
 
 const DOOR_TO_WALL_SLACK_IN_PIXELS = 16;
@@ -82,7 +82,8 @@ describe("door markers", () => {
         const isEnclosed =
           space?.kind === "room" ||
           space?.kind === "chamber";
-        const placement = findPlacement(dungeonLayout, identifier);
+        const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+        const placement = spacePlacementQuery.call(identifier);
 
         if (
           isEnclosed === false ||

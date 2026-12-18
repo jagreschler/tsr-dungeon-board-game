@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../../../src/queries/space-placement-query.ts";
 
 const levels = [1, 2, 3, 4, 5, 6] as const;
 
@@ -26,7 +26,8 @@ describe("board rooms", () => {
     for (const level of levels) {
       const onLevel = rooms.filter((room) => room.level === level);
       const placed = onLevel.flatMap((room) => {
-        const placement = findPlacement(dungeonLayout, room.identifier);
+        const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+        const placement = spacePlacementQuery.call(room.identifier);
         expect(placement === undefined, room.identifier).toBe(false);
         if (placement === undefined) {
           return [];

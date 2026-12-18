@@ -1916,3 +1916,7 @@ The card presenters, overlays, and debug preview moved out of `src/cards/` into 
 ## 2026-12-18 — Board models move into the models folder
 
 Eleven board model and type files moved from `src/board/` into `src/models/`. Board queries, factories, and map data stay in `src/board/` for the next changes.
+
+## 2026-12-18 — Board lookups become query classes
+
+The five board lookup helpers moved out of `src/board/` and became query classes in `src/queries/`: `SpaceQuery`, `SpacePlacementQuery`, `SpacesByKindQuery`, `OccupiedLevel1RoomQuery`, and `SpaceDescriptionQuery`. Their tests live in `test/queries/`. Map data, board building, and the remaining `src/board/` files stay for the next change.

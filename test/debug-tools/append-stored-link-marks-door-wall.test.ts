@@ -4,7 +4,7 @@ import { centerOfBox } from "../../src/models/board-grid.ts";
 import { boxOutline } from "../../src/models/box-outline.ts";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { appendStoredLinkMarks } from "../../src/debug-tools/append-stored-link-marks.ts";
 import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
@@ -162,7 +162,8 @@ function stopsOnSharedWall(
 }
 
 function centerOf(identifier: string): { x: number; y: number } {
-  const placement = findPlacement(dungeonLayout, identifier);
+  const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+  const placement = spacePlacementQuery.call(identifier);
   if (placement === undefined) {
     return { x: 0, y: 0 };
   }
@@ -170,7 +171,8 @@ function centerOf(identifier: string): { x: number; y: number } {
 }
 
 function wallOutline(identifier: string): { x: number; y: number }[] {
-  const placement = findPlacement(dungeonLayout, identifier);
+  const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+  const placement = spacePlacementQuery.call(identifier);
   if (placement === undefined) {
     return [];
   }

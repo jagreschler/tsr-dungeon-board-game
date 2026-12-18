@@ -1,6 +1,6 @@
 import type { BoardLayout } from "../models/space-placement.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { centerOfBox } from "../models/board-grid.ts";
 import type { Piece } from "../models/piece.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
@@ -24,7 +24,8 @@ export class GenerateHeroPiece {
     group.setAttribute("role", "img");
     group.setAttribute("aria-label", "Hero");
 
-    const placement = findPlacement(this.layout, this.piece.spaceIdentifier);
+    const spacePlacementQuery = new SpacePlacementQuery(this.layout);
+    const placement = spacePlacementQuery.call(this.piece.spaceIdentifier);
     if (placement === undefined) {
       return group;
     }

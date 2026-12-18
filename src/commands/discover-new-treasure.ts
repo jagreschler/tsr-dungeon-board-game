@@ -1,4 +1,4 @@
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
@@ -8,7 +8,8 @@ export class DiscoverNewTreasure {
 
   call(spaceIdentifier: string): void {
     const board = this.gameContext.board;
-    const space = findSpace(board, spaceIdentifier);
+    const spaceQuery = new SpaceQuery(board);
+    const space = spaceQuery.call(spaceIdentifier);
     if (space === undefined) {
       return;
     }
