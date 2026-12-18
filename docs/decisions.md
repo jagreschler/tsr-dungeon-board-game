@@ -1856,3 +1856,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — A secret door is immutable
 
 `SecretDoor` fields cannot be reassigned. `copyDoor` is gone, and callers store the door itself. `includesDoor` lives on `src/models/secret-door.ts`. Saving a door as an `A|B` key is `SecretDoorSerializer`. `src/models/secret-door-list.ts` is gone.
+
+## 2026-12-18 — Secret-door queries end in Query
+
+`KnownSecretDoors` is now `KnownSecretDoorsQuery`. `UsableSecretDoors` is now `UsableSecretDoorsQuery`. `SearchableSecretDoors` is now `SearchableSecretDoorsQuery`. Each still answers with `call`.

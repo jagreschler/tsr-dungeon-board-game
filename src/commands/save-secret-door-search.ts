@@ -1,6 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { includesDoor, type SecretDoor } from "../models/secret-door.ts";
-import { KnownSecretDoors } from "../queries/known-secret-doors.ts";
+import { KnownSecretDoorsQuery } from "../queries/known-secret-doors-query.ts";
 import { writeSecretDoorDiscoverersToStore } from "../repositories/secret-door-discoverers-repository.ts";
 
 export class SaveSecretDoorSearch {
@@ -38,7 +38,7 @@ export class SaveSecretDoorSearch {
     foundThisTurn.push(outcome.door);
   }
 
-  private knownSecretDoorsQuery(): KnownSecretDoors {
-    return new KnownSecretDoors(this.gameContext);
+  private knownSecretDoorsQuery(): KnownSecretDoorsQuery {
+    return new KnownSecretDoorsQuery(this.gameContext);
   }
 }

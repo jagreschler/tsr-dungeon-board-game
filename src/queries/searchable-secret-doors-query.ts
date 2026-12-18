@@ -2,7 +2,7 @@ import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { CanSearchSecretDoor } from "./can-search-secret-door.ts";
 
-export class SearchableSecretDoors {
+export class SearchableSecretDoorsQuery {
   private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {

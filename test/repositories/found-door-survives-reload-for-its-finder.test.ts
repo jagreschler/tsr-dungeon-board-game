@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { UsableSecretDoors } from "../../src/queries/usable-secret-doors.ts";
+import { UsableSecretDoorsQuery } from "../../src/queries/usable-secret-doors-query.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
@@ -20,7 +20,7 @@ describe("a found secret door", () => {
       doorStore: store,
       board,
     });
-    const usableSecretDoorsQuery = new UsableSecretDoors(gameContext);
+    const usableSecretDoorsQuery = new UsableSecretDoorsQuery(gameContext);
     const searchSecretDoorCommand = new SearchSecretDoor(gameContext);
     searchSecretDoorCommand.call({
       characterClass: "hero",

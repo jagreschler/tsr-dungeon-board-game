@@ -3,11 +3,11 @@ import type { GameContext } from "../contexts/game-context.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { KnownSecretDoors } from "../queries/known-secret-doors.ts";
+import { KnownSecretDoorsQuery } from "../queries/known-secret-doors-query.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
 import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
-import { SearchableSecretDoors } from "../queries/searchable-secret-doors.ts";
-import { UsableSecretDoors } from "../queries/usable-secret-doors.ts";
+import { SearchableSecretDoorsQuery } from "../queries/searchable-secret-doors-query.ts";
+import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
 
 export type HeroTurnState = {
   piece: Piece;
@@ -20,12 +20,12 @@ export type HeroTurnState = {
 
 export class HeroTurnPresenter {
   private readonly gameContext: GameContext;
-  private usableSecretDoorsQueryCache: UsableSecretDoors | undefined;
+  private usableSecretDoorsQueryCache: UsableSecretDoorsQuery | undefined;
   private listAdjacentSecretDoorsQueryCache:
     | ListAdjacentSecretDoors
     | undefined;
-  private searchableSecretDoorsQueryCache: SearchableSecretDoors | undefined;
-  private knownSecretDoorsQueryCache: KnownSecretDoors | undefined;
+  private searchableSecretDoorsQueryCache: SearchableSecretDoorsQuery | undefined;
+  private knownSecretDoorsQueryCache: KnownSecretDoorsQuery | undefined;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
@@ -74,9 +74,9 @@ export class HeroTurnPresenter {
     return heroTurnState;
   }
 
-  private usableSecretDoorsQuery(): UsableSecretDoors {
+  private usableSecretDoorsQuery(): UsableSecretDoorsQuery {
     if (this.usableSecretDoorsQueryCache === undefined) {
-      this.usableSecretDoorsQueryCache = new UsableSecretDoors(
+      this.usableSecretDoorsQueryCache = new UsableSecretDoorsQuery(
         this.gameContext,
       );
     }
@@ -92,18 +92,18 @@ export class HeroTurnPresenter {
     return this.listAdjacentSecretDoorsQueryCache;
   }
 
-  private searchableSecretDoorsQuery(): SearchableSecretDoors {
+  private searchableSecretDoorsQuery(): SearchableSecretDoorsQuery {
     if (this.searchableSecretDoorsQueryCache === undefined) {
-      this.searchableSecretDoorsQueryCache = new SearchableSecretDoors(
+      this.searchableSecretDoorsQueryCache = new SearchableSecretDoorsQuery(
         this.gameContext,
       );
     }
     return this.searchableSecretDoorsQueryCache;
   }
 
-  private knownSecretDoorsQuery(): KnownSecretDoors {
+  private knownSecretDoorsQuery(): KnownSecretDoorsQuery {
     if (this.knownSecretDoorsQueryCache === undefined) {
-      this.knownSecretDoorsQueryCache = new KnownSecretDoors(this.gameContext);
+      this.knownSecretDoorsQueryCache = new KnownSecretDoorsQuery(this.gameContext);
     }
     return this.knownSecretDoorsQueryCache;
   }
