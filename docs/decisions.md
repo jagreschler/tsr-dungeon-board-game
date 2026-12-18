@@ -1864,3 +1864,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — The remaining queries end in Query
 
 `CanSearchSecretDoor` is now `CanSearchSecretDoorQuery`. `ListAdjacentSecretDoors` is now `AdjacentSecretDoorsQuery`. `FindPieceLocation` is now `PieceLocationQuery`. `NearestEmptyCorridor` is now `NearestEmptyCorridorQuery`. `NeighborSpacesAHeroCanStepTo` is now `NeighborSpacesAHeroCanStepToQuery`. Each still answers with `call`.
+
+## 2026-12-18 — One-shot commands build fresh collaborators
+
+`SearchSecretDoor` and `RetreatHeroToCorridor` no longer keep collaborator commands and queries on fields. Each call builds a fresh one, then asks it with `call`.

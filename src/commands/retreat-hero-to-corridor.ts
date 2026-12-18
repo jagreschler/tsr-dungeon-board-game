@@ -6,9 +6,6 @@ import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class RetreatHeroToCorridor {
   private readonly gameContext: GameContext;
-  private findPieceLocationQueryCache: PieceLocationQuery | undefined;
-  private changePieceLocationCommandCache: ChangePieceLocation | undefined;
-  private nearestEmptyCorridorQueryCache: NearestEmptyCorridorQuery | undefined;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
@@ -20,8 +17,8 @@ export class RetreatHeroToCorridor {
     usableSecretDoors: () => readonly SecretDoor[],
     events: EventTarget,
   ): void {
-    const findPieceLocationQuery = this.findPieceLocationQuery();
-    const spaceIdentifier = findPieceLocationQuery.call(pieceIdentifier);
+    const pieceLocationQuery = this.pieceLocationQuery();
+    const spaceIdentifier = pieceLocationQuery.call(pieceIdentifier);
     const occupied = standingSpace(spaceIdentifier);
     const doors = usableSecretDoors();
     const clearedRooms = this.gameContext.clearedRooms.spaceIdentifiers();
@@ -44,30 +41,17 @@ export class RetreatHeroToCorridor {
     );
   }
 
-  private findPieceLocationQuery(): PieceLocationQuery {
-    if (this.findPieceLocationQueryCache === undefined) {
-      this.findPieceLocationQueryCache = new PieceLocationQuery(
-        this.gameContext,
-      );
-    }
-    return this.findPieceLocationQueryCache;
+  private pieceLocationQuery(): PieceLocationQuery {
+    return new PieceLocationQuery(this.gameContext);
   }
 
   private nearestEmptyCorridorQuery(): NearestEmptyCorridorQuery {
-    if (this.nearestEmptyCorridorQueryCache === undefined) {
-      const board = this.gameContext.board;
-      this.nearestEmptyCorridorQueryCache = new NearestEmptyCorridorQuery(board);
-    }
-    return this.nearestEmptyCorridorQueryCache;
+    const board = this.gameContext.board;
+    return new NearestEmptyCorridorQuery(board);
   }
 
   private changePieceLocationCommand(): ChangePieceLocation {
-    if (this.changePieceLocationCommandCache === undefined) {
-      this.changePieceLocationCommandCache = new ChangePieceLocation(
-        this.gameContext,
-      );
-    }
-    return this.changePieceLocationCommandCache;
+    return new ChangePieceLocation(this.gameContext);
   }
 }
 
