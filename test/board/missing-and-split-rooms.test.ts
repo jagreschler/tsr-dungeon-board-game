@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { dungeonLayout } from "./dungeon-layout.ts";
-import { findPlacement } from "./find-placement.ts";
-import { findSpace } from "./find-space.ts";
-import { boxFromPlacement } from "./placement-box.ts";
-import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
-import type { OutlinePoint } from "./traced-space.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
+import type { OutlinePoint } from "../../src/board/traced-space.ts";
 
 const RED_ROOM = "room-level-05-red-10";
 const GREEN_ROOM = "room-level-02-green-06";

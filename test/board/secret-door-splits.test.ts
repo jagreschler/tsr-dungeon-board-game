@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
-import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 
 function connectionKind(from: string, to: string) {
   const connection = dungeonBoard.connections.find((candidate) => {

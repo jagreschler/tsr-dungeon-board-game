@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
 
 const printedBoardLevels = [
   ["room-level-03-orange-01", 3],

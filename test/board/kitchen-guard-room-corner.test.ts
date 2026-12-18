@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
-import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 function spacesAreLinked(
   fromSpaceIdentifier: string,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
 
 describe("map reachability", () => {
   it("can reach every space from the Main Staircase once secret doors are found", () => {

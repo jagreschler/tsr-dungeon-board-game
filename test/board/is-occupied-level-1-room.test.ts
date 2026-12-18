@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
-import { isOccupiedLevel1Room } from "./is-occupied-level-1-room.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { isOccupiedLevel1Room } from "../../src/board/is-occupied-level-1-room.ts";
 
 describe("isOccupiedLevel1Room", () => {
   it("is true only for Level 1 rooms", () => {

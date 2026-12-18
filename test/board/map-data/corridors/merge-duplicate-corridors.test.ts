@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../dungeon-board.ts";
-import { dungeonLayout } from "../../dungeon-layout.ts";
-import { centerOfBox } from "../../board-grid.ts";
-import { findPlacement } from "../../find-placement.ts";
-import { boxFromPlacement } from "../../placement-box.ts";
-import { findSpace } from "../../find-space.ts";
-import { grayGapOpenLinks } from "../open-links/gray-gap-open-links.ts";
-import { appendStoredLinkMarks } from "../../../debug-tools/append-stored-link-marks.ts";
-import { storedDoorMarkInkGaps } from "../../../debug-tools/stored-door-mark-ink-gaps.ts";
-import { SVG_NAMESPACE } from "../../../rendering/svg-namespace.ts";
+import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../../../src/board/dungeon-layout.ts";
+import { centerOfBox } from "../../../../src/board/board-grid.ts";
+import { findPlacement } from "../../../../src/board/find-placement.ts";
+import { boxFromPlacement } from "../../../../src/board/placement-box.ts";
+import { findSpace } from "../../../../src/board/find-space.ts";
+import { grayGapOpenLinks } from "../../../../src/board/map-data/open-links/gray-gap-open-links.ts";
+import { appendStoredLinkMarks } from "../../../../src/debug-tools/append-stored-link-marks.ts";
+import { storedDoorMarkInkGaps } from "../../../../src/debug-tools/stored-door-mark-ink-gaps.ts";
+import { SVG_NAMESPACE } from "../../../../src/rendering/svg-namespace.ts";
 
 const removedCorridorIdentifiers = [
   "corridor-327-1576",

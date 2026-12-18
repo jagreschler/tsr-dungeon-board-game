@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { listSpacesByKind } from "./list-spaces.ts";
-import type { Level } from "./level.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import { listSpacesByKind } from "../../src/board/list-spaces.ts";
+import type { Level } from "../../src/board/level.ts";
 
 const ROOMS_PER_LEVEL: Record<Level, number> = {
   1: 9,

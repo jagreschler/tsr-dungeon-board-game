@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { boxOutline } from "./box-outline.ts";
-import { placementFromTrace, spaceFromTrace } from "./expand-traced-space.ts";
-import type { TracedSpace } from "./traced-space.ts";
+import { boxOutline } from "../../src/board/box-outline.ts";
+import { placementFromTrace, spaceFromTrace } from "../../src/board/expand-traced-space.ts";
+import type { TracedSpace } from "../../src/board/traced-space.ts";
 
 const sampleTrace: TracedSpace = {
   identifier: "main-staircase",

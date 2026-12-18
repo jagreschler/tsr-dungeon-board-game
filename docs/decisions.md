@@ -1880,3 +1880,7 @@ The tests that sat beside `src/debug-tools/` now live in `test/debug-tools/`. Th
 ## 2026-12-18 — Rendering tests live under test
 
 The tests that sat beside `src/rendering/` now live in `test/rendering/`. They still check the same behavior.
+
+## 2026-12-18 — Board tests live under test
+
+The tests that sat beside `src/board/` now live in `test/board/`. They still check the same behavior.
