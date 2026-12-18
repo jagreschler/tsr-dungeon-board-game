@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GenerateOutlineMoveHighlight } from "./generate-outline-move-highlight.ts";
+import { GenerateOutlineMoveHighlight } from "../../src/rendering/generate-outline-move-highlight.ts";
 
 describe("GenerateOutlineMoveHighlight", () => {
   it("draws a glowing polygon from the outline points", () => {

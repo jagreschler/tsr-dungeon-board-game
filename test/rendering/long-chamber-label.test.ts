@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { chordAt, GLYPH_WIDTH } from "./chamber-label-fit.ts";
-import { GenerateBoard } from "./generate-board.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { chordAt, GLYPH_WIDTH } from "../../src/rendering/chamber-label-fit.ts";
+import { GenerateBoard } from "../../src/rendering/generate-board.ts";
 
 const LONG_NAMES = [
   "Torture Chamber",

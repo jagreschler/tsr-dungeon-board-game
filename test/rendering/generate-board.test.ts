@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { describeSpace } from "../board/describe-space.ts";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { boardDecorations } from "./board-decorations.ts";
-import { GenerateBoard } from "./generate-board.ts";
+import { describeSpace } from "../../src/board/describe-space.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { boardDecorations } from "../../src/rendering/board-decorations.ts";
+import { GenerateBoard } from "../../src/rendering/generate-board.ts";
 
 const ROOM_SELECTOR = ".dungeon-board [data-space-kind='room']";
 const CORRIDOR_SELECTOR = ".dungeon-board [data-space-kind='corridor']";

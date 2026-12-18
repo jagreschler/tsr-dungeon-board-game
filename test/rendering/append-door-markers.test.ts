@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { GenerateBoard } from "./generate-board.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { GenerateBoard } from "../../src/rendering/generate-board.ts";
 
 const DOOR_TO_WALL_SLACK_IN_PIXELS = 16;
 
