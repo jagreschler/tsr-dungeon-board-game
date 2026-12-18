@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { ReferenceImageFile } from "./reference-image-file.ts";
+import { ReferenceImageFile } from "../../src/debug-tools/reference-image-file.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

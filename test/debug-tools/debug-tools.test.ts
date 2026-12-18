@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { BoardDrawing } from "../events/board-drawing.ts";
-import { BoardDrawn } from "../events/board-drawn.ts";
-import { placeBoard } from "../rendering/place-board.ts";
-import { DebugMode } from "./debug-mode.ts";
-import { DebugTools } from "./debug-tools.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { BoardDrawing } from "../../src/events/board-drawing.ts";
+import { BoardDrawn } from "../../src/events/board-drawn.ts";
+import { placeBoard } from "../../src/rendering/place-board.ts";
+import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
+import { DebugTools } from "../../src/debug-tools/debug-tools.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -39,7 +39,7 @@ describe("DebugTools", () => {
     expect(svg.querySelectorAll("[data-stored-link-marks]").length).toBe(1);
     expect(svg.querySelectorAll("[data-move-step-labels]").length).toBe(1);
 
-    await import("./bind-stored-link-marks.ts");
+    await import("../../src/debug-tools/bind-stored-link-marks.ts");
     await Promise.resolve();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "l" }));
 

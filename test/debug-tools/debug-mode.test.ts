@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DebugMode } from "./debug-mode.ts";
+import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 
 describe("DebugMode", () => {
   it("is off when the address has no debug flag", () => {

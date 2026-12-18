@@ -7,7 +7,7 @@ import {
   glowStrokeWidth,
   paintedGlow,
   pressB,
-} from "../test-support/reference-overlay-board.ts";
+} from "../../src/test-support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("softens the move glow while the overlay is on and restores it when off", async () => {

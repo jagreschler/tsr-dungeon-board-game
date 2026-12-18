@@ -1,18 +1,18 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { centerOfBox } from "../board/board-grid.ts";
-import { boxOutline } from "../board/box-outline.ts";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
-import { storedDoorMarkInkGaps } from "./stored-door-mark-ink-gaps.ts";
+import { centerOfBox } from "../../src/board/board-grid.ts";
+import { boxOutline } from "../../src/board/box-outline.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { appendStoredLinkMarks } from "../../src/debug-tools/append-stored-link-marks.ts";
+import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 import {
   REFERENCE_BOARD_IMAGE_PATH,
   readReferenceBoardLuminance,
-} from "./read-reference-board-luminance.ts";
-import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+} from "../../src/debug-tools/read-reference-board-luminance.ts";
+import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
 
 const STROKE_RADIUS_IN_PIXELS = 2.5;
 const DASH_ON_IN_PIXELS = 14;
