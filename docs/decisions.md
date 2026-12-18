@@ -1868,3 +1868,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — One-shot commands build fresh collaborators
 
 `SearchSecretDoor` and `RetreatHeroToCorridor` no longer keep collaborator commands and queries on fields. Each call builds a fresh one, then asks it with `call`.
+
+## 2026-12-18 — Event handlers are registered in one place
+
+`prepareDungeonSession` asks `registerEventHandlers` to turn the listeners on. The factory still builds the session. The listener order is unchanged.

@@ -6,20 +6,9 @@ import {
 } from "../catalogs/treasure-decks.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { TreasureDrop } from "../commands/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
-import { DiscoverNewTreasureListener } from "../event-handlers/discover-new-treasure-listener.ts";
-import { EndTurnAfterBattleListener } from "../event-handlers/end-turn-after-battle-listener.ts";
-import { ForgetSecretDoorsListener } from "../event-handlers/forget-secret-doors-listener.ts";
-import { MarkRoomClearedListener } from "../event-handlers/mark-room-cleared-listener.ts";
-import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
-import { RespondToHeroAttackListener } from "../event-handlers/respond-to-hero-attack-listener.ts";
-import { RetreatHeroToCorridorListener } from "../event-handlers/retreat-hero-to-corridor-listener.ts";
-import { SendHeroToStartListener } from "../event-handlers/send-hero-to-start-listener.ts";
-import { SkippedTurnListener } from "../event-handlers/skipped-turn-listener.ts";
-import { StopAtUnfoundSecretDoor } from "../event-handlers/stop-at-unfound-secret-door.ts";
-import { TreasureDropListener } from "../event-handlers/treasure-drop-listener.ts";
+import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
@@ -31,7 +20,6 @@ import type { SeatedPlayer } from "../models/seated-player.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { SecretDoorsFoundRepository } from "../repositories/secret-doors-found-repository.ts";
 import type { Turn } from "../models/turn.ts";
-import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
@@ -130,50 +118,7 @@ export function prepareDungeonSession(
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const heroAttackMonsterCommand =
     options.fight ?? new HeroAttackMonster(gameContext);
-  const endTurnAfterBattleListener = new EndTurnAfterBattleListener(
-    gameContext,
-  );
-  endTurnAfterBattleListener.listenForBattleConcluded();
-  const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
-    gameContext,
-  );
-  reclaimDroppedTreasureListener.listenForMonsterKilled();
-  const discoverNewTreasureListener = new DiscoverNewTreasureListener(
-    gameContext,
-  );
-  discoverNewTreasureListener.listenForMonsterKilled();
-  const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
-  markRoomClearedListener.listenForMonsterKilled();
-  const respondToHeroAttackListener = new RespondToHeroAttackListener(
-    gameContext,
-  );
-  respondToHeroAttackListener.listenForMonsterSurvived(session);
-  const treasureDrop = new TreasureDrop(
-    gameContext.heroTreasure,
-    gameContext.droppedTreasure,
-    session,
-  );
-  const treasureDrops = new TreasureDropListener(treasureDrop, session);
-  treasureDrops.listenForHeroHarmEvents();
-  const forgetSecretDoorsListener = new ForgetSecretDoorsListener(gameContext);
-  forgetSecretDoorsListener.listenForHeroKilled(session, piece.identifier);
-  const skippedTurn = new SkippedTurnListener(gameContext);
-  skippedTurn.listenForHeroLightlyWounded();
-  const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
-  stopAtUnfoundSecretDoor.listenForHeroMoved(session);
-  const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
-  sendHeroToStartListener.listenForHeroDefeatEvents(session, piece.identifier);
-  const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
-    gameContext,
-  );
-  retreatHeroToCorridorListener.listenForHeroLightlyWounded(
-    session,
-    piece.identifier,
-    () => {
-      const usableSecretDoorsQuery = new UsableSecretDoorsQuery(gameContext);
-      return usableSecretDoorsQuery.call(placed.identifier);
-    },
-  );
+  registerEventHandlers(gameContext, session, placed.identifier);
   return {
     piece: placed,
     characterClass,
