@@ -1,4 +1,5 @@
 import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
+import { EventBus } from "../events/event-bus.ts";
 import { lookupMonsterCard } from "./lookup-monster-card.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 
@@ -11,7 +12,8 @@ export function bindMonsterCardPreview(
   }
 
   const host = overlayHost(svg);
-  const overlay = new MonsterCardOverlay(host);
+  const eventBus = new EventBus();
+  const overlay = new MonsterCardOverlay(host, eventBus);
 
   const onKeyDown = (event: KeyboardEvent) => {
     showPreviewIfNeeded(overlay, host, event);
@@ -38,7 +40,7 @@ function showPreviewIfNeeded(
   event: KeyboardEvent,
 ): void {
   const monsterName = monsterNameForPreviewKey(event);
-  if (event.repeat || monsterName === undefined) {
+  if (event.repeat === true || monsterName === undefined) {
     return;
   }
 

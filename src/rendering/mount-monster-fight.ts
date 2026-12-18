@@ -24,8 +24,9 @@ export function mountMonsterFight(input: {
   characterClass: CharacterClass;
   gameContext: GameContext;
 }): void {
-  const overlay = new MonsterCardOverlay(input.host);
   const gameContext = input.gameContext;
+  const eventBus = gameContext.eventBus;
+  const overlay = new MonsterCardOverlay(input.host, eventBus);
   const dealer = new MonsterCardDealer(gameContext, input.deck);
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, gameContext);
@@ -39,13 +40,12 @@ export function mountMonsterFight(input: {
     }
     overlay.dismiss();
   });
-  const eventBus = gameContext.eventBus;
   listen(eventBus, TurnBegan, () => {
     overlay.dismiss();
   });
   dealer.listenForTurnBegan(eventBus);
-  presenter.listenForMonsterCardDrawn(dealer);
-  presenter.listenForMonsterCardReplayed(dealer);
+  presenter.listenForMonsterCardDrawn(eventBus);
+  presenter.listenForMonsterCardReplayed(eventBus);
   rollWhenAttackClicked(input.host, input.fight, dealer, input.characterClass);
 }
 

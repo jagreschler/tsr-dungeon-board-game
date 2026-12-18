@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
 import { EVENT_CARD_REVEALED } from "../../src/events/card-revealed.ts";
+import { EventBus } from "../../src/events/event-bus.ts";
 import { monsterAttackLabel } from "../../src/rendering/monster-attack-words.ts";
 import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
 import { MonsterCardOverlay } from "../../src/cards/monster-card-overlay.ts";
@@ -13,8 +14,9 @@ afterEach(() => {
 });
 
 function goblinsOverlay(): MonsterCardOverlay {
-  const overlay = new MonsterCardOverlay(document.body);
-  overlay.addEventListener(EVENT_CARD_REVEALED, () => {
+  const eventBus = new EventBus();
+  const overlay = new MonsterCardOverlay(document.body, eventBus);
+  eventBus.addEventListener(EVENT_CARD_REVEALED, () => {
     revealedEvents.push(EVENT_CARD_REVEALED);
   });
   return overlay;

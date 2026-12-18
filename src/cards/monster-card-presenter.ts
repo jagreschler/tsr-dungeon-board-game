@@ -1,4 +1,5 @@
 import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
@@ -8,14 +9,14 @@ import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 export class MonsterCardPresenter {
   constructor(private readonly overlay: MonsterCardOverlay) {}
 
-  listenForMonsterCardDrawn(dealer: EventTarget): void {
-    listen(dealer, MonsterCardDrawn, (event) => {
+  listenForMonsterCardDrawn(eventBus: EventBus): void {
+    listen(eventBus, MonsterCardDrawn, (event) => {
       this.showCard(event.monsterName, true);
     });
   }
 
-  listenForMonsterCardReplayed(dealer: EventTarget): void {
-    listen(dealer, MonsterCardReplayed, (event) => {
+  listenForMonsterCardReplayed(eventBus: EventBus): void {
+    listen(eventBus, MonsterCardReplayed, (event) => {
       this.showCard(event.monsterName, false);
     });
   }

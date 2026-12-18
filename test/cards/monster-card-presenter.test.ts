@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { EventBus } from "../../src/events/event-bus.ts";
 import { MonsterCardDrawn } from "../../src/events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../../src/events/monster-card-replayed.ts";
 import { MonsterCardOverlay } from "../../src/cards/monster-card-overlay.ts";
@@ -10,12 +11,13 @@ afterEach(() => {
 
 describe("MonsterCardPresenter", () => {
   it("shows the overlay after MonsterCardDrawn", () => {
-    const overlay = new MonsterCardOverlay(document.body);
+    const eventBus = new EventBus();
+    const overlay = new MonsterCardOverlay(document.body, eventBus);
     const presenter = new MonsterCardPresenter(overlay);
-    const dealer = new EventTarget();
-    presenter.listenForMonsterCardDrawn(dealer);
+    presenter.listenForMonsterCardDrawn(eventBus);
 
-    dealer.dispatchEvent(new MonsterCardDrawn("Skeleton"));
+    const drawn = new MonsterCardDrawn("Skeleton");
+    eventBus.publish(drawn);
 
     const card = document.querySelector("[data-monster-card]");
     expect(card?.querySelector("img")?.getAttribute("src") ?? "").toContain(
@@ -30,12 +32,13 @@ describe("MonsterCardPresenter", () => {
   });
 
   it("shows the card again without the clip or a blocked board", () => {
-    const overlay = new MonsterCardOverlay(document.body);
+    const eventBus = new EventBus();
+    const overlay = new MonsterCardOverlay(document.body, eventBus);
     const presenter = new MonsterCardPresenter(overlay);
-    const dealer = new EventTarget();
-    presenter.listenForMonsterCardReplayed(dealer);
+    presenter.listenForMonsterCardReplayed(eventBus);
 
-    dealer.dispatchEvent(new MonsterCardReplayed("Skeleton"));
+    const replayed = new MonsterCardReplayed("Skeleton");
+    eventBus.publish(replayed);
 
     const cardOverlay = document.querySelector("[data-monster-card-overlay]");
     expect(cardOverlay?.querySelector("video") === null).toBe(true);
