@@ -2,7 +2,6 @@ import { ReachableSpacesQuery } from "./reachable-spaces-query.ts";
 
 export class ConnectedSpacesQuery {
   private readonly neighborsOf: (spaceIdentifier: string) => readonly string[];
-  private cachedReachableSpacesQuery: ReachableSpacesQuery | undefined;
 
   constructor(neighborsOf: (spaceIdentifier: string) => readonly string[]) {
     this.neighborsOf = neighborsOf;
@@ -20,13 +19,6 @@ export class ConnectedSpacesQuery {
   }
 
   private reachableSpacesQuery(): ReachableSpacesQuery {
-    if (this.cachedReachableSpacesQuery !== undefined) {
-      return this.cachedReachableSpacesQuery;
-    }
-    const reachableSpacesQuery = new ReachableSpacesQuery({
-      neighborsOf: this.neighborsOf,
-    });
-    this.cachedReachableSpacesQuery = reachableSpacesQuery;
-    return reachableSpacesQuery;
+    return new ReachableSpacesQuery({ neighborsOf: this.neighborsOf });
   }
 }
