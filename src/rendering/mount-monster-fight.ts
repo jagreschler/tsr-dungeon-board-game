@@ -1,4 +1,4 @@
-import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
+import { MonsterCardDealer } from "../event-handlers/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../presenters/monster-card-presenter.ts";
 import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";

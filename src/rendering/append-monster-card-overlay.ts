@@ -2,7 +2,7 @@ import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import type {
   MonsterCardAssets,
   MonsterStatsBox,
-} from "../cards/lookup-monster-card.ts";
+} from "../queries/monster-card-assets-query.ts";
 
 export function appendMonsterCardOverlay(
   host: HTMLElement,

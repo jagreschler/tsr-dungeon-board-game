@@ -3,8 +3,9 @@ import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts
 import { EVENT_CARD_REVEALED } from "../../src/events/card-revealed.ts";
 import { EventBus } from "../../src/events/event-bus.ts";
 import { monsterAttackLabel } from "../../src/rendering/monster-attack-words.ts";
-import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
+import { MonsterCardAssetsQuery } from "../../src/queries/monster-card-assets-query.ts";
 import { MonsterCardOverlay } from "../../src/rendering/monster-card-overlay.ts";
+import type { MonsterCardAssets } from "../../src/queries/monster-card-assets-query.ts";
 
 const revealedEvents: string[] = [];
 
@@ -12,6 +13,12 @@ afterEach(() => {
   document.body.replaceChildren();
   revealedEvents.length = 0;
 });
+
+function goblinsAssets(): MonsterCardAssets {
+  const query = new MonsterCardAssetsQuery();
+  const assets = query.call("Goblins");
+  return assets;
+}
 
 function goblinsOverlay(): MonsterCardOverlay {
   const eventBus = new EventBus();
@@ -24,7 +31,7 @@ function goblinsOverlay(): MonsterCardOverlay {
 
 describe("MonsterCardOverlay", () => {
   it("plays a muted clip first with a Skip button", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show(assets, values);
 
@@ -42,7 +49,7 @@ describe("MonsterCardOverlay", () => {
   });
 
   it("shows the goblins card after Skip, with name and 1981 numbers", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show(assets, values);
 
@@ -75,7 +82,7 @@ describe("MonsterCardOverlay", () => {
   });
 
   it("falls back to the card when there is no clip", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show({ ...assets, clipHref: undefined }, values);
 
@@ -95,7 +102,7 @@ describe("MonsterCardOverlay", () => {
   });
 
   it("keeps the card up when Roll is clicked before a fight", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show({ ...assets, clipHref: undefined }, values);
 
@@ -110,7 +117,7 @@ describe("MonsterCardOverlay", () => {
   });
 
   it("shows the hero's miss and a serious wound together", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     const label = monsterAttackLabel({
       heroTotal: 3,
@@ -128,7 +135,7 @@ describe("MonsterCardOverlay", () => {
   });
 
   it("shows the card when the muted clip ends", () => {
-    const assets = lookupMonsterCard("Goblins");
+    const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
     goblinsOverlay().show(assets, values);
 

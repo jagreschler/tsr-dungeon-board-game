@@ -1,9 +1,11 @@
 const SECRET_DOOR_SLUG = "secret-door";
 
-export function lookupTreasureCard(name: string): string {
-  const slug = treasureSlug(name);
-  const base = import.meta.env.BASE_URL;
-  return `${base}cards/${slug}.jpg`;
+export class TreasureCardImageQuery {
+  call(name: string): string {
+    const slug = treasureSlug(name);
+    const base = import.meta.env.BASE_URL;
+    return `${base}cards/${slug}.jpg`;
+  }
 }
 
 function treasureSlug(name: string): string {

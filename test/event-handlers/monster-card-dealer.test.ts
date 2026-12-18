@@ -14,7 +14,7 @@ import {
 } from "../../src/events/monster-card-replayed.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
-import { MonsterCardDealer } from "../../src/cards/monster-card-dealer.ts";
+import { MonsterCardDealer } from "../../src/event-handlers/monster-card-dealer.ts";
 
 function enterRoom(
   eventBus: EventBus,

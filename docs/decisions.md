@@ -1908,3 +1908,7 @@ Movement, room entry, and secret-door searches now publish on the event bus. Boa
 ## 2026-12-18 — Card presenters, overlays, and preview leave the cards folder
 
 The card presenters, overlays, and debug preview moved out of `src/cards/` into `src/presenters/`, `src/rendering/`, and `src/debug-tools/` to follow the role-folder rule. Lookup and the monster-card dealer stay in `src/cards/` for the next change.
+
+## 2026-12-18 — The cards folders are gone
+
+`src/cards/` and `test/cards/` are deleted. The two card lookup helpers are now query classes: `MonsterCardAssetsQuery` and `TreasureCardImageQuery`. `MonsterCardDealer` lives with the other event handlers.

@@ -6,7 +6,7 @@ import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
-import { monsterSlug } from "../../src/cards/lookup-monster-card.ts";
+import { monsterSlug } from "../../src/queries/monster-card-assets-query.ts";
 import { Deck } from "../../src/models/deck.ts";
 
 afterEach(() => {
