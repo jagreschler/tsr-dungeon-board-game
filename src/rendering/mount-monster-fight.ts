@@ -1,6 +1,6 @@
 import { MonsterCardDealer } from "../cards/monster-card-dealer.ts";
-import { MonsterCardOverlay } from "../cards/monster-card-overlay.ts";
-import { MonsterCardPresenter } from "../cards/monster-card-presenter.ts";
+import { MonsterCardOverlay } from "./monster-card-overlay.ts";
+import { MonsterCardPresenter } from "../presenters/monster-card-presenter.ts";
 import type { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";

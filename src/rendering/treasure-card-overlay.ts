@@ -1,5 +1,5 @@
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { lookupTreasureCard } from "./lookup-treasure-card.ts";
+import { lookupTreasureCard } from "../cards/lookup-treasure-card.ts";
 
 export class TreasureCardOverlay {
   constructor(private readonly host: HTMLElement) {}

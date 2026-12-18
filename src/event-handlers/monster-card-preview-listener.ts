@@ -21,7 +21,7 @@ export class MonsterCardPreviewListener {
     }
 
     this.keysAreBound = true;
-    void import("../cards/bind-monster-card-preview.ts").then((module) => {
+    void import("../debug-tools/bind-monster-card-preview.ts").then((module) => {
       module.bindMonsterCardPreview(svg, true);
     });
   }

@@ -2,7 +2,7 @@ import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { CardRevealed } from "../events/card-revealed.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { appendMonsterCardOverlay } from "./append-monster-card-overlay.ts";
-import type { MonsterCardAssets } from "./lookup-monster-card.ts";
+import type { MonsterCardAssets } from "../cards/lookup-monster-card.ts";
 
 export class MonsterCardOverlay {
   private readonly host: HTMLElement;

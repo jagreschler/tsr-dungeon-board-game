@@ -1,7 +1,7 @@
 import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { EventBus } from "../events/event-bus.ts";
-import { lookupMonsterCard } from "./lookup-monster-card.ts";
-import { MonsterCardOverlay } from "./monster-card-overlay.ts";
+import { lookupMonsterCard } from "../cards/lookup-monster-card.ts";
+import { MonsterCardOverlay } from "../rendering/monster-card-overlay.ts";
 
 export function bindMonsterCardPreview(
   svg: SVGSVGElement,

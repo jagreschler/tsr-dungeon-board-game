@@ -1,7 +1,7 @@
 import { listen } from "../events/listen.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
 import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
-import { TreasureCardOverlay } from "./treasure-card-overlay.ts";
+import { TreasureCardOverlay } from "../rendering/treasure-card-overlay.ts";
 
 export class TreasureCardPresenter {
   constructor(private readonly overlay: TreasureCardOverlay) {}

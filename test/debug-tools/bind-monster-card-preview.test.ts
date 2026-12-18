@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
-import { bindMonsterCardPreview } from "../../src/cards/bind-monster-card-preview.ts";
+import { bindMonsterCardPreview } from "../../src/debug-tools/bind-monster-card-preview.ts";
 
 const unbinders: Array<() => void> = [];
 

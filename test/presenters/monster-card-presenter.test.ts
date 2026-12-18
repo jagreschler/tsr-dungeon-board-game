@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { EventBus } from "../../src/events/event-bus.ts";
 import { MonsterCardDrawn } from "../../src/events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../../src/events/monster-card-replayed.ts";
-import { MonsterCardOverlay } from "../../src/cards/monster-card-overlay.ts";
-import { MonsterCardPresenter } from "../../src/cards/monster-card-presenter.ts";
+import { MonsterCardOverlay } from "../../src/rendering/monster-card-overlay.ts";
+import { MonsterCardPresenter } from "../../src/presenters/monster-card-presenter.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

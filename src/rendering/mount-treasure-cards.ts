@@ -1,5 +1,5 @@
-import { TreasureCardOverlay } from "../cards/treasure-card-overlay.ts";
-import { TreasureCardPresenter } from "../cards/treasure-card-presenter.ts";
+import { TreasureCardOverlay } from "./treasure-card-overlay.ts";
+import { TreasureCardPresenter } from "../presenters/treasure-card-presenter.ts";
 import type { DungeonSession } from "../dungeon-session.ts";
 import { listen } from "../events/listen.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
