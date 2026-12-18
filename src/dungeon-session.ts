@@ -6,6 +6,7 @@ import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
 import { SearchSecretDoor } from "./commands/search-secret-door.ts";
 import type { GameContext } from "./contexts/game-context.ts";
+import type { EventBus } from "./events/event-bus.ts";
 import type { HeroMovedCause } from "./events/hero-moved.ts";
 import {
   prepareDungeonSession,
@@ -34,14 +35,16 @@ type HeroState = {
   piece: Piece;
   clearedRooms: ClearedRooms;
   turn: Turn;
-  events: EventTarget;
+  eventBus: EventBus;
   characterClass: CharacterClass;
   die: Die;
   spaceIdentifier: string;
   playerIdentifier: string;
 };
 
-export class DungeonSession extends EventTarget {
+export class DungeonSession {
+  readonly board: Board;
+  readonly layout: BoardLayout;
   private readonly preparedDungeonSession: PreparedDungeonSession;
   private readonly findPieceLocationQuery: PieceLocationQuery;
   private readonly changePieceLocationCommand: ChangePieceLocation;
@@ -49,14 +52,14 @@ export class DungeonSession extends EventTarget {
   private searchSecretDoorCommandCache: SearchSecretDoor | undefined;
 
   constructor(
-    readonly board: Board,
-    readonly layout: BoardLayout,
+    board: Board,
+    layout: BoardLayout,
     piece: Piece,
     options: DungeonSessionOptions = {},
   ) {
-    super();
+    this.board = board;
+    this.layout = layout;
     this.preparedDungeonSession = prepareDungeonSession(
-      this,
       piece,
       this.board,
       options,
@@ -159,7 +162,7 @@ export class DungeonSession extends EventTarget {
       piece,
       clearedRooms: this.preparedDungeonSession.clearedRooms,
       turn: this.gameContext.turn,
-      events: this,
+      eventBus: this.gameContext.eventBus,
       characterClass: this.preparedDungeonSession.characterClass,
       die: this.preparedDungeonSession.die,
       spaceIdentifier: piece.spaceIdentifier,

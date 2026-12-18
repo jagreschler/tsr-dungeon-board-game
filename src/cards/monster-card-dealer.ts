@@ -29,8 +29,9 @@ export class MonsterCardDealer {
     return this.card;
   }
 
-  listenForRoomEntered(session: EventTarget, roomType: RoomType): void {
-    listen(session, RoomEntered, (event) => {
+  listenForRoomEntered(roomType: RoomType): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, RoomEntered, (event) => {
       if (event.roomType !== roomType) {
         return;
       }
@@ -45,14 +46,16 @@ export class MonsterCardDealer {
     });
   }
 
-  listenForHeroMoved(session: EventTarget): void {
-    listen(session, HeroMoved, (event) => {
+  listenForHeroMoved(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, HeroMoved, (event) => {
       this.returnCardInPlay(event.previousSpaceIdentifier);
     });
   }
 
-  listenForTurnBegan(session: EventTarget): void {
-    listen(session, TurnBegan, () => {
+  listenForTurnBegan(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, TurnBegan, () => {
       this.replayCardInPlay();
     });
   }

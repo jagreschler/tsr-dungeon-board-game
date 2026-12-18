@@ -11,13 +11,12 @@ import { reachableMonsterRoom } from "../support/reachable-monster-room.ts";
 describe("a killed hero", () => {
   it("goes back to Start", () => {
     const roomIdentifier = reachableMonsterRoom();
-    const events = new EventTarget();
     const gameContext = buildGameContextForTest(new FairDie(), {
       board: dungeonBoard,
     });
     const eventBus = gameContext.eventBus;
     const listener = new SendHeroToStartListener(gameContext);
-    listener.listenForHeroDefeatEvents(eventBus, events, "hero");
+    listener.listenForHeroDefeatEvents(eventBus, "hero");
 
     const killed = new HeroKilled("monster", roomIdentifier, 2, 2);
     eventBus.publish(killed);

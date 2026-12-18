@@ -52,7 +52,7 @@ export class PlayOverlay {
     this.listening = true;
     const gameContext = this.session.gameContext;
     const eventBus = gameContext.eventBus;
-    listen(this.session, HeroMoved, () => {
+    listen(eventBus, HeroMoved, () => {
       this.paint();
     });
     listen(eventBus, TurnBegan, () => {
@@ -123,17 +123,18 @@ export class PlayOverlay {
     if (this.overlay === undefined) {
       return;
     }
-    this.session.dispatchEvent(
-      new OverlayDrawn(
-        this.svg,
-        this.overlay,
-        this.board,
-        this.layout,
-        heroTurnState.playerIdentifier,
-        heroTurnState.secretDoorsToSearch,
-        heroTurnState.foundSecretDoors,
-      ),
+    const gameContext = this.session.gameContext;
+    const eventBus = gameContext.eventBus;
+    const overlayDrawn = new OverlayDrawn(
+      this.svg,
+      this.overlay,
+      this.board,
+      this.layout,
+      heroTurnState.playerIdentifier,
+      heroTurnState.secretDoorsToSearch,
+      heroTurnState.foundSecretDoors,
     );
+    eventBus.publish(overlayDrawn);
   }
 
   private mountFight(): void {
@@ -148,7 +149,6 @@ export class PlayOverlay {
     const characterClass = this.session.characterClass;
     const gameContext = this.session.gameContext;
     mountMonsterFight({
-      session: this.session,
       host,
       deck: this.monsterDeck,
       fight: this.fight,

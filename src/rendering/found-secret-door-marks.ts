@@ -1,4 +1,5 @@
 import { findPlacement } from "../board/find-placement.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { pointForDoor } from "./append-door-markers.ts";
@@ -9,8 +10,8 @@ const FOUND_STROKE = "#f3e2c4";
 const FOUND_RADIUS = 14;
 
 export class FoundSecretDoorMarks {
-  listenForOverlayDrawn(session: EventTarget): void {
-    listen(session, OverlayDrawn, (event) => {
+  listenForOverlayDrawn(eventBus: EventBus): void {
+    listen(eventBus, OverlayDrawn, (event) => {
       this.onOverlay(event);
     });
   }

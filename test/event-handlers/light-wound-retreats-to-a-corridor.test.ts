@@ -15,7 +15,6 @@ import { reachableMonsterRoom } from "../support/reachable-monster-room.ts";
 describe("a light wound", () => {
   it("moves the hero to the nearest empty corridor", () => {
     const roomIdentifier = reachableMonsterRoom();
-    const events = new EventTarget();
     const gameContext = buildGameContextForTest(new FairDie(), {
       board: dungeonBoard,
     });
@@ -24,7 +23,7 @@ describe("a light wound", () => {
     });
     const eventBus = gameContext.eventBus;
     const listener = new RetreatHeroToCorridorListener(gameContext);
-    listener.listenForHeroLightlyWounded(eventBus, events, "hero", () => []);
+    listener.listenForHeroLightlyWounded(eventBus, "hero", () => []);
 
     const wound = new HeroLightlyWounded("monster", roomIdentifier, 2, 5);
     eventBus.publish(wound);

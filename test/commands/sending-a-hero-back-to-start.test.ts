@@ -11,10 +11,9 @@ describe("sending a hero to Start", () => {
     const gameContext = buildGameContextForTest(new FairDie(), {
       board: dungeonBoard,
     });
-    const events = new EventTarget();
     const sendHeroToStartCommand = new SendHeroToStart(gameContext);
 
-    sendHeroToStartCommand.call("hero", events);
+    sendHeroToStartCommand.call("hero");
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const space = findSpace(dungeonBoard, positions.hero ?? "");

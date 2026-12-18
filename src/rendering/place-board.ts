@@ -8,12 +8,13 @@ export function placeBoard(
   host: HTMLElement,
   session: DungeonSession,
 ): SVGSVGElement {
-  session.dispatchEvent(new BoardDrawing());
+  const eventBus = session.gameContext.eventBus;
+  const boardDrawing = new BoardDrawing();
+  eventBus.publish(boardDrawing);
   const graveMarkers = new GraveMarkers(session.board, session.layout);
   graveMarkers.listenForGraveEvents(
     session.clearedRooms,
-    session.gameContext.eventBus,
-    session,
+    eventBus,
   );
   const playOverlay = new PlayOverlay(
     session,
@@ -24,6 +25,7 @@ export function placeBoard(
   );
   const board = playOverlay.element();
   host.append(board);
-  session.dispatchEvent(new BoardDrawn(board));
+  const boardDrawn = new BoardDrawn(board);
+  eventBus.publish(boardDrawn);
   return board;
 }

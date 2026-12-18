@@ -7,8 +7,7 @@ describe("a placed piece", () => {
   it("is found on its space", () => {
     const gameContext = buildGameContextForTest();
     const changePieceLocationCommand = new ChangePieceLocation(gameContext);
-    const events = new EventTarget();
-    changePieceLocationCommand.call("pawn", "hall", events, "step");
+    changePieceLocationCommand.call("pawn", "hall", "step");
     const findPieceLocationQuery = new PieceLocationQuery(gameContext);
 
     const spaceIdentifier = findPieceLocationQuery.call("pawn");

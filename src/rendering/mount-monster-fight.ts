@@ -18,7 +18,6 @@ import type { EventBus } from "../events/event-bus.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
 
 export function mountMonsterFight(input: {
-  session: EventTarget;
   host: HTMLElement;
   deck: Deck<string>;
   fight: HeroAttackMonster;
@@ -32,10 +31,10 @@ export function mountMonsterFight(input: {
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, gameContext);
   showMonsterAttack(overlay, eventBus);
-  dealer.listenForRoomEntered(input.session, "monster");
+  dealer.listenForRoomEntered("monster");
   dealer.listenForMonsterKilled();
-  dealer.listenForHeroMoved(input.session);
-  listen(input.session, HeroMoved, (event) => {
+  dealer.listenForHeroMoved();
+  listen(eventBus, HeroMoved, (event) => {
     if (event.cause === "monsterAttack") {
       return;
     }
@@ -44,7 +43,7 @@ export function mountMonsterFight(input: {
   listen(eventBus, TurnBegan, () => {
     overlay.dismiss();
   });
-  dealer.listenForTurnBegan(eventBus);
+  dealer.listenForTurnBegan();
   presenter.listenForMonsterCardDrawn(eventBus);
   presenter.listenForMonsterCardReplayed(eventBus);
   rollWhenAttackClicked(input.host, input.fight, dealer, input.characterClass);

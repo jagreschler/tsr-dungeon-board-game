@@ -58,7 +58,6 @@ export type PreparedDungeonSession = {
 };
 
 export function prepareDungeonSession(
-  session: EventTarget,
   piece: Piece,
   board: Board,
   options: DungeonSessionOptions,
@@ -106,19 +105,17 @@ export function prepareDungeonSession(
     secretDoorsFound,
     player,
     turn,
-    events: session,
   };
   const changePieceLocationCommand = new ChangePieceLocation(gameContext);
   changePieceLocationCommand.call(
     placed.identifier,
     placed.spaceIdentifier,
-    session,
     "step",
   );
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   const heroAttackMonsterCommand =
     options.fight ?? new HeroAttackMonster(gameContext);
-  registerEventHandlers(gameContext, session, placed.identifier);
+  registerEventHandlers(gameContext, placed.identifier);
   return {
     piece: placed,
     characterClass,

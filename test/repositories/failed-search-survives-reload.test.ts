@@ -49,7 +49,8 @@ describe("secret door search", () => {
       doorStore: store,
     });
     const drawn: OverlayDrawn[] = [];
-    reloaded.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
+    const eventBus = reloaded.gameContext.eventBus;
+    eventBus.addEventListener(EVENT_OVERLAY_DRAWN, (event) => {
       if ((event instanceof OverlayDrawn) === false) {
         return;
       }

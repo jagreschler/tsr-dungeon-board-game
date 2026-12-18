@@ -21,7 +21,9 @@ describe("MonsterCardPreviewListener", () => {
 
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
     if (debugMode.isOn()) {
-      new MonsterCardPreviewListener().listenForOverlayDrawn(session);
+      const sessionContext = session.gameContext;
+      const eventBus = sessionContext.eventBus;
+      new MonsterCardPreviewListener().listenForOverlayDrawn(eventBus);
     }
     const gameContext = buildGameContextForTest();
     const fight = new HeroAttackMonster(gameContext);

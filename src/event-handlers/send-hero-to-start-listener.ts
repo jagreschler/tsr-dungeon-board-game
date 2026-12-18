@@ -14,14 +14,13 @@ export class SendHeroToStartListener {
 
   listenForHeroDefeatEvents(
     eventBus: EventBus,
-    events: EventTarget,
     pieceIdentifier: string,
   ): void {
     listen(eventBus, HeroKilled, () => {
-      this.sendHeroToStartCommand.call(pieceIdentifier, events);
+      this.sendHeroToStartCommand.call(pieceIdentifier);
     });
     listen(eventBus, HeroSeriouslyWounded, () => {
-      this.sendHeroToStartCommand.call(pieceIdentifier, events);
+      this.sendHeroToStartCommand.call(pieceIdentifier);
     });
   }
 }

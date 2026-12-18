@@ -40,9 +40,7 @@ describe("a missed attack", () => {
       monsterWound[1],
     ]);
     const roomIdentifier = reachableMonsterRoom();
-    const session = new EventTarget();
     const prepared = prepareDungeonSession(
-      session,
       createPiece("hero", "hero", roomIdentifier),
       dungeonBoard,
       { die, characterClass: "hero" },

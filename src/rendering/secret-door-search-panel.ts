@@ -28,13 +28,15 @@ export class SecretDoorSearchPanel {
     this.panel.addEventListener("click", (event) => {
       this.onClick(event);
     });
-    listen(this.session, OverlayDrawn, (event) => {
+    const gameContext = this.session.gameContext;
+    const eventBus = gameContext.eventBus;
+    listen(eventBus, OverlayDrawn, (event) => {
       this.onOverlay(event);
     });
-    listen(this.session, SecretDoorFound, (event) => {
+    listen(eventBus, SecretDoorFound, (event) => {
       this.onFound(event);
     });
-    listen(this.session, SecretDoorSearchFailed, (event) => {
+    listen(eventBus, SecretDoorSearchFailed, (event) => {
       this.onSearchFailed(event);
     });
   }

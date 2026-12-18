@@ -1,11 +1,12 @@
+import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 
 export class MonsterCardPreviewListener {
   private keysAreBound = false;
 
-  listenForOverlayDrawn(session: EventTarget): void {
-    listen(session, OverlayDrawn, (event) => {
+  listenForOverlayDrawn(eventBus: EventBus): void {
+    listen(eventBus, OverlayDrawn, (event) => {
       this.onOverlayDrawn(event);
     });
   }

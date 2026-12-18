@@ -50,9 +50,7 @@ describe("a room kill", () => {
     const names = twoMonsterNames("hero");
     const faces = meetingFaces(numberForClass(names.fought, "hero"));
     const die = new ScriptedDie([faces[0], faces[1]]);
-    const session = new EventTarget();
     const prepared = prepareDungeonSession(
-      session,
       createPiece("hero", "hero", roomIdentifier),
       board,
       {

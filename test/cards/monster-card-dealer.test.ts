@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RoomType } from "../../src/board/room-type.ts";
+import type { EventBus } from "../../src/events/event-bus.ts";
 import { RoomEntered } from "../../src/events/room-entered.ts";
 import { TurnBegan } from "../../src/events/turn-began.ts";
 import { Deck } from "../../src/models/deck.ts";
@@ -16,11 +17,12 @@ import { buildGameContextForTest } from "../support/build-game-context-for-test.
 import { MonsterCardDealer } from "../../src/cards/monster-card-dealer.ts";
 
 function enterRoom(
-  session: EventTarget,
+  eventBus: EventBus,
   roomType: RoomType,
   spaceIdentifier: string,
 ): void {
-  session.dispatchEvent(new RoomEntered(roomType, spaceIdentifier));
+  const roomEntered = new RoomEntered(roomType, spaceIdentifier);
+  eventBus.publish(roomEntered);
 }
 
 describe("MonsterCardDealer", () => {
@@ -28,9 +30,8 @@ describe("MonsterCardDealer", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest();
     const dealer = new MonsterCardDealer(gameContext, deck);
-    const session = new EventTarget();
     const drawn: string[] = [];
-    dealer.listenForRoomEntered(session, "monster");
+    dealer.listenForRoomEntered("monster");
     const eventBus = gameContext.eventBus;
     eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
@@ -39,7 +40,7 @@ describe("MonsterCardDealer", () => {
       drawn.push(event.monsterName);
     });
 
-    enterRoom(session, "monster", "gold-room");
+    enterRoom(eventBus, "monster", "gold-room");
 
     expect(drawn).toEqual(["Skeleton"]);
     const card = dealer.cardInPlay();
@@ -50,9 +51,8 @@ describe("MonsterCardDealer", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest();
     const dealer = new MonsterCardDealer(gameContext, deck);
-    const session = new EventTarget();
     const drawn: string[] = [];
-    dealer.listenForRoomEntered(session, "monster");
+    dealer.listenForRoomEntered("monster");
     const eventBus = gameContext.eventBus;
     eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
@@ -61,7 +61,7 @@ describe("MonsterCardDealer", () => {
       drawn.push(event.monsterName);
     });
 
-    enterRoom(session, "chamber", "gold-room");
+    enterRoom(eventBus, "chamber", "gold-room");
 
     expect(drawn).toEqual([]);
     expect(deck.draw()).toBe("Skeleton");
@@ -71,11 +71,10 @@ describe("MonsterCardDealer", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest();
     const dealer = new MonsterCardDealer(gameContext, deck);
-    const session = new EventTarget();
     const drawn: string[] = [];
     const replayed: string[] = [];
-    dealer.listenForRoomEntered(session, "monster");
-    dealer.listenForTurnBegan(session);
+    dealer.listenForRoomEntered("monster");
+    dealer.listenForTurnBegan();
     const eventBus = gameContext.eventBus;
     eventBus.addEventListener(EVENT_MONSTER_CARD_DRAWN, (event) => {
       if ((event instanceof MonsterCardDrawn) === false) {
@@ -90,8 +89,9 @@ describe("MonsterCardDealer", () => {
       replayed.push(event.monsterName);
     });
 
-    enterRoom(session, "monster", "gold-room");
-    session.dispatchEvent(new TurnBegan());
+    enterRoom(eventBus, "monster", "gold-room");
+    const turnBegan = new TurnBegan();
+    eventBus.publish(turnBegan);
 
     expect(drawn).toEqual(["Skeleton"]);
     expect(replayed).toEqual(["Skeleton"]);
@@ -102,14 +102,13 @@ describe("MonsterCardDealer", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest();
     const dealer = new MonsterCardDealer(gameContext, deck);
-    const session = new EventTarget();
-    dealer.listenForRoomEntered(session, "monster");
+    dealer.listenForRoomEntered("monster");
     dealer.listenForMonsterKilled();
     const room = "gold-room";
-
-    session.dispatchEvent(new RoomEntered("monster", room));
-    const killed = new MonsterKilled("Skeleton", room, 8, 4);
     const eventBus = gameContext.eventBus;
+    const roomEntered = new RoomEntered("monster", room);
+    eventBus.publish(roomEntered);
+    const killed = new MonsterKilled("Skeleton", room, 8, 4);
     eventBus.publish(killed);
 
     expect(dealer.cardInPlay() === undefined).toBe(true);
