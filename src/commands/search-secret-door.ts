@@ -18,10 +18,6 @@ export type SecretDoorSearchResult = {
 
 export class SearchSecretDoor {
   private readonly gameContext: GameContext;
-  private listAdjacentSecretDoorsQueryCache: AdjacentSecretDoorsQuery | undefined;
-  private canSearchSecretDoorQueryCache: CanSearchSecretDoorQuery | undefined;
-  private saveSecretDoorSearchCommandCache: SaveSecretDoorSearch | undefined;
-  private endTurnCommandCache: EndTurn | undefined;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
@@ -34,8 +30,8 @@ export class SearchSecretDoor {
     spaceIdentifier: string;
     door: SecretDoor;
   }): SecretDoorSearchResult | undefined {
-    const listAdjacentSecretDoorsQuery = this.listAdjacentSecretDoorsQuery();
-    const bordering = listAdjacentSecretDoorsQuery.call(search.spaceIdentifier);
+    const adjacentSecretDoorsQuery = this.adjacentSecretDoorsQuery();
+    const bordering = adjacentSecretDoorsQuery.call(search.spaceIdentifier);
     const match = this.matchingDoor(
       bordering,
       search.door,
@@ -112,37 +108,19 @@ export class SearchSecretDoor {
     return undefined;
   }
 
-  private listAdjacentSecretDoorsQuery(): AdjacentSecretDoorsQuery {
-    if (this.listAdjacentSecretDoorsQueryCache === undefined) {
-      this.listAdjacentSecretDoorsQueryCache = new AdjacentSecretDoorsQuery(
-        this.gameContext,
-      );
-    }
-    return this.listAdjacentSecretDoorsQueryCache;
+  private adjacentSecretDoorsQuery(): AdjacentSecretDoorsQuery {
+    return new AdjacentSecretDoorsQuery(this.gameContext);
   }
 
   private canSearchSecretDoorQuery(): CanSearchSecretDoorQuery {
-    if (this.canSearchSecretDoorQueryCache === undefined) {
-      this.canSearchSecretDoorQueryCache = new CanSearchSecretDoorQuery(
-        this.gameContext,
-      );
-    }
-    return this.canSearchSecretDoorQueryCache;
+    return new CanSearchSecretDoorQuery(this.gameContext);
   }
 
   private saveSecretDoorSearchCommand(): SaveSecretDoorSearch {
-    if (this.saveSecretDoorSearchCommandCache === undefined) {
-      this.saveSecretDoorSearchCommandCache = new SaveSecretDoorSearch(
-        this.gameContext,
-      );
-    }
-    return this.saveSecretDoorSearchCommandCache;
+    return new SaveSecretDoorSearch(this.gameContext);
   }
 
   private endTurnCommand(): EndTurn {
-    if (this.endTurnCommandCache === undefined) {
-      this.endTurnCommandCache = new EndTurn(this.gameContext);
-    }
-    return this.endTurnCommandCache;
+    return new EndTurn(this.gameContext);
   }
 }
