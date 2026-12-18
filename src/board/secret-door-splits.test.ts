@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
-import { listConnectedSpaceIdentifiers } from "../queries/list-connected-space-identifiers.ts";
+import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 
@@ -39,7 +39,7 @@ function reachableWhenSecretsAreFound(): Set<string> {
   });
 
   const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
-  return listConnectedSpaceIdentifiers("main-staircase", (spaceIdentifier) => {
+  const connectedSpacesQuery = new ConnectedSpacesQuery((spaceIdentifier) => {
     const neighbors = neighborSpacesQuery.call(spaceIdentifier, found);
     const identifiers: string[] = [];
     for (const space of neighbors) {
@@ -47,6 +47,7 @@ function reachableWhenSecretsAreFound(): Set<string> {
     }
     return identifiers;
   });
+  return connectedSpacesQuery.call("main-staircase");
 }
 
 describe("torture chamber secret-door split", () => {
