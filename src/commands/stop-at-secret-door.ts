@@ -1,7 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
-import { SearchableSecretDoors } from "../queries/searchable-secret-doors.ts";
+import { SearchableSecretDoorsQuery } from "../queries/searchable-secret-doors-query.ts";
 import { EndTurn } from "./end-turn.ts";
 
 export class StopAtSecretDoor {
@@ -31,8 +31,8 @@ export class StopAtSecretDoor {
     return new ListAdjacentSecretDoors(this.gameContext);
   }
 
-  private searchableSecretDoorsQuery(): SearchableSecretDoors {
-    return new SearchableSecretDoors(this.gameContext);
+  private searchableSecretDoorsQuery(): SearchableSecretDoorsQuery {
+    return new SearchableSecretDoorsQuery(this.gameContext);
   }
 
   private endTurnCommand(): EndTurn {

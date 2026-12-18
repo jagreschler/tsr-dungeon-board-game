@@ -1,8 +1,8 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { includesDoor, type SecretDoor } from "../models/secret-door.ts";
-import { KnownSecretDoors } from "./known-secret-doors.ts";
+import { KnownSecretDoorsQuery } from "./known-secret-doors-query.ts";
 
-export class UsableSecretDoors {
+export class UsableSecretDoorsQuery {
   private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
@@ -25,7 +25,7 @@ export class UsableSecretDoors {
     return usable;
   }
 
-  private knownSecretDoorsQuery(): KnownSecretDoors {
-    return new KnownSecretDoors(this.gameContext);
+  private knownSecretDoorsQuery(): KnownSecretDoorsQuery {
+    return new KnownSecretDoorsQuery(this.gameContext);
   }
 }

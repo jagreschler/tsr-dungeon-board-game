@@ -1,7 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
-export class KnownSecretDoors {
+export class KnownSecretDoorsQuery {
   private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
