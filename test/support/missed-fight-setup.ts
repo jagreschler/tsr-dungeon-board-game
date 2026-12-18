@@ -1,11 +1,11 @@
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { Deck } from "../models/deck.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import type { CharacterClass } from "../models/character-class.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import type { CharacterClass } from "../../src/models/character-class.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import type { DoorStore } from "../../src/repositories/secret-door-discoverers-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 import { drawPlayOverlay } from "./draw-play-overlay.ts";
 import {

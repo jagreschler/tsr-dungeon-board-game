@@ -1,11 +1,11 @@
-import { buildBoard } from "../board/build-board.ts";
-import type { Board } from "../board/board.ts";
-import { createConnection } from "../board/connection.ts";
-import { createRoom, createSpace } from "../board/space.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
-import { FairDie } from "../models/die.ts";
-import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
-import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
+import { buildBoard } from "../../src/board/build-board.ts";
+import type { Board } from "../../src/board/board.ts";
+import { createConnection } from "../../src/board/connection.ts";
+import { createRoom, createSpace } from "../../src/board/space.ts";
+import type { ClearedRooms } from "../../src/models/cleared-rooms.ts";
+import { FairDie } from "../../src/models/die.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
+import type { ClearedRoomStore } from "../../src/repositories/cleared-room-repository.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 const roomIdentifier = "gold-room";

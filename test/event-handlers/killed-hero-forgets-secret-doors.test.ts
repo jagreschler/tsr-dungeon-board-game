@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ForgetSecretDoorsListener } from "../../src/event-handlers/forget-secret-doors-listener.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
 import { KnownSecretDoorsQuery } from "../../src/queries/known-secret-doors-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("a killed hero", () => {
   it("forgets the secret doors it found", () => {

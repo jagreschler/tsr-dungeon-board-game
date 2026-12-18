@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SaveSecretDoorSearch } from "../../src/commands/save-secret-door-search.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("a secret door that is already usable", () => {
   it("stays usable when it is searched again", () => {

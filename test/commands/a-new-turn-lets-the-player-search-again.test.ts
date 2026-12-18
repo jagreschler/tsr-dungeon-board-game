@@ -3,13 +3,13 @@ import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { CanSearchSecretDoorQuery } from "../../src/queries/can-search-secret-door-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   FixedDie,
   hallAndNook,
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("a searched secret door", () => {
   it("can be searched again on the next turn, and a reload keeps that", () => {

@@ -1,9 +1,9 @@
-import { listen } from "../events/listen.ts";
-import { HeroKilled } from "../events/hero-killed.ts";
-import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
-import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
-import { HeroStunned } from "../events/hero-stunned.ts";
-import { HeroUnharmed } from "../events/hero-unharmed.ts";
+import { listen } from "../../src/events/listen.ts";
+import { HeroKilled } from "../../src/events/hero-killed.ts";
+import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
+import { HeroSeriouslyWounded } from "../../src/events/hero-seriously-wounded.ts";
+import { HeroStunned } from "../../src/events/hero-stunned.ts";
+import { HeroUnharmed } from "../../src/events/hero-unharmed.ts";
 
 export type RecordedMonsterAttack = {
   total: number;

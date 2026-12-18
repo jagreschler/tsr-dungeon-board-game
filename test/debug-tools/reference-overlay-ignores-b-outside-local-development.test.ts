@@ -3,7 +3,7 @@ import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../../src/test-support/reference-overlay-board.ts";
+} from "../support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("does not listen for B when isLocal is false", async () => {

@@ -10,13 +10,13 @@ import type { CharacterClass } from "../../src/models/character-class.ts";
 import { Deck } from "../../src/models/deck.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
+} from "../support/monster-fight-fixture.ts";
 import { PlayersPanel } from "../../src/rendering/players-panel.ts";
 
 const characterClass: CharacterClass = "hero";

@@ -5,13 +5,13 @@ import { EndTurnAfterBattleListener } from "../../src/event-handlers/end-turn-af
 import { listen } from "../../src/events/listen.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
+} from "../support/monster-fight-fixture.ts";
 
 const characterClass: CharacterClass = "hero";
 

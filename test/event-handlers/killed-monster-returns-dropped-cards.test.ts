@@ -3,7 +3,7 @@ import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 

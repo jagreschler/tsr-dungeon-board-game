@@ -15,8 +15,8 @@ import {
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
-import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
+} from "../support/monster-fight-fixture.ts";
+import { reachableMonsterRoom } from "../support/reachable-monster-room.ts";
 
 function holds(cards: readonly TreasureCard[], name: string): boolean {
   for (const card of cards) {

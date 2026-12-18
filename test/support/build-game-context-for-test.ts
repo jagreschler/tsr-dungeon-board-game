@@ -1,24 +1,24 @@
-import type { Board } from "../board/board.ts";
-import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import type { GameContext } from "../contexts/game-context.ts";
-import { EventBus } from "../events/event-bus.ts";
-import { ClearedRooms } from "../models/cleared-rooms.ts";
-import { Deck } from "../models/deck.ts";
-import { FairDie, type Die } from "../models/die.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
-import { HeroTreasure } from "../models/hero-treasure.ts";
-import type { SeatedPlayer } from "../models/seated-player.ts";
-import { SecretDoorsFoundRepository } from "../repositories/secret-doors-found-repository.ts";
-import type { TreasureCard } from "../models/treasure-card.ts";
-import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
-import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
-import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
-import { MemoryStore } from "../repositories/memory-store.ts";
+import type { Board } from "../../src/board/board.ts";
+import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
+import type { GameContext } from "../../src/contexts/game-context.ts";
+import { EventBus } from "../../src/events/event-bus.ts";
+import { ClearedRooms } from "../../src/models/cleared-rooms.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { FairDie, type Die } from "../../src/models/die.ts";
+import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { HeroTreasure } from "../../src/models/hero-treasure.ts";
+import type { SeatedPlayer } from "../../src/models/seated-player.ts";
+import { SecretDoorsFoundRepository } from "../../src/repositories/secret-doors-found-repository.ts";
+import type { TreasureCard } from "../../src/models/treasure-card.ts";
+import type { BoardPositionStore } from "../../src/repositories/board-position-repository.ts";
+import type { ClearedRoomStore } from "../../src/repositories/cleared-room-repository.ts";
+import type { DroppedTreasureStore } from "../../src/repositories/dropped-treasure-repository.ts";
+import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import {
   readSecretDoorDiscoverersFromStore,
   type DoorStore,
-} from "../repositories/secret-door-discoverers-repository.ts";
-import { readTurnFromStore } from "../repositories/turn-repository.ts";
+} from "../../src/repositories/secret-door-discoverers-repository.ts";
+import { readTurnFromStore } from "../../src/repositories/turn-repository.ts";
 
 export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;

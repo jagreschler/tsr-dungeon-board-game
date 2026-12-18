@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readAppVersion } from "../appVersion.ts";
-import { releaseVersion } from "./release-version.ts";
+import { readAppVersion } from "../../appVersion.ts";
+import { releaseVersion } from "../../scripts/release-version.ts";
 
 describe("release version", () => {
   it("uses the pull request number as the minor", () => {

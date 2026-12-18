@@ -7,12 +7,12 @@ import {
 } from "../../src/events/secret-door-search-failed.ts";
 import { FairDie } from "../../src/models/die.ts";
 import type { SecretDoor } from "../../src/models/secret-door.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   FixedDie,
   hallAndNook,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("SearchSecretDoor", () => {
   it("finds the door, ends the turn, and publishes the roll", () => {

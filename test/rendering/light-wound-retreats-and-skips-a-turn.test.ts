@@ -3,8 +3,8 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { EVENT_HERO_LIGHTLY_WOUNDED } from "../../src/events/hero-lightly-wounded.ts";
-import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
-import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
+import { prepareMissedFight } from "../support/missed-fight-setup.ts";
+import { recordAttacks } from "../support/recorded-attacks.ts";
 
 afterEach(() => {
   const freshBody = document.createElement("body");

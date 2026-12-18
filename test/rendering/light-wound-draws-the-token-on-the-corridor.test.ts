@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
+import { prepareMissedFight } from "../support/missed-fight-setup.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

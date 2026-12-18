@@ -5,7 +5,7 @@ import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
 import { TreasureDropListener } from "../../src/event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 

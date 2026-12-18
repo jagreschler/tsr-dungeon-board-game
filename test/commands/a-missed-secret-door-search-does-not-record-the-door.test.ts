@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SaveSecretDoorSearch } from "../../src/commands/save-secret-door-search.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("a missed secret door search", () => {
   it("marks the turn searched and does not record the door", () => {

@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { MemoryClearedRoomStore } from "../../src/test-support/cleared-room-reload-fixture.ts";
+import { MemoryClearedRoomStore } from "../support/cleared-room-reload-fixture.ts";
 import {
   armedFight,
   mountBoard,
   spaceIdentifierOf,
-} from "../../src/test-support/grave-marker-fixture.ts";
+} from "../support/grave-marker-fixture.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

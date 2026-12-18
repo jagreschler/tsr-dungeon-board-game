@@ -1,11 +1,11 @@
-import { buildBoard } from "../board/build-board.ts";
-import type { Board } from "../board/board.ts";
-import { createConnection } from "../board/connection.ts";
-import { createSpace } from "../board/space.ts";
-import type { Die } from "../models/die.ts";
-import type { SecretDoor } from "../models/secret-door.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import { buildBoard } from "../../src/board/build-board.ts";
+import type { Board } from "../../src/board/board.ts";
+import { createConnection } from "../../src/board/connection.ts";
+import { createSpace } from "../../src/board/space.ts";
+import type { Die } from "../../src/models/die.ts";
+import type { SecretDoor } from "../../src/models/secret-door.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import type { DoorStore } from "../../src/repositories/secret-door-discoverers-repository.ts";
 
 export const SECRET_DOOR: SecretDoor = {
   fromSpaceIdentifier: "hall",

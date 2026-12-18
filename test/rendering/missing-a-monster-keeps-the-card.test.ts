@@ -4,8 +4,8 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import {
@@ -14,7 +14,7 @@ import {
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
+} from "../support/monster-fight-fixture.ts";
 
 const characterClass: CharacterClass = "hero";
 const goldRoom = "room-level-01-caramel-09";

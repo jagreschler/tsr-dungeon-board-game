@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pullRequestNumber } from "./release-version.ts";
+import { pullRequestNumber } from "../../scripts/release-version.ts";
 
 describe("pull request number", () => {
   it("reads a squash subject ending in (#62)", () => {

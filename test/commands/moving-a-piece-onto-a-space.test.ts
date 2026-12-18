@@ -6,7 +6,7 @@ import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
 } from "../../src/repositories/board-position-repository.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 describe("moving a piece", () => {
   it("announces the old space and the new space", () => {

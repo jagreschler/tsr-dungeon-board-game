@@ -13,7 +13,7 @@ import {
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
+} from "../support/monster-fight-fixture.ts";
 
 afterEach(() => {
   window.localStorage.clear();

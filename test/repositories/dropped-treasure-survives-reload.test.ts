@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
-import { MemoryClearedRoomStore } from "../../src/test-support/cleared-room-reload-fixture.ts";
+import { MemoryClearedRoomStore } from "../support/cleared-room-reload-fixture.ts";
 import {
   roomIdentifier,
   treasureHeldAfterNextKill,
-} from "../../src/test-support/dropped-treasure-fixture.ts";
+} from "../support/dropped-treasure-fixture.ts";
 
 describe("dropped treasure", () => {
   it("is collected by the next kill after a reload", () => {

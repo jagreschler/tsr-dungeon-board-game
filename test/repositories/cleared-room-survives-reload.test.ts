@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { FairDie } from "../../src/models/die.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   canWalkThroughTheRoom,
   clearTheRoom,
   MemoryClearedRoomStore,
-} from "../../src/test-support/cleared-room-reload-fixture.ts";
+} from "../support/cleared-room-reload-fixture.ts";
 
 describe("a cleared room", () => {
   it("is still walked through after a reload", () => {

@@ -5,11 +5,11 @@ import {
   readTurnFromStore,
   writeTurnToStore,
 } from "../../src/repositories/turn-repository.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("a killed hero", () => {
   it("no longer has the secret doors it found", () => {

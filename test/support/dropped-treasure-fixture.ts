@@ -1,13 +1,13 @@
-import type { Board } from "../board/board.ts";
-import { createRoom } from "../board/space.ts";
-import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import { ReclaimDroppedTreasureListener } from "../event-handlers/reclaim-dropped-treasure-listener.ts";
-import { MonsterKilled } from "../events/monster-killed.ts";
-import { Deck } from "../models/deck.ts";
-import { FairDie } from "../models/die.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
-import { HeroTreasure } from "../models/hero-treasure.ts";
-import type { TreasureCard } from "../models/treasure-card.ts";
+import type { Board } from "../../src/board/board.ts";
+import { createRoom } from "../../src/board/space.ts";
+import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
+import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim-dropped-treasure-listener.ts";
+import { MonsterKilled } from "../../src/events/monster-killed.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { FairDie } from "../../src/models/die.ts";
+import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { HeroTreasure } from "../../src/models/hero-treasure.ts";
+import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";
 
 export const roomIdentifier = "green-room";

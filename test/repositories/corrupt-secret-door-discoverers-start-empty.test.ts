@@ -3,12 +3,12 @@ import type { Board } from "../../src/board/board.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { UsableSecretDoorsQuery } from "../../src/queries/usable-secret-doors-query.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
   hallAndNook,
   MemoryDoorStore,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("a secret-door discoverers save", () => {
   it("starts with no discovered doors when the save is missing, corrupt, or old", () => {

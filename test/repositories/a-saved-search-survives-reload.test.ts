@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   FixedDie,
   hallAndNook,
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("a saved secret-door search", () => {
   it("is still that player's door after a reload", () => {
