@@ -1,4 +1,4 @@
-import type { LinkTuple } from "../traced-space.ts";
+import type { LinkTuple } from "../../models/traced-space.ts";
 import { openLinks1 } from "./open-links/board-open-links-1.ts";
 import { openLinks2 } from "./open-links/board-open-links-2.ts";
 import { openLinks3 } from "./open-links/board-open-links-3.ts";

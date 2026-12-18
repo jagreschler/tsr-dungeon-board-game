@@ -1,4 +1,4 @@
-import type { BoardBox } from "../board/board-grid.ts";
+import type { BoardBox } from "../models/board-grid.ts";
 import { paintMoveGlow } from "./paint-move-glow.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 

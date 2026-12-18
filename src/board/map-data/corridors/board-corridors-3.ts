@@ -1,4 +1,4 @@
-import type { CorridorTraceTuple } from "../../traced-space.ts";
+import type { CorridorTraceTuple } from "../../../models/traced-space.ts";
 
 export const corridorTuples3: CorridorTraceTuple[] = [
   ["corridor-480-996", 462, 978, 36, 36],

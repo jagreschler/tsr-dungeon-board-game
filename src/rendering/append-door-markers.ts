@@ -1,9 +1,9 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import { findSpace } from "../board/find-space.ts";
-import type { BoardLayout, SpacePlacement } from "../board/space-placement.ts";
+import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
 import { findPlacement } from "../board/find-placement.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import { centerOfBox } from "../board/board-grid.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
+import { centerOfBox } from "../models/board-grid.ts";
 import { pointOnSharedWall } from "./shared-wall-point.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 

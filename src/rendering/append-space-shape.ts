@@ -1,8 +1,8 @@
 import { describeSpace } from "../board/describe-space.ts";
-import type { Space } from "../board/space.ts";
-import type { SpacePlacement } from "../board/space-placement.ts";
-import type { Level } from "../board/level.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
+import type { Space } from "../models/space.ts";
+import type { SpacePlacement } from "../models/space-placement.ts";
+import type { Level } from "../models/level.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
 import { appendChamberLabel } from "./append-chamber-label.ts";
 import { decorationFor } from "./board-decorations.ts";
 import {
@@ -12,7 +12,7 @@ import {
   appendStairSteps,
 } from "./append-space-geometry.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
-import type { BoardBox } from "../board/board-grid.ts";
+import type { BoardBox } from "../models/board-grid.ts";
 
 const ROOM_FILL: Record<Level, string> = {
   1: "#c8801b",

@@ -3,8 +3,8 @@ import type {
   CorridorTraceTuple,
   TraceTuple,
   TracedSpace,
-} from "../traced-space.ts";
-import { tuplesToTraces } from "../traced-space.ts";
+} from "../../models/traced-space.ts";
+import { tuplesToTraces } from "../../models/traced-space.ts";
 import { namedTraces } from "./chambers/named-traces.ts";
 import { roomTuples1 } from "./rooms/board-rooms-1.ts";
 import { roomTuples2 } from "./rooms/board-rooms-2.ts";

@@ -1,4 +1,4 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
 import type { ChangePieceLocation } from "../commands/change-piece-location.ts";

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { findPlacement } from "../../src/board/find-placement.ts";
-import { centerOfBox } from "../../src/board/board-grid.ts";
+import { centerOfBox } from "../../src/models/board-grid.ts";
 import { GenerateHeroPiece } from "../../src/rendering/generate-hero-piece.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 

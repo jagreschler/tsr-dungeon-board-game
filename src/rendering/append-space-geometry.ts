@@ -1,5 +1,5 @@
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
-import type { BoardBox } from "../board/board-grid.ts";
+import type { BoardBox } from "../models/board-grid.ts";
 
 export const SPACE_INK = "#2b2118";
 

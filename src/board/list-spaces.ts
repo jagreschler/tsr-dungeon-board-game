@@ -1,6 +1,6 @@
-import type { Board } from "./board.ts";
-import type { Space } from "./space.ts";
-import type { SpaceKind } from "./space-kind.ts";
+import type { Board } from "../models/board.ts";
+import type { Space } from "../models/space.ts";
+import type { SpaceKind } from "../models/space-kind.ts";
 
 export function listSpacesByKind<Kind extends SpaceKind>(
   board: Board,

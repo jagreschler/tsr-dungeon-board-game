@@ -3,7 +3,7 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { listSpacesByKind } from "../../src/board/list-spaces.ts";
-import type { Level } from "../../src/board/level.ts";
+import type { Level } from "../../src/models/level.ts";
 
 const ROOMS_PER_LEVEL: Record<Level, number> = {
   1: 9,

@@ -1,4 +1,4 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import type { Piece } from "../models/piece.ts";

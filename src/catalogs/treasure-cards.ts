@@ -1,4 +1,4 @@
-import type { Level } from "../board/level.ts";
+import type { Level } from "../models/level.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 import { copies, pile } from "./treasure-card-pile.ts";
 

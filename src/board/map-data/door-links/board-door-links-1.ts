@@ -1,4 +1,4 @@
-import type { LinkTuple } from "../../traced-space.ts";
+import type { LinkTuple } from "../../../models/traced-space.ts";
 
 export const armoryDoorLinks1Start: LinkTuple[] = [
   ["armory", "corridor-401-453", "door"],

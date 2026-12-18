@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Board } from "../../src/board/board.ts";
+import type { Board } from "../../src/models/board.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { UsableSecretDoorsQuery } from "../../src/queries/usable-secret-doors-query.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";

@@ -1,6 +1,6 @@
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import type { SpaceKind } from "../../src/board/space-kind.ts";
+import type { SpaceKind } from "../../src/models/space-kind.ts";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";

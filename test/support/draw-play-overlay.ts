@@ -1,5 +1,5 @@
-import type { Board } from "../../src/board/board.ts";
-import type { BoardLayout } from "../../src/board/space-placement.ts";
+import type { Board } from "../../src/models/board.ts";
+import type { BoardLayout } from "../../src/models/space-placement.ts";
 import type { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import type { Deck } from "../../src/models/deck.ts";
 import type { DungeonSession } from "../../src/dungeon-session.ts";

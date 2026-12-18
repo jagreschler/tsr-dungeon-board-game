@@ -1,4 +1,4 @@
-import type { RoomType } from "../board/room-type.ts";
+import type { RoomType } from "../models/room-type.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";

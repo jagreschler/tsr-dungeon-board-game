@@ -1,4 +1,4 @@
-import type { LinkTuple } from "../../traced-space.ts";
+import type { LinkTuple } from "../../../models/traced-space.ts";
 
 export const openLinks1: LinkTuple[] = [
   ["main-staircase", "corridor-1045-800", "open"],

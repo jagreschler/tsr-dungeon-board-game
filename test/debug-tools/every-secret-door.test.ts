@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
-import { createConnection } from "../../src/board/connection.ts";
-import { createRoom, createSpace } from "../../src/board/space.ts";
+import { createConnection } from "../../src/models/connection.ts";
+import { createRoom, createSpace } from "../../src/models/space.ts";
 import { everySecretDoor } from "../../src/debug-tools/every-secret-door.ts";
 
 describe("every secret door", () => {
