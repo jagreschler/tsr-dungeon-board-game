@@ -30,7 +30,7 @@ A listener is thin. It hears one event and calls a command. The command holds th
 
 `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls `MarkRoomCleared`. `src/event-handlers/end-turn-after-battle-listener.ts` hears `BattleConcluded` (`src/events/battle-concluded.ts`) and calls `EndTurn`. `src/event-handlers/skipped-turn-listener.ts` hears `HeroLightlyWounded` (`src/events/hero-lightly-wounded.ts`) and calls `SkipNextTurn`.
 
-`src/factories/prepare-dungeon-session.ts` turns these listeners on when the game starts. `src/event-handlers/stop-at-unfound-secret-door.ts` hears `HeroMoved` and calls `StopAtSecretDoor`.
+`src/event-handlers/register-event-handlers.ts` turns these listeners on when the game starts. `src/event-handlers/stop-at-unfound-secret-door.ts` hears `HeroMoved` and calls `StopAtSecretDoor`.
 
 ## Repository
 
@@ -46,7 +46,7 @@ A factory builds the object. The caller asks for a result, and the factory picks
 
 `src/factories/hero-attacked-event-factory.ts` reads the monster's dice total and builds one wound event. The five events are `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts`. `src/commands/attack-hero.ts` asks the factory for that event.
 
-`src/factories/prepare-dungeon-session.ts` builds the session at startup: the decks, the stores, the commands, and the listeners.
+`src/factories/prepare-dungeon-session.ts` builds the session at startup: the decks, the stores, and the commands. `src/event-handlers/register-event-handlers.ts` turns the listeners on.
 
 ## Model
 
