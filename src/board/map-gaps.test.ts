@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "./dungeon-board.ts";
 import { findSpace } from "./find-space.ts";
 import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
-import { listSpacesAHeroCanMoveTo } from "../queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 
 const NORTH = "corridor-1116-162";
 const UPPER = "corridor-1116-212";
@@ -60,10 +60,15 @@ describe("corridor-1116-162 south gap", () => {
     const neighborsAfterFinding = neighborSpacesQuery.call(UPPER, [
       FOUND_SECRET_DOOR,
     ]);
-    const beforeFinding = listSpacesAHeroCanMoveTo(dungeonBoard, NORTH, []);
-    const afterFinding = listSpacesAHeroCanMoveTo(dungeonBoard, NORTH, [
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const beforeStepCounts = spacesAHeroCanMoveToQuery.call(NORTH, []);
+    const beforeFinding = new Set(beforeStepCounts.keys());
+    const afterStepCounts = spacesAHeroCanMoveToQuery.call(NORTH, [
       FOUND_SECRET_DOOR,
     ]);
+    const afterFinding = new Set(afterStepCounts.keys());
 
     expect(beforeFinding.has(UPPER)).toBe(true);
     expect(beforeFinding.has(LOWER)).toBe(false);

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { EVENT_HERO_LIGHTLY_WOUNDED } from "../../src/events/hero-lightly-wounded.ts";
 import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
 import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
@@ -57,7 +57,8 @@ function landingIsNearestEmptyCorridor(
   roomIdentifier: string,
   landingIdentifier: string,
 ): boolean {
-  const steps = listStepCounts(dungeonBoard, roomIdentifier, [], [], []);
+  const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(dungeonBoard);
+  const steps = spacesAHeroCanMoveToQuery.call(roomIdentifier, [], [], []);
   const landingSteps = steps.get(landingIdentifier);
   if (landingSteps === undefined) {
     return false;

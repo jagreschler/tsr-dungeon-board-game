@@ -1,37 +1,43 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { findSpace } from "../../src/board/find-space.ts";
+import type { SecretDoor } from "../../src/models/secret-door.ts";
 import { ReachableSpacesQuery } from "../../src/queries/reachable-spaces-query.ts";
 import {
   heroMoveReachabilityRules,
-  listStepCounts,
-  listSpacesAHeroCanMoveTo,
-} from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+  SpacesAHeroCanMoveToQuery,
+} from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { wallSeparatedSpacePairs } from "../../src/catalogs/wall-separated-space-pairs.ts";
 
-describe("listSpacesAHeroCanMoveTo", () => {
+function reachableSpaces(
+  fromSpaceIdentifier: string,
+  foundSecretDoors: readonly SecretDoor[] = [],
+  occupiedSpaceIdentifiers: readonly string[] = [],
+  clearedRoomIdentifiers: readonly string[] = [],
+): Set<string> {
+  const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+    dungeonBoard,
+  );
+  const stepCounts = spacesAHeroCanMoveToQuery.call(
+    fromSpaceIdentifier,
+    foundSecretDoors,
+    occupiedSpaceIdentifiers,
+    clearedRoomIdentifiers,
+  );
+  return new Set(stepCounts.keys());
+}
+
+describe("SpacesAHeroCanMoveToQuery", () => {
   it("lets a hero step through an ordinary door at no extra cost", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-    );
+    const reachable = reachableSpaces("main-staircase");
 
     expect(reachable.has("corridor-1098-942")).toBe(true);
     expect(reachable.has("room-level-01-caramel-09")).toBe(true);
   });
 
   it("blocks every secret door while none are found", () => {
-    const fromTreasure = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "wizards-treasure-room",
-      [],
-    );
-    const fromRoomEast = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "room-level-01-caramel-04",
-      [],
-    );
+    const fromTreasure = reachableSpaces("wizards-treasure-room");
+    const fromRoomEast = reachableSpaces("room-level-01-caramel-04");
 
     expect(fromTreasure.has("wizards-laboratory")).toBe(true);
     expect(fromTreasure.has("corridor-1828-214")).toBe(true);
@@ -42,29 +48,17 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("stops in a room or chamber and does not continue past it", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-    );
+    const reachable = reachableSpaces("main-staircase");
 
     expect(reachable.has("room-level-01-caramel-09")).toBe(true);
     expect(reachable.has("room-level-01-caramel-05")).toBe(false);
-    const pastTheKitchen = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "corridor-338-786",
-      [],
-    );
+    const pastTheKitchen = reachableSpaces("corridor-338-786");
     expect(pastTheKitchen.has("kitchen")).toBe(true);
     expect(pastTheKitchen.has("corridor-338-1048")).toBe(false);
   });
 
   it("can pass through the Main Staircase", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "corridor-1098-942",
-      [],
-    );
+    const reachable = reachableSpaces("corridor-1098-942");
 
     expect(reachable.has("main-staircase")).toBe(true);
     expect(reachable.has("corridor-1045-800")).toBe(true);
@@ -73,11 +67,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
   it.each(wallSeparatedSpacePairs)(
     "does not jump walls from $fromSpaceIdentifier to $toSpaceIdentifier",
     ({ fromSpaceIdentifier, toSpaceIdentifier }) => {
-      const reachable = listSpacesAHeroCanMoveTo(
-        dungeonBoard,
-        fromSpaceIdentifier,
-        [],
-      );
+      const reachable = reachableSpaces(fromSpaceIdentifier);
 
       expect(reachable.has(toSpaceIdentifier)).toBe(false);
     },
@@ -85,7 +75,10 @@ describe("listSpacesAHeroCanMoveTo", () => {
 
   it("stops after five spaces when a sixth space is one step further", () => {
     const rules = heroMoveReachabilityRules(dungeonBoard, "main-staircase");
-    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const steps = spacesAHeroCanMoveToQuery.call("main-staircase", []);
     const reachableSpacesQuery = new ReachableSpacesQuery(rules);
     const further = reachableSpacesQuery.call("main-staircase", 6);
     let reachesFive = false;
@@ -109,7 +102,10 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("labels the squares off the Main Staircase as one step", () => {
-    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const steps = spacesAHeroCanMoveToQuery.call("main-staircase", []);
 
     expect(steps.get("corridor-1098-942")).toBe(1);
     expect(steps.get("corridor-1045-800")).toBe(1);
@@ -120,7 +116,10 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("walks the southwest gold squares one step each from the Main Staircase", () => {
-    const steps = listStepCounts(dungeonBoard, "main-staircase", []);
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const steps = spacesAHeroCanMoveToQuery.call("main-staircase", []);
 
     expect(steps.get("corridor-1098-942")).toBe(1);
     expect(steps.get("corridor-1057-974")).toBe(2);
@@ -132,11 +131,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("reaches the east gold square in five steps and not the level-6 hall", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-    );
+    const reachable = reachableSpaces("main-staircase");
 
     expect(reachable.has("corridor-1433-799")).toBe(true);
     expect(reachable.has("corridor-1438-716")).toBe(false);
@@ -147,11 +142,7 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("reaches the west stair oval in five steps", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-    );
+    const reachable = reachableSpaces("main-staircase");
 
     expect(findSpace(dungeonBoard, "corridor-855-765") === undefined).toBe(
       false,
@@ -161,12 +152,9 @@ describe("listSpacesAHeroCanMoveTo", () => {
   });
 
   it("does not land on another pawn in a corridor", () => {
-    const reachable = listSpacesAHeroCanMoveTo(
-      dungeonBoard,
-      "main-staircase",
-      [],
-      ["corridor-1196-1020"],
-    );
+    const reachable = reachableSpaces("main-staircase", [], [
+      "corridor-1196-1020",
+    ]);
 
     expect(reachable.has("corridor-1196-1020")).toBe(false);
     expect(reachable.has("room-level-01-caramel-09")).toBe(false);

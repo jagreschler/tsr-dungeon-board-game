@@ -1,7 +1,7 @@
 import type { DungeonSession } from "../dungeon-session.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
-import { listStepCounts } from "../queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
 import { appendMoveStepLabels } from "./append-move-step-labels.ts";
 import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";
@@ -62,8 +62,8 @@ function stepCountsForOverlay(
 
   const piece = heroTurnState.piece;
   const clearedRooms = session.clearedRooms;
-  const stepCounts = listStepCounts(
-    event.board,
+  const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(event.board);
+  const stepCounts = spacesAHeroCanMoveToQuery.call(
     piece.spaceIdentifier,
     event.foundSecretDoors,
     [],

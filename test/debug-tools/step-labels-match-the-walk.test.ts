@@ -7,7 +7,7 @@ import { DebugOverlayListener } from "../../src/debug-tools/debug-overlay-listen
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { listStepCounts } from "../../src/queries/list-spaces-a-hero-can-move-to.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
 
@@ -33,7 +33,12 @@ describe("debug step labels", () => {
   it("prints the same step numbers as the hero's walk", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
     const svg = show(session);
-    const stepCounts = listStepCounts(dungeonBoard, heroPiece.spaceIdentifier);
+    const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(
+      dungeonBoard,
+    );
+    const stepCounts = spacesAHeroCanMoveToQuery.call(
+      heroPiece.spaceIdentifier,
+    );
 
     for (const [spaceIdentifier, steps] of stepCounts) {
       const label = svg.querySelector(
