@@ -16,7 +16,8 @@ describe("a light wound", () => {
     "moves the hero to the nearest empty corridor and skips its next turn (%s)",
     (total) => {
       const fight = prepareMissedFight(total);
-      const attacks = recordAttacks(fight.session);
+      const eventBus = fight.session.gameContext.eventBus;
+      const attacks = recordAttacks(eventBus);
 
       fight.roll();
 

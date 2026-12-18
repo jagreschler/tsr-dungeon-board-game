@@ -13,8 +13,8 @@ export class EndTurn {
     turn.ended = true;
     const doorStore = this.gameContext.doorStore;
     writeTurnToStore(doorStore, turn);
-    const events = this.gameContext.events;
+    const eventBus = this.gameContext.eventBus;
     const ended = new TurnEnded();
-    events.dispatchEvent(ended);
+    eventBus.publish(ended);
   }
 }

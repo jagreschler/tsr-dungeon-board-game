@@ -14,6 +14,7 @@ import { HeroUnharmed } from "../events/hero-unharmed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { TurnBegan } from "../events/turn-began.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
 
 export function mountMonsterFight(input: {
@@ -30,7 +31,7 @@ export function mountMonsterFight(input: {
   const dealer = new MonsterCardDealer(gameContext, input.deck);
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, gameContext);
-  showMonsterAttack(overlay, input.session);
+  showMonsterAttack(overlay, eventBus);
   dealer.listenForRoomEntered(input.session, "monster");
   dealer.listenForMonsterKilled();
   dealer.listenForHeroMoved(input.session);
@@ -59,20 +60,20 @@ function showFightResult(
   });
 }
 
-function showMonsterAttack(overlay: MonsterCardOverlay, session: EventTarget): void {
-  listen(session, HeroKilled, (event) => {
+function showMonsterAttack(overlay: MonsterCardOverlay, eventBus: EventBus): void {
+  listen(eventBus, HeroKilled, (event) => {
     showAttackResult(overlay, event, "You were killed");
   });
-  listen(session, HeroSeriouslyWounded, (event) => {
+  listen(eventBus, HeroSeriouslyWounded, (event) => {
     showAttackResult(overlay, event, "Serious wound");
   });
-  listen(session, HeroLightlyWounded, (event) => {
+  listen(eventBus, HeroLightlyWounded, (event) => {
     showAttackResult(overlay, event, "Light wound");
   });
-  listen(session, HeroStunned, (event) => {
+  listen(eventBus, HeroStunned, (event) => {
     showAttackResult(overlay, event, "You are stunned");
   });
-  listen(session, HeroUnharmed, (event) => {
+  listen(eventBus, HeroUnharmed, (event) => {
     showAttackResult(overlay, event, "The monster missed you");
   });
 }

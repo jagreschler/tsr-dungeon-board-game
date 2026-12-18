@@ -1,3 +1,4 @@
+import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { TreasureDropped } from "../events/treasure-dropped.ts";
 import { TreasureFound } from "../events/treasure-found.ts";
@@ -24,8 +25,8 @@ export class HeroGoldTotal {
     });
   }
 
-  listenForTreasureDropped(source: EventTarget): void {
-    listen(source, TreasureDropped, (event) => {
+  listenForTreasureDropped(eventBus: EventBus): void {
+    listen(eventBus, TreasureDropped, (event) => {
       this.show(event.goldTotal);
     });
   }

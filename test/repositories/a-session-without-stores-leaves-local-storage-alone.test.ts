@@ -55,7 +55,8 @@ describe("a session built without stores", () => {
       4,
       5,
     );
-    session.dispatchEvent(wound);
+    const eventBus = session.gameContext.eventBus;
+    eventBus.publish(wound);
     const heldAfterDrop = session.heroTreasure.heldCards();
     expect(heldAfterDrop.length).toBe(0);
 

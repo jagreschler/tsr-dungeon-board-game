@@ -7,16 +7,17 @@ import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("a killed hero", () => {
   it("forgets the secret doors it found", () => {
-    const events = new EventTarget();
     const gameContext = buildGameContextForTest();
+    const eventBus = gameContext.eventBus;
     const found = gameContext.secretDoorsFound;
     found.recordFound("hero", SECRET_DOOR);
     const knownSecretDoorsQuery = new KnownSecretDoorsQuery(gameContext);
     const knownBefore = knownSecretDoorsQuery.call("hero");
     const listener = new ForgetSecretDoorsListener(gameContext);
-    listener.listenForHeroKilled(events, "hero");
+    listener.listenForHeroKilled(eventBus, "hero");
 
-    events.dispatchEvent(new HeroKilled("monster", "room", 2, 2));
+    const killed = new HeroKilled("monster", "room", 2, 2);
+    eventBus.publish(killed);
 
     const knownAfter = knownSecretDoorsQuery.call("hero");
     expect(knownBefore.length > 0).toBe(true);

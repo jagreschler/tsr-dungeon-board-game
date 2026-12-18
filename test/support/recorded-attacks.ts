@@ -1,3 +1,4 @@
+import type { EventBus } from "../../src/events/event-bus.ts";
 import { listen } from "../../src/events/listen.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
@@ -10,21 +11,21 @@ export type RecordedMonsterAttack = {
   eventName: string;
 };
 
-export function recordAttacks(session: EventTarget): RecordedMonsterAttack[] {
+export function recordAttacks(eventBus: EventBus): RecordedMonsterAttack[] {
   const attacks: RecordedMonsterAttack[] = [];
-  listen(session, HeroKilled, (event) => {
+  listen(eventBus, HeroKilled, (event) => {
     recordAttack(attacks, event.total, HeroKilled.eventName);
   });
-  listen(session, HeroSeriouslyWounded, (event) => {
+  listen(eventBus, HeroSeriouslyWounded, (event) => {
     recordAttack(attacks, event.total, HeroSeriouslyWounded.eventName);
   });
-  listen(session, HeroLightlyWounded, (event) => {
+  listen(eventBus, HeroLightlyWounded, (event) => {
     recordAttack(attacks, event.total, HeroLightlyWounded.eventName);
   });
-  listen(session, HeroStunned, (event) => {
+  listen(eventBus, HeroStunned, (event) => {
     recordAttack(attacks, event.total, HeroStunned.eventName);
   });
-  listen(session, HeroUnharmed, (event) => {
+  listen(eventBus, HeroUnharmed, (event) => {
     recordAttack(attacks, event.total, HeroUnharmed.eventName);
   });
   return attacks;

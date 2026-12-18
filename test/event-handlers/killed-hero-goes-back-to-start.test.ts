@@ -15,10 +15,12 @@ describe("a killed hero", () => {
     const gameContext = buildGameContextForTest(new FairDie(), {
       board: dungeonBoard,
     });
+    const eventBus = gameContext.eventBus;
     const listener = new SendHeroToStartListener(gameContext);
-    listener.listenForHeroDefeatEvents(events, "hero");
+    listener.listenForHeroDefeatEvents(eventBus, events, "hero");
 
-    events.dispatchEvent(new HeroKilled("monster", roomIdentifier, 2, 2));
+    const killed = new HeroKilled("monster", roomIdentifier, 2, 2);
+    eventBus.publish(killed);
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const space = findSpace(dungeonBoard, positions.hero ?? "");

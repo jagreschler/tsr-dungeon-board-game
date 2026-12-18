@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
+import { EventBus } from "../../src/events/event-bus.ts";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import { MemoryClearedRoomStore } from "../support/cleared-room-reload-fixture.ts";
@@ -17,7 +18,8 @@ describe("dropped treasure", () => {
     hero.receive(cheap);
     hero.receive(rich);
     const dropped = new DroppedTreasure(store);
-    const drop = new TreasureDrop(hero, dropped, new EventTarget());
+    const eventBus = new EventBus();
+    const drop = new TreasureDrop(hero, dropped, eventBus);
     drop.apply("one", roomIdentifier);
 
     const reloaded = new DroppedTreasure(store);

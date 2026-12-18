@@ -19,7 +19,8 @@ describe("a monster roll of 2", () => {
   it("sends the hero to Start and forgets every secret door it found", () => {
     const fight = prepareMissedFight(2, true);
     const knownBefore = fight.session.heroTurnState().foundSecretDoors.length;
-    const attacks = recordAttacks(fight.session);
+    const eventBus = fight.session.gameContext.eventBus;
+    const attacks = recordAttacks(eventBus);
 
     fight.roll();
 

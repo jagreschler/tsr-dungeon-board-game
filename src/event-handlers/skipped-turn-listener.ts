@@ -11,8 +11,8 @@ export class SkippedTurnListener {
   }
 
   listenForHeroLightlyWounded(): void {
-    const events = this.gameContext.events;
-    listen(events, HeroLightlyWounded, () => {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, HeroLightlyWounded, () => {
       this.skipNextTurnCommand.call();
     });
   }

@@ -35,26 +35,32 @@ export function registerEventHandlers(
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
-  respondToHeroAttackListener.listenForMonsterSurvived(session);
+  respondToHeroAttackListener.listenForMonsterSurvived();
+  const eventBus = gameContext.eventBus;
   const treasureDrop = new TreasureDrop(
     gameContext.heroTreasure,
     gameContext.droppedTreasure,
-    session,
+    eventBus,
   );
-  const treasureDrops = new TreasureDropListener(treasureDrop, session);
+  const treasureDrops = new TreasureDropListener(treasureDrop, eventBus);
   treasureDrops.listenForHeroHarmEvents();
   const forgetSecretDoorsListener = new ForgetSecretDoorsListener(gameContext);
-  forgetSecretDoorsListener.listenForHeroKilled(session, pieceIdentifier);
+  forgetSecretDoorsListener.listenForHeroKilled(eventBus, pieceIdentifier);
   const skippedTurn = new SkippedTurnListener(gameContext);
   skippedTurn.listenForHeroLightlyWounded();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
   stopAtUnfoundSecretDoor.listenForHeroMoved(session);
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
-  sendHeroToStartListener.listenForHeroDefeatEvents(session, pieceIdentifier);
+  sendHeroToStartListener.listenForHeroDefeatEvents(
+    eventBus,
+    session,
+    pieceIdentifier,
+  );
   const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
     gameContext,
   );
   retreatHeroToCorridorListener.listenForHeroLightlyWounded(
+    eventBus,
     session,
     pieceIdentifier,
     () => {

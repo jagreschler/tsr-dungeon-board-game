@@ -14,7 +14,8 @@ describe("a serious wound", () => {
   it("sends the hero to Start and keeps the secret doors it found", () => {
     const fight = prepareMissedFight(3, true);
     const knownBefore = fight.session.heroTurnState().foundSecretDoors.length;
-    const attacks = recordAttacks(fight.session);
+    const eventBus = fight.session.gameContext.eventBus;
+    const attacks = recordAttacks(eventBus);
 
     fight.roll();
 

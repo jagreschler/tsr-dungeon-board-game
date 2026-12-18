@@ -21,7 +21,8 @@ describe("a stunned or missed monster attack", () => {
     "a roll of %s leaves the hero in the room able to fight again",
     (total, words, eventName) => {
       const fight = prepareMissedFight(total);
-      const attacks = recordAttacks(fight.session);
+      const eventBus = fight.session.gameContext.eventBus;
+      const attacks = recordAttacks(eventBus);
 
       fight.roll();
 
