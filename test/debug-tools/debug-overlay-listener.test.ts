@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { Deck } from "../models/deck.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { EVENT_OVERLAY_DRAWN } from "../events/overlay-drawn.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { DebugMode } from "./debug-mode.ts";
-import { DebugOverlayListener } from "./debug-overlay-listener.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { EVENT_OVERLAY_DRAWN } from "../../src/events/overlay-drawn.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
+import { DebugOverlayListener } from "../../src/debug-tools/debug-overlay-listener.ts";
 
 function show(session: DungeonSession): SVGSVGElement {
   const monsterDeck = new Deck([]);
@@ -93,7 +93,7 @@ describe("DebugOverlayListener", () => {
     );
     const svg = show(session);
 
-    await import("./bind-stored-link-marks.ts");
+    await import("../../src/debug-tools/bind-stored-link-marks.ts");
     await Promise.resolve();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "l" }));
 

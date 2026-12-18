@@ -1872,3 +1872,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — Event handlers are registered in one place
 
 `prepareDungeonSession` asks `registerEventHandlers` to turn the listeners on. The factory still builds the session. The listener order is unchanged.
+
+## 2026-12-18 — Debug tool tests live under test
+
+The tests that sat beside `src/debug-tools/` now live in `test/debug-tools/`. They still check the same behavior.

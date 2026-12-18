@@ -1,19 +1,19 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
-import { Deck } from "../models/deck.ts";
-import { DungeonSession } from "../dungeon-session.ts";
-import { buildGameContextForTest } from "../test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../test-support/draw-play-overlay.ts";
-import { heroPiece } from "../models/hero-piece.ts";
-import { bindReferenceOverlay } from "./bind-reference-overlay.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
+import { Deck } from "../../src/models/deck.ts";
+import { DungeonSession } from "../../src/dungeon-session.ts";
+import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
+import { bindReferenceOverlay } from "../../src/debug-tools/bind-reference-overlay.ts";
 import {
   EVENT_REFERENCE_IMAGE_LOADED,
   ReferenceImageLoaded,
-} from "../events/reference-image-loaded.ts";
-import { ReferenceImageFile } from "./reference-image-file.ts";
-import { ReferenceImagePicker } from "./reference-image-picker.ts";
+} from "../../src/events/reference-image-loaded.ts";
+import { ReferenceImageFile } from "../../src/debug-tools/reference-image-file.ts";
+import { ReferenceImagePicker } from "../../src/debug-tools/reference-image-picker.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

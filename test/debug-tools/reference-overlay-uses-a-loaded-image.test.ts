@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ReferenceImageLoaded } from "../events/reference-image-loaded.ts";
+import { ReferenceImageLoaded } from "../../src/events/reference-image-loaded.ts";
 import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../test-support/reference-overlay-board.ts";
+} from "../../src/test-support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("does nothing when the local image is missing", async () => {

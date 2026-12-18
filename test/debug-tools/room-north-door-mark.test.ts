@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { dungeonLayout } from "../board/dungeon-layout.ts";
-import { findPlacement } from "../board/find-placement.ts";
-import { centerOfBox } from "../board/board-grid.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
-import { storedDoorMarkInkGaps } from "./stored-door-mark-ink-gaps.ts";
-import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { findPlacement } from "../../src/board/find-placement.ts";
+import { centerOfBox } from "../../src/board/board-grid.ts";
+import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { appendStoredLinkMarks } from "../../src/debug-tools/append-stored-link-marks.ts";
+import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
+import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
 
 describe("room-level-04-purple-09 door mark", () => {
   it("draws the door on the south wall of corridor-1118-486", () => {
