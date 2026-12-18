@@ -1,8 +1,5 @@
-import {
-  secretDoorFromIdentifier,
-  secretDoorIdentifier,
-} from "../models/secret-door-list.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
+import { SecretDoorSerializer } from "../serializers/secret-door-serializer.ts";
 import type { StoredSecretDoorDiscoverers } from "./secret-door-discoverers-repository.ts";
 
 export class SecretDoorsFoundRepository {
@@ -13,7 +10,9 @@ export class SecretDoorsFoundRepository {
   }
 
   hasFound(playerIdentifier: string, door: SecretDoor): boolean {
-    const finders = this.discoverers[secretDoorIdentifier(door)];
+    const secretDoorSerializer = new SecretDoorSerializer();
+    const identifier = secretDoorSerializer.serialize(door);
+    const finders = this.discoverers[identifier];
     if (finders === undefined) {
       return false;
     }
@@ -24,7 +23,8 @@ export class SecretDoorsFoundRepository {
     if (this.hasFound(playerIdentifier, door) === true) {
       return;
     }
-    const identifier = secretDoorIdentifier(door);
+    const secretDoorSerializer = new SecretDoorSerializer();
+    const identifier = secretDoorSerializer.serialize(door);
     const current = this.discoverers[identifier];
     if (current === undefined) {
       const finders = [playerIdentifier];
@@ -59,12 +59,13 @@ export class SecretDoorsFoundRepository {
   }
 
   doorsFoundBy(playerIdentifier: string): readonly SecretDoor[] {
+    const secretDoorSerializer = new SecretDoorSerializer();
     const doors: SecretDoor[] = [];
     for (const [identifier, finders] of Object.entries(this.discoverers)) {
       if (finders.includes(playerIdentifier) === false) {
         continue;
       }
-      const door = secretDoorFromIdentifier(identifier);
+      const door = secretDoorSerializer.deserialize(identifier);
       if (door === undefined) {
         continue;
       }

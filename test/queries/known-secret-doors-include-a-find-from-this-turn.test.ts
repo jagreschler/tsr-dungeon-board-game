@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { copyDoor, includesDoor } from "../../src/models/secret-door-list.ts";
-import type { SecretDoor } from "../../src/models/secret-door.ts";
+import { includesDoor, type SecretDoor } from "../../src/models/secret-door.ts";
 import { KnownSecretDoors } from "../../src/queries/known-secret-doors.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
@@ -21,7 +20,7 @@ describe("known secret doors", () => {
     found.recordFound("hero", earlier);
     found.recordFound("hero", SECRET_DOOR);
     const turn = gameContext.turn;
-    turn.secretDoorsFoundThisTurn.push(copyDoor(SECRET_DOOR));
+    turn.secretDoorsFoundThisTurn.push(SECRET_DOOR);
     const query = new KnownSecretDoors(gameContext);
 
     const known = query.call("hero");

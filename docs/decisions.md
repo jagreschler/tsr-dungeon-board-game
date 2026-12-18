@@ -1852,3 +1852,7 @@ The class is now `SecretDoorsFoundRepository`, so the name matches the folder. `
 ## 2026-12-18 — A door list includes a door
 
 `listHasDoor` is now `includesDoor`. It still answers whether a secret-door list already holds that door, in either direction.
+
+## 2026-12-18 — A secret door is immutable
+
+`SecretDoor` fields cannot be reassigned. `copyDoor` is gone, and callers store the door itself. `includesDoor` lives on `src/models/secret-door.ts`. Saving a door as an `A|B` key is `SecretDoorSerializer`. `src/models/secret-door-list.ts` is gone.
