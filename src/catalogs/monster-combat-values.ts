@@ -1,4 +1,4 @@
-import { monsterSlug } from "../cards/lookup-monster-card.ts";
+import { monsterSlug } from "../queries/monster-card-assets-query.ts";
 
 export type MonsterCombatValues = {
   name: string;

@@ -1,5 +1,5 @@
 import type { TreasureCard } from "../models/treasure-card.ts";
-import { lookupTreasureCard } from "../cards/lookup-treasure-card.ts";
+import { TreasureCardImageQuery } from "../queries/treasure-card-image-query.ts";
 
 export class TreasureCardOverlay {
   constructor(private readonly host: HTMLElement) {}
@@ -46,7 +46,9 @@ function treasureCard(name: string, gold: number): HTMLElement {
   card.className = "card treasure-card";
 
   const image = document.createElement("img");
-  image.src = lookupTreasureCard(name);
+  const query = new TreasureCardImageQuery();
+  const imageHref = query.call(name);
+  image.src = imageHref;
   image.alt = name;
   card.append(image);
   card.append(caption(name, gold));

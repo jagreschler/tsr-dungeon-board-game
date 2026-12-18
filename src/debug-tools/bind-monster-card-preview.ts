@@ -1,6 +1,6 @@
 import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import { EventBus } from "../events/event-bus.ts";
-import { lookupMonsterCard } from "../cards/lookup-monster-card.ts";
+import { MonsterCardAssetsQuery } from "../queries/monster-card-assets-query.ts";
 import { MonsterCardOverlay } from "../rendering/monster-card-overlay.ts";
 
 export function bindMonsterCardPreview(
@@ -48,7 +48,8 @@ function showPreviewIfNeeded(
     return;
   }
 
-  const assets = lookupMonsterCard(monsterName);
+  const query = new MonsterCardAssetsQuery();
+  const assets = query.call(monsterName);
   const combatValues = monsterCombatValues(monsterName);
   if (event.shiftKey) {
     overlay.show({ ...assets, clipHref: undefined }, combatValues);

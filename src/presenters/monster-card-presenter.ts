@@ -3,7 +3,7 @@ import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
-import { lookupMonsterCard } from "../cards/lookup-monster-card.ts";
+import { MonsterCardAssetsQuery } from "../queries/monster-card-assets-query.ts";
 import { MonsterCardOverlay } from "../rendering/monster-card-overlay.ts";
 
 export class MonsterCardPresenter {
@@ -22,7 +22,8 @@ export class MonsterCardPresenter {
   }
 
   private showCard(monsterName: string, blocksBoard: boolean): void {
-    const lookedUp = lookupMonsterCard(monsterName);
+    const query = new MonsterCardAssetsQuery();
+    const lookedUp = query.call(monsterName);
     const assets = blocksBoard
       ? lookedUp
       : { ...lookedUp, clipHref: undefined };

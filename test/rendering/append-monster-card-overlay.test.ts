@@ -1,14 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
 import { appendMonsterCardOverlay } from "../../src/rendering/append-monster-card-overlay.ts";
-import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
+import { MonsterCardAssetsQuery } from "../../src/queries/monster-card-assets-query.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
 });
 
 function showCard(monsterName: string): HTMLElement {
-  const assets = lookupMonsterCard(monsterName);
+  const query = new MonsterCardAssetsQuery();
+  const assets = query.call(monsterName);
   const values = monsterCombatValues(monsterName);
   if (values === undefined) {
     throw new Error(`missing combat values for ${monsterName}`);

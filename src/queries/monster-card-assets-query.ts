@@ -43,32 +43,35 @@ export function monsterSlug(monsterName: string): string {
   return monsterName.trim().toLowerCase().replace(/\s+/g, "-");
 }
 
+export class MonsterCardAssetsQuery {
+  call(monsterName: string): MonsterCardAssets {
+    const slug = monsterSlug(monsterName);
+    const entryName = MONSTER_CARD_NAMES.find((name) => {
+      return monsterSlug(name) === slug;
+    });
+
+    if (entryName === undefined) {
+      const card: UndefinedMonsterCard = {
+        imageHref: undefined,
+        clipHref: undefined,
+        statsBox: DEFAULT_STATS_BOX,
+      };
+      return card;
+    }
+
+    return cardFiles(entryName);
+  }
+}
+
 function cardFiles(monsterName: string): ArtMonsterCard {
   const slug = monsterSlug(monsterName);
   const basePath = `${import.meta.env.BASE_URL}cards/${slug}`;
-  const statsBox = statsBoxBySlug[slug] ?? DEFAULT_STATS_BOX;
+  const foundBox = statsBoxBySlug[slug];
+  const statsBox = foundBox === undefined ? DEFAULT_STATS_BOX : foundBox;
 
   return {
     imageHref: `${basePath}.jpg`,
     clipHref: `${basePath}.mp4`,
     statsBox,
   };
-}
-
-export function lookupMonsterCard(monsterName: string): MonsterCardAssets {
-  const slug = monsterSlug(monsterName);
-  const entryName = MONSTER_CARD_NAMES.find((name) => {
-    return monsterSlug(name) === slug;
-  });
-
-  if (entryName === undefined) {
-    const card: UndefinedMonsterCard = {
-      imageHref: undefined,
-      clipHref: undefined,
-      statsBox: DEFAULT_STATS_BOX,
-    };
-    return card;
-  }
-
-  return cardFiles(entryName);
 }
