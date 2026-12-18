@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { monsterCombatValues } from "../catalogs/monster-combat-values.ts";
-import { EVENT_CARD_REVEALED } from "../events/card-revealed.ts";
-import { monsterAttackLabel } from "../rendering/monster-attack-words.ts";
-import { lookupMonsterCard } from "./lookup-monster-card.ts";
-import { MonsterCardOverlay } from "./monster-card-overlay.ts";
+import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
+import { EVENT_CARD_REVEALED } from "../../src/events/card-revealed.ts";
+import { monsterAttackLabel } from "../../src/rendering/monster-attack-words.ts";
+import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
+import { MonsterCardOverlay } from "../../src/cards/monster-card-overlay.ts";
 
 const revealedEvents: string[] = [];
 
