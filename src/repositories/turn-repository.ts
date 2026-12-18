@@ -1,8 +1,5 @@
-import {
-  secretDoorFromIdentifier,
-  secretDoorIdentifier,
-} from "../models/secret-door-list.ts";
 import { Turn } from "../models/turn.ts";
+import { SecretDoorSerializer } from "../serializers/secret-door-serializer.ts";
 import type { DoorStore } from "./secret-door-discoverers-repository.ts";
 
 export const TURN_STORAGE_KEY = "dungeon.turn";
@@ -31,9 +28,10 @@ export function readTurnFromStore(store: DoorStore): Turn {
 }
 
 export function writeTurnToStore(store: DoorStore, turn: Turn): void {
+  const secretDoorSerializer = new SecretDoorSerializer();
   const secretDoorsFoundThisTurn: string[] = [];
   for (const door of turn.secretDoorsFoundThisTurn) {
-    secretDoorsFoundThisTurn.push(secretDoorIdentifier(door));
+    secretDoorsFoundThisTurn.push(secretDoorSerializer.serialize(door));
   }
   const stored: StoredTurn = {
     ended: turn.ended,
@@ -86,8 +84,9 @@ function turnFromStored(stored: StoredTurn | undefined): Turn {
 
   turn.ended = stored.ended;
   turn.searchedForSecretDoors = stored.searchedForSecretDoors;
+  const secretDoorSerializer = new SecretDoorSerializer();
   for (const identifier of stored.secretDoorsFoundThisTurn) {
-    const door = secretDoorFromIdentifier(identifier);
+    const door = secretDoorSerializer.deserialize(identifier);
     if (door === undefined) {
       continue;
     }

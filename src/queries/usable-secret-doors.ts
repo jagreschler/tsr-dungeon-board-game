@@ -1,6 +1,5 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { includesDoor } from "../models/secret-door-list.ts";
-import type { SecretDoor } from "../models/secret-door.ts";
+import { includesDoor, type SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoors } from "./known-secret-doors.ts";
 
 export class UsableSecretDoors {

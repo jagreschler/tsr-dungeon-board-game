@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SaveSecretDoorSearch } from "../../src/commands/save-secret-door-search.ts";
-import { includesDoor } from "../../src/models/secret-door-list.ts";
+import { includesDoor } from "../../src/models/secret-door.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
 
