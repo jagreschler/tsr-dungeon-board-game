@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { listen } from "../events/listen.ts";
@@ -45,7 +45,8 @@ export class GraveMarkers {
   }
 
   private rememberIfRoom(spaceIdentifier: string): void {
-    const space = findSpace(this.board, spaceIdentifier);
+    const spaceQuery = new SpaceQuery(this.board);
+    const space = spaceQuery.call(spaceIdentifier);
     if (space === undefined) {
       return;
     }

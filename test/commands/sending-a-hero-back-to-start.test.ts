@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { SendHeroToStart } from "../../src/commands/send-hero-to-start.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
@@ -16,7 +16,16 @@ describe("sending a hero to Start", () => {
     sendHeroToStartCommand.call("hero");
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
-    const space = findSpace(dungeonBoard, positions.hero ?? "");
-    expect(space?.isStart).toBe(true);
+    let heroSpaceIdentifier = "";
+    if (positions.hero !== undefined) {
+      heroSpaceIdentifier = positions.hero;
+    }
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(heroSpaceIdentifier);
+    expect(space === undefined).toBe(false);
+    if (space === undefined) {
+      return;
+    }
+    expect(space.isStart).toBe(true);
   });
 });

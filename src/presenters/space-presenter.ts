@@ -8,35 +8,48 @@ const KIND_LABEL: Record<SpaceKind, string> = {
   mainStaircase: "Main Staircase",
 };
 
-export function describeSpace(space: Space): string {
-  if (space.kind === "room") {
-    const room = roomNameAndColor(space.identifier);
-    if (room !== undefined) {
-      return `Room ${room.roomNumber}, ${room.colorName}, level ${space.level}`;
+export class SpacePresenter {
+  call(space: Space): string {
+    if (space.kind === "room") {
+      const room = roomNameAndColor(space.identifier);
+      if (room !== undefined) {
+        return `Room ${room.roomNumber}, ${room.colorName}, level ${space.level}`;
+      }
+
+      const fallback = nameFromKindAndIdentifier(space);
+      return `${fallback}, level ${space.level}`;
     }
 
-    const fallback = nameFromKindAndIdentifier(space);
-    return `${fallback}, level ${space.level}`;
+    if (space.printedName !== undefined) {
+      return space.printedName;
+    }
+    return nameFromKindAndIdentifier(space);
   }
-
-  const name = space.printedName ?? nameFromKindAndIdentifier(space);
-  return name;
 }
 
 function roomNameAndColor(
   identifier: string,
 ): { roomNumber: string; colorName: string } | undefined {
   const parts = identifier.split("-");
-  if (parts[0] !== "room" || parts[1] !== "level") {
+  if (parts[0] !== "room") {
+    return undefined;
+  }
+  if (parts[1] !== "level") {
     return undefined;
   }
 
   const colorName = parts[3];
   const roomNumber = parts[4];
-  if (colorName === undefined || colorName.length === 0) {
+  if (colorName === undefined) {
     return undefined;
   }
-  if (roomNumber === undefined || roomNumber.length === 0) {
+  if (colorName.length === 0) {
+    return undefined;
+  }
+  if (roomNumber === undefined) {
+    return undefined;
+  }
+  if (roomNumber.length === 0) {
     return undefined;
   }
 

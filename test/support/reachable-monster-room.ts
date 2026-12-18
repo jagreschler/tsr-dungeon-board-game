@@ -1,6 +1,6 @@
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
-import { isOccupiedLevel1Room } from "../../src/board/is-occupied-level-1-room.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
+import { OccupiedLevel1RoomQuery } from "../../src/queries/occupied-level-1-room-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 
@@ -13,8 +13,11 @@ export function reachableMonsterRoom(): string {
     [],
   );
   for (const spaceIdentifier of steps.keys()) {
-    const space = findSpace(dungeonBoard, spaceIdentifier);
-    if (isOccupiedLevel1Room(space)) {
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(spaceIdentifier);
+    const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
+    const occupied = occupiedLevel1RoomQuery.call(space);
+    if (occupied === true) {
       return spaceIdentifier;
     }
   }

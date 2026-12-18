@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 
 function spacesAreLinked(left: string, right: string): boolean {
@@ -28,8 +28,11 @@ describe("stored door mark ink gaps", () => {
         continue;
       }
 
-      expect(findSpace(dungeonBoard, left) === undefined, key).toBe(false);
-      expect(findSpace(dungeonBoard, right) === undefined, key).toBe(false);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const leftSpace = spaceQuery.call(left);
+      const rightSpace = spaceQuery.call(right);
+      expect(leftSpace === undefined, key).toBe(false);
+      expect(rightSpace === undefined, key).toBe(false);
       expect(spacesAreLinked(left, right), key).toBe(true);
     }
   });

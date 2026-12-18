@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 
 const printedBoardLevels = [
   ["room-level-03-orange-01", 3],
@@ -33,7 +33,8 @@ const yellowChambers = ["armory", "kitchen"] as const;
 describe("printed board levels", () => {
   it("gives each audited room the level of its printed color", () => {
     for (const [identifier, level] of printedBoardLevels) {
-      const space = findSpace(dungeonBoard, identifier);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const space = spaceQuery.call(identifier);
 
       expect(space === undefined, identifier).toBe(false);
       expect(space?.kind, identifier).toBe("room");
@@ -45,7 +46,8 @@ describe("printed board levels", () => {
 
   it("does not give the Armory or the Kitchen a level", () => {
     for (const identifier of yellowChambers) {
-      const space = findSpace(dungeonBoard, identifier);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const space = spaceQuery.call(identifier);
 
       expect(space?.kind, identifier).toBe("chamber");
       if (space !== undefined) {

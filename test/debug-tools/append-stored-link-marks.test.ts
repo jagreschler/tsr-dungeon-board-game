@@ -4,7 +4,7 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { dungeonLinkTuples } from "../../src/board/map-data/board-links.ts";
 import { centerOfBox } from "../../src/models/board-grid.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { appendStoredLinkMarks } from "../../src/debug-tools/append-stored-link-marks.ts";
 import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
 
@@ -44,8 +44,9 @@ describe("appendStoredLinkMarks", () => {
     const secret = marks.querySelector(
       "[data-stored-link-mark][data-link-kind='secretDoor'][data-from-space-identifier='room-level-01-caramel-04'][data-to-space-identifier='corridor-1417-864']",
     );
-    const gallery = findPlacement(dungeonLayout, "main-staircase");
-    const hall = findPlacement(dungeonLayout, "corridor-1098-942");
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const gallery = spacePlacementQuery.call("main-staircase");
+    const hall = spacePlacementQuery.call("corridor-1098-942");
     const from = centerOfBox(boxFromPlacement(gallery!));
     const to = centerOfBox(boxFromPlacement(hall!));
 

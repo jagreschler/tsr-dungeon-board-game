@@ -1,7 +1,7 @@
 import type { Board } from "../models/board.ts";
-import { describeSpace } from "../board/describe-space.ts";
-import { findSpace } from "../board/find-space.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePresenter } from "../presenters/space-presenter.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
 import type { Space } from "../models/space.ts";
 import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
@@ -22,17 +22,21 @@ export class GenerateMoveHighlights {
     group.setAttribute("data-move-highlights", "true");
 
     for (const spaceIdentifier of this.reachableSpaceIdentifiers) {
-      const placement = findPlacement(this.layout, spaceIdentifier);
+      const spacePlacementQuery = new SpacePlacementQuery(this.layout);
+      const placement = spacePlacementQuery.call(spaceIdentifier);
       if (placement === undefined) {
         continue;
       }
 
-      const space = findSpace(this.board, spaceIdentifier);
+      const spaceQuery = new SpaceQuery(this.board);
+      const space = spaceQuery.call(spaceIdentifier);
       const highlight = document.createElementNS(SVG_NAMESPACE, "g");
       highlight.setAttribute("data-move-highlight", spaceIdentifier);
       if (space !== undefined) {
         const title = document.createElementNS(SVG_NAMESPACE, "title");
-        title.textContent = describeSpace(space);
+        const spacePresenter = new SpacePresenter();
+        const description = spacePresenter.call(space);
+        title.textContent = description;
         highlight.append(title);
       }
       highlight.append(shapeForPlacement(space, placement));

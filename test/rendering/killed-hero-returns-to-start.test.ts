@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { EVENT_HERO_KILLED } from "../../src/events/hero-killed.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
@@ -25,7 +25,8 @@ describe("a monster roll of 2", () => {
     fight.roll();
 
     const heroTurnState = fight.session.heroTurnState();
-    const space = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(heroTurnState.piece.spaceIdentifier);
     const result = document.querySelector("[data-fight-result]");
     expect(knownBefore > 0).toBe(true);
     expect(space?.isStart).toBe(true);

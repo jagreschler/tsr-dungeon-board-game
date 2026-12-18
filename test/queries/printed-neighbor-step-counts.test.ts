@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import {
   REFERENCE_BOARD_IMAGE_PATH,
@@ -76,7 +76,8 @@ function listPrintedNeighbors(board: ReferenceBoardLuminance): {
   const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(dungeonBoard);
   const steps = spacesAHeroCanMoveToQuery.call("main-staircase", []);
   const glow = [...steps.entries()].flatMap(([identifier, stepCount]) => {
-    const placement = findPlacement(dungeonLayout, identifier);
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const placement = spacePlacementQuery.call(identifier);
     if (placement === undefined) {
       return [];
     }

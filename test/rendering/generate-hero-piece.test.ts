@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { centerOfBox } from "../../src/models/board-grid.ts";
 import { GenerateHeroPiece } from "../../src/rendering/generate-hero-piece.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
@@ -15,7 +15,8 @@ describe("GenerateHeroPiece", () => {
     expect(token.getAttribute("data-space-identifier")).toBe("main-staircase");
     expect(marker instanceof SVGCircleElement).toBe(true);
 
-    const placement = findPlacement(dungeonLayout, "main-staircase");
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const placement = spacePlacementQuery.call("main-staircase");
     expect(placement === undefined).toBe(false);
     if (placement === undefined || (marker instanceof SVGCircleElement) === false) {
       return;

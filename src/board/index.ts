@@ -6,7 +6,4 @@ export type { SpaceKind } from "../models/space-kind.ts";
 export { buildBoard } from "./build-board.ts";
 export { dungeonBoard } from "./dungeon-board.ts";
 export { dungeonLayout } from "./dungeon-layout.ts";
-export { findPlacement } from "./find-placement.ts";
-export { findSpace } from "./find-space.ts";
 export type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
-export { listSpacesByKind } from "./list-spaces.ts";

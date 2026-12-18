@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
@@ -20,7 +20,8 @@ function connectionKind(from: string, to: string) {
 }
 
 function expectKind(identifier: string, kind: string, level?: number) {
-  const space = findSpace(dungeonBoard, identifier);
+  const spaceQuery = new SpaceQuery(dungeonBoard);
+  const space = spaceQuery.call(identifier);
 
   expect(space === undefined, `${identifier} is missing`).toBe(false);
   expect(space?.kind).toBe(kind);
@@ -41,7 +42,8 @@ function doorMark(left: string, right: string) {
 }
 
 function placementBox(identifier: string) {
-  const placement = findPlacement(dungeonLayout, identifier);
+  const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+  const placement = spacePlacementQuery.call(identifier);
 
   if (placement === undefined) {
     throw new Error(`${identifier} is missing`);
@@ -167,7 +169,9 @@ const removedRoomIdentifiers = [
 describe("rooms that are corridors", () => {
   it("drops the old room ids from the board, its links, and its door marks", () => {
     for (const identifier of removedRoomIdentifiers) {
-      expect(findSpace(dungeonBoard, identifier), identifier).toBeUndefined();
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const removed = spaceQuery.call(identifier);
+      expect(removed, identifier).toBeUndefined();
     }
 
     for (const connection of dungeonBoard.connections) {

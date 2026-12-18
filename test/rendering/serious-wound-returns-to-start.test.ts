@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { EVENT_HERO_SERIOUSLY_WOUNDED } from "../../src/events/hero-seriously-wounded.ts";
 import { prepareMissedFight } from "../support/missed-fight-setup.ts";
 import { recordAttacks } from "../support/recorded-attacks.ts";
@@ -20,7 +20,8 @@ describe("a serious wound", () => {
     fight.roll();
 
     const heroTurnState = fight.session.heroTurnState();
-    const space = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(heroTurnState.piece.spaceIdentifier);
     const result = document.querySelector("[data-fight-result]");
     const top = fight.deck.draw();
     const bottom = fight.deck.draw();

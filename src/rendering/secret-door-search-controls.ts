@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
-import { describeSpace } from "../board/describe-space.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpacePresenter } from "../presenters/space-presenter.ts";
+import { SpaceQuery } from "../queries/space-query.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
 export function searchPrompt(
@@ -68,9 +68,12 @@ function spaceName(board: Board | undefined, spaceIdentifier: string): string {
   if (board === undefined) {
     return spaceIdentifier;
   }
-  const space = findSpace(board, spaceIdentifier);
+  const spaceQuery = new SpaceQuery(board);
+  const space = spaceQuery.call(spaceIdentifier);
   if (space === undefined) {
     return spaceIdentifier;
   }
-  return describeSpace(space);
+  const spacePresenter = new SpacePresenter();
+  const description = spacePresenter.call(space);
+  return description;
 }

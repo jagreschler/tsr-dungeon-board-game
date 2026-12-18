@@ -1,5 +1,5 @@
 import { centerOfBox } from "../models/board-grid.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
@@ -14,7 +14,8 @@ export function appendGraveMarker(
   layout: BoardLayout,
   spaceIdentifier: string,
 ): void {
-  const placement = findPlacement(layout, spaceIdentifier);
+  const spacePlacementQuery = new SpacePlacementQuery(layout);
+  const placement = spacePlacementQuery.call(spaceIdentifier);
   if (placement === undefined) {
     return;
   }

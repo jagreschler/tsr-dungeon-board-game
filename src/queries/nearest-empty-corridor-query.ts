@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "./space-query.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { ReachableSpacesQuery } from "./reachable-spaces-query.ts";
 import { heroMoveReachabilityRules } from "./spaces-a-hero-can-move-to-query.ts";
@@ -33,8 +33,12 @@ export class NearestEmptyCorridorQuery {
     let chosenSteps = 0;
 
     for (const [spaceIdentifier, steps] of stepCounts) {
-      const space = findSpace(this.board, spaceIdentifier);
-      if (space === undefined || space.kind !== "corridor") {
+      const spaceQuery = new SpaceQuery(this.board);
+      const space = spaceQuery.call(spaceIdentifier);
+      if (space === undefined) {
+        continue;
+      }
+      if (space.kind !== "corridor") {
         continue;
       }
       if (chosenIdentifier === undefined || steps < chosenSteps) {

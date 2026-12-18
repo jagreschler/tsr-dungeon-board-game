@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "./space-query.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "./neighbor-spaces-a-hero-can-step-to-query.ts";
 import {
@@ -80,7 +80,8 @@ function heroMovementEndsAt(
   spaceIdentifier: string,
   clearedRoomIdentifiers: readonly string[],
 ): boolean {
-  const space = findSpace(board, spaceIdentifier);
+  const spaceQuery = new SpaceQuery(board);
+  const space = spaceQuery.call(spaceIdentifier);
   if (space === undefined) {
     return false;
   }
@@ -110,7 +111,8 @@ function spaceIsBlockedByAnotherPawn(
     return false;
   }
 
-  const space = findSpace(board, spaceIdentifier);
+  const spaceQuery = new SpaceQuery(board);
+  const space = spaceQuery.call(spaceIdentifier);
   if (space === undefined) {
     return true;
   }

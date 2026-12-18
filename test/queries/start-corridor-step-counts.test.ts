@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 function spacesAreLinked(
@@ -31,9 +31,19 @@ function listStartCorridorStepViolations(): string[] {
 
     seen.add(pairKey);
 
-    const fromSpace = findSpace(dungeonBoard, fromIdentifier);
-    const toSpace = findSpace(dungeonBoard, toIdentifier);
-    if (fromSpace?.kind !== "corridor" || toSpace?.kind !== "corridor") {
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const fromSpace = spaceQuery.call(fromIdentifier);
+    const toSpace = spaceQuery.call(toIdentifier);
+    if (fromSpace === undefined) {
+      continue;
+    }
+    if (toSpace === undefined) {
+      continue;
+    }
+    if (fromSpace.kind !== "corridor") {
+      continue;
+    }
+    if (toSpace.kind !== "corridor") {
       continue;
     }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { RetreatHeroToCorridorListener } from "../../src/event-handlers/retreat-hero-to-corridor-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { FairDie } from "../../src/models/die.ts";
@@ -30,7 +30,8 @@ describe("a light wound", () => {
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const destination = positions.hero ?? "";
-    const space = findSpace(dungeonBoard, destination);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(destination);
     expect(space?.kind).toBe("corridor");
     expect(isNearestEmptyCorridor(roomIdentifier, destination)).toBe(true);
   });
@@ -47,7 +48,8 @@ function isNearestEmptyCorridor(
     return false;
   }
   for (const [identifier, stepCount] of steps) {
-    const space = findSpace(dungeonBoard, identifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(identifier);
     if (space === undefined || space.kind !== "corridor") {
       continue;
     }

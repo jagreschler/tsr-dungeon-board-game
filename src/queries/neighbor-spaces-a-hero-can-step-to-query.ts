@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
 import type { Connection } from "../models/connection.ts";
-import { findSpace } from "../board/find-space.ts";
+import { SpaceQuery } from "./space-query.ts";
 import type { Space } from "../models/space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
@@ -24,7 +24,8 @@ export class NeighborSpacesAHeroCanStepToQuery {
       if (mayStep === false) {
         continue;
       }
-      const neighbor = findSpace(this.board, connection.toSpaceIdentifier);
+      const spaceQuery = new SpaceQuery(this.board);
+      const neighbor = spaceQuery.call(connection.toSpaceIdentifier);
       if (neighbor !== undefined) {
         neighbors.push(neighbor);
       }

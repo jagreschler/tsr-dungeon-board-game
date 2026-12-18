@@ -1,6 +1,6 @@
 import { centerOfBox } from "../models/board-grid.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
 
@@ -14,7 +14,8 @@ export function appendMoveStepLabels(
   group.setAttribute("pointer-events", "none");
 
   for (const [spaceIdentifier, steps] of stepCounts) {
-    const placement = findPlacement(layout, spaceIdentifier);
+    const spacePlacementQuery = new SpacePlacementQuery(layout);
+    const placement = spacePlacementQuery.call(spaceIdentifier);
     if (placement === undefined) {
       continue;
     }

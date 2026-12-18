@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../src/board/dungeon-layout.ts";
-import { findSpace } from "../src/board/find-space.ts";
-import { isOccupiedLevel1Room } from "../src/board/is-occupied-level-1-room.ts";
+import { SpaceQuery } from "../src/queries/space-query.ts";
+import { OccupiedLevel1RoomQuery } from "../src/queries/occupied-level-1-room-query.ts";
 import { DungeonSession } from "../src/dungeon-session.ts";
 import { EVENT_HERO_MOVED, HeroMoved } from "../src/events/hero-moved.ts";
 import {
@@ -21,8 +21,10 @@ function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
     [],
   );
   for (const spaceIdentifier of steps.keys()) {
-    const space = findSpace(dungeonBoard, spaceIdentifier);
-    if (isOccupiedLevel1Room(space) === wantOccupiedLevel1Room) {
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(spaceIdentifier);
+    const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
+    if (occupiedLevel1RoomQuery.call(space) === wantOccupiedLevel1Room) {
       return spaceIdentifier;
     }
   }

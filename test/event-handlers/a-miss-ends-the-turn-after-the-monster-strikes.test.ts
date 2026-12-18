@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";
@@ -60,7 +60,8 @@ describe("a missed attack", () => {
       const boardPositionStore = gameContext.boardPositionStore;
       const positions = readBoardPositionsFromStore(boardPositionStore);
       const destination = positions.hero ?? "";
-      const space = findSpace(dungeonBoard, destination);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const space = spaceQuery.call(destination);
       if (space !== undefined) {
         heroWasInACorridor = space.kind === "corridor";
       }

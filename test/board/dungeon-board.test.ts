@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { listSpacesByKind } from "../../src/board/list-spaces.ts";
+import { SpacesByKindQuery } from "../../src/queries/spaces-by-kind-query.ts";
 import type { Level } from "../../src/models/level.ts";
 
 const ROOMS_PER_LEVEL: Record<Level, number> = {
@@ -30,14 +30,17 @@ const NAMED_CHAMBERS = [
 ];
 
 function roomsOnLevel(level: Level) {
-  return listSpacesByKind(dungeonBoard, "room").filter((space) => {
+  const spacesByKindQuery = new SpacesByKindQuery(dungeonBoard);
+  const rooms = spacesByKindQuery.call("room");
+  return rooms.filter((space) => {
     return space.level === level;
   });
 }
 
 describe("dungeon board", () => {
   it("gives every room a level from 1 to 6", () => {
-    const rooms = listSpacesByKind(dungeonBoard, "room");
+    const spacesByKindQuery = new SpacesByKindQuery(dungeonBoard);
+    const rooms = spacesByKindQuery.call("room");
 
     expect(rooms.length > 0).toBe(true);
 
@@ -71,7 +74,8 @@ describe("dungeon board", () => {
   });
 
   it("starts the party on the Main Staircase", () => {
-    const staircase = findSpace(dungeonBoard, "main-staircase");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const staircase = spaceQuery.call("main-staircase");
 
     expect(staircase === undefined).toBe(false);
     expect(staircase?.kind).toBe("mainStaircase");
@@ -122,7 +126,8 @@ describe("dungeon board", () => {
   });
 
   it("gives every room a door, secret door, or open hall onto a real space", () => {
-    const rooms = listSpacesByKind(dungeonBoard, "room");
+    const spacesByKindQuery = new SpacesByKindQuery(dungeonBoard);
+    const rooms = spacesByKindQuery.call("room");
 
     for (const room of rooms) {
       const connection = dungeonBoard.connections.find((candidate) => {
@@ -137,9 +142,11 @@ describe("dungeon board", () => {
   });
 
   it("stores the west stair oval as a corridor with no level", () => {
-    const stair = findSpace(dungeonBoard, "corridor-855-765");
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const stair = spaceQuery.call("corridor-855-765");
 
-    expect(findSpace(dungeonBoard, "stairs-west")).toBeUndefined();
+    const westStairs = spaceQuery.call("stairs-west");
+    expect(westStairs).toBeUndefined();
     expect(stair?.kind).toBe("corridor");
     if (stair !== undefined) {
       expect("level" in stair).toBe(false);

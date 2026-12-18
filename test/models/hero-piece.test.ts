@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 
 describe("hero piece", () => {
@@ -8,7 +8,8 @@ describe("hero piece", () => {
     expect(heroPiece.kind).toBe("hero");
     expect(heroPiece.spaceIdentifier).toBe("main-staircase");
 
-    const space = findSpace(dungeonBoard, heroPiece.spaceIdentifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(heroPiece.spaceIdentifier);
     expect(space === undefined).toBe(false);
     expect(space?.isStart).toBe(true);
     expect(space?.printedName).toBe("Main Staircase");

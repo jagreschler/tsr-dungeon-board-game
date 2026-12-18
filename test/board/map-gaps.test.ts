@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
@@ -27,8 +27,9 @@ function connectionKind(from: string, to: string) {
 
 describe("corridor-1116-162 south gap", () => {
   it("adds two corridor squares between the dead end and corridor-1124-318", () => {
-    const upper = findSpace(dungeonBoard, UPPER);
-    const lower = findSpace(dungeonBoard, LOWER);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const upper = spaceQuery.call(UPPER);
+    const lower = spaceQuery.call(LOWER);
 
     expect(upper === undefined).toBe(false);
     expect(upper?.kind).toBe("corridor");

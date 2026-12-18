@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { findPlacement } from "../../src/board/find-placement.ts";
+import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { centerOfBox } from "../../src/models/board-grid.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { appendStoredLinkMarks } from "../../src/debug-tools/append-stored-link-marks.ts";
@@ -36,7 +36,8 @@ describe("room-level-04-purple-09 door mark", () => {
       storedDoorMarkInkGaps.has("corridor-1118-486 room-level-04-purple-09"),
     ).toBe(true);
 
-    const corridor = findPlacement(dungeonLayout, "corridor-1118-486");
+    const spacePlacementQuery = new SpacePlacementQuery(dungeonLayout);
+    const corridor = spacePlacementQuery.call("corridor-1118-486");
     expect(corridor === undefined).toBe(false);
     if (line === undefined || corridor === undefined) {
       return;

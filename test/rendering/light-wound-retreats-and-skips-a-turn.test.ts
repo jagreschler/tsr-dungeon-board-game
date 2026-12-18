@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { EVENT_HERO_LIGHTLY_WOUNDED } from "../../src/events/hero-lightly-wounded.ts";
 import { prepareMissedFight } from "../support/missed-fight-setup.ts";
@@ -22,7 +22,8 @@ describe("a light wound", () => {
       fight.roll();
 
       const heroTurnState = fight.session.heroTurnState();
-      const landing = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
+      const spaceQuery = new SpaceQuery(dungeonBoard);
+      const landing = spaceQuery.call(heroTurnState.piece.spaceIdentifier);
       const result = document.querySelector("[data-fight-result]");
       expect(landing?.kind).toBe("corridor");
       const nearestCorridor = landingIsNearestEmptyCorridor(
@@ -65,7 +66,8 @@ function landingIsNearestEmptyCorridor(
     return false;
   }
   for (const [identifier, stepCount] of steps) {
-    const space = findSpace(dungeonBoard, identifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const space = spaceQuery.call(identifier);
     if (space === undefined || space.kind !== "corridor") {
       continue;
     }

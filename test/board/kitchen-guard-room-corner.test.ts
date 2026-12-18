@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 function spacesAreLinked(
@@ -19,14 +19,15 @@ function spacesAreLinked(
 
 describe("kitchen and guard room corner", () => {
   it("joins 522-949 to 480-996 and has neither extra square", () => {
-    expect(findSpace(dungeonBoard, "corridor-489-949")).toBe(undefined);
-    expect(findSpace(dungeonBoard, "corridor-480-960")).toBe(undefined);
-    expect(findSpace(dungeonBoard, "corridor-522-949") === undefined).toBe(
-      false,
-    );
-    expect(findSpace(dungeonBoard, "corridor-480-996") === undefined).toBe(
-      false,
-    );
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const extraWest = spaceQuery.call("corridor-489-949");
+    const extraNorth = spaceQuery.call("corridor-480-960");
+    const joinedWest = spaceQuery.call("corridor-522-949");
+    const joinedSouth = spaceQuery.call("corridor-480-996");
+    expect(extraWest).toBe(undefined);
+    expect(extraNorth).toBe(undefined);
+    expect(joinedWest === undefined).toBe(false);
+    expect(joinedSouth === undefined).toBe(false);
 
     expect(
       spacesAreLinked("corridor-522-949", "corridor-480-996", "open"),

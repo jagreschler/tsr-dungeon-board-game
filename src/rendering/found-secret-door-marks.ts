@@ -1,4 +1,4 @@
-import { findPlacement } from "../board/find-placement.ts";
+import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
@@ -21,15 +21,13 @@ export class FoundSecretDoorMarks {
     group.setAttribute("data-found-secret-door-marks", "true");
 
     for (const door of event.foundSecretDoors) {
-      const fromPlacement = findPlacement(
-        event.layout,
-        door.fromSpaceIdentifier,
-      );
-      const toPlacement = findPlacement(
-        event.layout,
-        door.toSpaceIdentifier,
-      );
-      if (fromPlacement === undefined || toPlacement === undefined) {
+      const spacePlacementQuery = new SpacePlacementQuery(event.layout);
+      const fromPlacement = spacePlacementQuery.call(door.fromSpaceIdentifier);
+      const toPlacement = spacePlacementQuery.call(door.toSpaceIdentifier);
+      if (fromPlacement === undefined) {
+        continue;
+      }
+      if (toPlacement === undefined) {
         continue;
       }
 

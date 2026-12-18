@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { findSpace } from "../../src/board/find-space.ts";
+import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { prepareMissedFight } from "../support/missed-fight-setup.ts";
 
 afterEach(() => {
@@ -14,7 +14,8 @@ describe("a light wound", () => {
     fight.roll();
 
     const heroTurnState = fight.session.heroTurnState();
-    const landing = findSpace(dungeonBoard, heroTurnState.piece.spaceIdentifier);
+    const spaceQuery = new SpaceQuery(dungeonBoard);
+    const landing = spaceQuery.call(heroTurnState.piece.spaceIdentifier);
     const token = document.querySelector("[data-piece-kind='hero']");
     expect(landing?.kind).toBe("corridor");
     expect(token?.getAttribute("data-space-identifier")).toBe(
