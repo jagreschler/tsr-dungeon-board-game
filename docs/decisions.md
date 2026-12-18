@@ -1919,4 +1919,4 @@ Eleven board model and type files moved from `src/board/` into `src/models/`. Bo
 
 ## 2026-12-18 — Board lookups become query classes
 
-The five board lookup helpers moved out of `src/board/` and became query classes in `src/queries/`: `SpaceQuery`, `SpacePlacementQuery`, `SpacesByKindQuery`, `OccupiedLevel1RoomQuery`, and `SpaceDescriptionQuery`. Their tests live in `test/queries/`. Map data, board building, and the remaining `src/board/` files stay for the next change.
+Four board lookup helpers moved out of `src/board/` and became query classes in `src/queries/`: `SpaceQuery`, `SpacePlacementQuery`, `SpacesByKindQuery`, and `OccupiedLevel1RoomQuery`. Their tests live in `test/queries/`. Hover text formats a space the caller already has, so that helper is `SpacePresenter` in `src/presenters/`, with its test in `test/presenters/`. Map data, board building, and the remaining `src/board/` files stay for the next change.

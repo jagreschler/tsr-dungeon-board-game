@@ -8,7 +8,7 @@ const KIND_LABEL: Record<SpaceKind, string> = {
   mainStaircase: "Main Staircase",
 };
 
-export class SpaceDescriptionQuery {
+export class SpacePresenter {
   call(space: Space): string {
     if (space.kind === "room") {
       const room = roomNameAndColor(space.identifier);

@@ -17,7 +17,7 @@ The traced numbers live under `src/board/map-data/`. `dungeon-traces.ts` gathers
 - `src/queries/connected-spaces-query.ts` is `ConnectedSpacesQuery`. Its `call` lists every space linked to the start, including the start.
 - `src/rendering/generate-board.ts` draws the SVG.
 - `src/rendering/place-board.ts` mounts it and publishes the board events.
-- `src/queries/space-description-query.ts` is the hover text.
+- `src/presenters/space-presenter.ts` is the hover text.
 - `src/queries/space-query.ts` finds a space by identifier.
 - `src/queries/space-placement-query.ts` finds where a space sits.
 - `src/queries/spaces-by-kind-query.ts` lists spaces of one kind.

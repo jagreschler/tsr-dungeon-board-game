@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { SpaceDescriptionQuery } from "../queries/space-description-query.ts";
+import { SpacePresenter } from "../presenters/space-presenter.ts";
 import { SpaceQuery } from "../queries/space-query.ts";
 import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { boxFromPlacement } from "../models/placement-box.ts";
@@ -34,8 +34,8 @@ export class GenerateMoveHighlights {
       highlight.setAttribute("data-move-highlight", spaceIdentifier);
       if (space !== undefined) {
         const title = document.createElementNS(SVG_NAMESPACE, "title");
-        const spaceDescriptionQuery = new SpaceDescriptionQuery();
-        const description = spaceDescriptionQuery.call(space);
+        const spacePresenter = new SpacePresenter();
+        const description = spacePresenter.call(space);
         title.textContent = description;
         highlight.append(title);
       }

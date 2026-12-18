@@ -1,4 +1,4 @@
-import { SpaceDescriptionQuery } from "../queries/space-description-query.ts";
+import { SpacePresenter } from "../presenters/space-presenter.ts";
 import type { Space } from "../models/space.ts";
 import type { SpacePlacement } from "../models/space-placement.ts";
 import type { Level } from "../models/level.ts";
@@ -41,8 +41,8 @@ export function appendSpaceShape(
     group.setAttribute("data-space-level", String(space.level));
   }
   const title = document.createElementNS(SVG_NAMESPACE, "title");
-  const spaceDescriptionQuery = new SpaceDescriptionQuery();
-  const description = spaceDescriptionQuery.call(space);
+  const spacePresenter = new SpacePresenter();
+  const description = spacePresenter.call(space);
   title.textContent = description;
   group.append(title);
   appendKindShape(group, space, placement, box);

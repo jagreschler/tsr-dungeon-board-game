@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SpaceDescriptionQuery } from "../../src/queries/space-description-query.ts";
+import { SpacePresenter } from "../../src/presenters/space-presenter.ts";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
@@ -50,8 +50,8 @@ describe("GenerateMoveHighlights", () => {
       expect(space === undefined).toBe(false);
       expect(title === null || title === undefined).toBe(false);
       if (space !== undefined) {
-        const spaceDescriptionQuery = new SpaceDescriptionQuery();
-        const description = spaceDescriptionQuery.call(space);
+        const spacePresenter = new SpacePresenter();
+        const description = spacePresenter.call(space);
         expect(title?.textContent).toBe(description);
       }
     }

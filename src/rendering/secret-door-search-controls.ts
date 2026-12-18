@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { SpaceDescriptionQuery } from "../queries/space-description-query.ts";
+import { SpacePresenter } from "../presenters/space-presenter.ts";
 import { SpaceQuery } from "../queries/space-query.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
@@ -73,7 +73,7 @@ function spaceName(board: Board | undefined, spaceIdentifier: string): string {
   if (space === undefined) {
     return spaceIdentifier;
   }
-  const spaceDescriptionQuery = new SpaceDescriptionQuery();
-  const description = spaceDescriptionQuery.call(space);
+  const spacePresenter = new SpacePresenter();
+  const description = spacePresenter.call(space);
   return description;
 }
