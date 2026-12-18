@@ -1,7 +1,7 @@
 import { buildBoard } from "../../src/board/build-board.ts";
-import type { Board } from "../../src/board/board.ts";
-import { createConnection } from "../../src/board/connection.ts";
-import { createSpace } from "../../src/board/space.ts";
+import type { Board } from "../../src/models/board.ts";
+import { createConnection } from "../../src/models/connection.ts";
+import { createSpace } from "../../src/models/space.ts";
 import type { Die } from "../../src/models/die.ts";
 import type { SecretDoor } from "../../src/models/secret-door.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";

@@ -1,10 +1,10 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import { describeSpace } from "../board/describe-space.ts";
 import { findSpace } from "../board/find-space.ts";
 import { findPlacement } from "../board/find-placement.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import type { Space } from "../board/space.ts";
-import type { BoardLayout, SpacePlacement } from "../board/space-placement.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
+import type { Space } from "../models/space.ts";
+import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
 import { GenerateBoxMoveHighlight } from "./generate-box-move-highlight.ts";
 import { GenerateCircleMoveHighlight } from "./generate-circle-move-highlight.ts";
 import { GenerateOutlineMoveHighlight } from "./generate-outline-move-highlight.ts";

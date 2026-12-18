@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import type { Board } from "../../src/board/board.ts";
+import type { Board } from "../../src/models/board.ts";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { treasureCards } from "../../src/catalogs/treasure-cards.ts";

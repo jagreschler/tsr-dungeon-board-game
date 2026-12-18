@@ -1,4 +1,4 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import { describeSpace } from "../board/describe-space.ts";
 import { findSpace } from "../board/find-space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";

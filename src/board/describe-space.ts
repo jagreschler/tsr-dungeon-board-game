@@ -1,5 +1,5 @@
-import type { Space } from "./space.ts";
-import type { SpaceKind } from "./space-kind.ts";
+import type { Space } from "../models/space.ts";
+import type { SpaceKind } from "../models/space-kind.ts";
 
 const KIND_LABEL: Record<SpaceKind, string> = {
   room: "Room",

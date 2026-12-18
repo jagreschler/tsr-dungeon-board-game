@@ -1,7 +1,7 @@
-import type { Board } from "../board/board.ts";
-import type { Connection } from "../board/connection.ts";
+import type { Board } from "../models/board.ts";
+import type { Connection } from "../models/connection.ts";
 import { findSpace } from "../board/find-space.ts";
-import type { Space } from "../board/space.ts";
+import type { Space } from "../models/space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
 export class NeighborSpacesAHeroCanStepToQuery {

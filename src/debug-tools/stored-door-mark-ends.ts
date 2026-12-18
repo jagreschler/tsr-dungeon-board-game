@@ -1,11 +1,11 @@
-import type { Board } from "../board/board.ts";
-import { boxOutline } from "../board/box-outline.ts";
-import { centerOfBox } from "../board/board-grid.ts";
+import type { Board } from "../models/board.ts";
+import { boxOutline } from "../models/box-outline.ts";
+import { centerOfBox } from "../models/board-grid.ts";
 import { findPlacement } from "../board/find-placement.ts";
 import { findSpace } from "../board/find-space.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
-import type { BoardLayout, SpacePlacement } from "../board/space-placement.ts";
-import type { Space } from "../board/space.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
+import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
+import type { Space } from "../models/space.ts";
 import type { BoardPoint } from "../rendering/shared-wall-point.ts";
 import { pointOnSharedWall } from "../rendering/shared-wall-point.ts";
 import { storedDoorMarkInkGaps } from "./stored-door-mark-ink-gaps.ts";

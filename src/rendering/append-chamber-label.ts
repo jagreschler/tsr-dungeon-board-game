@@ -1,5 +1,5 @@
-import type { BoardBox } from "../board/board-grid.ts";
-import type { OutlinePoint } from "../board/traced-space.ts";
+import type { BoardBox } from "../models/board-grid.ts";
+import type { OutlinePoint } from "../models/traced-space.ts";
 import { fitChamberLabel } from "./chamber-label-fit.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 

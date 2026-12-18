@@ -1,4 +1,4 @@
-import type { Space } from "./space.ts";
+import type { Space } from "../models/space.ts";
 
 export function isOccupiedLevel1Room(
   space: Space | undefined,

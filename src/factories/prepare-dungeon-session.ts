@@ -1,4 +1,4 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import {
   shuffledTreasureDecks,

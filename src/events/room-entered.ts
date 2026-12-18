@@ -1,4 +1,4 @@
-import type { RoomType } from "../board/room-type.ts";
+import type { RoomType } from "../models/room-type.ts";
 
 export const EVENT_ROOM_ENTERED = "RoomEntered";
 

@@ -1912,3 +1912,7 @@ The card presenters, overlays, and debug preview moved out of `src/cards/` into 
 ## 2026-12-18 — The cards folders are gone
 
 `src/cards/` and `test/cards/` are deleted. The two card lookup helpers are now query classes: `MonsterCardAssetsQuery` and `TreasureCardImageQuery`. `MonsterCardDealer` lives with the other event handlers.
+
+## 2026-12-18 — Board models move into the models folder
+
+Eleven board model and type files moved from `src/board/` into `src/models/`. Board queries, factories, and map data stay in `src/board/` for the next changes.

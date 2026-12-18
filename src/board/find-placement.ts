@@ -1,4 +1,4 @@
-import type { BoardLayout, SpacePlacement } from "./space-placement.ts";
+import type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
 
 export function findPlacement(
   layout: BoardLayout,

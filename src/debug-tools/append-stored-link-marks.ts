@@ -1,8 +1,8 @@
-import type { Board } from "../board/board.ts";
-import { centerOfBox } from "../board/board-grid.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
+import type { Board } from "../models/board.ts";
+import { centerOfBox } from "../models/board-grid.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
 import { findPlacement } from "../board/find-placement.ts";
-import type { BoardLayout } from "../board/space-placement.ts";
+import type { BoardLayout } from "../models/space-placement.ts";
 import { storedDoorMarkEnds } from "./stored-door-mark-ends.ts";
 import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
 

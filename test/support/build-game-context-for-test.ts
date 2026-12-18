@@ -1,4 +1,4 @@
-import type { Board } from "../../src/board/board.ts";
+import type { Board } from "../../src/models/board.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import type { GameContext } from "../../src/contexts/game-context.ts";
 import { EventBus } from "../../src/events/event-bus.ts";

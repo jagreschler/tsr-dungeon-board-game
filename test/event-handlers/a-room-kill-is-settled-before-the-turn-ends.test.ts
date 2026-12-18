@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Board } from "../../src/board/board.ts";
-import { createRoom } from "../../src/board/space.ts";
+import type { Board } from "../../src/models/board.ts";
+import { createRoom } from "../../src/models/space.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";

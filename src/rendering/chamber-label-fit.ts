@@ -1,5 +1,5 @@
-import type { BoardBox } from "../board/board-grid.ts";
-import type { OutlinePoint } from "../board/traced-space.ts";
+import type { BoardBox } from "../models/board-grid.ts";
+import type { OutlinePoint } from "../models/traced-space.ts";
 
 export const GLYPH_WIDTH = 0.62;
 const INSET = 4;

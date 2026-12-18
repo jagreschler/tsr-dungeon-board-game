@@ -3,11 +3,11 @@ import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { findPlacement } from "../../src/board/find-placement.ts";
 import { findSpace } from "../../src/board/find-space.ts";
-import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import { storedDoorMarkInkGaps } from "../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 import { ConnectedSpacesQuery } from "../../src/queries/connected-spaces-query.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import type { OutlinePoint } from "../../src/board/traced-space.ts";
+import type { OutlinePoint } from "../../src/models/traced-space.ts";
 
 const MERGED_SOUTH_SQUARE = "corridor-1004-1495";
 const MOVED_YELLOW_SQUARE = "corridor-1567-765";

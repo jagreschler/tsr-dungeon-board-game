@@ -1,12 +1,12 @@
-export type { Board } from "./board.ts";
-export type { Connection, ConnectionKind } from "./connection.ts";
-export type { Level } from "./level.ts";
-export type { Space } from "./space.ts";
-export type { SpaceKind } from "./space-kind.ts";
+export type { Board } from "../models/board.ts";
+export type { Connection, ConnectionKind } from "../models/connection.ts";
+export type { Level } from "../models/level.ts";
+export type { Space } from "../models/space.ts";
+export type { SpaceKind } from "../models/space-kind.ts";
 export { buildBoard } from "./build-board.ts";
 export { dungeonBoard } from "./dungeon-board.ts";
 export { dungeonLayout } from "./dungeon-layout.ts";
 export { findPlacement } from "./find-placement.ts";
 export { findSpace } from "./find-space.ts";
-export type { BoardLayout, SpacePlacement } from "./space-placement.ts";
+export type { BoardLayout, SpacePlacement } from "../models/space-placement.ts";
 export { listSpacesByKind } from "./list-spaces.ts";

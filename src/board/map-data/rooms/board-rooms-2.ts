@@ -1,4 +1,4 @@
-import type { TraceTuple } from "../../traced-space.ts";
+import type { TraceTuple } from "../../../models/traced-space.ts";
 
 export const roomTuples2: TraceTuple[] = [
   ["room-level-03-orange-12", 3, 772, 1290, 67, 93],

@@ -1,4 +1,4 @@
-import type { Board } from "../board/board.ts";
+import type { Board } from "../models/board.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
 export function everySecretDoor(board: Board): SecretDoor[] {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../../../src/board/dungeon-layout.ts";
-import { centerOfBox } from "../../../../src/board/board-grid.ts";
+import { centerOfBox } from "../../../../src/models/board-grid.ts";
 import { findPlacement } from "../../../../src/board/find-placement.ts";
-import { boxFromPlacement } from "../../../../src/board/placement-box.ts";
+import { boxFromPlacement } from "../../../../src/models/placement-box.ts";
 import { findSpace } from "../../../../src/board/find-space.ts";
 import { grayGapOpenLinks } from "../../../../src/board/map-data/open-links/gray-gap-open-links.ts";
 import { appendStoredLinkMarks } from "../../../../src/debug-tools/append-stored-link-marks.ts";

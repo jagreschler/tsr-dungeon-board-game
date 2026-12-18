@@ -1,7 +1,7 @@
-import type { BoardLayout } from "../board/space-placement.ts";
-import { boxFromPlacement } from "../board/placement-box.ts";
+import type { BoardLayout } from "../models/space-placement.ts";
+import { boxFromPlacement } from "../models/placement-box.ts";
 import { findPlacement } from "../board/find-placement.ts";
-import { centerOfBox } from "../board/board-grid.ts";
+import { centerOfBox } from "../models/board-grid.ts";
 import type { Piece } from "../models/piece.ts";
 import { SVG_NAMESPACE } from "./svg-namespace.ts";
 

@@ -1,4 +1,4 @@
-import type { LinkTuple } from "../../traced-space.ts";
+import type { LinkTuple } from "../../../models/traced-space.ts";
 
 export const secretDoorLinks1: LinkTuple[] = [
   ["wizards-treasure-room", "corridor-1764-226", "secretDoor"],

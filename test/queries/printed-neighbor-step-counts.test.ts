@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { findPlacement } from "../../src/board/find-placement.ts";
-import { boxFromPlacement } from "../../src/board/placement-box.ts";
+import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import {
   REFERENCE_BOARD_IMAGE_PATH,
   readReferenceBoardLuminance,

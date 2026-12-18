@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RoomType } from "../../src/board/room-type.ts";
+import type { RoomType } from "../../src/models/room-type.ts";
 import type { EventBus } from "../../src/events/event-bus.ts";
 import { RoomEntered } from "../../src/events/room-entered.ts";
 import { TurnBegan } from "../../src/events/turn-began.ts";
