@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { findSpace } from "./find-space.ts";
-import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
-import { listSpacesByKind } from "./list-spaces.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
+import { listSpacesByKind } from "../../src/board/list-spaces.ts";
 
 const INNER_GOLD_ROOM_DOORS = [
   ["room-level-01-caramel-05", "corridor-916-921"],

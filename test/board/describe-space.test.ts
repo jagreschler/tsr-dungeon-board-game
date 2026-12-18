@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "./dungeon-board.ts";
-import { createRoom, createSpace } from "./space.ts";
-import { describeSpace } from "./describe-space.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { createRoom, createSpace } from "../../src/board/space.ts";
+import { describeSpace } from "../../src/board/describe-space.ts";
 
 describe("describeSpace", () => {
   it("names a numbered room from its kind and identifier", () => {
