@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach } from "vitest";
-import { bindReferenceOverlay } from "../debug-tools/bind-reference-overlay.ts";
-import { paintMoveGlow } from "../rendering/paint-move-glow.ts";
-import { SVG_NAMESPACE } from "../rendering/svg-namespace.ts";
+import { bindReferenceOverlay } from "../../src/debug-tools/bind-reference-overlay.ts";
+import { paintMoveGlow } from "../../src/rendering/paint-move-glow.ts";
+import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";
 
 const boardStyles = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), "../style.css"),
+  join(dirname(fileURLToPath(import.meta.url)), "../../src/style.css"),
   "utf8",
 );
 

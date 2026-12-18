@@ -15,8 +15,8 @@ The release notes are that pull request's "What this does and why" section, plus
 - `.github/workflows/pages.yml` runs `scripts/release-version.ts` and passes the version into the Vite build.
 - `scripts/release-version.ts` reads the pull request number and builds the version.
 - `appVersion.ts` uses that release version when the build set it, and otherwise reads `package.json`.
-- `scripts/release-version.test.ts` checks the minor, the major, and the patch.
-- `scripts/pull-request-number.test.ts` checks a squash subject, a merge subject, and a subject with no number.
+- `test/scripts/release-version.test.ts` checks the minor, the major, and the patch.
+- `test/scripts/pull-request-number.test.ts` checks a squash subject, a merge subject, and a subject with no number.
 - `.github/workflows/ci.yml` runs `scripts/version-matches-pull-request.ts` on every pull request.
 - `test/scripts/version-matches-pull-request.test.ts` checks the event number, the expected version, and a mismatch.
 - `test/scripts/read-release-notes-section.test.ts` checks that the section is copied, that it stops at the next heading, and that a missing section returns nothing.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SearchableSecretDoorsQuery } from "../../src/queries/searchable-secret-doors-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("an ended turn", () => {
   it("has no searchable secret doors", () => {

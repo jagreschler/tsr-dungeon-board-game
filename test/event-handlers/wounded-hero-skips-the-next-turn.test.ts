@@ -4,7 +4,7 @@ import { SkippedTurnListener } from "../../src/event-handlers/skipped-turn-liste
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnBegan } from "../../src/events/turn-began.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 describe("a wounded hero", () => {
   it("skips the next turn", () => {

@@ -4,7 +4,7 @@ import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../../src/test-support/reference-overlay-board.ts";
+} from "../support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("does nothing when the local image is missing", async () => {

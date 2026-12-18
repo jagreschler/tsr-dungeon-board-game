@@ -4,11 +4,11 @@ import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
 import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../../src/events/overlay-drawn.ts";
 import { createPiece } from "../../src/models/piece.ts";
-import { FixedDie, MemoryDoorStore } from "../../src/test-support/secret-door-search-fixture.ts";
+import { FixedDie, MemoryDoorStore } from "../support/secret-door-search-fixture.ts";
 
 describe("secret door search", () => {
   it("does not let a failed search be rolled again after a reload", () => {

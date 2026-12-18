@@ -3,7 +3,7 @@ import {
   armedFight,
   mountBoard,
   spaceIdentifierOf,
-} from "../../src/test-support/grave-marker-fixture.ts";
+} from "../support/grave-marker-fixture.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

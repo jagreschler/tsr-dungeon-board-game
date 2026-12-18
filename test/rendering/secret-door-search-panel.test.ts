@@ -7,8 +7,8 @@ import { Deck } from "../../src/models/deck.ts";
 import type { Die } from "../../src/models/die.ts";
 import { createPiece } from "../../src/models/piece.ts";
 import { SecretDoorSearchPanel } from "../../src/rendering/secret-door-search-panel.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
 class FixedDie implements Die {
   constructor(private readonly face: number) {}

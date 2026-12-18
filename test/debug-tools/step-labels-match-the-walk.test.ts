@@ -8,8 +8,8 @@ import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { listen } from "../../src/events/listen.ts";
 import { TurnBegan } from "../../src/events/turn-began.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 describe("beginning a turn", () => {
   it("publishes TurnBegan and the turn is not ended", () => {

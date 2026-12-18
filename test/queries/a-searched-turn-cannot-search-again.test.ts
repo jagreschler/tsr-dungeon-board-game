@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CanSearchSecretDoorQuery } from "../../src/queries/can-search-secret-door-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { SECRET_DOOR } from "../../src/test-support/secret-door-search-fixture.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { SECRET_DOOR } from "../support/secret-door-search-fixture.ts";
 
 describe("a turn that already searched", () => {
   it("cannot search a secret door again", () => {

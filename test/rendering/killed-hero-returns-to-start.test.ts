@@ -6,9 +6,9 @@ import { FairDie } from "../../src/models/die.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { KnownSecretDoorsQuery } from "../../src/queries/known-secret-doors-query.ts";
 import { UsableSecretDoorsQuery } from "../../src/queries/usable-secret-doors-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { prepareMissedFight } from "../../src/test-support/missed-fight-setup.ts";
-import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { prepareMissedFight } from "../support/missed-fight-setup.ts";
+import { recordAttacks } from "../support/recorded-attacks.ts";
 
 afterEach(() => {
   const freshBody = document.createElement("body");

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { StopAtSecretDoor } from "../../src/commands/stop-at-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 function spaceClearOfSecretDoors(): string | undefined {
   const beside = new Set<string>();

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { FairDie } from "../../src/models/die.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   MemoryDoorStore,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("recording a secret door find", () => {
   it("keeps the door for that player and not for anyone else", () => {

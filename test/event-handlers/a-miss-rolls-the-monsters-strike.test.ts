@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { RespondToHeroAttackListener } from "../../src/event-handlers/respond-to-hero-attack-listener.ts";
 import { MonsterSurvived } from "../../src/events/monster-survived.ts";
 import { HeroKilled } from "../../src/events/hero-killed.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   attackFaces,
   ScriptedDie,
-} from "../../src/test-support/monster-fight-fixture.ts";
-import { recordAttacks } from "../../src/test-support/recorded-attacks.ts";
+} from "../support/monster-fight-fixture.ts";
+import { recordAttacks } from "../support/recorded-attacks.ts";
 
 describe("a missed swing", () => {
   it("rolls the monster's strike", () => {

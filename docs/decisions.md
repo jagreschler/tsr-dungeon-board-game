@@ -1888,3 +1888,7 @@ The tests that sat beside `src/board/` now live in `test/board/`. They still che
 ## 2026-12-18 — Card tests live under test
 
 The tests that sat beside `src/cards/` now live in `test/cards/`. They still check the same behavior.
+
+## 2026-12-18 — Tests and test support live under test
+
+The script tests now live in `test/scripts/`. The helpers that sat in `src/test-support/` now live in `test/support/`. Vitest looks only under `test/`.

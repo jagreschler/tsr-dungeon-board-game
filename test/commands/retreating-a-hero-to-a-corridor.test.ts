@@ -7,8 +7,8 @@ import {
   readBoardPositionsFromStore,
   writeBoardPositionsToStore,
 } from "../../src/repositories/board-position-repository.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { reachableMonsterRoom } from "../../src/test-support/reachable-monster-room.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { reachableMonsterRoom } from "../support/reachable-monster-room.ts";
 
 describe("retreating a lightly wounded hero", () => {
   it("moves the hero out of the room into a corridor", () => {

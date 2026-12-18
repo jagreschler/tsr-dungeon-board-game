@@ -3,7 +3,7 @@ import {
   bindOverlay,
   boardSvg,
   pressB,
-} from "../../src/test-support/reference-overlay-board.ts";
+} from "../support/reference-overlay-board.ts";
 
 describe("bindReferenceOverlay", () => {
   it("shows the overlay on B and hides it on B again", async () => {

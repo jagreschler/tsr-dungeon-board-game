@@ -6,8 +6,8 @@ import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { createPiece } from "../../src/models/piece.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
-import { drawPlayOverlay } from "../../src/test-support/draw-play-overlay.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
 function show(
   session: DungeonSession,

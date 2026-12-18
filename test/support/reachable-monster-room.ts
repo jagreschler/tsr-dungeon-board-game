@@ -1,8 +1,8 @@
-import { dungeonBoard } from "../board/dungeon-board.ts";
-import { findSpace } from "../board/find-space.ts";
-import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
-import { SpacesAHeroCanMoveToQuery } from "../queries/spaces-a-hero-can-move-to-query.ts";
-import { heroPiece } from "../models/hero-piece.ts";
+import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { findSpace } from "../../src/board/find-space.ts";
+import { isOccupiedLevel1Room } from "../../src/board/is-occupied-level-1-room.ts";
+import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
+import { heroPiece } from "../../src/models/hero-piece.ts";
 
 export function reachableMonsterRoom(): string {
   const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(dungeonBoard);

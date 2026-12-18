@@ -8,7 +8,7 @@ import { Deck } from "../../src/models/deck.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 describe("a killed room monster", () => {
   it("deals that room's treasure card only when the handler hears the kill", () => {

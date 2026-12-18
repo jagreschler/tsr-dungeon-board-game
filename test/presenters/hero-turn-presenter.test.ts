@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { FairDie } from "../../src/models/die.ts";
 import { createPiece } from "../../src/models/piece.ts";
 import { HeroTurnPresenter } from "../../src/presenters/hero-turn-presenter.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   hallAndNook,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("HeroTurnPresenter", () => {
   it("lists moves and a searchable secret door while the turn is open", () => {

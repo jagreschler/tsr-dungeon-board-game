@@ -4,7 +4,7 @@ import { findSpace } from "../../src/board/find-space.ts";
 import { SendHeroToStart } from "../../src/commands/send-hero-to-start.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 describe("sending a hero to Start", () => {
   it("moves the hero onto the start space", () => {

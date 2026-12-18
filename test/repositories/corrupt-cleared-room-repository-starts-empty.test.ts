@@ -4,7 +4,7 @@ import { CLEARED_ROOMS_STORAGE_KEY } from "../../src/repositories/cleared-room-r
 import {
   canWalkThroughTheRoom,
   MemoryClearedRoomStore,
-} from "../../src/test-support/cleared-room-reload-fixture.ts";
+} from "../support/cleared-room-reload-fixture.ts";
 
 describe("a cleared-room repository", () => {
   it("starts with no cleared rooms when its stored data is missing or corrupt", () => {

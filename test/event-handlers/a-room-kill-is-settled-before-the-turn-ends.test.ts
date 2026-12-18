@@ -10,13 +10,13 @@ import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { createPiece } from "../../src/models/piece.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
-import { roomIdentifier } from "../../src/test-support/dropped-treasure-fixture.ts";
+import { roomIdentifier } from "../support/dropped-treasure-fixture.ts";
 import {
   meetingFaces,
   numberForClass,
   ScriptedDie,
   twoMonsterNames,
-} from "../../src/test-support/monster-fight-fixture.ts";
+} from "../support/monster-fight-fixture.ts";
 
 function holds(cards: readonly TreasureCard[], name: string): boolean {
   for (const card of cards) {

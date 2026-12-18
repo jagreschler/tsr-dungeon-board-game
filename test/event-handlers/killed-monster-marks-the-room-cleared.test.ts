@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MarkRoomClearedListener } from "../../src/event-handlers/mark-room-cleared-listener.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 

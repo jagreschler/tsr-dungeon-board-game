@@ -3,13 +3,13 @@ import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { UsableSecretDoorsQuery } from "../../src/queries/usable-secret-doors-query.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import {
   canStepIntoNook,
   FixedDie,
   hallAndNook,
   SECRET_DOOR,
-} from "../../src/test-support/secret-door-search-fixture.ts";
+} from "../support/secret-door-search-fixture.ts";
 
 describe("secret door search", () => {
   it("does not share a found secret door with another player", () => {

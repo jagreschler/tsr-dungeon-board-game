@@ -4,7 +4,7 @@ import { listen } from "../../src/events/listen.ts";
 import { TreasureReclaimed } from "../../src/events/treasure-reclaimed.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
 

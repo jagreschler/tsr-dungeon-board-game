@@ -9,7 +9,7 @@ import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { HeroGoldTotal } from "../../src/rendering/hero-gold-total.ts";
-import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
+import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import { TreasureCardOverlay } from "../../src/cards/treasure-card-overlay.ts";
 import { TreasureCardPresenter } from "../../src/cards/treasure-card-presenter.ts";
 
