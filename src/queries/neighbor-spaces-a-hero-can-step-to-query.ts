@@ -4,7 +4,7 @@ import { findSpace } from "../board/find-space.ts";
 import type { Space } from "../board/space.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
-export class NeighborSpacesAHeroCanStepTo {
+export class NeighborSpacesAHeroCanStepToQuery {
   private readonly board: Board;
 
   constructor(board: Board) {

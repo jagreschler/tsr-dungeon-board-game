@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BeginTurn } from "../../src/commands/begin-turn.ts";
 import { SearchSecretDoor } from "../../src/commands/search-secret-door.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { CanSearchSecretDoor } from "../../src/queries/can-search-secret-door.ts";
+import { CanSearchSecretDoorQuery } from "../../src/queries/can-search-secret-door-query.ts";
 import { buildGameContextForTest } from "../../src/test-support/build-game-context-for-test.ts";
 import {
   FixedDie,
@@ -19,7 +19,7 @@ describe("a searched secret door", () => {
       board,
       doorStore: store,
     });
-    const canSearchSecretDoorQuery = new CanSearchSecretDoor(gameContext);
+    const canSearchSecretDoorQuery = new CanSearchSecretDoorQuery(gameContext);
 
     const searchSecretDoorCommand = new SearchSecretDoor(gameContext);
     searchSecretDoorCommand.call({
@@ -36,7 +36,7 @@ describe("a searched secret door", () => {
       doorStore: store,
     });
     const savedTurn = duringTheTurn.turn;
-    const savedCanSearchSecretDoorQuery = new CanSearchSecretDoor(
+    const savedCanSearchSecretDoorQuery = new CanSearchSecretDoorQuery(
       duringTheTurn,
     );
     expect(savedTurn.searchedForSecretDoors).toBe(true);
@@ -53,7 +53,7 @@ describe("a searched secret door", () => {
       doorStore: store,
     });
     const loadedTurn = loaded.turn;
-    const loadedCanSearchSecretDoorQuery = new CanSearchSecretDoor(loaded);
+    const loadedCanSearchSecretDoorQuery = new CanSearchSecretDoorQuery(loaded);
     expect(loadedTurn.searchedForSecretDoors).toBe(false);
     expect(loadedCanSearchSecretDoorQuery.call("hero", SECRET_DOOR)).toBe(
       true,

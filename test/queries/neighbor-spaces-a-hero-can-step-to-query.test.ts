@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
 import { createConnection } from "../../src/board/connection.ts";
 import { createSpace } from "../../src/board/space.ts";
-import { NeighborSpacesAHeroCanStepTo } from "../../src/queries/neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 
 function hallYardAndNook() {
   return buildBoard(
@@ -22,7 +22,7 @@ function neighborIdentifiers(
   found: { fromSpaceIdentifier: string; toSpaceIdentifier: string }[],
 ): string[] {
   const board = hallYardAndNook();
-  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(board);
+  const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(board);
   const neighbors = neighborSpacesQuery.call("hall", found);
   const identifiers: string[] = [];
   for (const space of neighbors) {

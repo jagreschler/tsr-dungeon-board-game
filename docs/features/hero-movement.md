@@ -11,13 +11,13 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 - `src/models/hero-piece.ts` is the Hero on `main-staircase`.
 - `src/models/piece.ts` is the small record: who, what kind, and which space.
 - `src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` applies the five-space rules and returns the step counts.
-- `src/queries/neighbor-spaces-a-hero-can-step-to.ts` is `NeighborSpacesAHeroCanStepTo`. Its `call` walks open halls and doors, and found secret doors.
+- `src/queries/neighbor-spaces-a-hero-can-step-to-query.ts` is `NeighborSpacesAHeroCanStepToQuery`. Its `call` walks open halls and doors, and found secret doors.
 - `src/queries/reachable-spaces-query.ts` is `ReachableSpacesQuery`. Its `call` is the step search.
 - `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
 - `src/rendering/generate-hero-piece.ts` draws the token.
 - `src/repositories/board-position-repository.ts` stores each piece id and the space it stands on.
 - `src/commands/change-piece-location.ts` writes that space and publishes `HeroMoved` with the piece that moved. A clicked step still uses `moveHeroTo`.
-- `src/event-handlers/stop-at-unfound-secret-door.ts` hears that step and calls `StopAtSecretDoor`. `src/commands/stop-at-secret-door.ts` asks `src/queries/list-adjacent-secret-doors.ts` and `src/queries/searchable-secret-doors-query.ts` (`SearchableSecretDoorsQuery`), then calls `src/commands/end-turn.ts` when one of those doors is still searchable.
+- `src/event-handlers/stop-at-unfound-secret-door.ts` hears that step and calls `StopAtSecretDoor`. `src/commands/stop-at-secret-door.ts` asks `src/queries/adjacent-secret-doors-query.ts` (`AdjacentSecretDoorsQuery`) and `src/queries/searchable-secret-doors-query.ts` (`SearchableSecretDoorsQuery`), then calls `src/commands/end-turn.ts` when one of those doors is still searchable.
 - `src/presenters/hero-turn-presenter.ts` bundles the move list, the searchable secret doors, and the found secret doors into the snapshot `heroTurnState()` returns.
 - `src/dungeon-session.ts` is the live rules: move, turn, doors, and the events. It reads the stored space back onto the piece.
 - `src/rendering/play-overlay.ts` draws the board, the glow, and the hero. A highlight click calls `moveTo`. It redraws on `HeroMoved`, `TurnBegan`, and `TurnEnded`.

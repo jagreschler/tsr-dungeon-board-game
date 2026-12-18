@@ -4,8 +4,8 @@ import { SecretDoorSearchFailed } from "../events/secret-door-search-failed.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { Die } from "../models/die.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
-import { CanSearchSecretDoor } from "../queries/can-search-secret-door.ts";
-import { ListAdjacentSecretDoors } from "../queries/list-adjacent-secret-doors.ts";
+import { CanSearchSecretDoorQuery } from "../queries/can-search-secret-door-query.ts";
+import { AdjacentSecretDoorsQuery } from "../queries/adjacent-secret-doors-query.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
 import { EndTurn } from "./end-turn.ts";
 import { SaveSecretDoorSearch } from "./save-secret-door-search.ts";
@@ -18,8 +18,8 @@ export type SecretDoorSearchResult = {
 
 export class SearchSecretDoor {
   private readonly gameContext: GameContext;
-  private listAdjacentSecretDoorsQueryCache: ListAdjacentSecretDoors | undefined;
-  private canSearchSecretDoorQueryCache: CanSearchSecretDoor | undefined;
+  private listAdjacentSecretDoorsQueryCache: AdjacentSecretDoorsQuery | undefined;
+  private canSearchSecretDoorQueryCache: CanSearchSecretDoorQuery | undefined;
   private saveSecretDoorSearchCommandCache: SaveSecretDoorSearch | undefined;
   private endTurnCommandCache: EndTurn | undefined;
 
@@ -112,18 +112,18 @@ export class SearchSecretDoor {
     return undefined;
   }
 
-  private listAdjacentSecretDoorsQuery(): ListAdjacentSecretDoors {
+  private listAdjacentSecretDoorsQuery(): AdjacentSecretDoorsQuery {
     if (this.listAdjacentSecretDoorsQueryCache === undefined) {
-      this.listAdjacentSecretDoorsQueryCache = new ListAdjacentSecretDoors(
+      this.listAdjacentSecretDoorsQueryCache = new AdjacentSecretDoorsQuery(
         this.gameContext,
       );
     }
     return this.listAdjacentSecretDoorsQueryCache;
   }
 
-  private canSearchSecretDoorQuery(): CanSearchSecretDoor {
+  private canSearchSecretDoorQuery(): CanSearchSecretDoorQuery {
     if (this.canSearchSecretDoorQueryCache === undefined) {
-      this.canSearchSecretDoorQueryCache = new CanSearchSecretDoor(
+      this.canSearchSecretDoorQueryCache = new CanSearchSecretDoorQuery(
         this.gameContext,
       );
     }

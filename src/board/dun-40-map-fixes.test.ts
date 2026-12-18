@@ -6,7 +6,7 @@ import { findSpace } from "./find-space.ts";
 import { boxFromPlacement } from "./placement-box.ts";
 import { storedDoorMarkInkGaps } from "../debug-tools/stored-door-mark-ink-gaps.ts";
 import { ConnectedSpacesQuery } from "../queries/connected-spaces-query.ts";
-import { NeighborSpacesAHeroCanStepTo } from "../queries/neighbor-spaces-a-hero-can-step-to.ts";
+import { NeighborSpacesAHeroCanStepToQuery } from "../queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 import type { OutlinePoint } from "./traced-space.ts";
 
 const MERGED_SOUTH_SQUARE = "corridor-1004-1495";
@@ -178,7 +178,7 @@ describe("DUN-40 map fixes", () => {
     expect(connectionKind("main-staircase", "corridor-1304-898")).toBe("open");
     expect(connectionKind("main-staircase", "corridor-1197-970")).toBe("open");
 
-    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepTo(dungeonBoard);
+    const neighborSpacesQuery = new NeighborSpacesAHeroCanStepToQuery(dungeonBoard);
     const foundSecretDoors: {
       fromSpaceIdentifier: string;
       toSpaceIdentifier: string;
