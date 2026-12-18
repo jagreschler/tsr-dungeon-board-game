@@ -53,10 +53,11 @@ describe("a missed attack", () => {
     const heard: string[] = [];
     let heroWasInACorridor = false;
     let treasureWasDropped = false;
-    listen(session, HeroLightlyWounded, () => {
+    const eventBus = gameContext.eventBus;
+    listen(eventBus, HeroLightlyWounded, () => {
       heard.push(HeroLightlyWounded.eventName);
     });
-    listen(session, TurnEnded, () => {
+    listen(eventBus, TurnEnded, () => {
       heard.push(TurnEnded.eventName);
       const boardPositionStore = gameContext.boardPositionStore;
       const positions = readBoardPositionsFromStore(boardPositionStore);

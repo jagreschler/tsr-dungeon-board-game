@@ -11,12 +11,10 @@ export class AttackHero {
     monsterName: string;
     spaceIdentifier: string;
     heroTotal: number;
-    events: EventTarget;
   }): void {
     const monsterName = strike.monsterName;
     const spaceIdentifier = strike.spaceIdentifier;
     const heroTotal = strike.heroTotal;
-    const events = strike.events;
     const die = this.gameContext.die;
     const firstFace = die.roll();
     const secondFace = die.roll();
@@ -27,8 +25,8 @@ export class AttackHero {
       heroTotal,
       total,
     );
-    events.dispatchEvent(heroEvent);
     const eventBus = this.gameContext.eventBus;
+    eventBus.publish(heroEvent);
     const concluded = new BattleConcluded();
     eventBus.publish(concluded);
   }

@@ -22,7 +22,7 @@ The bus is a shared announcer. One part of the game says what already happened. 
 
 `src/events/event-bus.ts` is the bus. `publish` sends an event. `src/events/listen.ts` is how code hears one event class.
 
-`src/commands/hero-attack-monster.ts` publishes `MonsterKilled` (`src/events/monster-killed.ts`) on the bus when the hero's roll is high enough. `src/dungeon-session.ts` can hear events too. `src/commands/change-piece-location.ts` sends `HeroMoved` (`src/events/hero-moved.ts`) there. `src/commands/end-turn.ts` sends `TurnEnded` (`src/events/turn-ended.ts`) there.
+`src/commands/hero-attack-monster.ts` publishes `MonsterKilled` (`src/events/monster-killed.ts`) on the bus when the hero's roll is high enough. `src/dungeon-session.ts` can hear events too. `src/commands/change-piece-location.ts` sends `HeroMoved` (`src/events/hero-moved.ts`) there. `src/commands/end-turn.ts` publishes `TurnEnded` (`src/events/turn-ended.ts`) on the event bus.
 
 ## Event listener
 

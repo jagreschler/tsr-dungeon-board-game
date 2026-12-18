@@ -9,7 +9,6 @@ import { buildGameContextForTest } from "../support/build-game-context-for-test.
 describe("a wounded hero", () => {
   it("skips the next turn", () => {
     const gameContext = buildGameContextForTest();
-    const events = gameContext.events;
     const eventBus = gameContext.eventBus;
     let turnBegan = false;
     listen(eventBus, TurnBegan, () => {
@@ -18,7 +17,8 @@ describe("a wounded hero", () => {
     const listener = new SkippedTurnListener(gameContext);
     listener.listenForHeroLightlyWounded();
 
-    events.dispatchEvent(new HeroLightlyWounded("monster", "room", 2, 5));
+    const wound = new HeroLightlyWounded("monster", "room", 2, 5);
+    eventBus.publish(wound);
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
 

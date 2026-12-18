@@ -63,13 +63,12 @@ describe("dropped treasure", () => {
       heroTreasure: hero,
     });
     const dropped = gameContext.droppedTreasure;
-    const events = new EventTarget();
-    const treasureDrop = new TreasureDrop(hero, dropped, events);
-    const listener = new TreasureDropListener(treasureDrop, events);
+    const eventBus = gameContext.eventBus;
+    const treasureDrop = new TreasureDrop(hero, dropped, eventBus);
+    const listener = new TreasureDropListener(treasureDrop, eventBus);
     listener.listenForHeroHarmEvents();
-    events.dispatchEvent(
-      new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5),
-    );
+    const wound = new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5);
+    eventBus.publish(wound);
 
     const afterDrop = hero.heldCards();
     expect(afterDrop.length).toBe(countBefore - 1);
@@ -84,7 +83,6 @@ describe("dropped treasure", () => {
     );
     discoverNewTreasureListener.listenForMonsterKilled();
     const killed = new MonsterKilled("Goblins", roomIdentifier, 8, 4);
-    const eventBus = gameContext.eventBus;
     eventBus.publish(killed);
 
     const afterKill = hero.heldCards();

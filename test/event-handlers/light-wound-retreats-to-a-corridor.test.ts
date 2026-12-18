@@ -22,12 +22,12 @@ describe("a light wound", () => {
     writeBoardPositionsToStore(gameContext.boardPositionStore, {
       hero: roomIdentifier,
     });
+    const eventBus = gameContext.eventBus;
     const listener = new RetreatHeroToCorridorListener(gameContext);
-    listener.listenForHeroLightlyWounded(events, "hero", () => []);
+    listener.listenForHeroLightlyWounded(eventBus, events, "hero", () => []);
 
-    events.dispatchEvent(
-      new HeroLightlyWounded("monster", roomIdentifier, 2, 5),
-    );
+    const wound = new HeroLightlyWounded("monster", roomIdentifier, 2, 5);
+    eventBus.publish(wound);
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     const destination = positions.hero ?? "";

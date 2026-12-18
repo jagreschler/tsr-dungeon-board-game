@@ -58,7 +58,7 @@ export class PlayOverlay {
     listen(eventBus, TurnBegan, () => {
       this.paint();
     });
-    listen(this.session, TurnEnded, () => {
+    listen(eventBus, TurnEnded, () => {
       this.paint();
     });
   }

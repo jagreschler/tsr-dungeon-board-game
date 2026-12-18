@@ -1,4 +1,5 @@
 import type { TreasureDrop } from "../commands/treasure-drop.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
@@ -6,22 +7,25 @@ import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { HeroStunned } from "../events/hero-stunned.ts";
 
 export class TreasureDropListener {
-  constructor(
-    private readonly treasureDrop: TreasureDrop,
-    private readonly events: EventTarget,
-  ) {}
+  private readonly treasureDrop: TreasureDrop;
+  private readonly eventBus: EventBus;
+
+  constructor(treasureDrop: TreasureDrop, eventBus: EventBus) {
+    this.treasureDrop = treasureDrop;
+    this.eventBus = eventBus;
+  }
 
   listenForHeroHarmEvents(): void {
-    listen(this.events, HeroKilled, (event) => {
+    listen(this.eventBus, HeroKilled, (event) => {
       this.dropAll(event.spaceIdentifier);
     });
-    listen(this.events, HeroSeriouslyWounded, (event) => {
+    listen(this.eventBus, HeroSeriouslyWounded, (event) => {
       this.dropHalf(event.spaceIdentifier);
     });
-    listen(this.events, HeroLightlyWounded, (event) => {
+    listen(this.eventBus, HeroLightlyWounded, (event) => {
       this.dropOne(event.spaceIdentifier);
     });
-    listen(this.events, HeroStunned, (event) => {
+    listen(this.eventBus, HeroStunned, (event) => {
       this.dropOne(event.spaceIdentifier);
     });
   }

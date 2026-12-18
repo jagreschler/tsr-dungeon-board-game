@@ -42,7 +42,7 @@ export class PlayersPanel {
     listen(eventBus, TreasureReclaimed, () => {
       this.render();
     });
-    listen(this.session, TreasureDropped, () => {
+    listen(eventBus, TreasureDropped, () => {
       this.render();
     });
   }

@@ -1896,3 +1896,7 @@ The script tests now live in `test/scripts/`. The helpers that sat in `src/test-
 ## 2026-12-18 — Monster card events use the event bus
 
 `MonsterCardDealer` publishes `MonsterCardDrawn`, `MonsterCardReturned`, and `MonsterCardReplayed` on the event bus. `MonsterCardOverlay` publishes `CardRevealed` there too. Neither class is an event target.
+
+## 2026-12-18 — Combat and turn-end events use the event bus
+
+The monster's strike, a treasure drop, and the end of a turn now publish on the event bus. Listeners hear `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, `HeroUnharmed`, `TreasureDropped`, and `TurnEnded` there. `HeroAttackMonster` no longer extends `EventTarget`.

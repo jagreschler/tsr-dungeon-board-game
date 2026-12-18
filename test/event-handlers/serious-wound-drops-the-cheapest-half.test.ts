@@ -28,17 +28,16 @@ describe("serious wound", () => {
     hero.receive(low);
     hero.receive(rich);
     hero.receive(cheap);
-    const events = new EventTarget();
     const gameContext = buildGameContextForTest();
+    const eventBus = gameContext.eventBus;
     const droppedTreasureStore = gameContext.droppedTreasureStore;
     const dropped = new DroppedTreasure(droppedTreasureStore);
-    const treasureDrop = new TreasureDrop(hero, dropped, events);
-    const listener = new TreasureDropListener(treasureDrop, events);
+    const treasureDrop = new TreasureDrop(hero, dropped, eventBus);
+    const listener = new TreasureDropListener(treasureDrop, eventBus);
     listener.listenForHeroHarmEvents();
 
-    events.dispatchEvent(
-      new HeroSeriouslyWounded("Goblins", roomIdentifier, 2, 3),
-    );
+    const wound = new HeroSeriouslyWounded("Goblins", roomIdentifier, 2, 3);
+    eventBus.publish(wound);
 
     const held = hero.heldCards();
     expect(held.length).toBe(1);

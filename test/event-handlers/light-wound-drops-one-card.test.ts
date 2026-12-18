@@ -28,17 +28,16 @@ describe("light wound", () => {
     hero.receive(rich);
     hero.receive(cheap);
     hero.receive(low);
-    const events = new EventTarget();
     const gameContext = buildGameContextForTest();
+    const eventBus = gameContext.eventBus;
     const droppedTreasureStore = gameContext.droppedTreasureStore;
     const dropped = new DroppedTreasure(droppedTreasureStore);
-    const treasureDrop = new TreasureDrop(hero, dropped, events);
-    const listener = new TreasureDropListener(treasureDrop, events);
+    const treasureDrop = new TreasureDrop(hero, dropped, eventBus);
+    const listener = new TreasureDropListener(treasureDrop, eventBus);
     listener.listenForHeroHarmEvents();
 
-    events.dispatchEvent(
-      new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5),
-    );
+    const wound = new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5);
+    eventBus.publish(wound);
 
     const held = hero.heldCards();
     expect(held).toEqual([rich, low]);

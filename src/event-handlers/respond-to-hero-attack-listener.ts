@@ -10,16 +10,13 @@ export class RespondToHeroAttackListener {
     this.attackHeroCommand = new AttackHero(gameContext);
   }
 
-  listenForMonsterSurvived(sessionEvents: EventTarget): void {
+  listenForMonsterSurvived(): void {
     listen(this.gameContext.eventBus, MonsterSurvived, (event) => {
-      this.rollStrike(event, sessionEvents);
+      this.rollStrike(event);
     });
   }
 
-  private rollStrike(
-    event: MonsterSurvived,
-    sessionEvents: EventTarget,
-  ): void {
+  private rollStrike(event: MonsterSurvived): void {
     const monsterName = event.monsterName;
     const spaceIdentifier = event.spaceIdentifier;
     const heroTotal = event.total;
@@ -27,7 +24,6 @@ export class RespondToHeroAttackListener {
       monsterName,
       spaceIdentifier,
       heroTotal,
-      events: sessionEvents,
     });
   }
 }

@@ -11,7 +11,6 @@ import { recordAttacks } from "../support/recorded-attacks.ts";
 
 describe("a missed swing", () => {
   it("rolls the monster's strike", () => {
-    const sessionEvents = new EventTarget();
     const faces = attackFaces(2);
     const die = new ScriptedDie(faces);
     const gameContext = buildGameContextForTest(die);
@@ -19,8 +18,8 @@ describe("a missed swing", () => {
     const respondToHeroAttackListener = new RespondToHeroAttackListener(
       gameContext,
     );
-    respondToHeroAttackListener.listenForMonsterSurvived(sessionEvents);
-    const attacks = recordAttacks(sessionEvents);
+    respondToHeroAttackListener.listenForMonsterSurvived();
+    const attacks = recordAttacks(eventBus);
     const survived = new MonsterSurvived("monster", "room", 3, 5);
     eventBus.publish(survived);
 

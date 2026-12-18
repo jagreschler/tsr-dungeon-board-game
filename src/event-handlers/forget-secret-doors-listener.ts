@@ -1,5 +1,6 @@
 import { ForgetSecretDoors } from "../commands/forget-secret-doors.ts";
 import type { GameContext } from "../contexts/game-context.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
 import { listen } from "../events/listen.ts";
 
@@ -10,8 +11,8 @@ export class ForgetSecretDoorsListener {
     this.forgetSecretDoorsCommand = new ForgetSecretDoors(gameContext);
   }
 
-  listenForHeroKilled(events: EventTarget, playerIdentifier: string): void {
-    listen(events, HeroKilled, () => {
+  listenForHeroKilled(eventBus: EventBus, playerIdentifier: string): void {
+    listen(eventBus, HeroKilled, () => {
       this.forgetSecretDoorsCommand.call(playerIdentifier);
     });
   }

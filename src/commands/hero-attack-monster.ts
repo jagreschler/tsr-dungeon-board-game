@@ -24,9 +24,11 @@ export function combatNumber(
   return values.hero;
 }
 
-export class HeroAttackMonster extends EventTarget {
-  constructor(private readonly gameContext: GameContext) {
-    super();
+export class HeroAttackMonster {
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
   }
 
   call(attack: {
