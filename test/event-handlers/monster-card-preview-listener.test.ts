@@ -36,7 +36,7 @@ describe("MonsterCardPreviewListener", () => {
     );
     document.body.append(svg);
 
-    await import("../../src/cards/bind-monster-card-preview.ts");
+    await import("../../src/debug-tools/bind-monster-card-preview.ts");
     await Promise.resolve();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "g" }));
 

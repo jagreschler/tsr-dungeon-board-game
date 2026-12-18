@@ -9,8 +9,8 @@ import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
-import { TreasureCardOverlay } from "../../src/cards/treasure-card-overlay.ts";
-import { TreasureCardPresenter } from "../../src/cards/treasure-card-presenter.ts";
+import { TreasureCardOverlay } from "../../src/rendering/treasure-card-overlay.ts";
+import { TreasureCardPresenter } from "../../src/presenters/treasure-card-presenter.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

@@ -3,8 +3,8 @@ import type { EventBus } from "../events/event-bus.ts";
 import { listen } from "../events/listen.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
-import { lookupMonsterCard } from "./lookup-monster-card.ts";
-import { MonsterCardOverlay } from "./monster-card-overlay.ts";
+import { lookupMonsterCard } from "../cards/lookup-monster-card.ts";
+import { MonsterCardOverlay } from "../rendering/monster-card-overlay.ts";
 
 export class MonsterCardPresenter {
   constructor(private readonly overlay: MonsterCardOverlay) {}

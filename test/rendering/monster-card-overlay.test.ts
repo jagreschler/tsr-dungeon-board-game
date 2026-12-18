@@ -4,7 +4,7 @@ import { EVENT_CARD_REVEALED } from "../../src/events/card-revealed.ts";
 import { EventBus } from "../../src/events/event-bus.ts";
 import { monsterAttackLabel } from "../../src/rendering/monster-attack-words.ts";
 import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
-import { MonsterCardOverlay } from "../../src/cards/monster-card-overlay.ts";
+import { MonsterCardOverlay } from "../../src/rendering/monster-card-overlay.ts";
 
 const revealedEvents: string[] = [];
 

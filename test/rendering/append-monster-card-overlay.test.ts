@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
-import { appendMonsterCardOverlay } from "../../src/cards/append-monster-card-overlay.ts";
+import { appendMonsterCardOverlay } from "../../src/rendering/append-monster-card-overlay.ts";
 import { lookupMonsterCard } from "../../src/cards/lookup-monster-card.ts";
 
 afterEach(() => {

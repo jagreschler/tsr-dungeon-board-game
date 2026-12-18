@@ -1904,3 +1904,7 @@ The monster's strike, a treasure drop, and the end of a turn now publish on the 
 ## 2026-12-18 — Every game event uses the event bus
 
 Movement, room entry, and secret-door searches now publish on the event bus. Board drawing and overlay drawing publish there too, because those listeners used the session as their event target. `DungeonSession` is no longer an event target. `GameContext` keeps the bus and drops the old `events` field.
+
+## 2026-12-18 — Card presenters, overlays, and preview leave the cards folder
+
+The card presenters, overlays, and debug preview moved out of `src/cards/` into `src/presenters/`, `src/rendering/`, and `src/debug-tools/` to follow the role-folder rule. Lookup and the monster-card dealer stay in `src/cards/` for the next change.
