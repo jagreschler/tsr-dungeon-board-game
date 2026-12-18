@@ -19,7 +19,8 @@ describe("SearchSecretDoor", () => {
     const board = hallAndNook();
     const gameContext = buildGameContextForTest(new FairDie(), { board });
     const foundEvents: SecretDoorFound[] = [];
-    gameContext.events.addEventListener(EVENT_SECRET_DOOR_FOUND, (event) => {
+    const eventBus = gameContext.eventBus;
+    eventBus.addEventListener(EVENT_SECRET_DOOR_FOUND, (event) => {
       if ((event instanceof SecretDoorFound) === false) {
         return;
       }
@@ -55,7 +56,8 @@ describe("SearchSecretDoor", () => {
     const board = hallAndNook();
     const gameContext = buildGameContextForTest(new FairDie(), { board });
     const missed: SecretDoorSearchFailed[] = [];
-    gameContext.events.addEventListener(
+    const eventBus = gameContext.eventBus;
+    eventBus.addEventListener(
       EVENT_SECRET_DOOR_SEARCH_FAILED,
       (event) => {
         if ((event instanceof SecretDoorSearchFailed) === false) {

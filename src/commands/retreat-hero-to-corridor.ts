@@ -15,7 +15,6 @@ export class RetreatHeroToCorridor {
     roomIdentifier: string,
     pieceIdentifier: string,
     usableSecretDoors: () => readonly SecretDoor[],
-    events: EventTarget,
   ): void {
     const pieceLocationQuery = this.pieceLocationQuery();
     const spaceIdentifier = pieceLocationQuery.call(pieceIdentifier);
@@ -36,7 +35,6 @@ export class RetreatHeroToCorridor {
     changePieceLocationCommand.call(
       pieceIdentifier,
       destination,
-      events,
       "monsterAttack",
     );
   }

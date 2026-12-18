@@ -38,15 +38,16 @@ describe("DungeonSession moveTo", () => {
     }
 
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
+    const eventBus = session.gameContext.eventBus;
     const left: string[] = [];
     const entered: string[] = [];
-    session.addEventListener(EVENT_HERO_MOVED, (event) => {
+    eventBus.addEventListener(EVENT_HERO_MOVED, (event) => {
       if ((event instanceof HeroMoved) === false) {
         return;
       }
       left.push(event.previousSpaceIdentifier);
     });
-    session.addEventListener(EVENT_ROOM_ENTERED, (event) => {
+    eventBus.addEventListener(EVENT_ROOM_ENTERED, (event) => {
       if ((event instanceof RoomEntered) === false) {
         return;
       }
@@ -68,15 +69,16 @@ describe("DungeonSession moveTo", () => {
     }
 
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
+    const eventBus = session.gameContext.eventBus;
     const left: string[] = [];
     let roomEntered = false;
-    session.addEventListener(EVENT_HERO_MOVED, (event) => {
+    eventBus.addEventListener(EVENT_HERO_MOVED, (event) => {
       if ((event instanceof HeroMoved) === false) {
         return;
       }
       left.push(event.previousSpaceIdentifier);
     });
-    session.addEventListener(EVENT_ROOM_ENTERED, () => {
+    eventBus.addEventListener(EVENT_ROOM_ENTERED, () => {
       roomEntered = true;
     });
 

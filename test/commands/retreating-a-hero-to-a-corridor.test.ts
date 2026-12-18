@@ -19,14 +19,12 @@ describe("retreating a lightly wounded hero", () => {
     writeBoardPositionsToStore(gameContext.boardPositionStore, {
       hero: roomIdentifier,
     });
-    const events = new EventTarget();
     const retreatHeroToCorridorCommand = new RetreatHeroToCorridor(gameContext);
 
     retreatHeroToCorridorCommand.call(
       roomIdentifier,
       "hero",
       () => [],
-      events,
     );
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);

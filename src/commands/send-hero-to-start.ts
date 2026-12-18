@@ -9,7 +9,7 @@ export class SendHeroToStart {
     this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
   }
 
-  call(pieceIdentifier: string, events: EventTarget): void {
+  call(pieceIdentifier: string): void {
     const board = this.gameContext.board;
     const destination = startSpaceIdentifier(board);
     if (destination === undefined) {
@@ -18,7 +18,6 @@ export class SendHeroToStart {
     this.changePieceLocationCommand.call(
       pieceIdentifier,
       destination,
-      events,
       "monsterAttack",
     );
   }

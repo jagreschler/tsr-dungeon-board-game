@@ -13,5 +13,7 @@ export function mountSecretDoorSearch(
   const view = new SecretDoorSearchPanel(panel, session);
   view.listenForSearchEvents();
   const marks = new FoundSecretDoorMarks();
-  marks.listenForOverlayDrawn(session);
+  const gameContext = session.gameContext;
+  const eventBus = gameContext.eventBus;
+  marks.listenForOverlayDrawn(eventBus);
 }

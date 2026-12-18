@@ -14,7 +14,6 @@ export class RetreatHeroToCorridorListener {
 
   listenForHeroLightlyWounded(
     eventBus: EventBus,
-    events: EventTarget,
     pieceIdentifier: string,
     usableSecretDoors: () => readonly SecretDoor[],
   ): void {
@@ -23,7 +22,6 @@ export class RetreatHeroToCorridorListener {
         event.spaceIdentifier,
         pieceIdentifier,
         usableSecretDoors,
-        events,
       );
     });
   }

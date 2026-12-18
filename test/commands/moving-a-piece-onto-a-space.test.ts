@@ -14,9 +14,9 @@ describe("moving a piece", () => {
     writeBoardPositionsToStore(gameContext.boardPositionStore, {
       pawn: "hall",
     });
-    const events = new EventTarget();
+    const eventBus = gameContext.eventBus;
     let moved: HeroMoved | undefined;
-    events.addEventListener(HeroMoved.eventName, (event) => {
+    eventBus.addEventListener(HeroMoved.eventName, (event) => {
       if ((event instanceof HeroMoved) === false) {
         return;
       }
@@ -24,7 +24,7 @@ describe("moving a piece", () => {
     });
     const changePieceLocationCommand = new ChangePieceLocation(gameContext);
 
-    changePieceLocationCommand.call("pawn", "gate", events, "step");
+    changePieceLocationCommand.call("pawn", "gate", "step");
 
     const positions = readBoardPositionsFromStore(gameContext.boardPositionStore);
     expect(positions.pawn).toBe("gate");

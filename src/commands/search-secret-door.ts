@@ -68,8 +68,8 @@ export class SearchSecretDoor {
         toSpaceIdentifier,
       );
     }
-    const events = this.gameContext.events;
-    events.dispatchEvent(rolled);
+    const eventBus = this.gameContext.eventBus;
+    eventBus.publish(rolled);
     const result: SecretDoorSearchResult = { roll, found, door: match };
     return result;
   }

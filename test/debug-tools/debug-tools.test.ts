@@ -32,8 +32,9 @@ describe("DebugTools", () => {
     const tools = new DebugTools(new DebugMode("?debug"));
     tools.listenForBoardEvents(session);
 
-    session.dispatchEvent(new BoardDrawing());
-    session.dispatchEvent(new BoardDrawing());
+    const eventBus = session.gameContext.eventBus;
+    eventBus.publish(new BoardDrawing());
+    eventBus.publish(new BoardDrawing());
     const svg = placeBoard(host, session);
 
     expect(svg.querySelectorAll("[data-stored-link-marks]").length).toBe(1);
@@ -49,7 +50,8 @@ describe("DebugTools", () => {
   it("places only one picker if BoardDrawn fires twice", () => {
     const { svg, session } = placedBoardWithDebug(new DebugMode("?debug"));
 
-    session.dispatchEvent(new BoardDrawn(svg));
+    const eventBus = session.gameContext.eventBus;
+    eventBus.publish(new BoardDrawn(svg));
 
     expect(
       document.querySelectorAll("[data-reference-image-picker]").length,

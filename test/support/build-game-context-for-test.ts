@@ -53,7 +53,6 @@ export function buildGameContextForTest(
   const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
   const secretDoorsFound =
     overrides.secretDoorsFound ?? new SecretDoorsFoundRepository(discoverers);
-  const events = new EventTarget();
   const turn = readTurnFromStore(doorStore);
   const player: SeatedPlayer = {
     identifier: "hero",
@@ -76,7 +75,6 @@ export function buildGameContextForTest(
     secretDoorsFound,
     player,
     turn,
-    events,
   };
   return gameContext;
 }

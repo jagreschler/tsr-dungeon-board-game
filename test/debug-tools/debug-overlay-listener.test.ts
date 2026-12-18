@@ -31,8 +31,9 @@ afterEach(() => {
 describe("EVENT_OVERLAY_DRAWN", () => {
   it("is published after the overlay is drawn", () => {
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
+    const eventBus = session.gameContext.eventBus;
     let overlayDrawnCount = 0;
-    session.addEventListener(EVENT_OVERLAY_DRAWN, () => {
+    eventBus.addEventListener(EVENT_OVERLAY_DRAWN, () => {
       overlayDrawnCount += 1;
     });
 

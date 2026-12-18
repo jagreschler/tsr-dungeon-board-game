@@ -4,16 +4,17 @@ import { PieceLocationQuery } from "../queries/piece-location-query.ts";
 import { writeBoardPositionToStore } from "../repositories/board-position-repository.ts";
 
 export class ChangePieceLocation {
+  private readonly gameContext: GameContext;
   private readonly findPieceLocationQuery: PieceLocationQuery;
 
-  constructor(private readonly gameContext: GameContext) {
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
     this.findPieceLocationQuery = new PieceLocationQuery(gameContext);
   }
 
   call(
     pieceIdentifier: string,
     spaceIdentifier: string,
-    events: EventTarget,
     cause: HeroMovedCause,
   ): void {
     const previousSpaceIdentifier =
@@ -29,6 +30,7 @@ export class ChangePieceLocation {
       spaceIdentifier,
       cause,
     );
-    events.dispatchEvent(moved);
+    const eventBus = this.gameContext.eventBus;
+    eventBus.publish(moved);
   }
 }

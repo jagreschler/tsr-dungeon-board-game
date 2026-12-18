@@ -16,15 +16,16 @@ describe("placeBoard", () => {
     const host = document.createElement("main");
     document.body.append(host);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece);
+    const eventBus = session.gameContext.eventBus;
     const names: string[] = [];
     let parentAtDrawn: ParentNode | null = null;
     let boardMissingAtDrawing = false;
 
-    session.addEventListener(EVENT_BOARD_DRAWING, () => {
+    eventBus.addEventListener(EVENT_BOARD_DRAWING, () => {
       names.push(EVENT_BOARD_DRAWING);
       boardMissingAtDrawing = host.querySelector(".dungeon-board") === null;
     });
-    session.addEventListener(EVENT_BOARD_DRAWN, (event) => {
+    eventBus.addEventListener(EVENT_BOARD_DRAWN, (event) => {
       names.push(EVENT_BOARD_DRAWN);
       if ((event instanceof BoardDrawn) === false) {
         return;

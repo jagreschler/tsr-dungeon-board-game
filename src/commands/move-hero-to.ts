@@ -2,6 +2,7 @@ import type { Board } from "../board/board.ts";
 import { findSpace } from "../board/find-space.ts";
 import { isOccupiedLevel1Room } from "../board/is-occupied-level-1-room.ts";
 import type { ChangePieceLocation } from "../commands/change-piece-location.ts";
+import type { EventBus } from "../events/event-bus.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import type { ClearedRooms } from "../models/cleared-rooms.ts";
@@ -11,7 +12,7 @@ export function moveHeroTo(input: {
   board: Board;
   piece: Piece;
   clearedRooms: ClearedRooms;
-  events: EventTarget;
+  eventBus: EventBus;
   spaceIdentifier: string;
   cause: HeroMovedCause;
   changePieceLocationCommand: ChangePieceLocation;
@@ -22,7 +23,6 @@ export function moveHeroTo(input: {
   input.changePieceLocationCommand.call(
     piece.identifier,
     piece.spaceIdentifier,
-    input.events,
     input.cause,
   );
   publishMonsterRoom(input);
@@ -31,7 +31,7 @@ export function moveHeroTo(input: {
 function publishMonsterRoom(input: {
   board: Board;
   clearedRooms: ClearedRooms;
-  events: EventTarget;
+  eventBus: EventBus;
   spaceIdentifier: string;
 }): void {
   const space = findSpace(input.board, input.spaceIdentifier);
@@ -41,7 +41,7 @@ function publishMonsterRoom(input: {
   if (input.clearedRooms.has(input.spaceIdentifier) === true) {
     return;
   }
-  input.events.dispatchEvent(
-    new RoomEntered("monster", input.spaceIdentifier),
-  );
+  const eventBus = input.eventBus;
+  const roomEntered = new RoomEntered("monster", input.spaceIdentifier);
+  eventBus.publish(roomEntered);
 }

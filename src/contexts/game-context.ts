@@ -28,5 +28,4 @@ export type GameContext = {
   secretDoorsFound: SecretDoorsFoundRepository;
   player: SeatedPlayer;
   turn: Turn;
-  events: EventTarget;
 };

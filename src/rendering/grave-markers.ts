@@ -21,7 +21,6 @@ export class GraveMarkers {
   listenForGraveEvents(
     clearedRooms: ClearedRooms,
     eventBus: EventTarget,
-    session: EventTarget,
   ): void {
     for (const spaceIdentifier of clearedRooms.spaceIdentifiers()) {
       this.rememberIfRoom(spaceIdentifier);
@@ -29,7 +28,7 @@ export class GraveMarkers {
     listen(eventBus, RoomCleared, (event) => {
       this.onRoomCleared(event);
     });
-    listen(session, OverlayDrawn, (event) => {
+    listen(eventBus, OverlayDrawn, (event) => {
       this.onOverlayDrawn(event);
     });
   }

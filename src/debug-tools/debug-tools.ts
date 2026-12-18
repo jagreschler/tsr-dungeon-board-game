@@ -11,19 +11,22 @@ export class DebugTools {
   constructor(private readonly debugMode: DebugMode) {}
 
   listenForBoardEvents(session: DungeonSession): void {
+    const gameContext = session.gameContext;
+    const eventBus = gameContext.eventBus;
     listen(
-      session,
+      eventBus,
       BoardDrawing,
       () => {
         const overlay = new DebugOverlayListener(this.debugMode);
         overlay.listenForOverlayDrawn(session);
         const preview = new MonsterCardPreviewListener();
-        preview.listenForOverlayDrawn(session);
+        const previewBus = session.gameContext.eventBus;
+        preview.listenForOverlayDrawn(previewBus);
       },
       { once: true },
     );
     listen(
-      session,
+      eventBus,
       BoardDrawn,
       (event) => {
         this.placePicker(event);

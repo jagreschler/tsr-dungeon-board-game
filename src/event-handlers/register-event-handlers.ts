@@ -15,7 +15,6 @@ import { TreasureDropListener } from "./treasure-drop-listener.ts";
 
 export function registerEventHandlers(
   gameContext: GameContext,
-  session: EventTarget,
   pieceIdentifier: string,
 ): void {
   const endTurnAfterBattleListener = new EndTurnAfterBattleListener(
@@ -49,11 +48,10 @@ export function registerEventHandlers(
   const skippedTurn = new SkippedTurnListener(gameContext);
   skippedTurn.listenForHeroLightlyWounded();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
-  stopAtUnfoundSecretDoor.listenForHeroMoved(session);
+  stopAtUnfoundSecretDoor.listenForHeroMoved();
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
   sendHeroToStartListener.listenForHeroDefeatEvents(
     eventBus,
-    session,
     pieceIdentifier,
   );
   const retreatHeroToCorridorListener = new RetreatHeroToCorridorListener(
@@ -61,7 +59,6 @@ export function registerEventHandlers(
   );
   retreatHeroToCorridorListener.listenForHeroLightlyWounded(
     eventBus,
-    session,
     pieceIdentifier,
     () => {
       const usableSecretDoorsQuery = new UsableSecretDoorsQuery(gameContext);

@@ -1900,3 +1900,7 @@ The script tests now live in `test/scripts/`. The helpers that sat in `src/test-
 ## 2026-12-18 — Combat and turn-end events use the event bus
 
 The monster's strike, a treasure drop, and the end of a turn now publish on the event bus. Listeners hear `HeroKilled`, `HeroSeriouslyWounded`, `HeroLightlyWounded`, `HeroStunned`, `HeroUnharmed`, `TreasureDropped`, and `TurnEnded` there. `HeroAttackMonster` no longer extends `EventTarget`.
+
+## 2026-12-18 — Every game event uses the event bus
+
+Movement, room entry, and secret-door searches now publish on the event bus. Board drawing and overlay drawing publish there too, because those listeners used the session as their event target. `DungeonSession` is no longer an event target. `GameContext` keeps the bus and drops the old `events` field.

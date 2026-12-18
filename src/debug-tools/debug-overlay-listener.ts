@@ -12,7 +12,9 @@ export class DebugOverlayListener {
   constructor(private readonly debugMode: DebugMode) {}
 
   listenForOverlayDrawn(session: DungeonSession): void {
-    listen(session, OverlayDrawn, (event) => {
+    const gameContext = session.gameContext;
+    const eventBus = gameContext.eventBus;
+    listen(eventBus, OverlayDrawn, (event) => {
       this.onOverlayDrawn(session, event);
     });
   }

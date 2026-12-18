@@ -23,7 +23,7 @@ export function mountTreasureCards(
   listen(eventBus, TurnBegan, () => {
     overlay.dismiss();
   });
-  listen(session, HeroMoved, () => {
+  listen(eventBus, HeroMoved, () => {
     overlay.dismiss();
   });
 }
