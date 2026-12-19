@@ -1928,3 +1928,7 @@ Four board lookup helpers moved out of `src/board/` and became query classes in 
 ## 2026-12-19 — Space builders move into the factories folder
 
 `createRoom` and `createSpace` moved from `src/models/space.ts` into `src/factories/space-factory.ts`, so the model file stays pure data types.
+
+## 2026-12-19 — Placement builder moves into the factories folder
+
+`createSpacePlacement` moved from `src/models/space-placement.ts` into `src/factories/space-placement-factory.ts`, so the model file stays pure data types.
