@@ -1,10 +1,8 @@
 import { boxOutline } from "../models/box-outline.ts";
 import { createRoom, createSpace } from "./space-factory.ts";
 import type { Space } from "../models/space.ts";
-import {
-  createSpacePlacement,
-  type SpacePlacement,
-} from "../models/space-placement.ts";
+import { createSpacePlacement } from "./space-placement-factory.ts";
+import type { SpacePlacement } from "../models/space-placement.ts";
 import type { TracedSpace } from "../models/traced-space.ts";
 
 export function spaceFromTrace(trace: TracedSpace): Space {
