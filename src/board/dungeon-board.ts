@@ -2,7 +2,7 @@ import { buildBoard } from "./build-board.ts";
 import { dungeonLinkTuples } from "./map-data/board-links.ts";
 import { dungeonTraces } from "./map-data/dungeon-traces.ts";
 import { createConnection } from "../models/connection.ts";
-import { spaceFromTrace } from "./expand-traced-space.ts";
+import { spaceFromTrace } from "../factories/expand-traced-space.ts";
 
 export const dungeonBoard = buildBoard(
   dungeonTraces.map(spaceFromTrace),

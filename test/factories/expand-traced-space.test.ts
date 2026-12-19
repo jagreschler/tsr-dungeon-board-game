@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { boxOutline } from "../../src/models/box-outline.ts";
-import { placementFromTrace, spaceFromTrace } from "../../src/board/expand-traced-space.ts";
+import { placementFromTrace, spaceFromTrace } from "../../src/factories/expand-traced-space.ts";
 import type { TracedSpace } from "../../src/models/traced-space.ts";
 
 const sampleTrace: TracedSpace = {
