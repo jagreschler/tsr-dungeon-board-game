@@ -1,5 +1,6 @@
 import type { Board } from "../models/board.ts";
-import { createConnection, type Connection } from "../models/connection.ts";
+import { createConnection } from "../factories/connection-factory.ts";
+import type { Connection } from "../models/connection.ts";
 import type { Space } from "../models/space.ts";
 
 export function buildBoard(
