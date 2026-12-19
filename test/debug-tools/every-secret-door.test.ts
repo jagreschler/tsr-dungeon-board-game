@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
-import { createConnection } from "../../src/models/connection.ts";
+import { createConnection } from "../../src/factories/connection-factory.ts";
 import { createRoom, createSpace } from "../../src/factories/space-factory.ts";
 import { everySecretDoor } from "../../src/debug-tools/every-secret-door.ts";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
-import { createConnection } from "../../src/models/connection.ts";
+import { createConnection } from "../../src/factories/connection-factory.ts";
 import { createSpace } from "../../src/factories/space-factory.ts";
 import { NeighborSpacesAHeroCanStepToQuery } from "../../src/queries/neighbor-spaces-a-hero-can-step-to-query.ts";
 
