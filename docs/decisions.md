@@ -1920,3 +1920,7 @@ Eleven board model and type files moved from `src/board/` into `src/models/`. Bo
 ## 2026-12-18 — Board lookups become query classes
 
 Four board lookup helpers moved out of `src/board/` and became query classes in `src/queries/`: `SpaceQuery`, `SpacePlacementQuery`, `SpacesByKindQuery`, and `OccupiedLevel1RoomQuery`. Their tests live in `test/queries/`. Hover text formats a space the caller already has, so that helper is `SpacePresenter` in `src/presenters/`, with its test in `test/presenters/`. Map data, board building, and the remaining `src/board/` files stay for the next change.
+
+## 2026-12-19 — Traced-space expansion moves into the factories folder
+
+`expand-traced-space.ts` moved from `src/board/` to `src/factories/`, and its test moved from `test/board/` to `test/factories/`. It turns a traced space into a board space or a placement. Map data, board building, and the other remaining `src/board/` files stay for the next change.
