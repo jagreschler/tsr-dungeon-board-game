@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildBoard } from "../../src/board/build-board.ts";
 import { createConnection } from "../../src/models/connection.ts";
-import { createRoom, createSpace } from "../../src/models/space.ts";
+import { createRoom, createSpace } from "../../src/factories/space-factory.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 
 describe("a cleared room", () => {

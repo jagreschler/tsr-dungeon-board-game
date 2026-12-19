@@ -1,7 +1,7 @@
 import { buildBoard } from "../../src/board/build-board.ts";
 import type { Board } from "../../src/models/board.ts";
 import { createConnection } from "../../src/models/connection.ts";
-import { createRoom, createSpace } from "../../src/models/space.ts";
+import { createRoom, createSpace } from "../../src/factories/space-factory.ts";
 import type { ClearedRooms } from "../../src/models/cleared-rooms.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";

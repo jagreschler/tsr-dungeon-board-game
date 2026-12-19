@@ -1924,3 +1924,7 @@ Four board lookup helpers moved out of `src/board/` and became query classes in 
 ## 2026-12-19 — Traced-space expansion moves into the factories folder
 
 `expand-traced-space.ts` moved from `src/board/` to `src/factories/`, and its test moved from `test/board/` to `test/factories/`. It turns a traced space into a board space or a placement. Map data, board building, and the other remaining `src/board/` files stay for the next change.
+
+## 2026-12-19 — Space builders move into the factories folder
+
+`createRoom` and `createSpace` moved from `src/models/space.ts` into `src/factories/space-factory.ts`, so the model file stays pure data types.

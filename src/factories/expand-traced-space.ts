@@ -1,5 +1,6 @@
 import { boxOutline } from "../models/box-outline.ts";
-import { createRoom, createSpace, type Space } from "../models/space.ts";
+import { createRoom, createSpace } from "./space-factory.ts";
+import type { Space } from "../models/space.ts";
 import {
   createSpacePlacement,
   type SpacePlacement,

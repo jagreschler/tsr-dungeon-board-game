@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { createRoom, createSpace } from "../../src/models/space.ts";
+import { createRoom, createSpace } from "../../src/factories/space-factory.ts";
 import { SpacePresenter } from "../../src/presenters/space-presenter.ts";
 
 describe("SpacePresenter", () => {
