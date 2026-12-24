@@ -46,10 +46,7 @@ export class DungeonSession {
   readonly board: Board;
   readonly layout: BoardLayout;
   private readonly preparedDungeonSession: PreparedDungeonSession;
-  private readonly findPieceLocationQuery: PieceLocationQuery;
-  private readonly changePieceLocationCommand: ChangePieceLocation;
   private heroTurnPresenterCache: HeroTurnPresenter | undefined;
-  private searchSecretDoorCommandCache: SearchSecretDoor | undefined;
 
   constructor(
     board: Board,
@@ -64,8 +61,6 @@ export class DungeonSession {
       this.board,
       options,
     );
-    this.findPieceLocationQuery = new PieceLocationQuery(this.gameContext);
-    this.changePieceLocationCommand = new ChangePieceLocation(this.gameContext);
   }
 
   get monsterDeck(): Deck<string> {
@@ -110,11 +105,14 @@ export class DungeonSession {
   }
 
   moveTo(spaceIdentifier: string, cause: HeroMovedCause = "step"): void {
+    const changePieceLocationCommand = new ChangePieceLocation(
+      this.gameContext,
+    );
     moveHeroTo({
       ...this.buildHeroState(),
       spaceIdentifier,
       cause,
-      changePieceLocationCommand: this.changePieceLocationCommand,
+      changePieceLocationCommand,
       storePiece: (moved) => {
         this.preparedDungeonSession.piece = moved;
       },
@@ -123,7 +121,7 @@ export class DungeonSession {
 
   searchForSecretDoor(door: SecretDoor): void {
     const heroState = this.buildHeroState();
-    const searchSecretDoorCommand = this.searchSecretDoorCommand();
+    const searchSecretDoorCommand = new SearchSecretDoor(this.gameContext);
     searchSecretDoorCommand.call({
       characterClass: heroState.characterClass,
       die: heroState.die,
@@ -137,15 +135,6 @@ export class DungeonSession {
     const gameContext = this.gameContext;
     const beginTurnCommand = new BeginTurn(gameContext);
     beginTurnCommand.call();
-  }
-
-  private searchSecretDoorCommand(): SearchSecretDoor {
-    if (this.searchSecretDoorCommandCache === undefined) {
-      this.searchSecretDoorCommandCache = new SearchSecretDoor(
-        this.gameContext,
-      );
-    }
-    return this.searchSecretDoorCommandCache;
   }
 
   private heroTurnPresenter(): HeroTurnPresenter {
@@ -173,7 +162,8 @@ export class DungeonSession {
 
   private pieceOnBoard(): Piece {
     const piece = this.preparedDungeonSession.piece;
-    const spaceIdentifier = this.findPieceLocationQuery.call(piece.identifier);
+    const pieceLocationQuery = new PieceLocationQuery(this.gameContext);
+    const spaceIdentifier = pieceLocationQuery.call(piece.identifier);
     if (spaceIdentifier === undefined) {
       return piece;
     }
