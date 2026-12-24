@@ -3,9 +3,12 @@ import { BattleConcluded } from "../events/battle-concluded.ts";
 import { HeroAttackedEventFactory } from "../factories/hero-attacked-event-factory.ts";
 
 export class AttackHero {
+  private readonly gameContext: GameContext;
   private readonly heroAttackedEventFactory = new HeroAttackedEventFactory();
 
-  constructor(private readonly gameContext: GameContext) {}
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(strike: {
     monsterName: string;

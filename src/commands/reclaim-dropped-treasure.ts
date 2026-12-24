@@ -3,7 +3,11 @@ import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 
 export class ReclaimDroppedTreasure {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(spaceIdentifier: string): void {
     const droppedTreasure = this.gameContext.droppedTreasure;

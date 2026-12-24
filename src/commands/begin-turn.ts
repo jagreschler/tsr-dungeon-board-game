@@ -4,7 +4,11 @@ import { Turn } from "../models/turn.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
 
 export class BeginTurn {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(): void {
     if (this.shouldSkipTurn() === true) {
