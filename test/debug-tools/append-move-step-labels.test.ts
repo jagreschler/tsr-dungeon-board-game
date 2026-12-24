@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { appendMoveStepLabels } from "../../src/debug-tools/append-move-step-labels.ts";
 import { GenerateMoveHighlights } from "../../src/rendering/generate-move-highlights.ts";
 import { SVG_NAMESPACE } from "../../src/rendering/svg-namespace.ts";

@@ -14,7 +14,7 @@ The traced numbers live under `src/catalogs/map-data/`. `dungeon-traces.ts` gath
 - `src/factories/space-factory.ts` builds a room or any other space.
 - `src/models/connection.ts` is one link and its kind.
 - `src/factories/board-factory.ts` makes the graph and writes both directions.
-- `src/board/dungeon-board.ts` and `src/board/dungeon-layout.ts` are the live map.
+- `src/board/dungeon-board.ts` and `src/catalogs/dungeon-layout.ts` are the live map.
 - `src/queries/connected-spaces-query.ts` is `ConnectedSpacesQuery`. Its `call` lists every space linked to the start, including the start.
 - `src/rendering/generate-board.ts` draws the SVG.
 - `src/rendering/place-board.ts` mounts it and publishes the board events.

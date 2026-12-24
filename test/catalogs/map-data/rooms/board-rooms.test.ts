@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
-import { dungeonLayout } from "../../../../src/board/dungeon-layout.ts";
+import { dungeonLayout } from "../../../../src/catalogs/dungeon-layout.ts";
 import { SpacePlacementQuery } from "../../../../src/queries/space-placement-query.ts";
 
 const levels = [1, 2, 3, 4, 5, 6] as const;

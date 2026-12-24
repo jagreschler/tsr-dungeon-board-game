@@ -2000,3 +2000,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — The map data lives in catalogs
 
 The traced map data is a fixed list the game reads, like the card decks, so it now lives in `src/catalogs/map-data/`, with its tests in `test/catalogs/map-data/`. Only `dungeon-board.ts` and `dungeon-layout.ts` are still in `src/board/`.
+
+## 2026-12-24 — The board layout lives in catalogs
+
+`dungeonLayout` says where each space sits on the board and never changes during a game, so it now lives in `src/catalogs/dungeon-layout.ts`, next to the map data it is made from. Only `dungeon-board.ts` is still in `src/board/`.

@@ -1,5 +1,5 @@
 import { dungeonBoard } from "./board/dungeon-board.ts";
-import { dungeonLayout } from "./board/dungeon-layout.ts";
+import { dungeonLayout } from "./catalogs/dungeon-layout.ts";
 import type { DebugMode } from "./debug-tools/debug-mode.ts";
 import { everySecretDoor } from "./debug-tools/every-secret-door.ts";
 import { DungeonSession } from "./dungeon-session.ts";
