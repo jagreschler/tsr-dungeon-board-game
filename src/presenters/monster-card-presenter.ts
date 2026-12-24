@@ -7,7 +7,11 @@ import { MonsterCardAssetsQuery } from "../queries/monster-card-assets-query.ts"
 import { MonsterCardOverlay } from "../rendering/monster-card-overlay.ts";
 
 export class MonsterCardPresenter {
-  constructor(private readonly overlay: MonsterCardOverlay) {}
+  private readonly overlay: MonsterCardOverlay;
+
+  constructor(overlay: MonsterCardOverlay) {
+    this.overlay = overlay;
+  }
 
   listenForMonsterCardDrawn(eventBus: EventBus): void {
     listen(eventBus, MonsterCardDrawn, (event) => {
