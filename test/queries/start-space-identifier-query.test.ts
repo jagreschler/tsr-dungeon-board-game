@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { buildBoard } from "../../src/board/build-board.ts";
+import { buildBoard } from "../../src/factories/board-factory.ts";
 import { createSpace } from "../../src/factories/space-factory.ts";
 import { StartSpaceIdentifierQuery } from "../../src/queries/start-space-identifier-query.ts";
 
