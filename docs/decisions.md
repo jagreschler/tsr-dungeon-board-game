@@ -2024,3 +2024,7 @@ The tests for the live board and its map moved from `test/board/` to `test/catal
 ## 2026-12-24 — The box outline lives in factories
 
 `boxOutline` takes a position and a size and returns the four corners of a rectangle in one call. That makes it a factory function, so it now lives in `src/factories/box-outline-factory.ts`, next to `space-placement-factory.ts`. It is not a builder: a builder puts something together over several steps and hands it over at the end.
+
+## 2026-12-24 — Pieces are made in factories
+
+`createPiece` and `placePieceOnSpace` each make a `Piece` in one call, so they now live in `src/factories/piece-factory.ts`. `placePieceOnSpace` does not change the piece it is given; it returns a new one standing on the new space. `src/models/piece.ts` holds only the `Piece` type.

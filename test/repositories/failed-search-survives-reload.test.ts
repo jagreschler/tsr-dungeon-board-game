@@ -5,7 +5,7 @@ import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { EVENT_OVERLAY_DRAWN, OverlayDrawn } from "../../src/events/overlay-drawn.ts";
-import { createPiece } from "../../src/models/piece.ts";
+import { createPiece } from "../../src/factories/piece-factory.ts";
 import { FixedDie, MemoryDoorStore } from "../support/secret-door-search-fixture.ts";
 
 describe("secret door search", () => {

@@ -1,3 +1,3 @@
-import { createPiece } from "./piece.ts";
+import { createPiece } from "../factories/piece-factory.ts";
 
 export const heroPiece = createPiece("hero", "hero", "main-staircase");

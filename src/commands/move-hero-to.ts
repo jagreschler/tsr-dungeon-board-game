@@ -4,7 +4,8 @@ import { OccupiedLevel1RoomQuery } from "../queries/occupied-level-1-room-query.
 import { ChangePieceLocation } from "./change-piece-location.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
-import { placePieceOnSpace, type Piece } from "../models/piece.ts";
+import { placePieceOnSpace } from "../factories/piece-factory.ts";
+import type { Piece } from "../models/piece.ts";
 
 export class MoveHeroTo {
   private readonly gameContext: GameContext;

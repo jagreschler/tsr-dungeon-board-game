@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPiece, placePieceOnSpace } from "../../src/models/piece.ts";
+import { createPiece, placePieceOnSpace } from "../../src/factories/piece-factory.ts";
 
 describe("piece", () => {
   it("records a kind and the space the piece sits on", () => {

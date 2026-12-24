@@ -4,7 +4,7 @@ import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
 import type { Die } from "../../src/models/die.ts";
-import { createPiece } from "../../src/models/piece.ts";
+import { createPiece } from "../../src/factories/piece-factory.ts";
 import { SecretDoorSearchPanel } from "../../src/rendering/secret-door-search-panel.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
