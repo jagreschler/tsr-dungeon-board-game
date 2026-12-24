@@ -4,7 +4,11 @@ import { TreasureReclaimed } from "../events/treasure-reclaimed.ts";
 import { TreasureCardOverlay } from "../rendering/treasure-card-overlay.ts";
 
 export class TreasureCardPresenter {
-  constructor(private readonly overlay: TreasureCardOverlay) {}
+  private readonly overlay: TreasureCardOverlay;
+
+  constructor(overlay: TreasureCardOverlay) {
+    this.overlay = overlay;
+  }
 
   listenForTreasureFound(dealer: EventTarget): void {
     listen(dealer, TreasureFound, (event) => {
