@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MonsterCardDealer } from "../../src/event-handlers/monster-card-dealer.ts";
 import { SaveMonsterInPlayListener } from "../../src/event-handlers/save-monster-in-play-listener.ts";
+import type { EventBus } from "../../src/events/event-bus.ts";
 import { HeroMoved } from "../../src/events/hero-moved.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { RoomEntered } from "../../src/events/room-entered.ts";
@@ -22,10 +23,7 @@ function savedMonster(store: MemoryStore): unknown {
   return JSON.parse(raw);
 }
 
-function startDealer(store: MemoryStore): {
-  dealer: MonsterCardDealer;
-  eventBus: ReturnType<typeof buildGameContextForTest>["eventBus"];
-} {
+function eventBusWithDealer(store: MemoryStore): EventBus {
   const gameContext = buildGameContextForTest(new FairDie(), {
     monsterInPlayStore: store,
   });
@@ -36,15 +34,15 @@ function startDealer(store: MemoryStore): {
   dealer.listenForTurnBegan();
   const saveMonsterInPlayListener = new SaveMonsterInPlayListener(gameContext);
   saveMonsterInPlayListener.listenForMonsterCardEvents();
-  return { dealer, eventBus: gameContext.eventBus };
+  return gameContext.eventBus;
 }
 
 describe("the monster in play", () => {
   it("is saved when the hero enters a monster room", () => {
     const store = new MemoryStore();
-    const started = startDealer(store);
+    const eventBus = eventBusWithDealer(store);
     const roomEntered = new RoomEntered("monster", roomIdentifier);
-    started.eventBus.publish(roomEntered);
+    eventBus.publish(roomEntered);
 
     expect(savedMonster(store)).toEqual({
       monster: {
@@ -57,11 +55,11 @@ describe("the monster in play", () => {
 
   it("is saved with mustFight false when a new turn begins", () => {
     const store = new MemoryStore();
-    const started = startDealer(store);
+    const eventBus = eventBusWithDealer(store);
     const roomEntered = new RoomEntered("monster", roomIdentifier);
-    started.eventBus.publish(roomEntered);
+    eventBus.publish(roomEntered);
     const turnBegan = new TurnBegan();
-    started.eventBus.publish(turnBegan);
+    eventBus.publish(turnBegan);
 
     expect(savedMonster(store)).toEqual({
       monster: {
@@ -74,27 +72,27 @@ describe("the monster in play", () => {
 
   it("is saved as none when the monster is killed", () => {
     const store = new MemoryStore();
-    const started = startDealer(store);
+    const eventBus = eventBusWithDealer(store);
     const roomEntered = new RoomEntered("monster", roomIdentifier);
-    started.eventBus.publish(roomEntered);
+    eventBus.publish(roomEntered);
     const killed = new MonsterKilled("Skeleton", roomIdentifier, 8, 4);
-    started.eventBus.publish(killed);
+    eventBus.publish(killed);
 
     expect(savedMonster(store)).toEqual({ monster: null });
   });
 
   it("is saved as none when the hero walks away", () => {
     const store = new MemoryStore();
-    const started = startDealer(store);
+    const eventBus = eventBusWithDealer(store);
     const roomEntered = new RoomEntered("monster", roomIdentifier);
-    started.eventBus.publish(roomEntered);
+    eventBus.publish(roomEntered);
     const moved = new HeroMoved(
       "hero",
       roomIdentifier,
       "main-staircase",
       "step",
     );
-    started.eventBus.publish(moved);
+    eventBus.publish(moved);
 
     expect(savedMonster(store)).toEqual({ monster: null });
   });

@@ -15,23 +15,8 @@ export function writeMonsterInPlayToStore(
   store: MonsterInPlayStore,
   monsterInPlay: MonsterInPlay | undefined,
 ): void {
-  if (monsterInPlay === undefined) {
-    const storedMonsterInPlay: StoredMonsterInPlay = { monster: null };
-    store.setItem(
-      MONSTER_IN_PLAY_STORAGE_KEY,
-      JSON.stringify(storedMonsterInPlay),
-    );
-    return;
-  }
-
-  const storedMonster: MonsterInPlay = {
-    monsterName: monsterInPlay.monsterName,
-    spaceIdentifier: monsterInPlay.spaceIdentifier,
-    mustFight: monsterInPlay.mustFight,
-  };
-  const storedMonsterInPlay: StoredMonsterInPlay = {
-    monster: storedMonster,
-  };
+  const monster = monsterInPlay === undefined ? null : monsterInPlay;
+  const storedMonsterInPlay: StoredMonsterInPlay = { monster };
   store.setItem(
     MONSTER_IN_PLAY_STORAGE_KEY,
     JSON.stringify(storedMonsterInPlay),
