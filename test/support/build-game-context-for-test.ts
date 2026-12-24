@@ -2,7 +2,7 @@ import type { Board } from "../../src/models/board.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import type { GameContext } from "../../src/contexts/game-context.ts";
 import { EventBus } from "../../src/events/event-bus.ts";
-import { ClearedRooms } from "../../src/models/cleared-rooms.ts";
+import { ClearedRooms } from "../../src/repositories/cleared-rooms.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { FairDie, type Die } from "../../src/models/die.ts";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";

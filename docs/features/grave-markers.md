@@ -9,7 +9,7 @@ Cleared rooms are saved through `clearedRoomStore` on `GameContext`. `ClearedRoo
 - `src/rendering/grave-markers.ts` listens for `RoomCleared` on the event bus and paints when the overlay is drawn.
 - `src/rendering/append-grave-marker.ts` draws one marker on a room.
 - `src/rendering/place-board.ts` starts that drawing before the first picture.
-- `src/models/cleared-rooms.ts` is the list it reads. It takes `clearedRoomStore` and does not listen.
+- `src/repositories/cleared-rooms.ts` is the list it reads. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
 - `src/event-handlers/mark-room-cleared-listener.ts` hears the kill and calls that command. The fight and movement rules are unchanged.
 - `test/rendering/killing-a-room-monster-shows-a-grave-marker.test.ts` proves a room kill.

@@ -1,8 +1,8 @@
-import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
+import type { ClearedRoomStore } from "./cleared-room-repository.ts";
 import {
   readClearedRoomsFromStore,
   writeClearedRoomsToStore,
-} from "../repositories/cleared-room-repository.ts";
+} from "./cleared-room-repository.ts";
 
 export class ClearedRooms {
   private readonly identifiers = new Set<string>();

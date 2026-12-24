@@ -9,7 +9,7 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import { ClearedRooms } from "../models/cleared-rooms.ts";
+import { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../models/dropped-treasure.ts";

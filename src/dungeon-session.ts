@@ -12,7 +12,7 @@ import {
   type PreparedDungeonSession,
 } from "./factories/prepare-dungeon-session.ts";
 import type { CharacterClass } from "./models/character-class.ts";
-import type { ClearedRooms } from "./models/cleared-rooms.ts";
+import type { ClearedRooms } from "./repositories/cleared-rooms.ts";
 import type { Deck } from "./models/deck.ts";
 import type { Die } from "./models/die.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";

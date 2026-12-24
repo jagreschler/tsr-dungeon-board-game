@@ -2,7 +2,7 @@ import { buildBoard } from "../../src/factories/board-factory.ts";
 import type { Board } from "../../src/models/board.ts";
 import { createConnection } from "../../src/factories/connection-factory.ts";
 import { createRoom, createSpace } from "../../src/factories/space-factory.ts";
-import type { ClearedRooms } from "../../src/models/cleared-rooms.ts";
+import type { ClearedRooms } from "../../src/repositories/cleared-rooms.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { SpacesAHeroCanMoveToQuery } from "../../src/queries/spaces-a-hero-can-move-to-query.ts";
 import type { ClearedRoomStore } from "../../src/repositories/cleared-room-repository.ts";
