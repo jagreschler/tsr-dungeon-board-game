@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
 import { TreasureDropListener } from "../../src/event-handlers/treasure-drop-listener.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
+import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 
 const roomIdentifier = "green-room";
@@ -28,12 +29,14 @@ describe("light wound", () => {
     hero.receive(rich);
     hero.receive(cheap);
     hero.receive(low);
-    const gameContext = buildGameContextForTest();
-    const eventBus = gameContext.eventBus;
-    const droppedTreasureStore = gameContext.droppedTreasureStore;
+    const droppedTreasureStore = new MemoryStore();
     const dropped = new DroppedTreasure(droppedTreasureStore);
-    const treasureDrop = new TreasureDrop(hero, dropped, eventBus);
-    const listener = new TreasureDropListener(treasureDrop, eventBus);
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      heroTreasure: hero,
+      droppedTreasure: dropped,
+    });
+    const eventBus = gameContext.eventBus;
+    const listener = new TreasureDropListener(gameContext);
     listener.listenForHeroHarmEvents();
 
     const wound = new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5);

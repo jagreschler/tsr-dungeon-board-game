@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/models/board.ts";
 import { createRoom } from "../../src/factories/space-factory.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
-import { TreasureDrop } from "../../src/commands/treasure-drop.ts";
 import { DiscoverNewTreasureListener } from "../../src/event-handlers/discover-new-treasure-listener.ts";
 import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim-dropped-treasure-listener.ts";
 import { TreasureDropListener } from "../../src/event-handlers/treasure-drop-listener.ts";
@@ -62,10 +61,8 @@ describe("dropped treasure", () => {
       treasureDecks: decks,
       heroTreasure: hero,
     });
-    const dropped = gameContext.droppedTreasure;
     const eventBus = gameContext.eventBus;
-    const treasureDrop = new TreasureDrop(hero, dropped, eventBus);
-    const listener = new TreasureDropListener(treasureDrop, eventBus);
+    const listener = new TreasureDropListener(gameContext);
     listener.listenForHeroHarmEvents();
     const wound = new HeroLightlyWounded("Goblins", roomIdentifier, 2, 5);
     eventBus.publish(wound);

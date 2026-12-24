@@ -3,7 +3,7 @@ import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { TreasureDropped } from "../events/treasure-dropped.ts";
 
-type CardsDropped = "all" | "half" | "one";
+export type CardsDropped = "all" | "half" | "one";
 
 export class TreasureDrop {
   private readonly heroTreasure: HeroTreasure;

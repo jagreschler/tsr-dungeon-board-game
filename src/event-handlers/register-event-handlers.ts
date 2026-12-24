@@ -1,4 +1,3 @@
-import { TreasureDrop } from "../commands/treasure-drop.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
 import { DiscoverNewTreasureListener } from "./discover-new-treasure-listener.ts";
@@ -36,13 +35,8 @@ export function registerEventHandlers(
   );
   respondToHeroAttackListener.listenForMonsterSurvived();
   const eventBus = gameContext.eventBus;
-  const treasureDrop = new TreasureDrop(
-    gameContext.heroTreasure,
-    gameContext.droppedTreasure,
-    eventBus,
-  );
-  const treasureDrops = new TreasureDropListener(treasureDrop, eventBus);
-  treasureDrops.listenForHeroHarmEvents();
+  const treasureDropListener = new TreasureDropListener(gameContext);
+  treasureDropListener.listenForHeroHarmEvents();
   const forgetSecretDoorsListener = new ForgetSecretDoorsListener(gameContext);
   forgetSecretDoorsListener.listenForHeroKilled(eventBus, pieceIdentifier);
   const skippedTurn = new SkippedTurnListener(gameContext);

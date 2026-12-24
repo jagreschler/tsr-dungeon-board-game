@@ -1968,3 +1968,7 @@ Ten event handlers no longer build a command in the constructor or keep it on a 
 ## 2026-12-24 — The attack command is created when Attack is clicked
 
 The fight panel no longer receives a `HeroAttackMonster` built at session start. A command is used once, so the panel creates it when Attack is clicked and throws it away after the roll.
+
+## 2026-12-24 — The treasure drop command is created when the hero is hurt
+
+`TreasureDropListener` no longer keeps a `TreasureDrop` built at startup. A command is used once, so the listener creates it when a hero-harm event arrives and calls it there.
