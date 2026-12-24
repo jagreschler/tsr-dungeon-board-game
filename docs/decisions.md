@@ -1992,3 +1992,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — The board builder lives in factories
 
 `buildBoard` makes a board, so it belongs with the other functions that build models. The file is now `src/factories/board-factory.ts`, next to `connection-factory.ts` and `space-factory.ts`. The live map, its layout, `index.ts`, and `map-data/` are still in `src/board/`.
+
+## 2026-12-24 — The unused board index is gone
+
+`src/board/index.ts` only passed along exports from other files, and nothing imported it. Callers import each file directly. `dungeon-board.ts`, `dungeon-layout.ts` and `map-data/` are still in `src/board/`.
