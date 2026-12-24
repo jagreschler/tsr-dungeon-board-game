@@ -2,8 +2,8 @@ import {
   readDroppedTreasureFromStore,
   writeDroppedTreasureToStore,
   type DroppedTreasureStore,
-} from "../repositories/dropped-treasure-repository.ts";
-import type { TreasureCard } from "./treasure-card.ts";
+} from "./dropped-treasure-repository.ts";
+import type { TreasureCard } from "../models/treasure-card.ts";
 
 export class DroppedTreasure {
   private readonly cardsByRoom = new Map<string, TreasureCard[]>();

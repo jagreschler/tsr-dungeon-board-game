@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { DroppedTreasure } from "../../src/repositories/dropped-treasure.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";

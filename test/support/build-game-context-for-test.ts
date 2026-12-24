@@ -5,7 +5,7 @@ import { EventBus } from "../../src/events/event-bus.ts";
 import { ClearedRooms } from "../../src/repositories/cleared-rooms.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { FairDie, type Die } from "../../src/models/die.ts";
-import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { DroppedTreasure } from "../../src/repositories/dropped-treasure.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { SeatedPlayer } from "../../src/models/seated-player.ts";
 import { SecretDoorsFoundRepository } from "../../src/repositories/secret-doors-found-repository.ts";

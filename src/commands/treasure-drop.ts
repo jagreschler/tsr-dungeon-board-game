@@ -1,4 +1,4 @@
-import type { DroppedTreasure } from "../models/dropped-treasure.ts";
+import type { DroppedTreasure } from "../repositories/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { TreasureDropped } from "../events/treasure-dropped.ts";
