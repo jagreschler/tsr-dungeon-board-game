@@ -2036,3 +2036,7 @@ The hero's cards used to live only in memory, so a refresh lost all the gold whi
 ## 2026-12-24 — The hero stays put after a refresh
 
 The hero's space was already saved under `board.positions`, but loading the game wrote the Main Staircase over it every time. Now `SavedSpaceQuery` looks for the saved space first, and the hero is placed on the starting space only when nothing is saved or the saved space is no longer on the board.
+
+## 2026-12-24 — The monster in play is saved
+
+The monster the hero is facing used to live only inside `MonsterCardDealer`, so a refresh forgot it. Now it sits on the game context as `monsterInPlay`, and `SaveMonsterInPlayListener` runs the `SaveMonsterInPlay` command each time a monster card is drawn, replayed, or returned. It is saved under `dungeon.monster-in-play`. `mustFight` is true for a card that was just drawn and false once a new turn has begun, because the hero may then walk away. Nothing reads the saved monster yet; bringing it back after a refresh is the next change.
