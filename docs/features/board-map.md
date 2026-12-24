@@ -20,6 +20,7 @@ The traced numbers live under `src/board/map-data/`. `dungeon-traces.ts` gathers
 - `src/rendering/place-board.ts` mounts it and publishes the board events.
 - `src/presenters/space-presenter.ts` is the hover text.
 - `src/queries/space-query.ts` finds a space by identifier.
+- `src/queries/start-space-identifier-query.ts` finds the start space identifier.
 - `src/queries/space-placement-query.ts` finds where a space sits.
 - `src/queries/spaces-by-kind-query.ts` lists spaces of one kind.
 - `src/queries/occupied-level-1-room-query.ts` says whether a space is a Level 1 room.

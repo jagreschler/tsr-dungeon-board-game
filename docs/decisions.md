@@ -1936,3 +1936,7 @@ Four board lookup helpers moved out of `src/board/` and became query classes in 
 ## 2026-12-19 — Connection builder moves into the factories folder
 
 `createConnection` moved from `src/models/connection.ts` into `src/factories/connection-factory.ts`, so the model file stays pure data types.
+
+## 2026-12-23 — Start-space lookup becomes a query class
+
+The start-space lookup left `src/board/start-space-identifier.ts` and became `StartSpaceIdentifierQuery` in `src/queries/`. `SendHeroToStart` asks that query for the start identifier. The old function file is gone.
