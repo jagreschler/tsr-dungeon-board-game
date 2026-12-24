@@ -1,5 +1,8 @@
-import type { TreasureDrop } from "../commands/treasure-drop.ts";
-import type { EventBus } from "../events/event-bus.ts";
+import {
+  TreasureDrop,
+  type CardsDropped,
+} from "../commands/treasure-drop.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
@@ -7,38 +10,40 @@ import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { HeroStunned } from "../events/hero-stunned.ts";
 
 export class TreasureDropListener {
-  private readonly treasureDrop: TreasureDrop;
-  private readonly eventBus: EventBus;
+  private readonly gameContext: GameContext;
 
-  constructor(treasureDrop: TreasureDrop, eventBus: EventBus) {
-    this.treasureDrop = treasureDrop;
-    this.eventBus = eventBus;
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
   }
 
   listenForHeroHarmEvents(): void {
-    listen(this.eventBus, HeroKilled, (event) => {
-      this.dropAll(event.spaceIdentifier);
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, HeroKilled, (event) => {
+      this.dropTreasure("all", event.spaceIdentifier);
     });
-    listen(this.eventBus, HeroSeriouslyWounded, (event) => {
-      this.dropHalf(event.spaceIdentifier);
+    listen(eventBus, HeroSeriouslyWounded, (event) => {
+      this.dropTreasure("half", event.spaceIdentifier);
     });
-    listen(this.eventBus, HeroLightlyWounded, (event) => {
-      this.dropOne(event.spaceIdentifier);
+    listen(eventBus, HeroLightlyWounded, (event) => {
+      this.dropTreasure("one", event.spaceIdentifier);
     });
-    listen(this.eventBus, HeroStunned, (event) => {
-      this.dropOne(event.spaceIdentifier);
+    listen(eventBus, HeroStunned, (event) => {
+      this.dropTreasure("one", event.spaceIdentifier);
     });
   }
 
-  private dropAll(spaceIdentifier: string): void {
-    this.treasureDrop.apply("all", spaceIdentifier);
-  }
-
-  private dropHalf(spaceIdentifier: string): void {
-    this.treasureDrop.apply("half", spaceIdentifier);
-  }
-
-  private dropOne(spaceIdentifier: string): void {
-    this.treasureDrop.apply("one", spaceIdentifier);
+  private dropTreasure(
+    cardsDropped: CardsDropped,
+    spaceIdentifier: string,
+  ): void {
+    const heroTreasure = this.gameContext.heroTreasure;
+    const droppedTreasure = this.gameContext.droppedTreasure;
+    const eventBus = this.gameContext.eventBus;
+    const treasureDropCommand = new TreasureDrop(
+      heroTreasure,
+      droppedTreasure,
+      eventBus,
+    );
+    treasureDropCommand.apply(cardsDropped, spaceIdentifier);
   }
 }
