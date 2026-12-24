@@ -5,17 +5,16 @@ import { listen } from "../events/listen.ts";
 
 export class StopAtUnfoundSecretDoor {
   private readonly gameContext: GameContext;
-  private readonly stopAtSecretDoorCommand: StopAtSecretDoor;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.stopAtSecretDoorCommand = new StopAtSecretDoor(gameContext);
   }
 
   listenForHeroMoved(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, HeroMoved, (event) => {
-      this.stopAtSecretDoorCommand.call(
+      const stopAtSecretDoorCommand = new StopAtSecretDoor(this.gameContext);
+      stopAtSecretDoorCommand.call(
         event.pieceIdentifier,
         event.spaceIdentifier,
         event.cause,

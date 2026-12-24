@@ -5,17 +5,16 @@ import { MonsterKilled } from "../events/monster-killed.ts";
 
 export class MarkRoomClearedListener {
   private readonly gameContext: GameContext;
-  private readonly markRoomClearedCommand: MarkRoomCleared;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.markRoomClearedCommand = new MarkRoomCleared(gameContext);
   }
 
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
-      this.markRoomClearedCommand.call(event.spaceIdentifier);
+      const markRoomClearedCommand = new MarkRoomCleared(this.gameContext);
+      markRoomClearedCommand.call(event.spaceIdentifier);
     });
   }
 }

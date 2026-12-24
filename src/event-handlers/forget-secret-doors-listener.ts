@@ -5,15 +5,16 @@ import { HeroKilled } from "../events/hero-killed.ts";
 import { listen } from "../events/listen.ts";
 
 export class ForgetSecretDoorsListener {
-  private readonly forgetSecretDoorsCommand: ForgetSecretDoors;
+  private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
-    this.forgetSecretDoorsCommand = new ForgetSecretDoors(gameContext);
+    this.gameContext = gameContext;
   }
 
   listenForHeroKilled(eventBus: EventBus, playerIdentifier: string): void {
     listen(eventBus, HeroKilled, () => {
-      this.forgetSecretDoorsCommand.call(playerIdentifier);
+      const forgetSecretDoorsCommand = new ForgetSecretDoors(this.gameContext);
+      forgetSecretDoorsCommand.call(playerIdentifier);
     });
   }
 }

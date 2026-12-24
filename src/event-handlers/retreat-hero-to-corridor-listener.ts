@@ -6,10 +6,10 @@ import { listen } from "../events/listen.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 
 export class RetreatHeroToCorridorListener {
-  private readonly retreatHeroToCorridorCommand: RetreatHeroToCorridor;
+  private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
-    this.retreatHeroToCorridorCommand = new RetreatHeroToCorridor(gameContext);
+    this.gameContext = gameContext;
   }
 
   listenForHeroLightlyWounded(
@@ -18,7 +18,10 @@ export class RetreatHeroToCorridorListener {
     usableSecretDoors: () => readonly SecretDoor[],
   ): void {
     listen(eventBus, HeroLightlyWounded, (event) => {
-      this.retreatHeroToCorridorCommand.call(
+      const retreatHeroToCorridorCommand = new RetreatHeroToCorridor(
+        this.gameContext,
+      );
+      retreatHeroToCorridorCommand.call(
         event.spaceIdentifier,
         pieceIdentifier,
         usableSecretDoors,
