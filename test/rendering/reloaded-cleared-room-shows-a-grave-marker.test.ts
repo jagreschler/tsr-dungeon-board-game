@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { MemoryClearedRoomStore } from "../support/cleared-room-reload-fixture.ts";
 import {
   armedFight,
@@ -15,7 +16,9 @@ describe("a room cleared before a reload", () => {
     const store = new MemoryClearedRoomStore();
     const roomIdentifier = spaceIdentifierOf("room");
     const first = armedFight(store);
-    first.fight.call({
+    const gameContext = first.session.gameContext;
+    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
+    heroAttackMonsterCommand.call({
       monsterName: first.monsterName,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",

@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { monsterSlug } from "../../src/queries/monster-card-assets-query.ts";
 import { Deck } from "../../src/models/deck.ts";
@@ -16,8 +14,6 @@ afterEach(() => {
 describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
     const monsterDeck = new Deck(["Skeleton"]);
-    const gameContext = buildGameContextForTest();
-    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck,
     });
@@ -26,7 +22,6 @@ describe("monster encounter clip", () => {
       dungeonBoard,
       dungeonLayout,
       monsterDeck,
-      fight,
     );
     document.body.append(svg);
     const highlight = svg.querySelector(

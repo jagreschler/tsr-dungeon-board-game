@@ -1,13 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { MonsterCardPreviewListener } from "../../src/event-handlers/monster-card-preview-listener.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
 afterEach(() => {
@@ -25,14 +23,11 @@ describe("MonsterCardPreviewListener", () => {
       const eventBus = sessionContext.eventBus;
       new MonsterCardPreviewListener().listenForOverlayDrawn(eventBus);
     }
-    const gameContext = buildGameContextForTest();
-    const fight = new HeroAttackMonster(gameContext);
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      fight,
     );
     document.body.append(svg);
 

@@ -21,7 +21,6 @@ export function placeBoard(
     session.board,
     session.layout,
     session.monsterDeck,
-    session.fight,
   );
   const board = playOverlay.element();
   host.append(board);

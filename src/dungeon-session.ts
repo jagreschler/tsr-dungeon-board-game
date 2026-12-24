@@ -2,7 +2,6 @@ import type { Board } from "./models/board.ts";
 import type { BoardLayout } from "./models/space-placement.ts";
 import { BeginTurn } from "./commands/begin-turn.ts";
 import { ChangePieceLocation } from "./commands/change-piece-location.ts";
-import type { HeroAttackMonster } from "./commands/hero-attack-monster.ts";
 import { moveHeroTo } from "./commands/move-hero-to.ts";
 import { SearchSecretDoor } from "./commands/search-secret-door.ts";
 import type { GameContext } from "./contexts/game-context.ts";
@@ -69,10 +68,6 @@ export class DungeonSession {
 
   get heroTreasure(): HeroTreasure {
     return this.preparedDungeonSession.heroTreasure;
-  }
-
-  get fight(): HeroAttackMonster {
-    return this.preparedDungeonSession.fight;
   }
 
   get characterClass(): CharacterClass {

@@ -1,13 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
 import type { Die } from "../../src/models/die.ts";
 import { createPiece } from "../../src/models/piece.ts";
 import { SecretDoorSearchPanel } from "../../src/rendering/secret-door-search-panel.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 
 class FixedDie implements Die {
@@ -42,14 +40,11 @@ describe("secret door search panel", () => {
     document.body.append(panel);
     const view = new SecretDoorSearchPanel(panel, session);
     view.listenForSearchEvents();
-    const gameContext = buildGameContextForTest();
-    const fight = new HeroAttackMonster(gameContext);
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,
       dungeonLayout,
       new Deck([]),
-      fight,
     );
 
     const search = panel.querySelector("[data-search-secret-door]");

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import {
   armedFight,
   mountBoard,
@@ -15,7 +16,9 @@ describe("killing a room monster", () => {
     const armed = armedFight();
     const svg = mountBoard(armed.session);
 
-    armed.fight.call({
+    const gameContext = armed.session.gameContext;
+    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
+    heroAttackMonsterCommand.call({
       monsterName: armed.monsterName,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",
