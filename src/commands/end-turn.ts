@@ -3,7 +3,11 @@ import { TurnEnded } from "../events/turn-ended.ts";
 import { writeTurnToStore } from "../repositories/turn-repository.ts";
 
 export class EndTurn {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(): void {
     const turn = this.gameContext.turn;

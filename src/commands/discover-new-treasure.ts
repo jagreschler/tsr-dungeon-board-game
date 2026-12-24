@@ -4,7 +4,11 @@ import { TreasureFound } from "../events/treasure-found.ts";
 import type { TreasureCard } from "../models/treasure-card.ts";
 
 export class DiscoverNewTreasure {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(spaceIdentifier: string): void {
     const board = this.gameContext.board;

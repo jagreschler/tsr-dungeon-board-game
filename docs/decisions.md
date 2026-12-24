@@ -1944,3 +1944,7 @@ The start-space lookup left `src/board/start-space-identifier.ts` and became `St
 ## 2026-12-23 — SendHeroToStart spells out its constructor
 
 `SendHeroToStart` writes its `gameContext` field in the class and assigns it in the constructor, so the field is not hidden in the parameter list. The piece-location command is created inside `call`, because that command is used once.
+
+## 2026-12-23 — Every command spells out its constructor
+
+The remaining seven commands now declare `gameContext` as a field and assign it in the constructor. No command hides a field in its constructor's parameter list anymore.

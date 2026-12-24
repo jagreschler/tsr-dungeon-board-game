@@ -2,7 +2,11 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { RoomCleared } from "../events/room-cleared.ts";
 
 export class MarkRoomCleared {
-  constructor(private readonly gameContext: GameContext) {}
+  private readonly gameContext: GameContext;
+
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
+  }
 
   call(spaceIdentifier: string): void {
     const clearedRooms = this.gameContext.clearedRooms;
