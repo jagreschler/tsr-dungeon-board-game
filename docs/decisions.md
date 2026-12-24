@@ -1976,3 +1976,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — TreasureDrop runs with call
 
 `TreasureDrop` used `apply` while every other command uses `call`. The method is now `call`, so every command runs the same way. The drop itself is unchanged.
+
+## 2026-12-24 — MoveHeroTo is a command class
+
+`moveHeroTo` was the last command that was a plain function. It is now `MoveHeroTo`, created when the hero moves and run with `call`. The move still places the piece, writes the location, then publishes `RoomEntered` when that room needs a fight.

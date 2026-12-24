@@ -1,8 +1,7 @@
 import type { Board } from "./models/board.ts";
 import type { BoardLayout } from "./models/space-placement.ts";
 import { BeginTurn } from "./commands/begin-turn.ts";
-import { ChangePieceLocation } from "./commands/change-piece-location.ts";
-import { moveHeroTo } from "./commands/move-hero-to.ts";
+import { MoveHeroTo } from "./commands/move-hero-to.ts";
 import { SearchSecretDoor } from "./commands/search-secret-door.ts";
 import type { GameContext } from "./contexts/game-context.ts";
 import type { EventBus } from "./events/event-bus.ts";
@@ -100,14 +99,12 @@ export class DungeonSession {
   }
 
   moveTo(spaceIdentifier: string, cause: HeroMovedCause = "step"): void {
-    const changePieceLocationCommand = new ChangePieceLocation(
-      this.gameContext,
-    );
-    moveHeroTo({
-      ...this.buildHeroState(),
+    const piece = this.pieceOnBoard();
+    const moveHeroToCommand = new MoveHeroTo(this.gameContext);
+    moveHeroToCommand.call({
+      piece,
       spaceIdentifier,
       cause,
-      changePieceLocationCommand,
       storePiece: (moved) => {
         this.preparedDungeonSession.piece = moved;
       },

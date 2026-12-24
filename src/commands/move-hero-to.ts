@@ -1,49 +1,51 @@
-import type { Board } from "../models/board.ts";
+import type { GameContext } from "../contexts/game-context.ts";
 import { SpaceQuery } from "../queries/space-query.ts";
 import { OccupiedLevel1RoomQuery } from "../queries/occupied-level-1-room-query.ts";
-import type { ChangePieceLocation } from "../commands/change-piece-location.ts";
-import type { EventBus } from "../events/event-bus.ts";
+import { ChangePieceLocation } from "./change-piece-location.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 
-export function moveHeroTo(input: {
-  board: Board;
-  piece: Piece;
-  clearedRooms: ClearedRooms;
-  eventBus: EventBus;
-  spaceIdentifier: string;
-  cause: HeroMovedCause;
-  changePieceLocationCommand: ChangePieceLocation;
-  storePiece: (piece: Piece) => void;
-}): void {
-  const piece = placePieceOnSpace(input.piece, input.spaceIdentifier);
-  input.storePiece(piece);
-  input.changePieceLocationCommand.call(
-    piece.identifier,
-    piece.spaceIdentifier,
-    input.cause,
-  );
-  publishMonsterRoom(input);
-}
+export class MoveHeroTo {
+  private readonly gameContext: GameContext;
 
-function publishMonsterRoom(input: {
-  board: Board;
-  clearedRooms: ClearedRooms;
-  eventBus: EventBus;
-  spaceIdentifier: string;
-}): void {
-  const spaceQuery = new SpaceQuery(input.board);
-  const space = spaceQuery.call(input.spaceIdentifier);
-  const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
-  if (occupiedLevel1RoomQuery.call(space) === false) {
-    return;
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
   }
-  if (input.clearedRooms.has(input.spaceIdentifier) === true) {
-    return;
+
+  call(move: {
+    piece: Piece;
+    spaceIdentifier: string;
+    cause: HeroMovedCause;
+    storePiece: (piece: Piece) => void;
+  }): void {
+    const piece = placePieceOnSpace(move.piece, move.spaceIdentifier);
+    move.storePiece(piece);
+    const changePieceLocationCommand = new ChangePieceLocation(
+      this.gameContext,
+    );
+    changePieceLocationCommand.call(
+      piece.identifier,
+      piece.spaceIdentifier,
+      move.cause,
+    );
+    this.publishMonsterRoom(move.spaceIdentifier);
   }
-  const eventBus = input.eventBus;
-  const roomEntered = new RoomEntered("monster", input.spaceIdentifier);
-  eventBus.publish(roomEntered);
+
+  private publishMonsterRoom(spaceIdentifier: string): void {
+    const board = this.gameContext.board;
+    const clearedRooms = this.gameContext.clearedRooms;
+    const eventBus = this.gameContext.eventBus;
+    const spaceQuery = new SpaceQuery(board);
+    const space = spaceQuery.call(spaceIdentifier);
+    const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
+    if (occupiedLevel1RoomQuery.call(space) === false) {
+      return;
+    }
+    if (clearedRooms.has(spaceIdentifier) === true) {
+      return;
+    }
+    const roomEntered = new RoomEntered("monster", spaceIdentifier);
+    eventBus.publish(roomEntered);
+  }
 }
