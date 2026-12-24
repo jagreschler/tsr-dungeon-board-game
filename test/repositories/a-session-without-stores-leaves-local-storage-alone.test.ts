@@ -7,6 +7,7 @@ import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { createPiece } from "../../src/factories/piece-factory.ts";
 import { CLEARED_ROOMS_STORAGE_KEY } from "../../src/repositories/cleared-room-repository.ts";
 import { DROPPED_TREASURE_STORAGE_KEY } from "../../src/repositories/dropped-treasure-repository.ts";
+import { HERO_TREASURE_STORAGE_KEY } from "../../src/repositories/hero-treasure-repository.ts";
 import { SECRET_DOOR_DISCOVERERS_STORAGE_KEY } from "../../src/repositories/secret-door-discoverers-repository.ts";
 import { TURN_STORAGE_KEY } from "../../src/repositories/turn-repository.ts";
 import {
@@ -68,6 +69,7 @@ describe("a session built without stores", () => {
     expect(session.clearedRooms.has(secret.fromSpaceIdentifier)).toBe(true);
     expect(window.localStorage.getItem(CLEARED_ROOMS_STORAGE_KEY)).toBe(null);
     expect(window.localStorage.getItem(DROPPED_TREASURE_STORAGE_KEY)).toBe(null);
+    expect(window.localStorage.getItem(HERO_TREASURE_STORAGE_KEY)).toBe(null);
     expect(window.localStorage.getItem(SECRET_DOOR_DISCOVERERS_STORAGE_KEY)).toBe(
       null,
     );

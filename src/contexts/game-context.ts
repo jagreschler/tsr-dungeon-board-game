@@ -11,6 +11,7 @@ import type { Turn } from "../models/turn.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
+import type { HeroTreasureStore } from "../repositories/hero-treasure-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 
 export type GameContext = {
@@ -19,6 +20,7 @@ export type GameContext = {
   boardPositionStore: BoardPositionStore;
   clearedRoomStore: ClearedRoomStore;
   droppedTreasureStore: DroppedTreasureStore;
+  heroTreasureStore: HeroTreasureStore;
   doorStore: DoorStore;
   board: Board;
   treasureDecks: TreasureDecks;

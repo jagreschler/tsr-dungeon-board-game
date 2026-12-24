@@ -13,7 +13,8 @@ import { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../repositories/dropped-treasure.ts";
-import { HeroTreasure } from "../models/hero-treasure.ts";
+import type { HeroTreasure } from "../models/hero-treasure.ts";
+import { createHeroTreasure } from "./hero-treasure-factory.ts";
 import { placePieceOnSpace } from "./piece-factory.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
@@ -23,6 +24,10 @@ import type { Turn } from "../models/turn.ts";
 import type { BoardPositionStore } from "../repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
+import {
+  readHeroTreasureFromStore,
+  type HeroTreasureStore,
+} from "../repositories/hero-treasure-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import {
   readSecretDoorDiscoverersFromStore,
@@ -42,6 +47,7 @@ export type DungeonSessionOptions = {
   treasureDecks?: TreasureDecks;
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
+  heroTreasureStore?: HeroTreasureStore;
 };
 
 export type PreparedDungeonSession = {
@@ -68,8 +74,13 @@ export function prepareDungeonSession(
   const boardPositionStore = options.boardPositionStore ?? new MemoryStore();
   const clearedRoomStore = options.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore = options.droppedTreasureStore ?? new MemoryStore();
+  const heroTreasureStore =
+    options.heroTreasureStore === undefined
+      ? new MemoryStore()
+      : options.heroTreasureStore;
   const doorStore = options.doorStore ?? new MemoryStore();
-  const heroTreasure = new HeroTreasure();
+  const storedHeroCards = readHeroTreasureFromStore(heroTreasureStore);
+  const heroTreasure = createHeroTreasure(storedHeroCards);
   const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
@@ -94,6 +105,7 @@ export function prepareDungeonSession(
     boardPositionStore,
     clearedRoomStore,
     droppedTreasureStore,
+    heroTreasureStore,
     doorStore,
     board,
     treasureDecks,

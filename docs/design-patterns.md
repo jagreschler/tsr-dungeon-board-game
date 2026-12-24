@@ -36,7 +36,7 @@ A listener is thin. It hears one event and calls a command. The command holds th
 
 A repository loads and saves one kind of fact. The storage key and the saved text stay in that file.
 
-`src/repositories/board-position-repository.ts` saves where each piece stands, under `board.positions`. `src/repositories/turn-repository.ts` saves the current turn, under `dungeon.turn`. `src/repositories/cleared-room-repository.ts` saves cleared rooms. `src/repositories/dropped-treasure-repository.ts` saves cards left in a space. `src/repositories/secret-door-discoverers-repository.ts` saves who found which secret doors.
+`src/repositories/board-position-repository.ts` saves where each piece stands, under `board.positions`. `src/repositories/turn-repository.ts` saves the current turn, under `dungeon.turn`. `src/repositories/cleared-room-repository.ts` saves cleared rooms. `src/repositories/dropped-treasure-repository.ts` saves cards left in a space. `src/repositories/hero-treasure-repository.ts` saves the cards the hero holds, under `dungeon.hero-treasure`. `src/repositories/secret-door-discoverers-repository.ts` saves who found which secret doors.
 
 `src/open-dungeon.ts` passes the browser's `localStorage` for a real game. `src/repositories/memory-store.ts` keeps those same saves in memory when no browser store is passed in. Saved text that cannot be read comes back empty.
 
