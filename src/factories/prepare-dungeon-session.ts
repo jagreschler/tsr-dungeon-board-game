@@ -35,6 +35,7 @@ import {
   type DoorStore,
 } from "../repositories/secret-door-discoverers-repository.ts";
 import { readTurnFromStore } from "../repositories/turn-repository.ts";
+import { SavedSpaceQuery } from "../queries/saved-space-query.ts";
 
 export type DungeonSessionOptions = {
   foundSecretDoors?: readonly SecretDoor[];
@@ -66,7 +67,6 @@ export function prepareDungeonSession(
   board: Board,
   options: DungeonSessionOptions,
 ): PreparedDungeonSession {
-  const placed = placePieceOnSpace(piece, piece.spaceIdentifier);
   const characterClass =
     options.characterClass === undefined ? "hero" : options.characterClass;
   const die = options.die === undefined ? new FairDie() : options.die;
@@ -88,13 +88,13 @@ export function prepareDungeonSession(
   const secretDoorsFound = new SecretDoorsFoundRepository(discoverers);
   if (options.foundSecretDoors !== undefined) {
     for (const door of options.foundSecretDoors) {
-      secretDoorsFound.recordFound(placed.identifier, door);
+      secretDoorsFound.recordFound(piece.identifier, door);
     }
     writeSecretDoorDiscoverersToStore(doorStore, secretDoorsFound.discoverers);
   }
   const turn = readTurnFromStore(doorStore);
   const player: SeatedPlayer = {
-    identifier: placed.identifier,
+    identifier: piece.identifier,
     characterClass,
     treasure: heroTreasure,
     turnsToSkip: 0,
@@ -116,14 +116,9 @@ export function prepareDungeonSession(
     player,
     turn,
   };
-  const changePieceLocationCommand = new ChangePieceLocation(gameContext);
-  changePieceLocationCommand.call(
-    placed.identifier,
-    placed.spaceIdentifier,
-    "step",
-  );
+  const placed = placeOnSavedSpace(piece, gameContext);
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
-  registerEventHandlers(gameContext, placed.identifier);
+  registerEventHandlers(gameContext, piece.identifier);
   return {
     piece: placed,
     characterClass,
@@ -134,4 +129,19 @@ export function prepareDungeonSession(
     clearedRooms: gameContext.clearedRooms,
     gameContext,
   };
+}
+
+function placeOnSavedSpace(piece: Piece, gameContext: GameContext): Piece {
+  const savedSpaceQuery = new SavedSpaceQuery(gameContext);
+  const savedSpace = savedSpaceQuery.call(piece.identifier);
+  if (savedSpace !== undefined) {
+    return placePieceOnSpace(piece, savedSpace.identifier);
+  }
+  const changePieceLocationCommand = new ChangePieceLocation(gameContext);
+  changePieceLocationCommand.call(
+    piece.identifier,
+    piece.spaceIdentifier,
+    "step",
+  );
+  return piece;
 }

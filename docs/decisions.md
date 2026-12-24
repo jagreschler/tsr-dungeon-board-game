@@ -2032,3 +2032,7 @@ The tests for the live board and its map moved from `test/board/` to `test/catal
 ## 2026-12-24 — The hero's treasure is saved
 
 The hero's cards used to live only in memory, so a refresh lost all the gold while the rooms stayed cleared. Now `SaveHeroTreasureListener` hears `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed`, and runs the `SaveHeroTreasure` command. The cards are saved under `dungeon.hero-treasure` and read back when the game loads. `HeroTreasure` does not know about storage. The commands that change the cards do not save them; they only publish what happened.
+
+## 2026-12-24 — The hero stays put after a refresh
+
+The hero's space was already saved under `board.positions`, but loading the game wrote the Main Staircase over it every time. Now `SavedSpaceQuery` looks for the saved space first, and the hero is placed on the starting space only when nothing is saved or the saved space is no longer on the board.
