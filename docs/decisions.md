@@ -1964,3 +1964,7 @@ Ten event handlers no longer build a command in the constructor or keep it on a 
 ## 2026-12-24 — Commands and queries are created when they are needed
 
 `ChangePieceLocation` and `DungeonSession` no longer keep a command or query on a field, and the session no longer caches the secret-door search command. A command or query is used once, so each one is created where it is called. The hero turn presenter stays long-lived, as decided earlier.
+
+## 2026-12-24 — The attack command is created when Attack is clicked
+
+The fight panel no longer receives a `HeroAttackMonster` built at session start. A command is used once, so the panel creates it when Attack is clicked and throws it away after the roll.

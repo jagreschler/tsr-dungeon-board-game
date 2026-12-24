@@ -53,13 +53,11 @@ describe("players panel", () => {
     const die = new ScriptedDie(meetingFaces(numberToBeat));
     const gameContext = buildGameContextForTest(die);
     const eventBus = gameContext.eventBus;
-    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: new Deck([names.fought]),
       characterClass,
       die,
       eventBus,
-      fight,
       treasureDecks: orderedTreasureDecks(),
     });
     const host = document.createElement("div");
@@ -74,7 +72,9 @@ describe("players panel", () => {
     }
     button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
-    fight.call({
+    const sessionContext = session.gameContext;
+    const heroAttackMonsterCommand = new HeroAttackMonster(sessionContext);
+    heroAttackMonsterCommand.call({
       monsterName: names.fought,
       spaceIdentifier: level1RoomIdentifier(dungeonBoard),
       characterClass,

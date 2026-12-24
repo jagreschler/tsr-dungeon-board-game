@@ -5,7 +5,6 @@ import {
   type TreasureDecks,
 } from "../catalogs/treasure-decks.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
-import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
@@ -38,7 +37,6 @@ export type DungeonSessionOptions = {
   doorStore?: DoorStore;
   boardPositionStore?: BoardPositionStore;
   monsterDeck?: Deck<string>;
-  fight?: HeroAttackMonster;
   eventBus?: EventBus;
   treasureDecks?: TreasureDecks;
   clearedRoomStore?: ClearedRoomStore;
@@ -51,7 +49,6 @@ export type PreparedDungeonSession = {
   die: Die;
   turn: Turn;
   monsterDeck: Deck<string>;
-  fight: HeroAttackMonster;
   heroTreasure: HeroTreasure;
   clearedRooms: ClearedRooms;
   gameContext: GameContext;
@@ -113,8 +110,6 @@ export function prepareDungeonSession(
     "step",
   );
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
-  const heroAttackMonsterCommand =
-    options.fight ?? new HeroAttackMonster(gameContext);
   registerEventHandlers(gameContext, placed.identifier);
   return {
     piece: placed,
@@ -122,7 +117,6 @@ export function prepareDungeonSession(
     die,
     turn,
     monsterDeck,
-    fight: heroAttackMonsterCommand,
     heroTreasure: gameContext.heroTreasure,
     clearedRooms: gameContext.clearedRooms,
     gameContext,

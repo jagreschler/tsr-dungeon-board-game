@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { HeroLightlyWounded } from "../../src/events/hero-lightly-wounded.ts";
 import { createPiece } from "../../src/models/piece.ts";
@@ -39,7 +40,9 @@ describe("a session built without stores", () => {
       die,
       characterClass: "hero",
     });
-    session.fight.call({
+    const gameContext = session.gameContext;
+    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
+    heroAttackMonsterCommand.call({
       monsterName: names.fought,
       spaceIdentifier: secret.fromSpaceIdentifier,
       characterClass: "hero",

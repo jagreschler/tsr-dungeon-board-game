@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
@@ -45,20 +44,17 @@ describe("missing a monster", () => {
     ]);
     const gameContext = buildGameContextForTest(die);
     const eventBus = gameContext.eventBus;
-    const fight = new HeroAttackMonster(gameContext);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
       monsterDeck: deck,
       characterClass,
       die,
       eventBus,
-      fight,
     });
     const svg = drawPlayOverlay(
       session,
       dungeonBoard,
       dungeonLayout,
       deck,
-      fight,
     );
     document.body.append(svg);
 

@@ -35,7 +35,7 @@ A brown grave marker is drawn on that room from `RoomCleared`. A chamber gets no
 - `src/models/cleared-rooms.ts` remembers a killed room. It takes `clearedRoomStore` and does not listen.
 - `src/commands/mark-room-cleared.ts` records a newly cleared space and publishes `RoomCleared`.
 - `src/event-handlers/mark-room-cleared-listener.ts` hears `MonsterKilled` and calls that command.
-- `src/rendering/mount-monster-fight.ts` wires the roll, the deck, and the overlay. `src/rendering/monster-attack-words.ts` builds the result sentence.
+- `src/rendering/mount-monster-fight.ts` wires the roll, the deck, and the overlay. When Attack is clicked it builds `HeroAttackMonster` from the session context and calls it. `src/rendering/monster-attack-words.ts` builds the result sentence.
 - `src/rendering/monster-card-overlay.ts` shows Roll and the result.
 - `src/queries/spaces-a-hero-can-move-to-query.ts` lets a cleared room be walked through.
 - `test/rendering/killing-a-monster-clears-the-room.test.ts` proves a kill.

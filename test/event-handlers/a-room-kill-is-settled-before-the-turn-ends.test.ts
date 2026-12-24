@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Board } from "../../src/models/board.ts";
+import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { createRoom } from "../../src/factories/space-factory.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
 import { listen } from "../../src/events/listen.ts";
@@ -71,7 +72,9 @@ describe("a room kill", () => {
       heldTheDroppedCard = holds(held, droppedCard.name);
     });
 
-    prepared.fight.call({
+    const gameContext = prepared.gameContext;
+    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
+    heroAttackMonsterCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",

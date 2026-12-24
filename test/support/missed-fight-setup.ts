@@ -1,6 +1,5 @@
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
 import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
-import { HeroAttackMonster } from "../../src/commands/hero-attack-monster.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
@@ -47,14 +46,12 @@ export function prepareMissedFight(
   ]);
   const gameContext = buildGameContextForTest(die);
   const eventBus = gameContext.eventBus;
-  const fight = new HeroAttackMonster(gameContext);
   const doorStore = rememberSecretDoors ? seededDoorStore() : undefined;
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
     monsterDeck: deck,
     characterClass,
     die,
     eventBus,
-    fight,
     doorStore,
   });
   const svg = drawPlayOverlay(
@@ -62,7 +59,6 @@ export function prepareMissedFight(
     dungeonBoard,
     dungeonLayout,
     deck,
-    fight,
   );
   document.body.append(svg);
   const roomIdentifier = reachableMonsterRoom();
