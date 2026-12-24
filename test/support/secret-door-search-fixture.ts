@@ -1,4 +1,4 @@
-import { buildBoard } from "../../src/board/build-board.ts";
+import { buildBoard } from "../../src/factories/board-factory.ts";
 import type { Board } from "../../src/models/board.ts";
 import { createConnection } from "../../src/factories/connection-factory.ts";
 import { createSpace } from "../../src/factories/space-factory.ts";

@@ -1988,3 +1988,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — Presenters spell out their constructors
 
 `TreasureCardPresenter` and `MonsterCardPresenter` now declare their overlay fields and assign them in the constructor. No class in `src/presenters/` hides a field in its constructor's parameter list anymore.
+
+## 2026-12-24 — The board builder lives in factories
+
+`buildBoard` makes a board, so it belongs with the other functions that build models. The file is now `src/factories/board-factory.ts`, next to `connection-factory.ts` and `space-factory.ts`. The live map, its layout, `index.ts`, and `map-data/` are still in `src/board/`.

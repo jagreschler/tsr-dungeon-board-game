@@ -1,4 +1,4 @@
-import { buildBoard } from "./build-board.ts";
+import { buildBoard } from "../factories/board-factory.ts";
 import { dungeonLinkTuples } from "./map-data/board-links.ts";
 import { dungeonTraces } from "./map-data/dungeon-traces.ts";
 import { createConnection } from "../factories/connection-factory.ts";
