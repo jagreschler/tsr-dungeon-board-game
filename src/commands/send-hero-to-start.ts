@@ -16,7 +16,13 @@ export class SendHeroToStart {
     if (destination === undefined) {
       return;
     }
-    const changePieceLocation = new ChangePieceLocation(this.gameContext);
-    changePieceLocation.call(pieceIdentifier, destination, "monsterAttack");
+    const changePieceLocationCommand = new ChangePieceLocation(
+      this.gameContext,
+    );
+    changePieceLocationCommand.call(
+      pieceIdentifier,
+      destination,
+      "monsterAttack",
+    );
   }
 }
