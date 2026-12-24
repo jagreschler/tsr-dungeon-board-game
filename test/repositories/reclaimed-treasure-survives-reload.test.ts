@@ -88,26 +88,26 @@ describe("reclaimed treasure", () => {
       },
     );
     const firstContext = first.gameContext;
-    const firstAttack = new HeroAttackMonster(firstContext);
-    firstAttack.call({
+    const killingAttackCommand = new HeroAttackMonster(firstContext);
+    killingAttackCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",
     });
-    const beginAfterKill = new BeginTurn(firstContext);
-    beginAfterKill.call();
-    const missAttack = new HeroAttackMonster(firstContext);
-    missAttack.call({
+    const beginTurnAfterKillCommand = new BeginTurn(firstContext);
+    beginTurnAfterKillCommand.call();
+    const missedAttackCommand = new HeroAttackMonster(firstContext);
+    missedAttackCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",
     });
-    const beginAfterSkip = new BeginTurn(firstContext);
-    beginAfterSkip.call();
-    const beginAfterWound = new BeginTurn(firstContext);
-    beginAfterWound.call();
-    const reclaimAttack = new HeroAttackMonster(firstContext);
-    reclaimAttack.call({
+    const beginSkippedTurnCommand = new BeginTurn(firstContext);
+    beginSkippedTurnCommand.call();
+    const beginTurnAfterSkipCommand = new BeginTurn(firstContext);
+    beginTurnAfterSkipCommand.call();
+    const reclaimingAttackCommand = new HeroAttackMonster(firstContext);
+    reclaimingAttackCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",

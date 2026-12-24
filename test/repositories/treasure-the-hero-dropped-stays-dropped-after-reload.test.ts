@@ -95,16 +95,16 @@ describe("treasure the hero dropped", () => {
       },
     );
     const firstContext = first.gameContext;
-    const firstAttack = new HeroAttackMonster(firstContext);
-    firstAttack.call({
+    const killingAttackCommand = new HeroAttackMonster(firstContext);
+    killingAttackCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",
     });
     const beginTurnCommand = new BeginTurn(firstContext);
     beginTurnCommand.call();
-    const secondAttack = new HeroAttackMonster(firstContext);
-    secondAttack.call({
+    const missedAttackCommand = new HeroAttackMonster(firstContext);
+    missedAttackCommand.call({
       monsterName: names.fought,
       spaceIdentifier: roomIdentifier,
       characterClass: "hero",
