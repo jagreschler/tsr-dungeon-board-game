@@ -8,7 +8,11 @@ import { DebugOverlayListener } from "./debug-overlay-listener.ts";
 import { ReferenceImagePicker } from "./reference-image-picker.ts";
 
 export class DebugTools {
-  constructor(private readonly debugMode: DebugMode) {}
+  private readonly debugMode: DebugMode;
+
+  constructor(debugMode: DebugMode) {
+    this.debugMode = debugMode;
+  }
 
   listenForBoardEvents(session: DungeonSession): void {
     const gameContext = session.gameContext;

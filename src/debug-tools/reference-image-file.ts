@@ -15,13 +15,14 @@ export type ImageSize = {
 };
 
 export class ReferenceImageFile {
+  private readonly sizeOfImage: (href: string) => Promise<ImageSize>;
   private lastHref: string | undefined;
 
   constructor(
-    private readonly sizeOfImage: (
-      href: string,
-    ) => Promise<ImageSize> = naturalSize,
-  ) {}
+    sizeOfImage: (href: string) => Promise<ImageSize> = naturalSize,
+  ) {
+    this.sizeOfImage = sizeOfImage;
+  }
 
   async read(file: File): Promise<LoadedReferenceImage> {
     const href = URL.createObjectURL(file);

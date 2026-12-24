@@ -7,9 +7,12 @@ import { appendStoredLinkMarks } from "./append-stored-link-marks.ts";
 import type { DebugMode } from "./debug-mode.ts";
 
 export class DebugOverlayListener {
+  private readonly debugMode: DebugMode;
   private firstDrawDone = false;
 
-  constructor(private readonly debugMode: DebugMode) {}
+  constructor(debugMode: DebugMode) {
+    this.debugMode = debugMode;
+  }
 
   listenForOverlayDrawn(session: DungeonSession): void {
     const gameContext = session.gameContext;
