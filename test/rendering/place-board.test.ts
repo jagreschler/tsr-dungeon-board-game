@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { EVENT_BOARD_DRAWING } from "../../src/events/board-drawing.ts";
 import { EVENT_BOARD_DRAWN, BoardDrawn } from "../../src/events/board-drawn.ts";

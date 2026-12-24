@@ -1,4 +1,4 @@
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { everySecretDoor } from "../../src/debug-tools/every-secret-door.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { SecretDoorSerializer } from "../../src/serializers/secret-door-serializer.ts";

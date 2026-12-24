@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../../../src/catalogs/dungeon-board.ts";
 import { dungeonTraces } from "../../../../src/catalogs/map-data/dungeon-traces.ts";
 
 describe("board corridors", () => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { prepareMissedFight } from "../support/missed-fight-setup.ts";
 

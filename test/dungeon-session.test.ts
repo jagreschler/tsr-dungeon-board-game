@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dungeonBoard } from "../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../src/catalogs/dungeon-layout.ts";
 import { SpaceQuery } from "../src/queries/space-query.ts";
 import { OccupiedLevel1RoomQuery } from "../src/queries/occupied-level-1-room-query.ts";
