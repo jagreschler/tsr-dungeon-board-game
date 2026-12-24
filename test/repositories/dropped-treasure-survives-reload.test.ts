@@ -19,8 +19,8 @@ describe("dropped treasure", () => {
     hero.receive(rich);
     const dropped = new DroppedTreasure(store);
     const eventBus = new EventBus();
-    const drop = new TreasureDrop(hero, dropped, eventBus);
-    drop.apply("one", roomIdentifier);
+    const treasureDropCommand = new TreasureDrop(hero, dropped, eventBus);
+    treasureDropCommand.call("one", roomIdentifier);
 
     const reloaded = new DroppedTreasure(store);
     const heldTreasure = treasureHeldAfterNextKill(reloaded);

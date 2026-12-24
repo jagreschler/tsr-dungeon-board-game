@@ -1972,3 +1972,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — The treasure drop command is created when the hero is hurt
 
 `TreasureDropListener` no longer keeps a `TreasureDrop` built at startup. A command is used once, so the listener creates it when a hero-harm event arrives and calls it there.
+
+## 2026-12-24 — TreasureDrop runs with call
+
+`TreasureDrop` used `apply` while every other command uses `call`. The method is now `call`, so every command runs the same way. The drop itself is unchanged.

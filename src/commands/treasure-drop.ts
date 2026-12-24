@@ -20,7 +20,7 @@ export class TreasureDrop {
     this.eventBus = eventBus;
   }
 
-  apply(cardsDropped: CardsDropped, spaceIdentifier: string): void {
+  call(cardsDropped: CardsDropped, spaceIdentifier: string): void {
     const held = this.heroTreasure.heldCards();
     const count = droppedCardCount(cardsDropped, held.length);
     const released = this.heroTreasure.surrenderCheapest(count);
