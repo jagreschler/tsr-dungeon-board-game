@@ -9,12 +9,17 @@ import {
 } from "./reference-image-file.ts";
 
 export class ReferenceImagePicker {
+  private readonly svg: SVGSVGElement;
+  private readonly imageFile: ReferenceImageFile;
   private placed = false;
 
   constructor(
-    private readonly svg: SVGSVGElement,
-    private readonly imageFile: ReferenceImageFile = new ReferenceImageFile(),
-  ) {}
+    svg: SVGSVGElement,
+    imageFile: ReferenceImageFile = new ReferenceImageFile(),
+  ) {
+    this.svg = svg;
+    this.imageFile = imageFile;
+  }
 
   place(): void {
     if (this.placed) {

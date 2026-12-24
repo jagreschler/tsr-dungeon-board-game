@@ -1948,3 +1948,7 @@ The start-space lookup left `src/board/start-space-identifier.ts` and became `St
 ## 2026-12-23 — Every command spells out its constructor
 
 The remaining seven commands now declare `gameContext` as a field and assign it in the constructor. No command hides a field in its constructor's parameter list anymore.
+
+## 2026-12-24 — Debug tools spell out their constructors
+
+The four debug tools that still used constructor parameter shorthand now declare their fields and assign them in the constructor. No class in `src/debug-tools/` hides a field in its constructor's parameter list anymore.
