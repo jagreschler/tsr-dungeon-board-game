@@ -1,7 +1,7 @@
 import type { Board } from "../models/board.ts";
 import { SpaceQuery } from "../queries/space-query.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import type { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
 import { RoomCleared } from "../events/room-cleared.ts";

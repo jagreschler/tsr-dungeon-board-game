@@ -2012,3 +2012,7 @@ The traced map data is a fixed list the game reads, like the card decks, so it n
 ## 2026-12-24 — The board tests live in catalogs
 
 The tests for the live board and its map moved from `test/board/` to `test/catalogs/`, because test folders mirror `src/`. They check the same behavior.
+
+## 2026-12-24 — The cleared rooms list lives in repositories
+
+`ClearedRooms` is a list the game adds to and looks things up in, and it saves itself, so it now lives in `src/repositories/cleared-rooms.ts`, next to `cleared-room-repository.ts`, which reads and writes the saved text. `src/models/` is for single game things, like a piece or a turn.

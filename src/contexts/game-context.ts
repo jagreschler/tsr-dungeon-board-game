@@ -1,7 +1,7 @@
 import type { Board } from "../models/board.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { EventBus } from "../events/event-bus.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import type { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Die } from "../models/die.ts";
 import type { DroppedTreasure } from "../models/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";

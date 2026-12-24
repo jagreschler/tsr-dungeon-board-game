@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
 import type { GameContext } from "../contexts/game-context.ts";
-import type { ClearedRooms } from "../models/cleared-rooms.ts";
+import type { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
 import { KnownSecretDoorsQuery } from "../queries/known-secret-doors-query.ts";
