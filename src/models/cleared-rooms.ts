@@ -6,8 +6,10 @@ import {
 
 export class ClearedRooms {
   private readonly identifiers = new Set<string>();
+  private readonly clearedRoomStore: ClearedRoomStore;
 
-  constructor(private readonly clearedRoomStore: ClearedRoomStore) {
+  constructor(clearedRoomStore: ClearedRoomStore) {
+    this.clearedRoomStore = clearedRoomStore;
     for (const spaceIdentifier of readClearedRoomsFromStore(clearedRoomStore)) {
       this.identifiers.add(spaceIdentifier);
     }
