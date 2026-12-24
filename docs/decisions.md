@@ -1960,3 +1960,7 @@ The six event handlers that still used constructor parameter shorthand now decla
 ## 2026-12-24 — Event handlers create a command when the event happens
 
 Ten event handlers no longer build a command in the constructor or keep it on a field. A command is used once, so each handler creates it where the event arrives and calls it there.
+
+## 2026-12-24 — Commands and queries are created when they are needed
+
+`ChangePieceLocation` and `DungeonSession` no longer keep a command or query on a field, and the session no longer caches the secret-door search command. A command or query is used once, so each one is created where it is called. The hero turn presenter stays long-lived, as decided earlier.

@@ -5,11 +5,9 @@ import { writeBoardPositionToStore } from "../repositories/board-position-reposi
 
 export class ChangePieceLocation {
   private readonly gameContext: GameContext;
-  private readonly findPieceLocationQuery: PieceLocationQuery;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.findPieceLocationQuery = new PieceLocationQuery(gameContext);
   }
 
   call(
@@ -17,8 +15,8 @@ export class ChangePieceLocation {
     spaceIdentifier: string,
     cause: HeroMovedCause,
   ): void {
-    const previousSpaceIdentifier =
-      this.findPieceLocationQuery.call(pieceIdentifier);
+    const pieceLocationQuery = new PieceLocationQuery(this.gameContext);
+    const previousSpaceIdentifier = pieceLocationQuery.call(pieceIdentifier);
     const store = this.gameContext.boardPositionStore;
     writeBoardPositionToStore(store, pieceIdentifier, spaceIdentifier);
     if (previousSpaceIdentifier === undefined) {
