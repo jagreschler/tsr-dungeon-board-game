@@ -15,16 +15,18 @@ export class SaveHeroTreasureListener {
   listenForTreasureEvents(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, TreasureFound, () => {
-      const saveHeroTreasureCommand = new SaveHeroTreasure(this.gameContext);
-      saveHeroTreasureCommand.call();
+      this.runSaveCommand();
     });
     listen(eventBus, TreasureDropped, () => {
-      const saveHeroTreasureCommand = new SaveHeroTreasure(this.gameContext);
-      saveHeroTreasureCommand.call();
+      this.runSaveCommand();
     });
     listen(eventBus, TreasureReclaimed, () => {
-      const saveHeroTreasureCommand = new SaveHeroTreasure(this.gameContext);
-      saveHeroTreasureCommand.call();
+      this.runSaveCommand();
     });
+  }
+
+  private runSaveCommand(): void {
+    const saveHeroTreasureCommand = new SaveHeroTreasure(this.gameContext);
+    saveHeroTreasureCommand.call();
   }
 }
