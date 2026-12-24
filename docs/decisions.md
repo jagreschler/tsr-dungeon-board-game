@@ -1980,3 +1980,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — MoveHeroTo is a command class
 
 `moveHeroTo` was the last command that was a plain function. It is now `MoveHeroTo`, created when the hero moves and run with `call`. The move still places the piece, writes the location, then publishes `RoomEntered` when that room needs a fight.
+
+## 2026-12-24 — Models spell out their constructors
+
+`DroppedTreasure` and `ClearedRooms` now declare their store fields and assign them in the constructor. No class in `src/models/` hides a field in its constructor's parameter list anymore.

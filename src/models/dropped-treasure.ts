@@ -7,8 +7,10 @@ import type { TreasureCard } from "./treasure-card.ts";
 
 export class DroppedTreasure {
   private readonly cardsByRoom = new Map<string, TreasureCard[]>();
+  private readonly droppedTreasureStore: DroppedTreasureStore;
 
-  constructor(private readonly droppedTreasureStore: DroppedTreasureStore) {
+  constructor(droppedTreasureStore: DroppedTreasureStore) {
+    this.droppedTreasureStore = droppedTreasureStore;
     const storedDroppedTreasure = readDroppedTreasureFromStore(
       this.droppedTreasureStore,
     );
