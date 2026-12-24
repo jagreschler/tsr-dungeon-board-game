@@ -14,7 +14,7 @@ import type { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../repositories/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
-import { placePieceOnSpace } from "../factories/piece-factory.ts";
+import { placePieceOnSpace } from "./piece-factory.ts";
 import type { Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
 import type { SecretDoor } from "../models/secret-door.ts";
