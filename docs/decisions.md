@@ -2020,3 +2020,7 @@ The tests for the live board and its map moved from `test/board/` to `test/catal
 ## 2026-12-24 — The dropped treasure piles live in repositories
 
 `DroppedTreasure` holds the piles of treasure left on the board. The game adds cards to it and picks them up again, and it saves itself, so it now lives in `src/repositories/dropped-treasure.ts`, next to `dropped-treasure-repository.ts`, which reads and writes the saved text.
+
+## 2026-12-24 — The box outline lives in factories
+
+`boxOutline` takes a position and a size and returns the four corners of a rectangle in one call. That makes it a factory function, so it now lives in `src/factories/box-outline-factory.ts`, next to `space-placement-factory.ts`. It is not a builder: a builder puts something together over several steps and hands it over at the end.

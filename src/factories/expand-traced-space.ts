@@ -1,4 +1,4 @@
-import { boxOutline } from "../models/box-outline.ts";
+import { boxOutline } from "./box-outline-factory.ts";
 import { createRoom, createSpace } from "./space-factory.ts";
 import type { Space } from "../models/space.ts";
 import { createSpacePlacement } from "./space-placement-factory.ts";
