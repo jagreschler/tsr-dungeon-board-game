@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 
 describe("SpacePlacementQuery", () => {

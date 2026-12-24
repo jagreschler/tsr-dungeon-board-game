@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { EndTurn } from "../../src/commands/end-turn.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";

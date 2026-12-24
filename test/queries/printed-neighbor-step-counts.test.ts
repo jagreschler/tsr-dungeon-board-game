@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../../src/board/dungeon-board.ts";
-import { dungeonLayout } from "../../src/board/dungeon-layout.ts";
+import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
 import {
