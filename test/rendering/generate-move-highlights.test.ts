@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SpacePresenter } from "../../src/presenters/space-presenter.ts";
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { SpaceQuery } from "../../src/queries/space-query.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { GenerateMoveHighlights } from "../../src/rendering/generate-move-highlights.ts";

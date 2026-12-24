@@ -1,4 +1,4 @@
-import { dungeonBoard } from "./board/dungeon-board.ts";
+import { dungeonBoard } from "./catalogs/dungeon-board.ts";
 import { dungeonLayout } from "./catalogs/dungeon-layout.ts";
 import type { DebugMode } from "./debug-tools/debug-mode.ts";
 import { everySecretDoor } from "./debug-tools/every-secret-door.ts";

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { DebugMode } from "../../src/debug-tools/debug-mode.ts";
 import { DebugOverlayListener } from "../../src/debug-tools/debug-overlay-listener.ts";

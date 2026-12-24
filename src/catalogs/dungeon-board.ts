@@ -1,6 +1,6 @@
 import { buildBoard } from "../factories/board-factory.ts";
-import { dungeonLinkTuples } from "../catalogs/map-data/board-links.ts";
-import { dungeonTraces } from "../catalogs/map-data/dungeon-traces.ts";
+import { dungeonLinkTuples } from "./map-data/board-links.ts";
+import { dungeonTraces } from "./map-data/dungeon-traces.ts";
 import { createConnection } from "../factories/connection-factory.ts";
 import { spaceFromTrace } from "../factories/expand-traced-space.ts";
 

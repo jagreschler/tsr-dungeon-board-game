@@ -1,4 +1,4 @@
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import type { SpaceKind } from "../../src/models/space-kind.ts";
 import { Deck } from "../../src/models/deck.ts";

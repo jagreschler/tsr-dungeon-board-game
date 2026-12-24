@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { centerOfBox } from "../../src/models/board-grid.ts";
 import { boxOutline } from "../../src/models/box-outline.ts";
-import { dungeonBoard } from "../../src/board/dungeon-board.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { SpacePlacementQuery } from "../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../src/models/placement-box.ts";
