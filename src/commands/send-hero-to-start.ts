@@ -3,10 +3,10 @@ import type { GameContext } from "../contexts/game-context.ts";
 import { ChangePieceLocation } from "./change-piece-location.ts";
 
 export class SendHeroToStart {
-  private readonly changePieceLocationCommand: ChangePieceLocation;
+  private readonly gameContext: GameContext;
 
-  constructor(private readonly gameContext: GameContext) {
-    this.changePieceLocationCommand = new ChangePieceLocation(gameContext);
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
   }
 
   call(pieceIdentifier: string): void {
@@ -16,7 +16,10 @@ export class SendHeroToStart {
     if (destination === undefined) {
       return;
     }
-    this.changePieceLocationCommand.call(
+    const changePieceLocationCommand = new ChangePieceLocation(
+      this.gameContext,
+    );
+    changePieceLocationCommand.call(
       pieceIdentifier,
       destination,
       "monsterAttack",
