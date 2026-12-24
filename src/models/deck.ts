@@ -29,4 +29,13 @@ export class Deck<Card> {
   putOnBottom(card: Card): void {
     this.cards.push(card);
   }
+
+  remove(card: Card): boolean {
+    const index = this.cards.indexOf(card);
+    if (index === -1) {
+      return false;
+    }
+    this.cards.splice(index, 1);
+    return true;
+  }
 }

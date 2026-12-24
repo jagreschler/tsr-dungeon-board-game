@@ -4,13 +4,15 @@ When the Hero ends a move in an uncleared level 1 room, the game draws the top c
 
 The picture and the clip are looked up by the card's name. The file is that name in lowercase, with spaces turned into hyphens: `goblins.jpg`, `giant-lizard.mp4`. The same printed card can appear on more than one level, so the file name has no level in it. Every monster in the card list has a clip with that same name. A name that is not in the list has no picture and no clip.
 
-The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room on the event bus. `MonsterCardDealer` takes the top card and publishes `MonsterCardDrawn` on the event bus. `MonsterCardPresenter` hears that draw on the bus, looks up the picture and the combat numbers, and asks `MonsterCardOverlay` to show them. On the next turn the dealer publishes `MonsterCardReplayed` on the bus for the card still in play, and the presenter shows it without the clip and without covering the board. The overlay publishes `CardRevealed` on the bus when the card is on screen. A kill, or leaving the room with the card still there, puts that card on the bottom and publishes `MonsterCardReturned` on the bus.
+The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room on the event bus. `MonsterCardDealer` takes the top card and publishes `MonsterCardDrawn` on the event bus. `MonsterCardPresenter` hears that draw on the bus, looks up the picture and the combat numbers, and asks `MonsterCardOverlay` to show them. On the next turn the dealer publishes `MonsterCardReplayed` on the bus for the card still in play, and the presenter shows it without the clip and without covering the board. After a refresh, `RestoreMonsterInPlay` puts the saved monster back once the card listeners are ready, takes that card out of the fresh deck, and publishes `MonsterCardReplayed` with `mustFight`. The overlay publishes `CardRevealed` on the bus when the card is on screen. A kill, or leaving the room with the card still there, puts that card on the bottom and publishes `MonsterCardReturned` on the bus.
 
 ## Files
 
-- `src/models/deck.ts` shuffles and draws. Level 1 monster names are in `src/catalogs/level-1-monster-deck.ts`.
+- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 monster names are in `src/catalogs/level-1-monster-deck.ts`.
 - `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
-- `src/presenters/monster-card-presenter.ts` turns a drawn name into a picture.
+- `src/queries/saved-monster-in-play-query.ts` returns the saved monster only when the hero is still in that space.
+- `src/commands/restore-monster-in-play.ts` puts that monster back after a refresh.
+- `src/presenters/monster-card-presenter.ts` turns a drawn name into a picture. A replayed card has no clip, and `mustFight` decides whether it covers the board.
 - `src/catalogs/monster-card-names.ts` is the 1981 monster card list.
 - `src/queries/monster-card-assets-query.ts` finds the picture and the clip by name.
 - `src/catalogs/monster-combat-values.ts` holds the 1981 numbers. `test/catalogs/monster-combat-values.test.ts` checks those numbers.

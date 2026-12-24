@@ -15,23 +15,28 @@ export class MonsterCardPresenter {
 
   listenForMonsterCardDrawn(eventBus: EventBus): void {
     listen(eventBus, MonsterCardDrawn, (event) => {
-      this.showCard(event.monsterName, true);
+      this.showDrawnCard(event.monsterName);
     });
   }
 
   listenForMonsterCardReplayed(eventBus: EventBus): void {
     listen(eventBus, MonsterCardReplayed, (event) => {
-      this.showCard(event.monsterName, false);
+      this.showReplayedCard(event.monsterName, event.mustFight);
     });
   }
 
-  private showCard(monsterName: string, blocksBoard: boolean): void {
+  private showDrawnCard(monsterName: string): void {
+    const query = new MonsterCardAssetsQuery();
+    const assets = query.call(monsterName);
+    const combatValues = monsterCombatValues(monsterName);
+    this.overlay.show(assets, combatValues, true);
+  }
+
+  private showReplayedCard(monsterName: string, mustFight: boolean): void {
     const query = new MonsterCardAssetsQuery();
     const lookedUp = query.call(monsterName);
-    const assets = blocksBoard
-      ? lookedUp
-      : { ...lookedUp, clipHref: undefined };
+    const assets = { ...lookedUp, clipHref: undefined };
     const combatValues = monsterCombatValues(monsterName);
-    this.overlay.show(assets, combatValues, blocksBoard);
+    this.overlay.show(assets, combatValues, mustFight);
   }
 }

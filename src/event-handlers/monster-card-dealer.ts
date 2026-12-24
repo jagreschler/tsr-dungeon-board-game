@@ -103,7 +103,7 @@ export class MonsterCardDealer {
       mustFight: false,
     };
     const eventBus = this.gameContext.eventBus;
-    const replayed = new MonsterCardReplayed(card.monsterName);
+    const replayed = new MonsterCardReplayed(card.monsterName, false);
     eventBus.publish(replayed);
   }
 }
