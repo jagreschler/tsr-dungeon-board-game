@@ -4,7 +4,7 @@ The Hero starts on the Main Staircase. Spaces the Hero can reach glow green. A c
 
 A move is at most five spaces. Each corridor, room, or chamber counts as one. A door is the link between two spaces, so it does not add a step. A secret door blocks the step until that player has found it. Entering a room or a chamber ends the move. A cleared Level 1 room does not: the hero walks through it the way they walk a corridor. The Main Staircase can be walked through. Another pawn blocks a landing, except on the start space or in a chamber.
 
-The search itself only needs a start space, a step limit, and rules for neighbors, blocked spaces, and spaces that end the walk. The Dungeon rules are passed in. `DungeonSession` holds the board, the Hero, the turn, and the doors. `heroTurnState()` is the piece, the spaces the hero can move to, the doors, and whether the turn has ended. `PlayOverlay` hears `HeroMoved`, `TurnBegan`, and `TurnEnded`. It reads `heroTurnState()`, draws the piece and the glow, and publishes `OverlayDrawn`. If the landing space is a level 1 room, `moveHeroTo` publishes `RoomEntered` with `roomType: "monster"` on the event bus. The card code listens for that. The session does not draw the card itself.
+The search itself only needs a start space, a step limit, and rules for neighbors, blocked spaces, and spaces that end the walk. The Dungeon rules are passed in. `DungeonSession` holds the board, the Hero, the turn, and the doors. `heroTurnState()` is the piece, the spaces the hero can move to, the doors, and whether the turn has ended. `PlayOverlay` hears `HeroMoved`, `TurnBegan`, and `TurnEnded`. It reads `heroTurnState()`, draws the piece and the glow, and publishes `OverlayDrawn`. If the landing space is a level 1 room, `MoveHeroTo` publishes `RoomEntered` with `roomType: "monster"` on the event bus. The card code listens for that. The session does not draw the card itself.
 
 ## Files
 
@@ -16,7 +16,7 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 - `src/rendering/generate-move-highlights.ts` paints the glow as a circle, a wall outline, or a box.
 - `src/rendering/generate-hero-piece.ts` draws the token.
 - `src/repositories/board-position-repository.ts` stores each piece id and the space it stands on.
-- `src/commands/change-piece-location.ts` writes that space and publishes `HeroMoved` with the piece that moved. A clicked step still uses `moveHeroTo`.
+- `src/commands/change-piece-location.ts` writes that space and publishes `HeroMoved` with the piece that moved. A clicked step still uses `MoveHeroTo`.
 - `src/event-handlers/stop-at-unfound-secret-door.ts` hears that step and calls `StopAtSecretDoor`. `src/commands/stop-at-secret-door.ts` asks `src/queries/adjacent-secret-doors-query.ts` (`AdjacentSecretDoorsQuery`) and `src/queries/searchable-secret-doors-query.ts` (`SearchableSecretDoorsQuery`), then calls `src/commands/end-turn.ts` when one of those doors is still searchable.
 - `src/presenters/hero-turn-presenter.ts` bundles the move list, the searchable secret doors, and the found secret doors into the snapshot `heroTurnState()` returns.
 - `src/dungeon-session.ts` is the live rules: move, turn, doors, and the events. It reads the stored space back onto the piece.
