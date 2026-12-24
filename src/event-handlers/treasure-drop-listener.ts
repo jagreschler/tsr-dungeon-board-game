@@ -44,6 +44,6 @@ export class TreasureDropListener {
       droppedTreasure,
       eventBus,
     );
-    treasureDropCommand.apply(cardsDropped, spaceIdentifier);
+    treasureDropCommand.call(cardsDropped, spaceIdentifier);
   }
 }
