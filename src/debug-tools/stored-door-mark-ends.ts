@@ -1,5 +1,5 @@
 import type { Board } from "../models/board.ts";
-import { boxOutline } from "../models/box-outline.ts";
+import { boxOutline } from "../factories/box-outline-factory.ts";
 import { centerOfBox } from "../models/board-grid.ts";
 import { SpacePlacementQuery } from "../queries/space-placement-query.ts";
 import { SpaceQuery } from "../queries/space-query.ts";

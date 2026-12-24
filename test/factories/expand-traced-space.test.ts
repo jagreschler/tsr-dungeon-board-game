@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxOutline } from "../../src/models/box-outline.ts";
+import { boxOutline } from "../../src/factories/box-outline-factory.ts";
 import { placementFromTrace, spaceFromTrace } from "../../src/factories/expand-traced-space.ts";
 import type { TracedSpace } from "../../src/models/traced-space.ts";
 

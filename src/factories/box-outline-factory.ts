@@ -1,4 +1,4 @@
-import type { OutlinePoint } from "./traced-space.ts";
+import type { OutlinePoint } from "../models/traced-space.ts";
 
 export function boxOutline(
   x: number,
