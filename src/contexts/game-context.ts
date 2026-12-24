@@ -12,6 +12,8 @@ import type { BoardPositionStore } from "../repositories/board-position-reposito
 import type { ClearedRoomStore } from "../repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../repositories/dropped-treasure-repository.ts";
 import type { HeroTreasureStore } from "../repositories/hero-treasure-repository.ts";
+import type { MonsterInPlay } from "../models/monster-in-play.ts";
+import type { MonsterInPlayStore } from "../repositories/monster-in-play-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
 
 export type GameContext = {
@@ -21,10 +23,12 @@ export type GameContext = {
   clearedRoomStore: ClearedRoomStore;
   droppedTreasureStore: DroppedTreasureStore;
   heroTreasureStore: HeroTreasureStore;
+  monsterInPlayStore: MonsterInPlayStore;
   doorStore: DoorStore;
   board: Board;
   treasureDecks: TreasureDecks;
   heroTreasure: HeroTreasure;
+  monsterInPlay: MonsterInPlay | undefined;
   droppedTreasure: DroppedTreasure;
   clearedRooms: ClearedRooms;
   secretDoorsFound: SecretDoorsFoundRepository;

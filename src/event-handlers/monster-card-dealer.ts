@@ -9,24 +9,19 @@ import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { Deck } from "../models/deck.ts";
-
-type CardInPlay = {
-  monsterName: string;
-  spaceIdentifier: string;
-};
+import type { MonsterInPlay } from "../models/monster-in-play.ts";
 
 export class MonsterCardDealer {
   private readonly gameContext: GameContext;
   private readonly deck: Deck<string>;
-  private card: CardInPlay | undefined;
 
   constructor(gameContext: GameContext, deck: Deck<string>) {
     this.gameContext = gameContext;
     this.deck = deck;
   }
 
-  cardInPlay(): CardInPlay | undefined {
-    return this.card;
+  cardInPlay(): MonsterInPlay | undefined {
+    return this.gameContext.monsterInPlay;
   }
 
   listenForRoomEntered(roomType: RoomType): void {
@@ -61,7 +56,7 @@ export class MonsterCardDealer {
   }
 
   drawForRoom(spaceIdentifier: string): void {
-    if (this.card !== undefined) {
+    if (this.gameContext.monsterInPlay !== undefined) {
       return;
     }
 
@@ -70,14 +65,18 @@ export class MonsterCardDealer {
       return;
     }
 
-    this.card = { monsterName, spaceIdentifier };
+    this.gameContext.monsterInPlay = {
+      monsterName,
+      spaceIdentifier,
+      mustFight: true,
+    };
     const eventBus = this.gameContext.eventBus;
     const drawn = new MonsterCardDrawn(monsterName);
     eventBus.publish(drawn);
   }
 
   returnCardInPlay(spaceIdentifier: string): void {
-    const card = this.card;
+    const card = this.gameContext.monsterInPlay;
     if (card === undefined) {
       return;
     }
@@ -86,18 +85,23 @@ export class MonsterCardDealer {
     }
 
     this.deck.putOnBottom(card.monsterName);
-    this.card = undefined;
+    this.gameContext.monsterInPlay = undefined;
     const eventBus = this.gameContext.eventBus;
     const returned = new MonsterCardReturned();
     eventBus.publish(returned);
   }
 
   private replayCardInPlay(): void {
-    const card = this.card;
+    const card = this.gameContext.monsterInPlay;
     if (card === undefined) {
       return;
     }
 
+    this.gameContext.monsterInPlay = {
+      monsterName: card.monsterName,
+      spaceIdentifier: card.spaceIdentifier,
+      mustFight: false,
+    };
     const eventBus = this.gameContext.eventBus;
     const replayed = new MonsterCardReplayed(card.monsterName);
     eventBus.publish(replayed);

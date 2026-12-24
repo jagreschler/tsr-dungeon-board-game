@@ -28,6 +28,7 @@ import {
   readHeroTreasureFromStore,
   type HeroTreasureStore,
 } from "../repositories/hero-treasure-repository.ts";
+import type { MonsterInPlayStore } from "../repositories/monster-in-play-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import {
   readSecretDoorDiscoverersFromStore,
@@ -49,6 +50,7 @@ export type DungeonSessionOptions = {
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
   heroTreasureStore?: HeroTreasureStore;
+  monsterInPlayStore?: MonsterInPlayStore;
 };
 
 export type PreparedDungeonSession = {
@@ -78,6 +80,10 @@ export function prepareDungeonSession(
     options.heroTreasureStore === undefined
       ? new MemoryStore()
       : options.heroTreasureStore;
+  const monsterInPlayStore =
+    options.monsterInPlayStore === undefined
+      ? new MemoryStore()
+      : options.monsterInPlayStore;
   const doorStore = options.doorStore ?? new MemoryStore();
   const storedHeroCards = readHeroTreasureFromStore(heroTreasureStore);
   const heroTreasure = createHeroTreasure(storedHeroCards);
@@ -106,10 +112,12 @@ export function prepareDungeonSession(
     clearedRoomStore,
     droppedTreasureStore,
     heroTreasureStore,
+    monsterInPlayStore,
     doorStore,
     board,
     treasureDecks,
     heroTreasure,
+    monsterInPlay: undefined,
     droppedTreasure,
     clearedRooms,
     secretDoorsFound,
