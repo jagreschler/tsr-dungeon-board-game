@@ -29,6 +29,14 @@ describe("Deck", () => {
     expect(deck.draw()).toBe("A");
   });
 
+  it("removes one Giant Rats and leaves the other", () => {
+    const deck = new Deck(["Giant Rats", "Giant Rats"]);
+
+    expect(deck.remove("Giant Rats")).toBe(true);
+    expect(deck.draw()).toBe("Giant Rats");
+    expect(deck.draw()).toBe(undefined);
+  });
+
   it("builds the 1981 Level 1 deck of 7 cards", () => {
     expect(LEVEL_1_MONSTER_NAMES).toEqual([
       "Giant Lizard",

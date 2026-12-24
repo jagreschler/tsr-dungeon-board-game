@@ -37,7 +37,7 @@ describe("MonsterCardPresenter", () => {
     const presenter = new MonsterCardPresenter(overlay);
     presenter.listenForMonsterCardReplayed(eventBus);
 
-    const replayed = new MonsterCardReplayed("Skeleton");
+    const replayed = new MonsterCardReplayed("Skeleton", false);
     eventBus.publish(replayed);
 
     const cardOverlay = document.querySelector("[data-monster-card-overlay]");

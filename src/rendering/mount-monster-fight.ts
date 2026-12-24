@@ -2,6 +2,7 @@ import { MonsterCardDealer } from "../event-handlers/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../presenters/monster-card-presenter.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
+import { RestoreMonsterInPlay } from "../commands/restore-monster-in-play.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import type { Deck } from "../models/deck.ts";
@@ -51,6 +52,11 @@ export function mountMonsterFight(input: {
     dealer,
     input.characterClass,
   );
+  const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(
+    gameContext,
+    input.deck,
+  );
+  restoreMonsterInPlayCommand.call();
 }
 
 function showFightResult(

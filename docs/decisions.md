@@ -2040,3 +2040,7 @@ The hero's space was already saved under `board.positions`, but loading the game
 ## 2026-12-24 — The monster in play is saved
 
 The monster the hero is facing used to live only inside `MonsterCardDealer`, so a refresh forgot it. Now it sits on the game context as `monsterInPlay`, and `SaveMonsterInPlayListener` runs the `SaveMonsterInPlay` command each time a monster card is drawn, replayed, or returned. It is saved under `dungeon.monster-in-play`. `mustFight` is true for a card that was just drawn and false once a new turn has begun, because the hero may then walk away. Nothing reads the saved monster yet; bringing it back after a refresh is the next change.
+
+## 2026-12-24 — The monster comes back after a refresh
+
+Refreshing in the middle of a fight used to let the hero skip the monster. Now `RestoreMonsterInPlay` runs once the monster card listeners are ready. `SavedMonsterInPlayQuery` gives it the saved monster only when the hero is still standing in that monster's space. The command takes that card out of the fresh deck, so the same card can't be drawn twice, and publishes `MonsterCardReplayed`. The event now carries `mustFight`, so a monster the hero has just met still blocks the board, and one the hero may walk away from does not. If the turn is already over, the monster is only remembered, and the next turn shows its card, so a refresh never gives a second attack.
