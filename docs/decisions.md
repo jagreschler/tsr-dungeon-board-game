@@ -2008,3 +2008,7 @@ The traced map data is a fixed list the game reads, like the card decks, so it n
 ## 2026-12-24 — The live board lives in catalogs
 
 `dungeonBoard` is the one printed board, made from the map data, and it never changes during a game, so it now lives in `src/catalogs/dungeon-board.ts`, next to the layout and the map data. `src/board/` is gone: it was named for a feature, and folders in `src/` are named for a role.
+
+## 2026-12-24 — The board tests live in catalogs
+
+The tests for the live board and its map moved from `test/board/` to `test/catalogs/`, because test folders mirror `src/`. They check the same behavior.
