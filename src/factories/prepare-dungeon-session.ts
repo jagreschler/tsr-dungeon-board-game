@@ -12,7 +12,7 @@ import type { CharacterClass } from "../models/character-class.ts";
 import { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
-import { DroppedTreasure } from "../models/dropped-treasure.ts";
+import { DroppedTreasure } from "../repositories/dropped-treasure.ts";
 import { HeroTreasure } from "../models/hero-treasure.ts";
 import { placePieceOnSpace, type Piece } from "../models/piece.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";

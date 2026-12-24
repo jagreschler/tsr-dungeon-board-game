@@ -5,7 +5,7 @@ import { ReclaimDroppedTreasureListener } from "../../src/event-handlers/reclaim
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
 import { Deck } from "../../src/models/deck.ts";
 import { FairDie } from "../../src/models/die.ts";
-import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { DroppedTreasure } from "../../src/repositories/dropped-treasure.ts";
 import { HeroTreasure } from "../../src/models/hero-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { buildGameContextForTest } from "./build-game-context-for-test.ts";

@@ -14,7 +14,7 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 - `src/commands/discover-new-treasure.ts` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. `call` takes the space id. The two commands do not call each other.
 - `src/event-handlers/reclaim-dropped-treasure-listener.ts` and `src/event-handlers/discover-new-treasure-listener.ts` hear `MonsterKilled` and call those commands.
 - `src/events/treasure-found.ts`, `src/events/treasure-dropped.ts`, and `src/events/treasure-reclaimed.ts` are those events.
-- `src/models/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.
+- `src/repositories/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.
 - `src/models/hero-treasure.ts` holds the cards and the gold total. It is a service on `GameContext`, as are the board, the treasure decks, and the dropped pile. A drop takes the cheapest ones out.
 - `src/presenters/treasure-card-presenter.ts` shows the new card and the reclaimed-cards message. `src/rendering/hero-gold-total.ts` shows the total.
 - `test/event-handlers/treasure-card-dealer.test.ts` proves a room kill, a chamber kill, and a card leaving the deck.

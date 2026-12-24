@@ -3,7 +3,7 @@ import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import type { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Die } from "../models/die.ts";
-import type { DroppedTreasure } from "../models/dropped-treasure.ts";
+import type { DroppedTreasure } from "../repositories/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
 import type { SeatedPlayer } from "../models/seated-player.ts";
 import type { SecretDoorsFoundRepository } from "../repositories/secret-doors-found-repository.ts";

@@ -2016,3 +2016,7 @@ The tests for the live board and its map moved from `test/board/` to `test/catal
 ## 2026-12-24 — The cleared rooms list lives in repositories
 
 `ClearedRooms` is a list the game adds to and looks things up in, and it saves itself, so it now lives in `src/repositories/cleared-rooms.ts`, next to `cleared-room-repository.ts`, which reads and writes the saved text. `src/models/` is for single game things, like a piece or a turn.
+
+## 2026-12-24 — The dropped treasure piles live in repositories
+
+`DroppedTreasure` holds the piles of treasure left on the board. The game adds cards to it and picks them up again, and it saves itself, so it now lives in `src/repositories/dropped-treasure.ts`, next to `dropped-treasure-repository.ts`, which reads and writes the saved text.

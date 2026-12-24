@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DroppedTreasure } from "../../src/models/dropped-treasure.ts";
+import { DroppedTreasure } from "../../src/repositories/dropped-treasure.ts";
 import { DROPPED_TREASURE_STORAGE_KEY } from "../../src/repositories/dropped-treasure-repository.ts";
 import { MemoryClearedRoomStore } from "../support/cleared-room-reload-fixture.ts";
 import { cardsFromTheNextKill } from "../support/dropped-treasure-fixture.ts";
