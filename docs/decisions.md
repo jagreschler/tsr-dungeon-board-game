@@ -1996,3 +1996,7 @@ The fight panel no longer receives a `HeroAttackMonster` built at session start.
 ## 2026-12-24 — The unused board index is gone
 
 `src/board/index.ts` only passed along exports from other files, and nothing imported it. Callers import each file directly. `dungeon-board.ts`, `dungeon-layout.ts` and `map-data/` are still in `src/board/`.
+
+## 2026-12-24 — The map data lives in catalogs
+
+The traced map data is a fixed list the game reads, like the card decks, so it now lives in `src/catalogs/map-data/`, with its tests in `test/catalogs/map-data/`. Only `dungeon-board.ts` and `dungeon-layout.ts` are still in `src/board/`.
