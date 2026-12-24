@@ -4,9 +4,11 @@ import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 
 export class ReclaimDroppedTreasureListener {
+  private readonly gameContext: GameContext;
   private readonly reclaimDroppedTreasureCommand: ReclaimDroppedTreasure;
 
-  constructor(private readonly gameContext: GameContext) {
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
     this.reclaimDroppedTreasureCommand = new ReclaimDroppedTreasure(
       gameContext,
     );

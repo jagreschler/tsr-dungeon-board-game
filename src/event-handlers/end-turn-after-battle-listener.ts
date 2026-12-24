@@ -4,9 +4,11 @@ import { BattleConcluded } from "../events/battle-concluded.ts";
 import { listen } from "../events/listen.ts";
 
 export class EndTurnAfterBattleListener {
+  private readonly gameContext: GameContext;
   private readonly endTurnCommand: EndTurn;
 
-  constructor(private readonly gameContext: GameContext) {
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
     this.endTurnCommand = new EndTurn(gameContext);
   }
 
