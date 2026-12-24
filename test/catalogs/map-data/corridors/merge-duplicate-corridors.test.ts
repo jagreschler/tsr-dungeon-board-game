@@ -5,7 +5,7 @@ import { centerOfBox } from "../../../../src/models/board-grid.ts";
 import { SpacePlacementQuery } from "../../../../src/queries/space-placement-query.ts";
 import { boxFromPlacement } from "../../../../src/models/placement-box.ts";
 import { SpaceQuery } from "../../../../src/queries/space-query.ts";
-import { grayGapOpenLinks } from "../../../../src/board/map-data/open-links/gray-gap-open-links.ts";
+import { grayGapOpenLinks } from "../../../../src/catalogs/map-data/open-links/gray-gap-open-links.ts";
 import { appendStoredLinkMarks } from "../../../../src/debug-tools/append-stored-link-marks.ts";
 import { storedDoorMarkInkGaps } from "../../../../src/debug-tools/stored-door-mark-ink-gaps.ts";
 import { SVG_NAMESPACE } from "../../../../src/rendering/svg-namespace.ts";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { chamberOutlines } from "../../../../src/board/map-data/outlines/chamber-outlines.ts";
-import { namedChambersEast } from "../../../../src/board/map-data/chambers/named-chambers-east.ts";
-import { namedChambersWest } from "../../../../src/board/map-data/chambers/named-chambers-west.ts";
+import { chamberOutlines } from "../../../../src/catalogs/map-data/outlines/chamber-outlines.ts";
+import { namedChambersEast } from "../../../../src/catalogs/map-data/chambers/named-chambers-east.ts";
+import { namedChambersWest } from "../../../../src/catalogs/map-data/chambers/named-chambers-west.ts";
 import type { OutlinePoint } from "../../../../src/models/traced-space.ts";
 import type { TracedSpace } from "../../../../src/models/traced-space.ts";
 

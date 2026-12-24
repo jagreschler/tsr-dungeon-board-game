@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { roomTuples1 } from "../../../../src/board/map-data/rooms/board-rooms-1.ts";
-import { roomTuples2 } from "../../../../src/board/map-data/rooms/board-rooms-2.ts";
-import { roomOutlines } from "../../../../src/board/map-data/outlines/room-outlines.ts";
+import { roomTuples1 } from "../../../../src/catalogs/map-data/rooms/board-rooms-1.ts";
+import { roomTuples2 } from "../../../../src/catalogs/map-data/rooms/board-rooms-2.ts";
+import { roomOutlines } from "../../../../src/catalogs/map-data/outlines/room-outlines.ts";
 import type { OutlinePoint } from "../../../../src/models/traced-space.ts";
 
 // Pixel size of the rotated reference tracing image the outlines were taken from.
