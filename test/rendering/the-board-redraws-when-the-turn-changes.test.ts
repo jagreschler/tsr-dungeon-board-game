@@ -3,7 +3,7 @@ import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../../src/catalogs/dungeon-layout.ts";
 import { DungeonSession } from "../../src/dungeon-session.ts";
 import { Deck } from "../../src/models/deck.ts";
-import { createPiece } from "../../src/models/piece.ts";
+import { createPiece } from "../../src/factories/piece-factory.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { FixedDie } from "../support/secret-door-search-fixture.ts";
 

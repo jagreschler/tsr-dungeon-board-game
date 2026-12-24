@@ -10,6 +10,7 @@ The search itself only needs a start space, a step limit, and rules for neighbor
 
 - `src/models/hero-piece.ts` is the Hero on `main-staircase`.
 - `src/models/piece.ts` is the small record: who, what kind, and which space.
+- `src/factories/piece-factory.ts` makes a piece, and makes the moved copy when a piece goes to another space.
 - `src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` applies the five-space rules and returns the step counts.
 - `src/queries/neighbor-spaces-a-hero-can-step-to-query.ts` is `NeighborSpacesAHeroCanStepToQuery`. Its `call` walks open halls and doors, and found secret doors.
 - `src/queries/reachable-spaces-query.ts` is `ReachableSpacesQuery`. Its `call` is the step search.

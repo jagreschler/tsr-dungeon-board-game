@@ -9,7 +9,7 @@ import { prepareDungeonSession } from "../../src/factories/prepare-dungeon-sessi
 import { Deck } from "../../src/models/deck.ts";
 import { DroppedTreasure } from "../../src/repositories/dropped-treasure.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { createPiece } from "../../src/models/piece.ts";
+import { createPiece } from "../../src/factories/piece-factory.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import { roomIdentifier } from "../support/dropped-treasure-fixture.ts";
 import {

@@ -7,7 +7,7 @@ import { listen } from "../../src/events/listen.ts";
 import { TurnEnded } from "../../src/events/turn-ended.ts";
 import { prepareDungeonSession } from "../../src/factories/prepare-dungeon-session.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
-import { createPiece } from "../../src/models/piece.ts";
+import { createPiece } from "../../src/factories/piece-factory.ts";
 import { readBoardPositionsFromStore } from "../../src/repositories/board-position-repository.ts";
 import { readDroppedTreasureFromStore } from "../../src/repositories/dropped-treasure-repository.ts";
 import {
