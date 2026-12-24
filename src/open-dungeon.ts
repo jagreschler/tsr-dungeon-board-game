@@ -15,6 +15,7 @@ export function openDungeon(debugMode: DebugMode): DungeonSession {
     boardPositionStore: window.localStorage,
     clearedRoomStore: window.localStorage,
     droppedTreasureStore: window.localStorage,
+    heroTreasureStore: window.localStorage,
     characterClass: "hero",
     foundSecretDoors,
   });

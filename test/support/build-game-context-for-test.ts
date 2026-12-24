@@ -13,6 +13,7 @@ import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import type { BoardPositionStore } from "../../src/repositories/board-position-repository.ts";
 import type { ClearedRoomStore } from "../../src/repositories/cleared-room-repository.ts";
 import type { DroppedTreasureStore } from "../../src/repositories/dropped-treasure-repository.ts";
+import type { HeroTreasureStore } from "../../src/repositories/hero-treasure-repository.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import {
   readSecretDoorDiscoverersFromStore,
@@ -24,6 +25,7 @@ export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
+  heroTreasureStore?: HeroTreasureStore;
   doorStore?: DoorStore;
   board?: Board;
   treasureDecks?: TreasureDecks;
@@ -42,6 +44,7 @@ export function buildGameContextForTest(
   const clearedRoomStore = overrides.clearedRoomStore ?? new MemoryStore();
   const droppedTreasureStore =
     overrides.droppedTreasureStore ?? new MemoryStore();
+  const heroTreasureStore = overrides.heroTreasureStore ?? new MemoryStore();
   const doorStore = overrides.doorStore ?? new MemoryStore();
   const board = overrides.board ?? emptyBoard();
   const treasureDecks = overrides.treasureDecks ?? emptyTreasureDecks();
@@ -66,6 +69,7 @@ export function buildGameContextForTest(
     boardPositionStore,
     clearedRoomStore,
     droppedTreasureStore,
+    heroTreasureStore,
     doorStore,
     board,
     treasureDecks,

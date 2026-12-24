@@ -2028,3 +2028,7 @@ The tests for the live board and its map moved from `test/board/` to `test/catal
 ## 2026-12-24 — Pieces are made in factories
 
 `createPiece` and `placePieceOnSpace` each make a `Piece` in one call, so they now live in `src/factories/piece-factory.ts`. `placePieceOnSpace` does not change the piece it is given; it returns a new one standing on the new space. `src/models/piece.ts` holds only the `Piece` type.
+
+## 2026-12-24 — The hero's treasure is saved
+
+The hero's cards used to live only in memory, so a refresh lost all the gold while the rooms stayed cleared. Now `SaveHeroTreasureListener` hears `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed`, and runs the `SaveHeroTreasure` command. The cards are saved under `dungeon.hero-treasure` and read back when the game loads. `HeroTreasure` does not know about storage. The commands that change the cards do not save them; they only publish what happened.
