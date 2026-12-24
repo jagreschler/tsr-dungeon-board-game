@@ -6,10 +6,10 @@ import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { listen } from "../events/listen.ts";
 
 export class SendHeroToStartListener {
-  private readonly sendHeroToStartCommand: SendHeroToStart;
+  private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
-    this.sendHeroToStartCommand = new SendHeroToStart(gameContext);
+    this.gameContext = gameContext;
   }
 
   listenForHeroDefeatEvents(
@@ -17,10 +17,12 @@ export class SendHeroToStartListener {
     pieceIdentifier: string,
   ): void {
     listen(eventBus, HeroKilled, () => {
-      this.sendHeroToStartCommand.call(pieceIdentifier);
+      const sendHeroToStartCommand = new SendHeroToStart(this.gameContext);
+      sendHeroToStartCommand.call(pieceIdentifier);
     });
     listen(eventBus, HeroSeriouslyWounded, () => {
-      this.sendHeroToStartCommand.call(pieceIdentifier);
+      const sendHeroToStartCommand = new SendHeroToStart(this.gameContext);
+      sendHeroToStartCommand.call(pieceIdentifier);
     });
   }
 }

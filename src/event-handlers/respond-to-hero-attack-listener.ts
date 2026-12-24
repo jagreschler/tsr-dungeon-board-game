@@ -5,11 +5,9 @@ import { listen } from "../events/listen.ts";
 
 export class RespondToHeroAttackListener {
   private readonly gameContext: GameContext;
-  private readonly attackHeroCommand: AttackHero;
 
   constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.attackHeroCommand = new AttackHero(gameContext);
   }
 
   listenForMonsterSurvived(): void {
@@ -22,7 +20,8 @@ export class RespondToHeroAttackListener {
     const monsterName = event.monsterName;
     const spaceIdentifier = event.spaceIdentifier;
     const heroTotal = event.total;
-    this.attackHeroCommand.call({
+    const attackHeroCommand = new AttackHero(this.gameContext);
+    attackHeroCommand.call({
       monsterName,
       spaceIdentifier,
       heroTotal,

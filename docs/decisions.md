@@ -1956,3 +1956,7 @@ The four debug tools that still used constructor parameter shorthand now declare
 ## 2026-12-24 — Event handlers spell out their constructors
 
 The six event handlers that still used constructor parameter shorthand now declare `gameContext` as a field and assign it in the constructor. No class in `src/event-handlers/` hides a field in its constructor's parameter list anymore.
+
+## 2026-12-24 — Event handlers create a command when the event happens
+
+Ten event handlers no longer build a command in the constructor or keep it on a field. A command is used once, so each handler creates it where the event arrives and calls it there.
