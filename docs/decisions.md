@@ -1952,3 +1952,7 @@ The remaining seven commands now declare `gameContext` as a field and assign it 
 ## 2026-12-24 — Debug tools spell out their constructors
 
 The four debug tools that still used constructor parameter shorthand now declare their fields and assign them in the constructor. No class in `src/debug-tools/` hides a field in its constructor's parameter list anymore.
+
+## 2026-12-24 — Event handlers spell out their constructors
+
+The six event handlers that still used constructor parameter shorthand now declare `gameContext` as a field and assign it in the constructor. No class in `src/event-handlers/` hides a field in its constructor's parameter list anymore.

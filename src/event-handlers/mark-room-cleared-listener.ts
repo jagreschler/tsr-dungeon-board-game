@@ -4,9 +4,11 @@ import { listen } from "../events/listen.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 
 export class MarkRoomClearedListener {
+  private readonly gameContext: GameContext;
   private readonly markRoomClearedCommand: MarkRoomCleared;
 
-  constructor(private readonly gameContext: GameContext) {
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
     this.markRoomClearedCommand = new MarkRoomCleared(gameContext);
   }
 

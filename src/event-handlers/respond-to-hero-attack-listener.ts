@@ -4,9 +4,11 @@ import { MonsterSurvived } from "../events/monster-survived.ts";
 import { listen } from "../events/listen.ts";
 
 export class RespondToHeroAttackListener {
+  private readonly gameContext: GameContext;
   private readonly attackHeroCommand: AttackHero;
 
-  constructor(private readonly gameContext: GameContext) {
+  constructor(gameContext: GameContext) {
+    this.gameContext = gameContext;
     this.attackHeroCommand = new AttackHero(gameContext);
   }
 
