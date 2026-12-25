@@ -39,6 +39,7 @@ export type TestGameContextOverrides = {
   droppedTreasure?: DroppedTreasure;
   clearedRooms?: ClearedRooms;
   secretDoorsFound?: SecretDoorsFoundRepository;
+  monsterDeck?: Deck<string>;
 };
 
 export function buildGameContextForTest(
@@ -64,6 +65,10 @@ export function buildGameContextForTest(
       : overrides.savedGameStore;
   const board = overrides.board ?? emptyBoard();
   const treasureDecks = overrides.treasureDecks ?? emptyTreasureDecks();
+  const monsterDeck =
+    overrides.monsterDeck === undefined
+      ? new Deck<string>([])
+      : overrides.monsterDeck;
   const heroTreasure = overrides.heroTreasure ?? new HeroTreasure();
   const droppedTreasure =
     overrides.droppedTreasure ?? new DroppedTreasure(droppedTreasureStore);
@@ -92,6 +97,7 @@ export function buildGameContextForTest(
     savedGameStore,
     board,
     treasureDecks,
+    monsterDeck,
     heroTreasure,
     monsterInPlay: undefined,
     droppedTreasure,

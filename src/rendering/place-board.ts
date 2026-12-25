@@ -20,7 +20,6 @@ export function placeBoard(
     session,
     session.board,
     session.layout,
-    session.monsterDeck,
   );
   const board = playOverlay.element();
   host.append(board);

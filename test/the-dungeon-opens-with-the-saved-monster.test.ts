@@ -16,7 +16,8 @@ afterEach(() => {
 function openAndDraw(): ReturnType<typeof openDungeon> {
   const debugMode = new DebugMode("");
   const session = openDungeon(debugMode);
-  const monsterDeck = session.monsterDeck;
+  const gameContext = session.gameContext;
+  const monsterDeck = gameContext.monsterDeck;
   const svg = drawPlayOverlay(
     session,
     dungeonBoard,

@@ -1,15 +1,12 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
-import type { Deck } from "../models/deck.ts";
 import { SavedMonsterInPlayQuery } from "../queries/saved-monster-in-play-query.ts";
 
 export class RestoreMonsterInPlay {
   private readonly gameContext: GameContext;
-  private readonly deck: Deck<string>;
 
-  constructor(gameContext: GameContext, deck: Deck<string>) {
+  constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.deck = deck;
   }
 
   call(): void {
@@ -21,7 +18,8 @@ export class RestoreMonsterInPlay {
       return;
     }
 
-    const removed = this.deck.remove(monsterInPlay.monsterName);
+    const monsterDeck = this.gameContext.monsterDeck;
+    const removed = monsterDeck.remove(monsterInPlay.monsterName);
     if (removed === false) {
       return;
     }

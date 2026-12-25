@@ -5,7 +5,6 @@ import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { RestoreMonsterInPlay } from "../commands/restore-monster-in-play.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
-import type { Deck } from "../models/deck.ts";
 import { listen } from "../events/listen.ts";
 import { HeroKilled } from "../events/hero-killed.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
@@ -20,14 +19,13 @@ import { monsterAttackLabel } from "./monster-attack-words.ts";
 
 export function mountMonsterFight(input: {
   host: HTMLElement;
-  deck: Deck<string>;
   characterClass: CharacterClass;
   gameContext: GameContext;
 }): void {
   const gameContext = input.gameContext;
   const eventBus = gameContext.eventBus;
   const overlay = new MonsterCardOverlay(input.host, eventBus);
-  const dealer = new MonsterCardDealer(gameContext, input.deck);
+  const dealer = new MonsterCardDealer(gameContext);
   const presenter = new MonsterCardPresenter(overlay);
   showFightResult(overlay, gameContext);
   showMonsterAttack(overlay, eventBus);
@@ -52,10 +50,7 @@ export function mountMonsterFight(input: {
     dealer,
     input.characterClass,
   );
-  const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(
-    gameContext,
-    input.deck,
-  );
+  const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(gameContext);
   restoreMonsterInPlayCommand.call();
 }
 

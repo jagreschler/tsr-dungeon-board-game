@@ -4,6 +4,7 @@ import type { EventBus } from "../../src/events/event-bus.ts";
 import { RoomEntered } from "../../src/events/room-entered.ts";
 import { TurnBegan } from "../../src/events/turn-began.ts";
 import { Deck } from "../../src/models/deck.ts";
+import { FairDie } from "../../src/models/die.ts";
 import {
   EVENT_MONSTER_CARD_DRAWN,
   MonsterCardDrawn,
@@ -28,8 +29,10 @@ function enterRoom(
 describe("MonsterCardDealer", () => {
   it("draws the top card after a matching RoomEntered", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const gameContext = buildGameContextForTest();
-    const dealer = new MonsterCardDealer(gameContext, deck);
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      monsterDeck: deck,
+    });
+    const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
     dealer.listenForRoomEntered("monster");
     const eventBus = gameContext.eventBus;
@@ -49,8 +52,10 @@ describe("MonsterCardDealer", () => {
 
   it("does not draw when the room type does not match", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const gameContext = buildGameContextForTest();
-    const dealer = new MonsterCardDealer(gameContext, deck);
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      monsterDeck: deck,
+    });
+    const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
     dealer.listenForRoomEntered("monster");
     const eventBus = gameContext.eventBus;
@@ -69,8 +74,10 @@ describe("MonsterCardDealer", () => {
 
   it("replays the card in play on the next turn without drawing again", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const gameContext = buildGameContextForTest();
-    const dealer = new MonsterCardDealer(gameContext, deck);
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      monsterDeck: deck,
+    });
+    const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
     const replayed: string[] = [];
     dealer.listenForRoomEntered("monster");
@@ -100,8 +107,10 @@ describe("MonsterCardDealer", () => {
 
   it("puts the card back on the deck when that monster is killed", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
-    const gameContext = buildGameContextForTest();
-    const dealer = new MonsterCardDealer(gameContext, deck);
+    const gameContext = buildGameContextForTest(new FairDie(), {
+      monsterDeck: deck,
+    });
+    const dealer = new MonsterCardDealer(gameContext);
     dealer.listenForRoomEntered("monster");
     dealer.listenForMonsterKilled();
     const room = "gold-room";
