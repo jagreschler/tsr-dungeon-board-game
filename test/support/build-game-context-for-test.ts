@@ -22,6 +22,7 @@ import {
   type DoorStore,
 } from "../../src/repositories/secret-door-discoverers-repository.ts";
 import { readTurnFromStore } from "../../src/repositories/turn-repository.ts";
+import type { SavedGameStore } from "../../src/repositories/saved-game-repository.ts";
 
 export type TestGameContextOverrides = {
   boardPositionStore?: BoardPositionStore;
@@ -31,6 +32,7 @@ export type TestGameContextOverrides = {
   treasureDecksStore?: TreasureDecksStore;
   monsterInPlayStore?: MonsterInPlayStore;
   doorStore?: DoorStore;
+  savedGameStore?: SavedGameStore;
   board?: Board;
   treasureDecks?: TreasureDecks;
   heroTreasure?: HeroTreasure;
@@ -56,6 +58,10 @@ export function buildGameContextForTest(
   const monsterInPlayStore =
     overrides.monsterInPlayStore ?? new MemoryStore();
   const doorStore = overrides.doorStore ?? new MemoryStore();
+  const savedGameStore =
+    overrides.savedGameStore === undefined
+      ? new MemoryStore()
+      : overrides.savedGameStore;
   const board = overrides.board ?? emptyBoard();
   const treasureDecks = overrides.treasureDecks ?? emptyTreasureDecks();
   const heroTreasure = overrides.heroTreasure ?? new HeroTreasure();
@@ -83,6 +89,7 @@ export function buildGameContextForTest(
     treasureDecksStore,
     monsterInPlayStore,
     doorStore,
+    savedGameStore,
     board,
     treasureDecks,
     heroTreasure,

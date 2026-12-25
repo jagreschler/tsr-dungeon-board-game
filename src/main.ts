@@ -5,6 +5,8 @@ import { openDungeon } from "./open-dungeon.ts";
 import { mountSecretDoorSearch } from "./rendering/mount-secret-door-search.ts";
 import { placeBoard } from "./rendering/place-board.ts";
 import { mountTurnPanel } from "./rendering/turn-panel.ts";
+import { mountNewGamePanel } from "./rendering/new-game-panel.ts";
+import { ReloadPageListener } from "./event-handlers/reload-page-listener.ts";
 
 const app = document.querySelector("#app");
 
@@ -26,6 +28,13 @@ if (debugMode.isOn() === true) {
   debugTools.listenForBoardEvents(session);
 }
 placeBoard(app, session);
+mountNewGamePanel(app, session);
+const gameContext = session.gameContext;
+const eventBus = gameContext.eventBus;
+const reloadPageListener = new ReloadPageListener(eventBus, () => {
+  window.location.reload();
+});
+reloadPageListener.listenForDataStoresReset();
 
 const appVersion = document.createElement("p");
 appVersion.className = "app-version";

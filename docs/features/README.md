@@ -12,3 +12,4 @@ One short file per feature. It says what the player can do, which files do the w
 - [Debug tools](debug-tools.md) — `DebugMode`, `isDev`, and the dev-only map and card previews.
 - [Release tags](release-tags.md) — a version tag and GitHub Release for every merge to main.
 - [Secret doors](secret-doors.md) — a die roll at the end of the turn, remembered for that player.
+- [New game](new-game.md) — ask first, erase this game's save, and reload a fresh game.
