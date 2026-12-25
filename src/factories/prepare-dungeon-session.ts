@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
 import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
-import { type TreasureDecks } from "../catalogs/treasure-decks.ts";
+import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
 import { createTreasureDecks } from "./treasure-decks-factory.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import type { GameContext } from "../contexts/game-context.ts";

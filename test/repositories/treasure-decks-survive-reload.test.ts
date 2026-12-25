@@ -48,8 +48,34 @@ function drawAll(deck: Deck<TreasureCard>): TreasureCard[] {
 }
 
 function killInRoom(
-  dieFaces: readonly [number, number],
   treasureDecks: TreasureDecks,
+  treasureDecksStore: MemoryStore,
+  heroTreasureStore: MemoryStore,
+) {
+  const names = twoMonsterNames("hero");
+  const faces = meetingFaces(numberForClass(names.fought, "hero"));
+  const session = prepareDungeonSession(
+    createPiece("hero", "hero", roomIdentifier),
+    oneRoomBoard(),
+    {
+      die: new ScriptedDie([faces[0], faces[1]]),
+      characterClass: "hero",
+      treasureDecks,
+      treasureDecksStore,
+      heroTreasureStore,
+    },
+  );
+  const gameContext = session.gameContext;
+  const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
+  heroAttackMonsterCommand.call({
+    monsterName: names.fought,
+    spaceIdentifier: roomIdentifier,
+    characterClass: "hero",
+  });
+  return session;
+}
+
+function reloadedSession(
   treasureDecksStore: MemoryStore,
   heroTreasureStore: MemoryStore,
 ) {
@@ -57,9 +83,7 @@ function killInRoom(
     createPiece("hero", "hero", roomIdentifier),
     oneRoomBoard(),
     {
-      die: new ScriptedDie([dieFaces[0], dieFaces[1]]),
       characterClass: "hero",
-      treasureDecks,
       treasureDecksStore,
       heroTreasureStore,
     },
@@ -73,42 +97,17 @@ describe("treasure decks", () => {
     const thirdCard: TreasureCard = { name: "Sack of Gold", gold: 1000 };
     const treasureDecksStore = new MemoryStore();
     const heroTreasureStore = new MemoryStore();
-    const names = twoMonsterNames("hero");
-    const faces = meetingFaces(numberForClass(names.fought, "hero"));
     const first = killInRoom(
-      faces,
       decksWithLevel1([firstCard, secondCard, thirdCard]),
       treasureDecksStore,
       heroTreasureStore,
     );
-    const gameContext = first.gameContext;
-    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
-    heroAttackMonsterCommand.call({
-      monsterName: names.fought,
-      spaceIdentifier: roomIdentifier,
-      characterClass: "hero",
-    });
-    const heldAfterKill = first.heroTreasure.heldCards();
-    expect(heldAfterKill.length).toBe(1);
-    const drawnCard = heldAfterKill[0];
-    expect(drawnCard === undefined).toBe(false);
-    if (drawnCard === undefined) {
-      return;
-    }
+    expect(first.heroTreasure.heldCards()).toEqual([firstCard]);
     const firstDecks = first.gameContext.treasureDecks;
     const remaining = drawAll(firstDecks[1]);
     expect(remaining).toEqual([secondCard, thirdCard]);
-    expect(remaining).not.toContainEqual(drawnCard);
 
-    const reloaded = prepareDungeonSession(
-      createPiece("hero", "hero", roomIdentifier),
-      oneRoomBoard(),
-      {
-        characterClass: "hero",
-        treasureDecksStore,
-        heroTreasureStore,
-      },
-    );
+    const reloaded = reloadedSession(treasureDecksStore, heroTreasureStore);
     const reloadedDecks = reloaded.gameContext.treasureDecks;
     expect(drawAll(reloadedDecks[1])).toEqual(remaining);
   });
@@ -117,32 +116,18 @@ describe("treasure decks", () => {
     const onlyCard: TreasureCard = { name: "Magic Sword", gold: 500 };
     const treasureDecksStore = new MemoryStore();
     const heroTreasureStore = new MemoryStore();
-    const names = twoMonsterNames("hero");
-    const faces = meetingFaces(numberForClass(names.fought, "hero"));
     const first = killInRoom(
-      faces,
       decksWithLevel1([onlyCard]),
       treasureDecksStore,
       heroTreasureStore,
     );
-    const gameContext = first.gameContext;
-    const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
-    heroAttackMonsterCommand.call({
-      monsterName: names.fought,
-      spaceIdentifier: roomIdentifier,
-      characterClass: "hero",
-    });
-    expect(first.gameContext.treasureDecks[1].draw()).toBe(undefined);
+    const firstDecks = first.gameContext.treasureDecks;
+    const firstLevel1Deck = firstDecks[1];
+    expect(firstLevel1Deck.draw()).toBe(undefined);
 
-    const reloaded = prepareDungeonSession(
-      createPiece("hero", "hero", roomIdentifier),
-      oneRoomBoard(),
-      {
-        characterClass: "hero",
-        treasureDecksStore,
-        heroTreasureStore,
-      },
-    );
-    expect(reloaded.gameContext.treasureDecks[1].draw()).toBe(undefined);
+    const reloaded = reloadedSession(treasureDecksStore, heroTreasureStore);
+    const reloadedDecks = reloaded.gameContext.treasureDecks;
+    const reloadedLevel1Deck = reloadedDecks[1];
+    expect(reloadedLevel1Deck.draw()).toBe(undefined);
   });
 });
