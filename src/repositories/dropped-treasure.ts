@@ -34,16 +34,6 @@ export class DroppedTreasure {
     this.write();
   }
 
-  droppedCards(): TreasureCard[] {
-    const cards: TreasureCard[] = [];
-    for (const pile of this.cardsByRoom.values()) {
-      for (const card of pile) {
-        cards.push(card);
-      }
-    }
-    return cards;
-  }
-
   collect(spaceIdentifier: string): TreasureCard[] {
     const pile = this.cardsByRoom.get(spaceIdentifier);
     if (pile === undefined) {

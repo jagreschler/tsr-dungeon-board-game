@@ -14,7 +14,7 @@ A command class takes the game context in `src/contexts/game-context.ts` and run
 
 A query reads the game and answers a question.
 
-`src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` lists the step counts for one move. `src/queries/piece-location-query.ts` is `PieceLocationQuery`. Its `call` reads the saved space for one piece. `src/queries/adjacent-secret-doors-query.ts` is `AdjacentSecretDoorsQuery`. Its `call` lists the secret doors beside one space. `src/queries/saved-monster-in-play-query.ts` is `SavedMonsterInPlayQuery`. Its `call` returns the saved monster only when the hero is still standing in that monster's space. `src/queries/treasure-in-play-query.ts` is `TreasureInPlayQuery`. Its `call` lists the cards the hero holds and the cards dropped in rooms.
+`src/queries/spaces-a-hero-can-move-to-query.ts` is `SpacesAHeroCanMoveToQuery`. Its `call` lists the step counts for one move. `src/queries/piece-location-query.ts` is `PieceLocationQuery`. Its `call` reads the saved space for one piece. `src/queries/adjacent-secret-doors-query.ts` is `AdjacentSecretDoorsQuery`. Its `call` lists the secret doors beside one space. `src/queries/saved-monster-in-play-query.ts` is `SavedMonsterInPlayQuery`. Its `call` returns the saved monster only when the hero is still standing in that monster's space.
 
 ## Event bus
 
@@ -44,7 +44,7 @@ A repository loads and saves one kind of fact. The storage key and the saved tex
 
 A factory builds the object. The caller asks for a result, and the factory picks the class.
 
-`src/factories/hero-attacked-event-factory.ts` reads the monster's dice total and builds one wound event. The five events are `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts`. `src/commands/attack-hero.ts` asks the factory for that event.
+`src/factories/hero-attacked-event-factory.ts` reads the monster's dice total and builds one wound event. The five events are `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts`. `src/commands/attack-hero.ts` asks the factory for that event. `src/factories/treasure-decks-factory.ts` is `createTreasureDecks`. It builds the six treasure decks from the saved cards, or shuffles new decks when nothing valid is saved.
 
 `src/factories/prepare-dungeon-session.ts` builds the session at startup: the decks, the stores, and the commands. `src/event-handlers/register-event-handlers.ts` turns the listeners on.
 

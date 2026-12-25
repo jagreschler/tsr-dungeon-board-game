@@ -1,11 +1,8 @@
 import type { Board } from "../models/board.ts";
 import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
-import {
-  shuffledTreasureDecks,
-  type TreasureDecks,
-} from "../catalogs/treasure-decks.ts";
+import { type TreasureDecks } from "../catalogs/treasure-decks.ts";
+import { createTreasureDecks } from "./treasure-decks-factory.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
-import { RemoveTreasureFromDecks } from "../commands/remove-treasure-from-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
@@ -29,6 +26,7 @@ import {
   readHeroTreasureFromStore,
   type HeroTreasureStore,
 } from "../repositories/hero-treasure-repository.ts";
+import type { TreasureDecksStore } from "../repositories/treasure-decks-repository.ts";
 import type { MonsterInPlayStore } from "../repositories/monster-in-play-repository.ts";
 import { MemoryStore } from "../repositories/memory-store.ts";
 import {
@@ -51,6 +49,7 @@ export type DungeonSessionOptions = {
   clearedRoomStore?: ClearedRoomStore;
   droppedTreasureStore?: DroppedTreasureStore;
   heroTreasureStore?: HeroTreasureStore;
+  treasureDecksStore?: TreasureDecksStore;
   monsterInPlayStore?: MonsterInPlayStore;
 };
 
@@ -81,6 +80,10 @@ export function prepareDungeonSession(
     options.heroTreasureStore === undefined
       ? new MemoryStore()
       : options.heroTreasureStore;
+  const treasureDecksStore =
+    options.treasureDecksStore === undefined
+      ? new MemoryStore()
+      : options.treasureDecksStore;
   const monsterInPlayStore =
     options.monsterInPlayStore === undefined
       ? new MemoryStore()
@@ -88,7 +91,10 @@ export function prepareDungeonSession(
   const doorStore = options.doorStore ?? new MemoryStore();
   const storedHeroCards = readHeroTreasureFromStore(heroTreasureStore);
   const heroTreasure = createHeroTreasure(storedHeroCards);
-  const treasureDecks = options.treasureDecks ?? shuffledTreasureDecks();
+  const treasureDecks =
+    options.treasureDecks === undefined
+      ? createTreasureDecks(treasureDecksStore)
+      : options.treasureDecks;
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
@@ -113,6 +119,7 @@ export function prepareDungeonSession(
     clearedRoomStore,
     droppedTreasureStore,
     heroTreasureStore,
+    treasureDecksStore,
     monsterInPlayStore,
     doorStore,
     board,
@@ -125,10 +132,6 @@ export function prepareDungeonSession(
     player,
     turn,
   };
-  const removeTreasureFromDecksCommand = new RemoveTreasureFromDecks(
-    gameContext,
-  );
-  removeTreasureFromDecksCommand.call();
   const placed = placeOnSavedSpace(piece, gameContext);
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   registerEventHandlers(gameContext, piece.identifier);

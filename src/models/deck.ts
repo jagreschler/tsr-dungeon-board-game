@@ -39,12 +39,7 @@ export class Deck<Card> {
     return true;
   }
 
-  find(matches: (card: Card) => boolean): Card | undefined {
-    for (const card of this.cards) {
-      if (matches(card) === true) {
-        return card;
-      }
-    }
-    return undefined;
+  availableCards(): readonly Card[] {
+    return [...this.cards];
   }
 }

@@ -16,6 +16,7 @@ export function openDungeon(debugMode: DebugMode): DungeonSession {
     clearedRoomStore: window.localStorage,
     droppedTreasureStore: window.localStorage,
     heroTreasureStore: window.localStorage,
+    treasureDecksStore: window.localStorage,
     monsterInPlayStore: window.localStorage,
     characterClass: "hero",
     foundSecretDoors,
