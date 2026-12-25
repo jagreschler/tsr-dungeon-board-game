@@ -37,6 +37,22 @@ describe("Deck", () => {
     expect(deck.draw()).toBe(undefined);
   });
 
+  it("finds the first match and leaves the deck unchanged", () => {
+    const deck = new Deck(["Goblins", "Skeleton", "Goblins"]);
+
+    expect(deck.find((card) => card === "Goblins")).toBe("Goblins");
+    expect(deck.draw()).toBe("Goblins");
+    expect(deck.draw()).toBe("Skeleton");
+    expect(deck.draw()).toBe("Goblins");
+  });
+
+  it("returns undefined when find matches nothing", () => {
+    const deck = new Deck(["Goblins", "Skeleton"]);
+
+    expect(deck.find((card) => card === "Hobgoblins")).toBe(undefined);
+    expect(deck.draw()).toBe("Goblins");
+  });
+
   it("builds the 1981 Level 1 deck of 7 cards", () => {
     expect(LEVEL_1_MONSTER_NAMES).toEqual([
       "Giant Lizard",

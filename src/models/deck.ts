@@ -38,4 +38,13 @@ export class Deck<Card> {
     this.cards.splice(index, 1);
     return true;
   }
+
+  find(matches: (card: Card) => boolean): Card | undefined {
+    for (const card of this.cards) {
+      if (matches(card) === true) {
+        return card;
+      }
+    }
+    return undefined;
+  }
 }

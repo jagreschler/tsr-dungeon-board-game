@@ -2044,3 +2044,7 @@ The monster the hero is facing used to live only inside `MonsterCardDealer`, so 
 ## 2026-12-24 — The monster comes back after a refresh
 
 Refreshing in the middle of a fight used to let the hero skip the monster. Now `RestoreMonsterInPlay` runs once the monster card listeners are ready. `SavedMonsterInPlayQuery` gives it the saved monster only when the hero is still standing in that monster's space. The command takes that card out of the fresh deck, so the same card can't be drawn twice, and publishes `MonsterCardReplayed`. The event now carries `mustFight`, so a monster the hero has just met still blocks the board, and one the hero may walk away from does not. If the turn is already over, the monster is only remembered, and the next turn shows its card, so a refresh never gives a second attack.
+
+## 2026-12-24 — Treasure already in play stays out of the decks
+
+Every refresh built full treasure decks, so a card the hero already held, or had dropped in a room, could be drawn a second time. Now `RemoveTreasureFromDecks` runs while the game loads. `TreasureInPlayQuery` lists the held and dropped cards, and the command takes one matching copy of each out of the decks, looking from level 1 up. A treasure card does not remember which level it came from. That is safe while only level 1 rooms have fights. Before deeper levels can give treasure, the card needs to remember its level, because some cards, such as the 500 gold Sack of Gold, are in more than one deck.

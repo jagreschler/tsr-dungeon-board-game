@@ -5,6 +5,7 @@ import {
   type TreasureDecks,
 } from "../catalogs/treasure-decks.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
+import { RemoveTreasureFromDecks } from "../commands/remove-treasure-from-decks.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
@@ -124,6 +125,10 @@ export function prepareDungeonSession(
     player,
     turn,
   };
+  const removeTreasureFromDecksCommand = new RemoveTreasureFromDecks(
+    gameContext,
+  );
+  removeTreasureFromDecksCommand.call();
   const placed = placeOnSavedSpace(piece, gameContext);
   const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   registerEventHandlers(gameContext, piece.identifier);

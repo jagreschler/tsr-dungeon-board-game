@@ -8,15 +8,20 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 
 The hero's cards are saved every time they change, and they are read back when the game loads. `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed` tell a listener to save. `HeroTreasure` does not know about storage.
 
+When the game loads, `RemoveTreasureFromDecks` takes every held or dropped card out of the fresh decks, so a refresh cannot draw the same card again. `TreasureInPlayQuery` lists those cards. The command looks from level 1 up and removes one matching copy of each.
+
 ## Files
 
-- `src/models/deck.ts` shuffles and draws for monsters and treasure.
+- `src/models/deck.ts` shuffles, draws, and can find a card without removing it.
+- `src/queries/treasure-in-play-query.ts` lists the cards the hero holds and the cards dropped in rooms.
+- `src/commands/remove-treasure-from-decks.ts` takes those cards out of the decks when the game loads.
+- `src/factories/prepare-dungeon-session.ts` runs that command after the game context is built.
 - `src/catalogs/treasure-cards.ts` is the 1981 list by level. `src/catalogs/treasure-card-pile.ts` builds those lists, and `src/catalogs/treasure-decks.ts` shuffles one deck per level.
 - `src/commands/reclaim-dropped-treasure.ts` gives back cards dropped in that space and publishes `TreasureReclaimed` when there are any. `call` takes the space id.
 - `src/commands/discover-new-treasure.ts` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. `call` takes the space id. The two commands do not call each other.
 - `src/event-handlers/reclaim-dropped-treasure-listener.ts` and `src/event-handlers/discover-new-treasure-listener.ts` hear `MonsterKilled` and call those commands.
 - `src/events/treasure-found.ts`, `src/events/treasure-dropped.ts`, and `src/events/treasure-reclaimed.ts` are those events.
-- `src/repositories/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`.
+- `src/repositories/dropped-treasure.ts` keeps those dropped cards by room. It reads `droppedTreasureStore` from `GameContext`. `droppedCards` lists every dropped card without changing the piles.
 - `src/models/hero-treasure.ts` holds the cards and the gold total. It is a service on `GameContext`, as are the board, the treasure decks, and the dropped pile. A drop takes the cheapest ones out.
 - `src/factories/hero-treasure-factory.ts` makes a `HeroTreasure` and has it receive each saved card.
 - `src/repositories/hero-treasure-repository.ts` saves those cards under `dungeon.hero-treasure`. Missing, empty, or corrupt data reads as no cards.
@@ -37,3 +42,7 @@ The hero's cards are saved every time they change, and they are read back when t
 - `test/repositories/reclaimed-treasure-survives-reload.test.ts` proves reclaimed cards stay held, and the dropped pile is empty.
 - `test/repositories/corrupt-hero-treasure-repository-starts-empty.test.ts` proves missing or corrupt data starts with no cards.
 - `test/the-dungeon-opens-with-the-saved-treasure.test.ts` proves `openDungeon` reads the saved gold.
+- `test/queries/treasure-in-play-query.test.ts` proves the query lists held and dropped cards and leaves the piles.
+- `test/commands/remove-treasure-from-decks.test.ts` proves one matching copy leaves the decks.
+- `test/the-dungeon-opens-without-treasure-already-in-play.test.ts` proves `openDungeon` does not put held or dropped cards back in the level 1 deck.
+- `test/models/deck.test.ts` proves `find` returns the first match and leaves the deck unchanged.
