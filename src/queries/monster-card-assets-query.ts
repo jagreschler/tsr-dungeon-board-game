@@ -37,6 +37,7 @@ const statsBoxBySlug: Record<string, MonsterStatsBox> = {
   "giant-lizard": { topPercent: 67, heightPercent: 19, ink: "dark" },
   "giant-rats": { topPercent: 74, heightPercent: 17, ink: "dark" },
   skeleton: { topPercent: 78.4, heightPercent: 16, ink: "dark" },
+  "giant-spider": { topPercent: 78.6, heightPercent: 13.6, ink: "dark" },
 };
 
 export function monsterSlug(monsterName: string): string {

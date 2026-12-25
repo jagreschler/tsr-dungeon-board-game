@@ -65,4 +65,27 @@ describe("monsterCombatValues", () => {
   it("returns undefined for an unknown monster", () => {
     expect(monsterCombatValues("Owlbear")).toBe(undefined);
   });
+
+  it.each([
+    ["Evil Hero", 4, 5, 6, 5, 7, 8],
+    ["Ghouls", 3, 3, 6, 4, 6, 5],
+    ["Giant Spider", 4, 3, 5, 4, 6, 6],
+  ])(
+    "returns the 1981 %s numbers",
+    (name, lightning, fireball, wizard, superhero, hero, elf) => {
+      const values = monsterCombatValues(name);
+
+      expect(values === undefined).toBe(false);
+      if (values === undefined) {
+        return;
+      }
+      expect(values.name).toBe(name);
+      expect(values.lightning).toBe(lightning);
+      expect(values.fireball).toBe(fireball);
+      expect(values.wizard).toBe(wizard);
+      expect(values.superhero).toBe(superhero);
+      expect(values.hero).toBe(hero);
+      expect(values.elf).toBe(elf);
+    },
+  );
 });
