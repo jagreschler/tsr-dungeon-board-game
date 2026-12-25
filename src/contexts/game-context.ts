@@ -16,6 +16,7 @@ import type { TreasureDecksStore } from "../repositories/treasure-decks-reposito
 import type { MonsterInPlay } from "../models/monster-in-play.ts";
 import type { MonsterInPlayStore } from "../repositories/monster-in-play-repository.ts";
 import type { DoorStore } from "../repositories/secret-door-discoverers-repository.ts";
+import type { SavedGameStore } from "../repositories/saved-game-repository.ts";
 
 export type GameContext = {
   die: Die;
@@ -27,6 +28,7 @@ export type GameContext = {
   treasureDecksStore: TreasureDecksStore;
   monsterInPlayStore: MonsterInPlayStore;
   doorStore: DoorStore;
+  savedGameStore: SavedGameStore;
   board: Board;
   treasureDecks: TreasureDecks;
   heroTreasure: HeroTreasure;

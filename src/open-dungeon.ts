@@ -18,6 +18,7 @@ export function openDungeon(debugMode: DebugMode): DungeonSession {
     heroTreasureStore: window.localStorage,
     treasureDecksStore: window.localStorage,
     monsterInPlayStore: window.localStorage,
+    savedGameStore: window.localStorage,
     characterClass: "hero",
     foundSecretDoors,
   });

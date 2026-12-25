@@ -32,6 +32,8 @@ A listener is thin. It hears one event and calls a command. The command holds th
 
 `src/event-handlers/register-event-handlers.ts` turns these listeners on when the game starts. `src/event-handlers/stop-at-unfound-secret-door.ts` hears `HeroMoved` and calls `StopAtSecretDoor`.
 
+`src/event-handlers/reload-page-listener.ts` is `ReloadPageListener`, a listener that is handed its side effect, so tests never reload a real page.
+
 ## Repository
 
 A repository loads and saves one kind of fact. The storage key and the saved text stay in that file.
