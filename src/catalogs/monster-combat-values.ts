@@ -66,12 +66,45 @@ const skeletonCombatValues: MonsterCombatValues = {
   elf: 5,
 };
 
+const evilHeroCombatValues: MonsterCombatValues = {
+  name: "Evil Hero",
+  lightning: 4,
+  fireball: 5,
+  wizard: 6,
+  superhero: 5,
+  hero: 7,
+  elf: 8,
+};
+
+const ghoulsCombatValues: MonsterCombatValues = {
+  name: "Ghouls",
+  lightning: 3,
+  fireball: 3,
+  wizard: 6,
+  superhero: 4,
+  hero: 6,
+  elf: 5,
+};
+
+const giantSpiderCombatValues: MonsterCombatValues = {
+  name: "Giant Spider",
+  lightning: 4,
+  fireball: 3,
+  wizard: 5,
+  superhero: 4,
+  hero: 6,
+  elf: 6,
+};
+
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   goblins: goblinsCombatValues,
   hobgoblins: hobgoblinsCombatValues,
   "giant-lizard": giantLizardCombatValues,
   "giant-rats": giantRatsCombatValues,
   skeleton: skeletonCombatValues,
+  "evil-hero": evilHeroCombatValues,
+  ghouls: ghoulsCombatValues,
+  "giant-spider": giantSpiderCombatValues,
 };
 
 export function monsterCombatValues(

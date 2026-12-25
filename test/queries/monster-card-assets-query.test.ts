@@ -95,7 +95,7 @@ describe("MonsterCardAssetsQuery", () => {
 
   it("keeps every stats box inside the card", () => {
     const query = new MonsterCardAssetsQuery();
-    const names = [...new Set(LEVEL_1_MONSTER_NAMES), "Owlbear"];
+    const names = [...MONSTER_CARD_NAMES, "Owlbear"];
 
     expect(names.length > 0).toBe(true);
     for (const name of names) {
