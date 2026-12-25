@@ -38,4 +38,8 @@ export class Deck<Card> {
     this.cards.splice(index, 1);
     return true;
   }
+
+  availableCards(): readonly Card[] {
+    return [...this.cards];
+  }
 }

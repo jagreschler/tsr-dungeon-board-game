@@ -8,10 +8,15 @@ The picture is that card's name, lowercase, with spaces turned into hyphens: `sa
 
 The hero's cards are saved every time they change, and they are read back when the game loads. `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed` tell a listener to save. `HeroTreasure` does not know about storage.
 
+When a treasure is found, `SaveTreasureDecks` saves the cards still left in each level's deck. On the next load, `createTreasureDecks` builds those decks from the saved cards in the same order. Missing or damaged saves get freshly shuffled decks.
+
 ## Files
 
-- `src/models/deck.ts` shuffles and draws for monsters and treasure.
+- `src/models/deck.ts` shuffles and draws for monsters and treasure. `availableCards` copies the cards still in the deck.
 - `src/catalogs/treasure-cards.ts` is the 1981 list by level. `src/catalogs/treasure-card-pile.ts` builds those lists, and `src/catalogs/treasure-decks.ts` shuffles one deck per level.
+- `src/factories/treasure-decks-factory.ts` builds decks from the saved cards, or shuffles new ones when nothing valid is saved.
+- `src/repositories/treasure-decks-repository.ts` saves the available cards for all six levels under `dungeon.treasure-decks`.
+- `src/commands/save-treasure-decks.ts` writes those available cards. `src/event-handlers/save-treasure-decks-listener.ts` hears `TreasureFound` and calls that command.
 - `src/commands/reclaim-dropped-treasure.ts` gives back cards dropped in that space and publishes `TreasureReclaimed` when there are any. `call` takes the space id.
 - `src/commands/discover-new-treasure.ts` draws one card in a room and publishes `TreasureFound`. A chamber draws nothing. `call` takes the space id. The two commands do not call each other.
 - `src/event-handlers/reclaim-dropped-treasure-listener.ts` and `src/event-handlers/discover-new-treasure-listener.ts` hear `MonsterKilled` and call those commands.
@@ -37,3 +42,6 @@ The hero's cards are saved every time they change, and they are read back when t
 - `test/repositories/reclaimed-treasure-survives-reload.test.ts` proves reclaimed cards stay held, and the dropped pile is empty.
 - `test/repositories/corrupt-hero-treasure-repository-starts-empty.test.ts` proves missing or corrupt data starts with no cards.
 - `test/the-dungeon-opens-with-the-saved-treasure.test.ts` proves `openDungeon` reads the saved gold.
+- `test/repositories/treasure-decks-survive-reload.test.ts` proves a reload keeps the remaining cards in order, and an emptied level stays empty.
+- `test/repositories/corrupt-treasure-decks-repository-starts-with-full-decks.test.ts` proves missing or damaged saves start with full decks.
+- `test/the-dungeon-opens-with-the-saved-treasure-decks.test.ts` proves `openDungeon` uses the saved decks.

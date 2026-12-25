@@ -11,6 +11,7 @@ import { SendHeroToStartListener } from "./send-hero-to-start-listener.ts";
 import { SkippedTurnListener } from "./skipped-turn-listener.ts";
 import { StopAtUnfoundSecretDoor } from "./stop-at-unfound-secret-door.ts";
 import { SaveHeroTreasureListener } from "./save-hero-treasure-listener.ts";
+import { SaveTreasureDecksListener } from "./save-treasure-decks-listener.ts";
 import { SaveMonsterInPlayListener } from "./save-monster-in-play-listener.ts";
 import { TreasureDropListener } from "./treasure-drop-listener.ts";
 
@@ -41,6 +42,8 @@ export function registerEventHandlers(
   treasureDropListener.listenForHeroHarmEvents();
   const saveHeroTreasureListener = new SaveHeroTreasureListener(gameContext);
   saveHeroTreasureListener.listenForTreasureEvents();
+  const saveTreasureDecksListener = new SaveTreasureDecksListener(gameContext);
+  saveTreasureDecksListener.listenForTreasureFound();
   const saveMonsterInPlayListener = new SaveMonsterInPlayListener(gameContext);
   saveMonsterInPlayListener.listenForMonsterCardEvents();
   const forgetSecretDoorsListener = new ForgetSecretDoorsListener(gameContext);

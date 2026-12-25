@@ -44,7 +44,7 @@ A repository loads and saves one kind of fact. The storage key and the saved tex
 
 A factory builds the object. The caller asks for a result, and the factory picks the class.
 
-`src/factories/hero-attacked-event-factory.ts` reads the monster's dice total and builds one wound event. The five events are `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts`. `src/commands/attack-hero.ts` asks the factory for that event.
+`src/factories/hero-attacked-event-factory.ts` reads the monster's dice total and builds one wound event. The five events are `src/events/hero-killed.ts`, `src/events/hero-seriously-wounded.ts`, `src/events/hero-lightly-wounded.ts`, `src/events/hero-stunned.ts`, and `src/events/hero-unharmed.ts`. `src/commands/attack-hero.ts` asks the factory for that event. `src/factories/treasure-decks-factory.ts` is `createTreasureDecks`. It builds the six treasure decks from the saved cards, or shuffles new decks when nothing valid is saved.
 
 `src/factories/prepare-dungeon-session.ts` builds the session at startup: the decks, the stores, and the commands. `src/event-handlers/register-event-handlers.ts` turns the listeners on.
 
