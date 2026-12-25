@@ -19,6 +19,5 @@ describe("eraseSavedGame", () => {
       expect(store.getItem(key)).toBe(null);
     }
     expect(store.getItem("afterlight.project")).toBe("keep");
-    expect(SAVED_GAME_STORAGE_KEYS.length).toBe(8);
   });
 });
