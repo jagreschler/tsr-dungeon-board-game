@@ -8,16 +8,13 @@ import { MonsterCardReturned } from "../events/monster-card-returned.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { TurnBegan } from "../events/turn-began.ts";
-import type { Deck } from "../models/deck.ts";
 import type { MonsterInPlay } from "../models/monster-in-play.ts";
 
 export class MonsterCardDealer {
   private readonly gameContext: GameContext;
-  private readonly deck: Deck<string>;
 
-  constructor(gameContext: GameContext, deck: Deck<string>) {
+  constructor(gameContext: GameContext) {
     this.gameContext = gameContext;
-    this.deck = deck;
   }
 
   cardInPlay(): MonsterInPlay | undefined {
@@ -60,7 +57,8 @@ export class MonsterCardDealer {
       return;
     }
 
-    const monsterName = this.deck.draw();
+    const monsterDeck = this.gameContext.monsterDeck;
+    const monsterName = monsterDeck.draw();
     if (monsterName === undefined) {
       return;
     }
@@ -84,7 +82,8 @@ export class MonsterCardDealer {
       return;
     }
 
-    this.deck.putOnBottom(card.monsterName);
+    const monsterDeck = this.gameContext.monsterDeck;
+    monsterDeck.putOnBottom(card.monsterName);
     this.gameContext.monsterInPlay = undefined;
     const eventBus = this.gameContext.eventBus;
     const returned = new MonsterCardReturned();

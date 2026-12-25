@@ -24,10 +24,12 @@ function savedMonster(store: MemoryStore): unknown {
 }
 
 function eventBusWithDealer(store: MemoryStore): EventBus {
+  const monsterDeck = new Deck(["Skeleton"]);
   const gameContext = buildGameContextForTest(new FairDie(), {
     monsterInPlayStore: store,
+    monsterDeck,
   });
-  const dealer = new MonsterCardDealer(gameContext, new Deck(["Skeleton"]));
+  const dealer = new MonsterCardDealer(gameContext);
   dealer.listenForRoomEntered("monster");
   dealer.listenForMonsterKilled();
   dealer.listenForHeroMoved();

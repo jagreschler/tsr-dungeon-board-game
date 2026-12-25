@@ -10,7 +10,7 @@ import { buildGameContextForTest } from "../support/build-game-context-for-test.
 
 const roomIdentifier = "gold-room";
 
-function contextWithSavedMonster(mustFight: boolean) {
+function contextWithSavedMonster(mustFight: boolean, monsterDeck: Deck<string>) {
   const boardPositionStore = new MemoryStore();
   boardPositionStore.setItem(
     "board.positions",
@@ -32,22 +32,20 @@ function contextWithSavedMonster(mustFight: boolean) {
   return buildGameContextForTest(new FairDie(), {
     boardPositionStore,
     monsterInPlayStore,
+    monsterDeck,
   });
 }
 
 describe("RestoreMonsterInPlay", () => {
   it("leaves the monster unrestored when that card is not in the deck", () => {
-    const gameContext = contextWithSavedMonster(false);
     const deck = new Deck(["Goblins"]);
+    const gameContext = contextWithSavedMonster(false, deck);
     const eventBus = gameContext.eventBus;
     const replayed: string[] = [];
     listen(eventBus, MonsterCardReplayed, (event) => {
       replayed.push(event.monsterName);
     });
-    const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(
-      gameContext,
-      deck,
-    );
+    const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(gameContext);
     restoreMonsterInPlayCommand.call();
 
     expect(gameContext.monsterInPlay).toBe(undefined);
@@ -56,8 +54,8 @@ describe("RestoreMonsterInPlay", () => {
   });
 
   it("takes the saved card out of the deck and replays it with mustFight false", () => {
-    const gameContext = contextWithSavedMonster(false);
     const deck = new Deck(["Skeleton", "Goblins"]);
+    const gameContext = contextWithSavedMonster(false, deck);
     const eventBus = gameContext.eventBus;
     const replayed: { monsterName: string; mustFight: boolean }[] = [];
     listen(eventBus, MonsterCardReplayed, (event) => {
@@ -66,10 +64,7 @@ describe("RestoreMonsterInPlay", () => {
         mustFight: event.mustFight,
       });
     });
-    const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(
-      gameContext,
-      deck,
-    );
+    const restoreMonsterInPlayCommand = new RestoreMonsterInPlay(gameContext);
     restoreMonsterInPlayCommand.call();
 
     expect(deck.draw()).toBe("Goblins");

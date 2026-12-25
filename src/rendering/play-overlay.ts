@@ -1,6 +1,5 @@
 import type { Board } from "../models/board.ts";
 import type { BoardLayout } from "../models/space-placement.ts";
-import type { Deck } from "../models/deck.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
 import { listen } from "../events/listen.ts";
 import { OverlayDrawn } from "../events/overlay-drawn.ts";
@@ -27,7 +26,6 @@ export class PlayOverlay {
     private readonly session: DungeonSession,
     private readonly board: Board,
     private readonly layout: BoardLayout,
-    private readonly monsterDeck: Deck<string>,
   ) {}
 
   element(): SVGSVGElement {
@@ -148,7 +146,6 @@ export class PlayOverlay {
     const gameContext = this.session.gameContext;
     mountMonsterFight({
       host,
-      deck: this.monsterDeck,
       characterClass,
       gameContext,
     });

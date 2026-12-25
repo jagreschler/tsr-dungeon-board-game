@@ -2056,3 +2056,7 @@ Everything is saved now, so a refresh always continued the same game and there w
 ## 2026-12-24 — Level 2 monster cards come before Level 2 fights
 
 Level 2 has five kinds of monster. Hobgoblins and Giant Lizard are also in Level 1, so they already had their numbers. The Evil Hero, Ghouls and Giant Spider now have their 1981 combat numbers, and a place on their card art where those numbers fit. Level 2 rooms still draw nothing, because the game has a single monster deck. Giving each level its own deck comes next, and then Level 2 rooms can use these cards. We added the cards on their own so each step stays small enough to check, and so the numbers can be compared with the printed list without any fight code in the way.
+
+## 2026-12-24 — The monster deck lives on the game context
+
+The monster deck used to be passed by hand from the session to the board, to the play overlay, to the monster fight, and then to the two classes that use it. The files in the middle never looked at it. It now sits on `GameContext` beside the treasure decks, and `MonsterCardDealer` and `RestoreMonsterInPlay` read it from there. The game plays the same. We did this before giving each level its own deck, so that change only has to touch the code that uses a deck.

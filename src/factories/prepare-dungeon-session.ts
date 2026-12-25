@@ -60,7 +60,6 @@ export type PreparedDungeonSession = {
   characterClass: CharacterClass;
   die: Die;
   turn: Turn;
-  monsterDeck: Deck<string>;
   heroTreasure: HeroTreasure;
   clearedRooms: ClearedRooms;
   gameContext: GameContext;
@@ -101,6 +100,10 @@ export function prepareDungeonSession(
     options.treasureDecks === undefined
       ? createTreasureDecks(treasureDecksStore)
       : options.treasureDecks;
+  const monsterDeck =
+    options.monsterDeck === undefined
+      ? shuffledLevel1MonsterDeck()
+      : options.monsterDeck;
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
@@ -131,6 +134,7 @@ export function prepareDungeonSession(
     savedGameStore,
     board,
     treasureDecks,
+    monsterDeck,
     heroTreasure,
     monsterInPlay: undefined,
     droppedTreasure,
@@ -140,14 +144,12 @@ export function prepareDungeonSession(
     turn,
   };
   const placed = placeOnSavedSpace(piece, gameContext);
-  const monsterDeck = options.monsterDeck ?? shuffledLevel1MonsterDeck();
   registerEventHandlers(gameContext, piece.identifier);
   return {
     piece: placed,
     characterClass,
     die,
     turn,
-    monsterDeck,
     heroTreasure: gameContext.heroTreasure,
     clearedRooms: gameContext.clearedRooms,
     gameContext,

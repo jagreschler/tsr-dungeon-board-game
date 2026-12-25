@@ -13,7 +13,6 @@ import {
 } from "./factories/prepare-dungeon-session.ts";
 import type { CharacterClass } from "./models/character-class.ts";
 import type { ClearedRooms } from "./repositories/cleared-rooms.ts";
-import type { Deck } from "./models/deck.ts";
 import type { Die } from "./models/die.ts";
 import type { HeroTreasure } from "./models/hero-treasure.ts";
 import { placePieceOnSpace } from "./factories/piece-factory.ts";
@@ -60,10 +59,6 @@ export class DungeonSession {
       this.board,
       options,
     );
-  }
-
-  get monsterDeck(): Deck<string> {
-    return this.preparedDungeonSession.monsterDeck;
   }
 
   get heroTreasure(): HeroTreasure {
