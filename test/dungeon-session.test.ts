@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dungeonBoard } from "../src/catalogs/dungeon-board.ts";
 import { dungeonLayout } from "../src/catalogs/dungeon-layout.ts";
 import { SpaceQuery } from "../src/queries/space-query.ts";
-import { OccupiedLevel1RoomQuery } from "../src/queries/occupied-level-1-room-query.ts";
+import { MonsterRoomQuery } from "../src/queries/monster-room-query.ts";
 import { DungeonSession } from "../src/dungeon-session.ts";
 import { EVENT_HERO_MOVED, HeroMoved } from "../src/events/hero-moved.ts";
 import {
@@ -12,7 +12,7 @@ import {
 import { SpacesAHeroCanMoveToQuery } from "../src/queries/spaces-a-hero-can-move-to-query.ts";
 import { heroPiece } from "../src/models/hero-piece.ts";
 
-function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
+function reachableSpace(wantMonsterRoom: boolean): string | undefined {
   const spacesAHeroCanMoveToQuery = new SpacesAHeroCanMoveToQuery(dungeonBoard);
   const steps = spacesAHeroCanMoveToQuery.call(
     heroPiece.spaceIdentifier,
@@ -23,8 +23,8 @@ function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
   for (const spaceIdentifier of steps.keys()) {
     const spaceQuery = new SpaceQuery(dungeonBoard);
     const space = spaceQuery.call(spaceIdentifier);
-    const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
-    if (occupiedLevel1RoomQuery.call(space) === wantOccupiedLevel1Room) {
+    const monsterRoomQuery = new MonsterRoomQuery();
+    if (monsterRoomQuery.call(space) === wantMonsterRoom) {
       return spaceIdentifier;
     }
   }
@@ -32,7 +32,7 @@ function reachableSpace(wantOccupiedLevel1Room: boolean): string | undefined {
 }
 
 describe("DungeonSession moveTo", () => {
-  it("publishes HeroMoved and RoomEntered when the hero enters an occupied level 1 room", () => {
+  it("publishes HeroMoved and RoomEntered when the hero enters a monster room", () => {
     const destination = reachableSpace(true);
     expect(destination === undefined).toBe(false);
     if (destination === undefined) {
@@ -63,7 +63,7 @@ describe("DungeonSession moveTo", () => {
     expect(heroTurnState.piece.spaceIdentifier).toBe(destination);
   });
 
-  it("publishes HeroMoved and no RoomEntered when the landing is not an occupied level 1 room", () => {
+  it("publishes HeroMoved and no RoomEntered when the landing is not a monster room", () => {
     const destination = reachableSpace(false);
     expect(destination === undefined).toBe(false);
     if (destination === undefined) {

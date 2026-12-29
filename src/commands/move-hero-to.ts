@@ -1,6 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { SpaceQuery } from "../queries/space-query.ts";
-import { OccupiedLevel1RoomQuery } from "../queries/occupied-level-1-room-query.ts";
+import { MonsterRoomQuery } from "../queries/monster-room-query.ts";
 import { ChangePieceLocation } from "./change-piece-location.ts";
 import type { HeroMovedCause } from "../events/hero-moved.ts";
 import { RoomEntered } from "../events/room-entered.ts";
@@ -39,8 +39,8 @@ export class MoveHeroTo {
     const eventBus = this.gameContext.eventBus;
     const spaceQuery = new SpaceQuery(board);
     const space = spaceQuery.call(spaceIdentifier);
-    const occupiedLevel1RoomQuery = new OccupiedLevel1RoomQuery();
-    if (occupiedLevel1RoomQuery.call(space) === false) {
+    const monsterRoomQuery = new MonsterRoomQuery();
+    if (monsterRoomQuery.call(space) === false) {
       return;
     }
     if (clearedRooms.has(spaceIdentifier) === true) {

@@ -1,6 +1,6 @@
 import type { Space } from "../models/space.ts";
 
-export class OccupiedLevel1RoomQuery {
+export class MonsterRoomQuery {
   call(space: Space | undefined): boolean {
     if (space === undefined) {
       return false;
@@ -8,6 +8,9 @@ export class OccupiedLevel1RoomQuery {
     if (space.kind !== "room") {
       return false;
     }
-    return space.level === 1;
+    if (space.level === 1) {
+      return true;
+    }
+    return space.level === 2;
   }
 }
