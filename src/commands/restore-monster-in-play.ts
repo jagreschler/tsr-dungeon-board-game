@@ -19,9 +19,7 @@ export class RestoreMonsterInPlay {
       return;
     }
 
-    const monsterDeckForRoomQuery = new MonsterDeckForRoomQuery(
-      this.gameContext,
-    );
+    const monsterDeckForRoomQuery = this.monsterDeckForRoomQuery();
     const monsterDeck = monsterDeckForRoomQuery.call(
       monsterInPlay.spaceIdentifier,
     );
@@ -45,5 +43,12 @@ export class RestoreMonsterInPlay {
       monsterInPlay.mustFight,
     );
     eventBus.publish(replayed);
+  }
+
+  private monsterDeckForRoomQuery(): MonsterDeckForRoomQuery {
+    const monsterDeckForRoomQuery = new MonsterDeckForRoomQuery(
+      this.gameContext,
+    );
+    return monsterDeckForRoomQuery;
   }
 }
