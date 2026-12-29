@@ -9,6 +9,8 @@ import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { MonsterInPlay } from "../models/monster-in-play.ts";
+import type { Deck } from "../models/deck.ts";
+import { MonsterDeckForRoomQuery } from "../queries/monster-deck-for-room-query.ts";
 
 export class MonsterCardDealer {
   private readonly gameContext: GameContext;
@@ -57,7 +59,10 @@ export class MonsterCardDealer {
       return;
     }
 
-    const monsterDeck = this.gameContext.monsterDeck;
+    const monsterDeck = this.monsterDeckForRoom(spaceIdentifier);
+    if (monsterDeck === undefined) {
+      return;
+    }
     const monsterName = monsterDeck.draw();
     if (monsterName === undefined) {
       return;
@@ -82,12 +87,23 @@ export class MonsterCardDealer {
       return;
     }
 
-    const monsterDeck = this.gameContext.monsterDeck;
+    const monsterDeck = this.monsterDeckForRoom(spaceIdentifier);
+    if (monsterDeck === undefined) {
+      return;
+    }
     monsterDeck.putOnBottom(card.monsterName);
     this.gameContext.monsterInPlay = undefined;
     const eventBus = this.gameContext.eventBus;
     const returned = new MonsterCardReturned();
     eventBus.publish(returned);
+  }
+
+  private monsterDeckForRoom(spaceIdentifier: string): Deck<string> | undefined {
+    const monsterDeckForRoomQuery = new MonsterDeckForRoomQuery(
+      this.gameContext,
+    );
+    const monsterDeck = monsterDeckForRoomQuery.call(spaceIdentifier);
+    return monsterDeck;
   }
 
   private replayCardInPlay(): void {

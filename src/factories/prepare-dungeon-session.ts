@@ -1,14 +1,14 @@
 import type { Board } from "../models/board.ts";
-import { shuffledLevel1MonsterDeck } from "../catalogs/level-1-monster-deck.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
+import type { MonsterDecks } from "../catalogs/monster-decks.ts";
 import { createTreasureDecks } from "./treasure-decks-factory.ts";
+import { createMonsterDecks } from "./monster-decks-factory.ts";
 import { ChangePieceLocation } from "../commands/change-piece-location.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { EventBus } from "../events/event-bus.ts";
 import { registerEventHandlers } from "../event-handlers/register-event-handlers.ts";
 import type { CharacterClass } from "../models/character-class.ts";
 import { ClearedRooms } from "../repositories/cleared-rooms.ts";
-import type { Deck } from "../models/deck.ts";
 import { FairDie, type Die } from "../models/die.ts";
 import { DroppedTreasure } from "../repositories/dropped-treasure.ts";
 import type { HeroTreasure } from "../models/hero-treasure.ts";
@@ -44,7 +44,7 @@ export type DungeonSessionOptions = {
   die?: Die;
   doorStore?: DoorStore;
   boardPositionStore?: BoardPositionStore;
-  monsterDeck?: Deck<string>;
+  monsterDecks?: MonsterDecks;
   eventBus?: EventBus;
   treasureDecks?: TreasureDecks;
   clearedRoomStore?: ClearedRoomStore;
@@ -100,10 +100,10 @@ export function prepareDungeonSession(
     options.treasureDecks === undefined
       ? createTreasureDecks(treasureDecksStore)
       : options.treasureDecks;
-  const monsterDeck =
-    options.monsterDeck === undefined
-      ? shuffledLevel1MonsterDeck()
-      : options.monsterDeck;
+  const monsterDecks =
+    options.monsterDecks === undefined
+      ? createMonsterDecks()
+      : options.monsterDecks;
   const droppedTreasure = new DroppedTreasure(droppedTreasureStore);
   const clearedRooms = new ClearedRooms(clearedRoomStore);
   const discoverers = readSecretDoorDiscoverersFromStore(doorStore);
@@ -134,7 +134,7 @@ export function prepareDungeonSession(
     savedGameStore,
     board,
     treasureDecks,
-    monsterDeck,
+    monsterDecks,
     heroTreasure,
     monsterInPlay: undefined,
     droppedTreasure,

@@ -6,6 +6,7 @@ import { DungeonSession } from "../../src/dungeon-session.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import { createPiece } from "../../src/factories/piece-factory.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
+import { monsterDecksWithLevel1 } from "../support/build-game-context-for-test.ts";
 
 function show(
   session: DungeonSession,
@@ -93,7 +94,7 @@ describe("PlayOverlay", () => {
   it("shows a readable Goblins caption after a real gold-room draw", () => {
     const monsterDeck = new Deck(["Goblins"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-      monsterDeck,
+      monsterDecks: monsterDecksWithLevel1(monsterDeck),
     });
     const svg = show(session, monsterDeck);
     document.body.append(svg);
@@ -113,7 +114,7 @@ describe("PlayOverlay", () => {
   it("draws a Level 1 monster when the Hero enters a gold room", () => {
     const monsterDeck = new Deck(["Skeleton"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-      monsterDeck,
+      monsterDecks: monsterDecksWithLevel1(monsterDeck),
     });
     const svg = show(session, monsterDeck);
     document.body.append(svg);
@@ -152,7 +153,7 @@ describe("PlayOverlay", () => {
   it("does not draw in a corridor", () => {
     const monsterDeck = new Deck(["Goblins"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-      monsterDeck,
+      monsterDecks: monsterDecksWithLevel1(monsterDeck),
     });
     const svg = show(session, monsterDeck);
     document.body.append(svg);
@@ -169,7 +170,7 @@ describe("PlayOverlay", () => {
       dungeonBoard,
       dungeonLayout,
       createPiece("hero", "hero", "corridor-336-520"),
-      { monsterDeck },
+      { monsterDecks: monsterDecksWithLevel1(monsterDeck) },
     );
     const svg = show(session, monsterDeck);
     document.body.append(svg);

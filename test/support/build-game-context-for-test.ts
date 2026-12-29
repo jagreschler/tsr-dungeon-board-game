@@ -1,5 +1,6 @@
 import type { Board } from "../../src/models/board.ts";
 import type { TreasureDecks } from "../../src/catalogs/treasure-decks.ts";
+import type { MonsterDecks } from "../../src/catalogs/monster-decks.ts";
 import type { GameContext } from "../../src/contexts/game-context.ts";
 import { EventBus } from "../../src/events/event-bus.ts";
 import { ClearedRooms } from "../../src/repositories/cleared-rooms.ts";
@@ -39,7 +40,7 @@ export type TestGameContextOverrides = {
   droppedTreasure?: DroppedTreasure;
   clearedRooms?: ClearedRooms;
   secretDoorsFound?: SecretDoorsFoundRepository;
-  monsterDeck?: Deck<string>;
+  monsterDecks?: MonsterDecks;
 };
 
 export function buildGameContextForTest(
@@ -65,10 +66,10 @@ export function buildGameContextForTest(
       : overrides.savedGameStore;
   const board = overrides.board ?? emptyBoard();
   const treasureDecks = overrides.treasureDecks ?? emptyTreasureDecks();
-  const monsterDeck =
-    overrides.monsterDeck === undefined
-      ? new Deck<string>([])
-      : overrides.monsterDeck;
+  const monsterDecks =
+    overrides.monsterDecks === undefined
+      ? emptyMonsterDecks()
+      : overrides.monsterDecks;
   const heroTreasure = overrides.heroTreasure ?? new HeroTreasure();
   const droppedTreasure =
     overrides.droppedTreasure ?? new DroppedTreasure(droppedTreasureStore);
@@ -97,7 +98,7 @@ export function buildGameContextForTest(
     savedGameStore,
     board,
     treasureDecks,
-    monsterDeck,
+    monsterDecks,
     heroTreasure,
     monsterInPlay: undefined,
     droppedTreasure,
@@ -115,6 +116,24 @@ function emptyBoard(): Board {
     connections: [],
   };
   return board;
+}
+
+export function monsterDecksWithLevel1(level1Deck: Deck<string>): MonsterDecks {
+  const monsterDecks = emptyMonsterDecks();
+  monsterDecks[1] = level1Deck;
+  return monsterDecks;
+}
+
+function emptyMonsterDecks(): MonsterDecks {
+  const monsterDecks: MonsterDecks = {
+    1: new Deck<string>([]),
+    2: new Deck<string>([]),
+    3: new Deck<string>([]),
+    4: new Deck<string>([]),
+    5: new Deck<string>([]),
+    6: new Deck<string>([]),
+  };
+  return monsterDecks;
 }
 
 function emptyTreasureDecks(): TreasureDecks {

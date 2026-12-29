@@ -1,0 +1,25 @@
+import type { Level } from "../models/level.ts";
+import type { Deck } from "../models/deck.ts";
+
+export type MonsterDecks = Record<Level, Deck<string>>;
+
+export const LEVEL_1_MONSTER_NAMES = [
+  "Giant Lizard",
+  "Giant Rats",
+  "Giant Rats",
+  "Goblins",
+  "Goblins",
+  "Hobgoblins",
+  "Skeleton",
+] as const;
+
+export const LEVEL_2_MONSTER_NAMES = [
+  "Evil Hero",
+  "Ghouls",
+  "Ghouls",
+  "Giant Lizard",
+  "Giant Spider",
+  "Giant Spider",
+  "Hobgoblins",
+  "Cage Trap",
+] as const;

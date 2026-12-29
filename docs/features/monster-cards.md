@@ -2,7 +2,7 @@
 
 When the Hero ends a move in an uncleared level 1 room, the game draws the top card of the Level 1 monster deck. The deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. The fight is in the monster fight note. Other levels and chambers do not draw.
 
-The Evil Hero, Ghouls and Giant Spider now have their 1981 numbers and card layout, and Level 2 rooms do not draw them yet.
+Each level has its own monster deck. Level 1 holds the seven cards above. Level 2 holds the 1981 list of eight cards: Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, Hobgoblins, and Cage Trap. Levels 3 to 6 are empty. A card drawn in a room goes back into that room's level deck. Level 2 rooms still do not draw.
 
 The picture and the clip are looked up by the card's name. The file is that name in lowercase, with spaces turned into hyphens: `goblins.jpg`, `giant-lizard.mp4`. The same printed card can appear on more than one level, so the file name has no level in it. Every monster in the card list has a clip with that same name. A name that is not in the list has no picture and no clip.
 
@@ -10,7 +10,7 @@ The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room 
 
 ## Files
 
-- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 monster names are in `src/catalogs/level-1-monster-deck.ts`.
+- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 and Level 2 monster names are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
 - `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
 - `src/queries/saved-monster-in-play-query.ts` returns the saved monster only when the hero is still in that space.
 - `src/commands/restore-monster-in-play.ts` puts that monster back after a refresh.

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LEVEL_1_MONSTER_NAMES } from "../../src/catalogs/level-1-monster-deck.ts";
+import { LEVEL_1_MONSTER_NAMES } from "../../src/catalogs/monster-decks.ts";
 import { MONSTER_CARD_NAMES } from "../../src/catalogs/monster-card-names.ts";
 import {
   MonsterCardAssetsQuery,

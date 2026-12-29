@@ -6,6 +6,7 @@ import { heroPiece } from "../../src/models/hero-piece.ts";
 import { drawPlayOverlay } from "../support/draw-play-overlay.ts";
 import { monsterSlug } from "../../src/queries/monster-card-assets-query.ts";
 import { Deck } from "../../src/models/deck.ts";
+import { monsterDecksWithLevel1 } from "../support/build-game-context-for-test.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -15,7 +16,7 @@ describe("monster encounter clip", () => {
   it("plays the drawn monster's encounter clip", () => {
     const monsterDeck = new Deck(["Skeleton"]);
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-      monsterDeck,
+      monsterDecks: monsterDecksWithLevel1(monsterDeck),
     });
     const svg = drawPlayOverlay(
       session,
