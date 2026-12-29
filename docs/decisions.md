@@ -2060,3 +2060,7 @@ Level 2 has five kinds of monster. Hobgoblins and Giant Lizard are also in Level
 ## 2026-12-24 — The monster deck lives on the game context
 
 The monster deck used to be passed by hand from the session to the board, to the play overlay, to the monster fight, and then to the two classes that use it. The files in the middle never looked at it. It now sits on `GameContext` beside the treasure decks, and `MonsterCardDealer` and `RestoreMonsterInPlay` read it from there. The game plays the same. We did this before giving each level its own deck, so that change only has to touch the code that uses a deck.
+
+## 2026-12-29 — DUN-232: Each dungeon level gets its own monster deck
+
+DUN-232: Each dungeon level gets its own monster deck (MonsterDecks, keyed by level, like TreasureDecks). A monster drawn in a room goes back into the deck for that room's level. Level 2 is filled but its rooms do not draw yet; the next PR turns that on.

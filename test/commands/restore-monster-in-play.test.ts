@@ -6,9 +6,13 @@ import { Deck } from "../../src/models/deck.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import { MONSTER_IN_PLAY_STORAGE_KEY } from "../../src/repositories/monster-in-play-repository.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
+import {
+  buildGameContextForTest,
+  monsterDecksWithLevel1,
+} from "../support/build-game-context-for-test.ts";
 
-const roomIdentifier = "gold-room";
+const roomIdentifier = "room-level-01-caramel-06";
 
 function contextWithSavedMonster(mustFight: boolean, monsterDeck: Deck<string>) {
   const boardPositionStore = new MemoryStore();
@@ -30,9 +34,10 @@ function contextWithSavedMonster(mustFight: boolean, monsterDeck: Deck<string>) 
     }),
   );
   return buildGameContextForTest(new FairDie(), {
+    board: dungeonBoard,
     boardPositionStore,
     monsterInPlayStore,
-    monsterDeck,
+    monsterDecks: monsterDecksWithLevel1(monsterDeck),
   });
 }
 

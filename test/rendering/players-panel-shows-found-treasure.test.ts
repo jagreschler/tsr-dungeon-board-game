@@ -10,7 +10,10 @@ import type { CharacterClass } from "../../src/models/character-class.ts";
 import { Deck } from "../../src/models/deck.ts";
 import type { TreasureCard } from "../../src/models/treasure-card.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import {
+  buildGameContextForTest,
+  monsterDecksWithLevel1,
+} from "../support/build-game-context-for-test.ts";
 import {
   meetingFaces,
   numberForClass,
@@ -54,7 +57,7 @@ describe("players panel", () => {
     const gameContext = buildGameContextForTest(die);
     const eventBus = gameContext.eventBus;
     const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-      monsterDeck: new Deck([names.fought]),
+      monsterDecks: monsterDecksWithLevel1(new Deck([names.fought])),
       characterClass,
       die,
       eventBus,

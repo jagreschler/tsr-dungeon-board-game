@@ -14,8 +14,14 @@ import {
   MonsterCardReplayed,
 } from "../../src/events/monster-card-replayed.ts";
 import { MonsterKilled } from "../../src/events/monster-killed.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
+import {
+  buildGameContextForTest,
+  monsterDecksWithLevel1,
+} from "../support/build-game-context-for-test.ts";
 import { MonsterCardDealer } from "../../src/event-handlers/monster-card-dealer.ts";
+
+const level1Room = "room-level-01-caramel-06";
 
 function enterRoom(
   eventBus: EventBus,
@@ -30,7 +36,8 @@ describe("MonsterCardDealer", () => {
   it("draws the top card after a matching RoomEntered", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest(new FairDie(), {
-      monsterDeck: deck,
+      board: dungeonBoard,
+      monsterDecks: monsterDecksWithLevel1(deck),
     });
     const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
@@ -43,17 +50,18 @@ describe("MonsterCardDealer", () => {
       drawn.push(event.monsterName);
     });
 
-    enterRoom(eventBus, "monster", "gold-room");
+    enterRoom(eventBus, "monster", level1Room);
 
     expect(drawn).toEqual(["Skeleton"]);
     const card = dealer.cardInPlay();
-    expect(card?.spaceIdentifier).toBe("gold-room");
+    expect(card?.spaceIdentifier).toBe(level1Room);
   });
 
   it("does not draw when the room type does not match", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest(new FairDie(), {
-      monsterDeck: deck,
+      board: dungeonBoard,
+      monsterDecks: monsterDecksWithLevel1(deck),
     });
     const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
@@ -66,7 +74,7 @@ describe("MonsterCardDealer", () => {
       drawn.push(event.monsterName);
     });
 
-    enterRoom(eventBus, "chamber", "gold-room");
+    enterRoom(eventBus, "chamber", level1Room);
 
     expect(drawn).toEqual([]);
     expect(deck.draw()).toBe("Skeleton");
@@ -75,7 +83,8 @@ describe("MonsterCardDealer", () => {
   it("replays the card in play on the next turn without drawing again", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest(new FairDie(), {
-      monsterDeck: deck,
+      board: dungeonBoard,
+      monsterDecks: monsterDecksWithLevel1(deck),
     });
     const dealer = new MonsterCardDealer(gameContext);
     const drawn: string[] = [];
@@ -96,7 +105,7 @@ describe("MonsterCardDealer", () => {
       replayed.push(event.monsterName);
     });
 
-    enterRoom(eventBus, "monster", "gold-room");
+    enterRoom(eventBus, "monster", level1Room);
     const turnBegan = new TurnBegan();
     eventBus.publish(turnBegan);
 
@@ -108,12 +117,13 @@ describe("MonsterCardDealer", () => {
   it("puts the card back on the deck when that monster is killed", () => {
     const deck = new Deck(["Skeleton", "Goblins"]);
     const gameContext = buildGameContextForTest(new FairDie(), {
-      monsterDeck: deck,
+      board: dungeonBoard,
+      monsterDecks: monsterDecksWithLevel1(deck),
     });
     const dealer = new MonsterCardDealer(gameContext);
     dealer.listenForRoomEntered("monster");
     dealer.listenForMonsterKilled();
-    const room = "gold-room";
+    const room = level1Room;
     const eventBus = gameContext.eventBus;
     const roomEntered = new RoomEntered("monster", room);
     eventBus.publish(roomEntered);

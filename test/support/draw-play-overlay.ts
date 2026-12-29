@@ -11,7 +11,8 @@ export function drawPlayOverlay(
   monsterDeck: Deck<string>,
 ): SVGSVGElement {
   const gameContext = session.gameContext;
-  gameContext.monsterDeck = monsterDeck;
+  const monsterDecks = gameContext.monsterDecks;
+  monsterDecks[1] = monsterDeck;
   const overlay = new PlayOverlay(session, board, layout);
   return overlay.element();
 }

@@ -17,7 +17,8 @@ describe("the dungeon", () => {
     const debugMode = new DebugMode("");
     const session = openDungeon(debugMode);
     const gameContext = session.gameContext;
-    const monsterDeck = gameContext.monsterDeck;
+    const monsterDecks = gameContext.monsterDecks;
+    const monsterDeck = monsterDecks[1];
     drawPlayOverlay(session, dungeonBoard, dungeonLayout, monsterDeck);
     const roomIdentifier = reachableMonsterRoom();
     session.moveTo(roomIdentifier);

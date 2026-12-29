@@ -1,6 +1,6 @@
 import type { Board } from "../models/board.ts";
 import type { TreasureDecks } from "../catalogs/treasure-decks.ts";
-import type { Deck } from "../models/deck.ts";
+import type { MonsterDecks } from "../catalogs/monster-decks.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import type { ClearedRooms } from "../repositories/cleared-rooms.ts";
 import type { Die } from "../models/die.ts";
@@ -32,7 +32,7 @@ export type GameContext = {
   savedGameStore: SavedGameStore;
   board: Board;
   treasureDecks: TreasureDecks;
-  monsterDeck: Deck<string>;
+  monsterDecks: MonsterDecks;
   heroTreasure: HeroTreasure;
   monsterInPlay: MonsterInPlay | undefined;
   droppedTreasure: DroppedTreasure;

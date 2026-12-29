@@ -10,9 +10,13 @@ import { Deck } from "../../src/models/deck.ts";
 import { FairDie } from "../../src/models/die.ts";
 import { MemoryStore } from "../../src/repositories/memory-store.ts";
 import { MONSTER_IN_PLAY_STORAGE_KEY } from "../../src/repositories/monster-in-play-repository.ts";
-import { buildGameContextForTest } from "../support/build-game-context-for-test.ts";
+import { dungeonBoard } from "../../src/catalogs/dungeon-board.ts";
+import {
+  buildGameContextForTest,
+  monsterDecksWithLevel1,
+} from "../support/build-game-context-for-test.ts";
 
-const roomIdentifier = "gold-room";
+const roomIdentifier = "room-level-01-caramel-06";
 
 function savedMonster(store: MemoryStore): unknown {
   const raw = store.getItem(MONSTER_IN_PLAY_STORAGE_KEY);
@@ -26,8 +30,9 @@ function savedMonster(store: MemoryStore): unknown {
 function eventBusWithDealer(store: MemoryStore): EventBus {
   const monsterDeck = new Deck(["Skeleton"]);
   const gameContext = buildGameContextForTest(new FairDie(), {
+    board: dungeonBoard,
     monsterInPlayStore: store,
-    monsterDeck,
+    monsterDecks: monsterDecksWithLevel1(monsterDeck),
   });
   const dealer = new MonsterCardDealer(gameContext);
   dealer.listenForRoomEntered("monster");

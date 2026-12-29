@@ -5,7 +5,10 @@ import { DungeonSession } from "../../src/dungeon-session.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import { heroPiece } from "../../src/models/hero-piece.ts";
 import type { DoorStore } from "../../src/repositories/secret-door-discoverers-repository.ts";
-import { buildGameContextForTest } from "./build-game-context-for-test.ts";
+import {
+  buildGameContextForTest,
+  monsterDecksWithLevel1,
+} from "./build-game-context-for-test.ts";
 import { drawPlayOverlay } from "./draw-play-overlay.ts";
 import {
   attackFaces,
@@ -48,7 +51,7 @@ export function prepareMissedFight(
   const eventBus = gameContext.eventBus;
   const doorStore = rememberSecretDoors ? seededDoorStore() : undefined;
   const session = new DungeonSession(dungeonBoard, dungeonLayout, heroPiece, {
-    monsterDeck: deck,
+    monsterDecks: monsterDecksWithLevel1(deck),
     characterClass,
     die,
     eventBus,
