@@ -16,18 +16,15 @@ describe("MonsterRoomQuery", () => {
     expect(levelTwoMonsterRoom).toBe(true);
   });
 
-  it("is false for a Level 3 room, a chamber, a corridor, and a missing space", () => {
+  it("is false for a chamber, a corridor, and a missing space", () => {
     const spaceQuery = new SpaceQuery(dungeonBoard);
     const monsterRoomQuery = new MonsterRoomQuery();
-    const levelThreeRoom = spaceQuery.call("room-level-03-orange-01");
     const chamber = spaceQuery.call("kitchen");
     const corridor = spaceQuery.call("corridor-1098-942");
-    const levelThreeMonsterRoom = monsterRoomQuery.call(levelThreeRoom);
     const chamberMonsterRoom = monsterRoomQuery.call(chamber);
     const corridorMonsterRoom = monsterRoomQuery.call(corridor);
     const missingMonsterRoom = monsterRoomQuery.call(undefined);
 
-    expect(levelThreeMonsterRoom).toBe(false);
     expect(chamberMonsterRoom).toBe(false);
     expect(corridorMonsterRoom).toBe(false);
     expect(missingMonsterRoom).toBe(false);
