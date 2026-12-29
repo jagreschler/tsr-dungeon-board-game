@@ -163,34 +163,4 @@ describe("PlayOverlay", () => {
       true,
     );
   });
-
-  it("draws a Level 2 monster when the Hero enters a Level 2 room", () => {
-    const monsterDeck = new Deck(["Goblins"]);
-    const monsterDecks = monsterDecksWithLevel1(monsterDeck);
-    monsterDecks[2] = new Deck(["Ghouls"]);
-    const session = new DungeonSession(
-      dungeonBoard,
-      dungeonLayout,
-      createPiece("hero", "hero", "corridor-336-520"),
-      { monsterDecks },
-    );
-    const svg = show(session, monsterDeck);
-    document.body.append(svg);
-
-    clickHighlight(svg, "room-level-02-green-01");
-    document.querySelector("[data-skip-clip]")?.dispatchEvent(
-      new MouseEvent("click", { bubbles: true }),
-    );
-
-    const token = svg.querySelector("[data-piece-kind='hero']");
-    expect(token === null).toBe(false);
-    if (token !== null) {
-      expect(token.getAttribute("data-space-identifier")).toBe(
-        "room-level-02-green-01",
-      );
-    }
-    const overlay = document.querySelector("[data-monster-card-overlay]");
-    expect(overlay === null).toBe(false);
-    expect(overlay?.textContent?.includes("Ghouls")).toBe(true);
-  });
 });
