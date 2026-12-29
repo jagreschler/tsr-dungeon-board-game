@@ -1,4 +1,4 @@
-import { LEVEL_1_MONSTER_NAMES } from "../../src/catalogs/level-1-monster-deck.ts";
+import { LEVEL_1_MONSTER_NAMES } from "../../src/catalogs/monster-decks.ts";
 import { monsterCombatValues } from "../../src/catalogs/monster-combat-values.ts";
 import type { CharacterClass } from "../../src/models/character-class.ts";
 import type { Die } from "../../src/models/die.ts";

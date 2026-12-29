@@ -10,7 +10,7 @@ The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room 
 
 ## Files
 
-- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 monster names are in `src/catalogs/level-1-monster-deck.ts`. Level 2 names and the six decks are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
+- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 and Level 2 monster names are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
 - `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
 - `src/queries/saved-monster-in-play-query.ts` returns the saved monster only when the hero is still in that space.
 - `src/commands/restore-monster-in-play.ts` puts that monster back after a refresh.

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  LEVEL_1_MONSTER_NAMES,
-  shuffledLevel1MonsterDeck,
-} from "../../src/catalogs/level-1-monster-deck.ts";
+import { LEVEL_1_MONSTER_NAMES } from "../../src/catalogs/monster-decks.ts";
+import { createMonsterDecks } from "../../src/factories/monster-decks-factory.ts";
 import { Deck } from "../../src/models/deck.ts";
 
 describe("Deck", () => {
@@ -48,9 +46,10 @@ describe("Deck", () => {
       "Skeleton",
     ]);
 
-    const deck = shuffledLevel1MonsterDeck({
+    const monsterDecks = createMonsterDecks({
       nextFloat: () => 0.999,
     });
+    const deck = monsterDecks[1];
     const drawn: string[] = [];
     for (let index = 0; index < 7; index += 1) {
       const name = deck.draw();
