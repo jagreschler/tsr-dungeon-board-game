@@ -1,8 +1,8 @@
 # Monster cards
 
-When the Hero ends a move in an uncleared level 1 room, the game draws the top card of the Level 1 monster deck. The deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. The fight is in the monster fight note. Other levels and chambers do not draw.
+When the Hero ends a move in an uncleared Level 1 or Level 2 room, the game draws the top card of that level's monster deck. The Level 1 deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The Level 2 deck is Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, and Hobgoblins. Cage Trap stays out until its own rule is built. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. The fight is in the monster fight note. Level 3 and higher rooms, and chambers, do not draw.
 
-Each level has its own monster deck. Level 1 holds the seven cards above. Level 2 holds the 1981 list of eight cards: Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, Hobgoblins, and Cage Trap. Levels 3 to 6 are empty. A card drawn in a room goes back into that room's level deck. Level 2 rooms still do not draw.
+Each level has its own monster deck. Levels 3 to 6 are empty. A card drawn in a room goes back into that room's level deck.
 
 The picture and the clip are looked up by the card's name. The file is that name in lowercase, with spaces turned into hyphens: `goblins.jpg`, `giant-lizard.mp4`. The same printed card can appear on more than one level, so the file name has no level in it. Every monster in the card list has a clip with that same name. A name that is not in the list has no picture and no clip.
 

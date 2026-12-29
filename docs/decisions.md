@@ -2064,3 +2064,7 @@ The monster deck used to be passed by hand from the session to the board, to the
 ## 2026-12-29 — DUN-232: Each dungeon level gets its own monster deck
 
 DUN-232: Each dungeon level gets its own monster deck (MonsterDecks, keyed by level, like TreasureDecks). A monster drawn in a room goes back into the deck for that room's level. Level 2 is filled but its rooms do not draw yet; the next PR turns that on.
+
+## 2026-12-29 — DUN-233: Level 2 rooms have fights
+
+Entering an uncleared Level 2 room now draws from the Level 2 monster deck and starts a fight, the same way Level 1 rooms do. MonsterRoomQuery replaces OccupiedLevel1RoomQuery. The Cage Trap card is left out of the Level 2 deck until its own rule is built in the next PR.

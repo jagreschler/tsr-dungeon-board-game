@@ -163,29 +163,4 @@ describe("PlayOverlay", () => {
       true,
     );
   });
-
-  it("does not draw when the Hero enters a Level 2 room", () => {
-    const monsterDeck = new Deck(["Goblins"]);
-    const session = new DungeonSession(
-      dungeonBoard,
-      dungeonLayout,
-      createPiece("hero", "hero", "corridor-336-520"),
-      { monsterDecks: monsterDecksWithLevel1(monsterDeck) },
-    );
-    const svg = show(session, monsterDeck);
-    document.body.append(svg);
-
-    clickHighlight(svg, "room-level-02-green-01");
-
-    const token = svg.querySelector("[data-piece-kind='hero']");
-    expect(token === null).toBe(false);
-    if (token !== null) {
-      expect(token.getAttribute("data-space-identifier")).toBe(
-        "room-level-02-green-01",
-      );
-    }
-    expect(document.querySelector("[data-monster-card-overlay]") === null).toBe(
-      true,
-    );
-  });
 });

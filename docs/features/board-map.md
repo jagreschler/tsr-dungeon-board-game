@@ -23,5 +23,5 @@ The traced numbers live under `src/catalogs/map-data/`. `dungeon-traces.ts` gath
 - `src/queries/start-space-identifier-query.ts` finds the start space identifier.
 - `src/queries/space-placement-query.ts` finds where a space sits.
 - `src/queries/spaces-by-kind-query.ts` lists spaces of one kind.
-- `src/queries/occupied-level-1-room-query.ts` says whether a space is a Level 1 room.
+- `src/queries/monster-room-query.ts` says whether a space is a Level 1 or Level 2 room.
 - `src/rendering/append-chamber-label.ts` writes a chamber name inside its walls.
