@@ -2068,3 +2068,11 @@ DUN-232: Each dungeon level gets its own monster deck (MonsterDecks, keyed by le
 ## 2026-12-29 — DUN-233: Level 2 rooms have fights
 
 Entering an uncleared Level 2 room now draws from the Level 2 monster deck and starts a fight, the same way Level 1 rooms do. MonsterRoomQuery replaces OccupiedLevel1RoomQuery. The Cage Trap card is left out of the Level 2 deck until its own rule is built in the next PR.
+
+## 2026-12-29 — DUN-234: The Cage Trap
+
+The Cage Trap work is split into two pull requests. This first one adds the rule. The next one shows the card and its Roll button, and puts Cage Trap back in the Level 2 monster deck.
+
+The 1981 rule is: roll one die, lose that many turns, then take a treasure if the hero was in a room. Jason confirmed two choices. The trap is treated like a killed monster: the card goes to the bottom of its level deck, and the room is marked cleared. The treasure is given when the trap is rolled, before the skipped turns are played. Jason said the rules do not have to be exact.
+
+Rolling publishes one event, `HeroCaged`, with the number of turns and the space. Thin listeners each run one command. `SkipNextTurn` adds that many turns to skip, using the same skip count a light wound already uses. `DiscoverNewTreasure` gives the room treasure. `MarkRoomCleared` marks the room. The dealer puts the card on the bottom of its level deck. `EndTurn` ends the turn, the same way a finished battle does. The roll does not call `HeroAttackMonster` and does not look up combat numbers.

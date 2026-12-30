@@ -1,6 +1,7 @@
 import { DiscoverNewTreasure } from "../commands/discover-new-treasure.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { listen } from "../events/listen.ts";
+import { HeroCaged } from "../events/hero-caged.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 
 export class DiscoverNewTreasureListener {
@@ -13,6 +14,16 @@ export class DiscoverNewTreasureListener {
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
+      const discoverNewTreasureCommand = new DiscoverNewTreasure(
+        this.gameContext,
+      );
+      discoverNewTreasureCommand.call(event.spaceIdentifier);
+    });
+  }
+
+  listenForHeroCaged(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, HeroCaged, (event) => {
       const discoverNewTreasureCommand = new DiscoverNewTreasure(
         this.gameContext,
       );

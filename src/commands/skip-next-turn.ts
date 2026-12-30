@@ -7,8 +7,8 @@ export class SkipNextTurn {
     this.gameContext = gameContext;
   }
 
-  call(): void {
+  call(turnsToSkip: number): void {
     const player = this.gameContext.player;
-    player.turnsToSkip += 1;
+    player.turnsToSkip += turnsToSkip;
   }
 }

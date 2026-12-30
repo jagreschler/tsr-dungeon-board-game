@@ -24,6 +24,7 @@ export function registerEventHandlers(
     gameContext,
   );
   endTurnAfterBattleListener.listenForBattleConcluded();
+  endTurnAfterBattleListener.listenForHeroCaged();
   const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
     gameContext,
   );
@@ -32,8 +33,10 @@ export function registerEventHandlers(
     gameContext,
   );
   discoverNewTreasureListener.listenForMonsterKilled();
+  discoverNewTreasureListener.listenForHeroCaged();
   const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
   markRoomClearedListener.listenForMonsterKilled();
+  markRoomClearedListener.listenForHeroCaged();
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
@@ -53,6 +56,7 @@ export function registerEventHandlers(
   forgetSecretDoorsListener.listenForHeroKilled(eventBus, pieceIdentifier);
   const skippedTurn = new SkippedTurnListener(gameContext);
   skippedTurn.listenForHeroLightlyWounded();
+  skippedTurn.listenForHeroCaged();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
   stopAtUnfoundSecretDoor.listenForHeroMoved();
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
