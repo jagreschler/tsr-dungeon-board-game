@@ -120,6 +120,7 @@ export function prepareDungeonSession(
     characterClass,
     treasure: heroTreasure,
     turnsToSkip: 0,
+    cagedInSpaceIdentifier: undefined,
   };
   const gameContext: GameContext = {
     die,
