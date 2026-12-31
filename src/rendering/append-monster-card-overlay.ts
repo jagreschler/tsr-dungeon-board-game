@@ -1,5 +1,5 @@
 import {
-  CANNOT_HURT,
+  IMMUNE,
   type MonsterCombatValues,
 } from "../catalogs/monster-combat-values.ts";
 import type {
@@ -146,7 +146,7 @@ function statsCaption(
 }
 
 function combatLabel(value: number): string {
-  if (value === CANNOT_HURT) {
+  if (value === IMMUNE) {
     return "-";
   }
   return `${value}`;

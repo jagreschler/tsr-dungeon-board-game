@@ -10,7 +10,7 @@ export type MonsterCombatValues = {
   elf: number;
 };
 
-export const CANNOT_HURT = 13;
+export const IMMUNE = 13;
 
 const goblinsCombatValues: MonsterCombatValues = {
   name: "Goblins",
@@ -111,7 +111,7 @@ const evilSuperheroCombatValues: MonsterCombatValues = {
 const gargoyleCombatValues: MonsterCombatValues = {
   name: "Gargoyle",
   lightning: 4,
-  fireball: CANNOT_HURT,
+  fireball: IMMUNE,
   wizard: 6,
   superhero: 5,
   hero: 6,
@@ -130,7 +130,7 @@ const giantSnakeCombatValues: MonsterCombatValues = {
 
 const mummyCombatValues: MonsterCombatValues = {
   name: "Mummy",
-  lightning: CANNOT_HURT,
+  lightning: IMMUNE,
   fireball: 3,
   wizard: 8,
   superhero: 8,
