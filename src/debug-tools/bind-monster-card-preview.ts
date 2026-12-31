@@ -52,11 +52,11 @@ function showPreviewIfNeeded(
   const assets = query.call(monsterName);
   const combatValues = monsterCombatValues(monsterName);
   if (event.shiftKey) {
-    overlay.show({ ...assets, clipHref: undefined }, combatValues);
+    overlay.show({ ...assets, clipHref: undefined }, combatValues, monsterName);
     return;
   }
 
-  overlay.show(assets, combatValues);
+  overlay.show(assets, combatValues, monsterName);
 }
 
 function monsterNameForPreviewKey(event: KeyboardEvent): string | undefined {

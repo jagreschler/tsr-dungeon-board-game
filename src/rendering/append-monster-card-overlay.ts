@@ -7,7 +7,8 @@ import type {
 export function appendMonsterCardOverlay(
   host: HTMLElement,
   assets: MonsterCardAssets,
-  combatValues: MonsterCombatValues,
+  combatValues: MonsterCombatValues | undefined,
+  monsterName: string,
   blocksBoard = true,
 ): HTMLElement {
   const overlay = document.createElement("div");
@@ -22,7 +23,12 @@ export function appendMonsterCardOverlay(
     overlay.append(clipStep(assets.clipHref));
   }
 
-  const card = cardStep(assets, combatValues, assets.clipHref !== undefined);
+  const card = cardStep(
+    assets,
+    combatValues,
+    monsterName,
+    assets.clipHref !== undefined,
+  );
   overlay.append(card);
   host.append(overlay);
   return overlay;
@@ -54,7 +60,8 @@ function clipStep(clipHref: string): HTMLElement {
 
 function cardStep(
   assets: MonsterCardAssets,
-  combatValues: MonsterCombatValues,
+  combatValues: MonsterCombatValues | undefined,
+  monsterName: string,
   startsHidden: boolean,
 ): HTMLElement {
   const step = document.createElement("div");
@@ -73,11 +80,13 @@ function cardStep(
   if (imageHref !== undefined) {
     const image = document.createElement("img");
     image.src = imageHref;
-    image.alt = combatValues.name;
+    image.alt = monsterName;
     card.append(image);
   }
 
-  card.append(statsCaption(combatValues, assets.statsBox));
+  if (combatValues !== undefined) {
+    card.append(statsCaption(combatValues, assets.statsBox));
+  }
 
   const roll = document.createElement("button");
   roll.type = "button";

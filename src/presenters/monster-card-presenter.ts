@@ -29,7 +29,7 @@ export class MonsterCardPresenter {
     const query = new MonsterCardAssetsQuery();
     const assets = query.call(monsterName);
     const combatValues = monsterCombatValues(monsterName);
-    this.overlay.show(assets, combatValues, true);
+    this.overlay.show(assets, combatValues, monsterName, true);
   }
 
   private showReplayedCard(monsterName: string, mustFight: boolean): void {
@@ -37,6 +37,6 @@ export class MonsterCardPresenter {
     const lookedUp = query.call(monsterName);
     const assets = { ...lookedUp, clipHref: undefined };
     const combatValues = monsterCombatValues(monsterName);
-    this.overlay.show(assets, combatValues, mustFight);
+    this.overlay.show(assets, combatValues, monsterName, mustFight);
   }
 }

@@ -33,7 +33,7 @@ describe("MonsterCardOverlay", () => {
   it("plays a muted clip first with a Skip button", () => {
     const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
-    goblinsOverlay().show(assets, values);
+    goblinsOverlay().show(assets, values, "Goblins");
 
     const overlay = document.querySelector("[data-monster-card-overlay]");
     const video = overlay?.querySelector("video");
@@ -51,7 +51,7 @@ describe("MonsterCardOverlay", () => {
   it("shows the goblins card after Skip, with name and 1981 numbers", () => {
     const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
-    goblinsOverlay().show(assets, values);
+    goblinsOverlay().show(assets, values, "Goblins");
 
     document.querySelector("[data-skip-clip]")?.dispatchEvent(
       new MouseEvent("click", { bubbles: true }),
@@ -84,7 +84,7 @@ describe("MonsterCardOverlay", () => {
   it("falls back to the card when there is no clip", () => {
     const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
-    goblinsOverlay().show({ ...assets, clipHref: undefined }, values);
+    goblinsOverlay().show({ ...assets, clipHref: undefined }, values, "Goblins");
 
     const overlay = document.querySelector("[data-monster-card-overlay]");
     const video = overlay?.querySelector("video");
@@ -104,7 +104,7 @@ describe("MonsterCardOverlay", () => {
   it("keeps the card up when Roll is clicked before a fight", () => {
     const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
-    goblinsOverlay().show({ ...assets, clipHref: undefined }, values);
+    goblinsOverlay().show({ ...assets, clipHref: undefined }, values, "Goblins");
 
     document.querySelector("[data-roll-attack]")?.dispatchEvent(
       new MouseEvent("click", { bubbles: true }),
@@ -125,7 +125,7 @@ describe("MonsterCardOverlay", () => {
       words: "Serious wound",
     });
     const overlay = goblinsOverlay();
-    overlay.show({ ...assets, clipHref: undefined }, values);
+    overlay.show({ ...assets, clipHref: undefined }, values, "Goblins");
     overlay.showResult(label);
 
     const result = document.querySelector("[data-fight-result]");
@@ -137,7 +137,7 @@ describe("MonsterCardOverlay", () => {
   it("shows the card when the muted clip ends", () => {
     const assets = goblinsAssets();
     const values = monsterCombatValues("Goblins");
-    goblinsOverlay().show(assets, values);
+    goblinsOverlay().show(assets, values, "Goblins");
 
     const video = document.querySelector("video");
     video?.dispatchEvent(new Event("ended"));

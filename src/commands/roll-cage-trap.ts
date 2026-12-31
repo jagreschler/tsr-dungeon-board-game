@@ -1,5 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { HeroCaged } from "../events/hero-caged.ts";
+import { IsTrapCardQuery } from "../queries/is-trap-card-query.ts";
 
 export class RollCageTrap {
   private readonly gameContext: GameContext;
@@ -17,7 +18,8 @@ export class RollCageTrap {
     if (card === undefined) {
       return;
     }
-    if (card.monsterName !== "Cage Trap") {
+    const isTrapCardQuery = new IsTrapCardQuery();
+    if (isTrapCardQuery.call(card.monsterName) === false) {
       return;
     }
 

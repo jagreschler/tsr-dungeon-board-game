@@ -2,6 +2,8 @@ import { MonsterCardDealer } from "../event-handlers/monster-card-dealer.ts";
 import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../presenters/monster-card-presenter.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
+import { RollCageTrap } from "../commands/roll-cage-trap.ts";
+import { IsTrapCardQuery } from "../queries/is-trap-card-query.ts";
 import { RestoreMonsterInPlay } from "../commands/restore-monster-in-play.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
@@ -10,6 +12,7 @@ import { HeroKilled } from "../events/hero-killed.ts";
 import { HeroLightlyWounded } from "../events/hero-lightly-wounded.ts";
 import { HeroSeriouslyWounded } from "../events/hero-seriously-wounded.ts";
 import { HeroStunned } from "../events/hero-stunned.ts";
+import { HeroCaged } from "../events/hero-caged.ts";
 import { HeroUnharmed } from "../events/hero-unharmed.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { HeroMoved } from "../events/hero-moved.ts";
@@ -40,6 +43,9 @@ export function mountMonsterFight(input: {
     overlay.dismiss();
   });
   listen(eventBus, TurnBegan, () => {
+    overlay.dismiss();
+  });
+  listen(eventBus, HeroCaged, () => {
     overlay.dismiss();
   });
   dealer.listenForTurnBegan();
@@ -117,6 +123,12 @@ function rollWhenAttackClicked(
     }
     const card = dealer.cardInPlay();
     if (card === undefined) {
+      return;
+    }
+    const isTrapCardQuery = new IsTrapCardQuery();
+    if (isTrapCardQuery.call(card.monsterName) === true) {
+      const rollCageTrapCommand = new RollCageTrap(gameContext);
+      rollCageTrapCommand.call();
       return;
     }
     const heroAttackMonsterCommand = new HeroAttackMonster(gameContext);
