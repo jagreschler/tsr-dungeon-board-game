@@ -1,4 +1,7 @@
-import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
+import {
+  IMMUNE,
+  type MonsterCombatValues,
+} from "../catalogs/monster-combat-values.ts";
 import type {
   MonsterCardAssets,
   MonsterStatsBox,
@@ -125,21 +128,28 @@ function statsCaption(
   columns.className = "monster-card-stats-columns";
   columns.append(
     valueList([
-      `Lightning ${combatValues.lightning}`,
-      `Fireball ${combatValues.fireball}`,
+      `Lightning ${combatLabel(combatValues.lightning)}`,
+      `Fireball ${combatLabel(combatValues.fireball)}`,
     ]),
     valueList([
-      `Wizard ${combatValues.wizard}`,
-      `Superhero ${combatValues.superhero}`,
+      `Wizard ${combatLabel(combatValues.wizard)}`,
+      `Superhero ${combatLabel(combatValues.superhero)}`,
     ]),
     valueList([
-      `Hero ${combatValues.hero}`,
-      `Elf ${combatValues.elf}`,
+      `Hero ${combatLabel(combatValues.hero)}`,
+      `Elf ${combatLabel(combatValues.elf)}`,
     ]),
   );
 
   caption.append(name, columns);
   return caption;
+}
+
+function combatLabel(value: number): string {
+  if (value === IMMUNE) {
+    return "-";
+  }
+  return `${value}`;
 }
 
 function valueList(lines: string[]): HTMLUListElement {
