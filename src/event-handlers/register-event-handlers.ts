@@ -1,5 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
+import { CageHeroListener } from "./cage-hero-listener.ts";
 import { DiscoverNewTreasureListener } from "./discover-new-treasure-listener.ts";
 import { EndTurnAfterBattleListener } from "./end-turn-after-battle-listener.ts";
 import { ForgetSecretDoorsListener } from "./forget-secret-doors-listener.ts";
@@ -24,6 +25,7 @@ export function registerEventHandlers(
     gameContext,
   );
   endTurnAfterBattleListener.listenForBattleConcluded();
+  endTurnAfterBattleListener.listenForHeroCaged();
   const reclaimDroppedTreasureListener = new ReclaimDroppedTreasureListener(
     gameContext,
   );
@@ -32,8 +34,12 @@ export function registerEventHandlers(
     gameContext,
   );
   discoverNewTreasureListener.listenForMonsterKilled();
+  discoverNewTreasureListener.listenForHeroFreed();
+  const cageHeroListener = new CageHeroListener(gameContext);
+  cageHeroListener.listenForHeroCaged();
   const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
   markRoomClearedListener.listenForMonsterKilled();
+  markRoomClearedListener.listenForHeroCaged();
   const respondToHeroAttackListener = new RespondToHeroAttackListener(
     gameContext,
   );
@@ -53,6 +59,7 @@ export function registerEventHandlers(
   forgetSecretDoorsListener.listenForHeroKilled(eventBus, pieceIdentifier);
   const skippedTurn = new SkippedTurnListener(gameContext);
   skippedTurn.listenForHeroLightlyWounded();
+  skippedTurn.listenForHeroCaged();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
   stopAtUnfoundSecretDoor.listenForHeroMoved();
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);

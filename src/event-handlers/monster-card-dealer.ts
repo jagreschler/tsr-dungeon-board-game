@@ -5,6 +5,7 @@ import { listen } from "../events/listen.ts";
 import { MonsterCardDrawn } from "../events/monster-card-drawn.ts";
 import { MonsterCardReplayed } from "../events/monster-card-replayed.ts";
 import { MonsterCardReturned } from "../events/monster-card-returned.ts";
+import { HeroCaged } from "../events/hero-caged.ts";
 import { MonsterKilled } from "../events/monster-killed.ts";
 import { RoomEntered } from "../events/room-entered.ts";
 import { TurnBegan } from "../events/turn-began.ts";
@@ -36,6 +37,13 @@ export class MonsterCardDealer {
   listenForMonsterKilled(): void {
     const eventBus = this.gameContext.eventBus;
     listen(eventBus, MonsterKilled, (event) => {
+      this.returnCardInPlay(event.spaceIdentifier);
+    });
+  }
+
+  listenForHeroCaged(): void {
+    const eventBus = this.gameContext.eventBus;
+    listen(eventBus, HeroCaged, (event) => {
       this.returnCardInPlay(event.spaceIdentifier);
     });
   }

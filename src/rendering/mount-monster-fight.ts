@@ -31,6 +31,7 @@ export function mountMonsterFight(input: {
   showMonsterAttack(overlay, eventBus);
   dealer.listenForRoomEntered("monster");
   dealer.listenForMonsterKilled();
+  dealer.listenForHeroCaged();
   dealer.listenForHeroMoved();
   listen(eventBus, HeroMoved, (event) => {
     if (event.cause === "monsterAttack") {
