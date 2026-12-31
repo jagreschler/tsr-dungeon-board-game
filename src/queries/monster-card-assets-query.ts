@@ -40,6 +40,12 @@ const statsBoxBySlug: Record<string, MonsterStatsBox> = {
   "giant-rats": { topPercent: 74, heightPercent: 17, ink: "dark" },
   skeleton: { topPercent: 78.4, heightPercent: 16, ink: "dark" },
   "giant-spider": { topPercent: 78.6, heightPercent: 13.6, ink: "dark" },
+  "evil-superhero": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  gargoyle: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  "giant-snake": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  mummy: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  ogre: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  werewolf: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
 };
 
 export function monsterSlug(monsterName: string): string {

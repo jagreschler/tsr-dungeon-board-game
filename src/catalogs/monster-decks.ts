@@ -23,3 +23,16 @@ export const LEVEL_2_MONSTER_NAMES = [
   "Hobgoblins",
   "Cage Trap",
 ] as const;
+
+export const LEVEL_3_MONSTER_NAMES = [
+  "Evil Superhero",
+  "Evil Superhero",
+  "Gargoyle",
+  "Giant Snake",
+  "Giant Spider",
+  "Mummy",
+  "Ogre",
+  "Ogre",
+  "Werewolf",
+  "Werewolf",
+] as const;

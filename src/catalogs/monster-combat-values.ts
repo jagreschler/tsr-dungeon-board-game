@@ -10,6 +10,8 @@ export type MonsterCombatValues = {
   elf: number;
 };
 
+export const CANNOT_HURT = 13;
+
 const goblinsCombatValues: MonsterCombatValues = {
   name: "Goblins",
   lightning: 6,
@@ -96,6 +98,66 @@ const giantSpiderCombatValues: MonsterCombatValues = {
   elf: 6,
 };
 
+const evilSuperheroCombatValues: MonsterCombatValues = {
+  name: "Evil Superhero",
+  lightning: 7,
+  fireball: 7,
+  wizard: 8,
+  superhero: 7,
+  hero: 9,
+  elf: 10,
+};
+
+const gargoyleCombatValues: MonsterCombatValues = {
+  name: "Gargoyle",
+  lightning: 4,
+  fireball: CANNOT_HURT,
+  wizard: 6,
+  superhero: 5,
+  hero: 6,
+  elf: 7,
+};
+
+const giantSnakeCombatValues: MonsterCombatValues = {
+  name: "Giant Snake",
+  lightning: 5,
+  fireball: 6,
+  wizard: 9,
+  superhero: 6,
+  hero: 8,
+  elf: 10,
+};
+
+const mummyCombatValues: MonsterCombatValues = {
+  name: "Mummy",
+  lightning: CANNOT_HURT,
+  fireball: 3,
+  wizard: 8,
+  superhero: 8,
+  hero: 10,
+  elf: 11,
+};
+
+const ogreCombatValues: MonsterCombatValues = {
+  name: "Ogre",
+  lightning: 5,
+  fireball: 4,
+  wizard: 8,
+  superhero: 6,
+  hero: 9,
+  elf: 8,
+};
+
+const werewolfCombatValues: MonsterCombatValues = {
+  name: "Werewolf",
+  lightning: 9,
+  fireball: 8,
+  wizard: 7,
+  superhero: 7,
+  hero: 9,
+  elf: 9,
+};
+
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   goblins: goblinsCombatValues,
   hobgoblins: hobgoblinsCombatValues,
@@ -105,6 +167,12 @@ const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   "evil-hero": evilHeroCombatValues,
   ghouls: ghoulsCombatValues,
   "giant-spider": giantSpiderCombatValues,
+  "evil-superhero": evilSuperheroCombatValues,
+  gargoyle: gargoyleCombatValues,
+  "giant-snake": giantSnakeCombatValues,
+  mummy: mummyCombatValues,
+  ogre: ogreCombatValues,
+  werewolf: werewolfCombatValues,
 };
 
 export function monsterCombatValues(

@@ -11,6 +11,9 @@ export class MonsterRoomQuery {
     if (space.level === 1) {
       return true;
     }
-    return space.level === 2;
+    if (space.level === 2) {
+      return true;
+    }
+    return space.level === 3;
   }
 }
