@@ -20,7 +20,9 @@ export class MonsterCardOverlay {
     blocksBoard = true,
   ): void {
     if (combatValues === undefined) {
-      return;
+      if (assets.imageHref === undefined) {
+        return;
+      }
     }
 
     this.removeOverlay();

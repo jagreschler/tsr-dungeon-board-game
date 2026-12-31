@@ -51,6 +51,10 @@ export class MonsterCardAssetsQuery {
       return monsterSlug(name) === slug;
     });
 
+    if (monsterName === "Cage Trap") {
+      return cageTrapCard();
+    }
+
     if (entryName === undefined) {
       const card: UndefinedMonsterCard = {
         imageHref: undefined,
@@ -62,6 +66,15 @@ export class MonsterCardAssetsQuery {
 
     return cardFiles(entryName);
   }
+}
+
+function cageTrapCard(): ArtMonsterCard {
+  const card: ArtMonsterCard = {
+    imageHref: `${import.meta.env.BASE_URL}cards/trap-cage.jpg`,
+    clipHref: undefined,
+    statsBox: DEFAULT_STATS_BOX,
+  };
+  return card;
 }
 
 function cardFiles(monsterName: string): ArtMonsterCard {

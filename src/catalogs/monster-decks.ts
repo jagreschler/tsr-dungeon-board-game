@@ -21,4 +21,5 @@ export const LEVEL_2_MONSTER_NAMES = [
   "Giant Spider",
   "Giant Spider",
   "Hobgoblins",
+  "Cage Trap",
 ] as const;

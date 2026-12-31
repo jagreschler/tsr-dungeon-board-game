@@ -1,6 +1,6 @@
 # Monster cards
 
-When the Hero ends a move in an uncleared Level 1 or Level 2 room, the game draws the top card of that level's monster deck. The Level 1 deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The Level 2 deck is Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, and Hobgoblins. Cage Trap stays out until its own rule is built. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. The fight is in the monster fight note. Level 3 and higher rooms, and chambers, do not draw.
+When the Hero ends a move in an uncleared Level 1 or Level 2 room, the game draws the top card of that level's monster deck. The Level 1 deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The Level 2 deck is Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, Hobgoblins, and Cage Trap. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. A Cage Trap shows `trap-cage.jpg` and Roll, with no combat numbers and no clip. Roll on that card calls `RollCageTrap`. The fight is in the monster fight note. Level 3 and higher rooms, and chambers, do not draw.
 
 Each level has its own monster deck. Levels 3 to 6 are empty. A card drawn in a room goes back into that room's level deck.
 
@@ -11,7 +11,7 @@ The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room 
 ## Files
 
 - `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1 and Level 2 monster names are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
-- `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed or left behind.
+- `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed, caged, or left behind.
 - `src/queries/saved-monster-in-play-query.ts` returns the saved monster only when the hero is still in that space.
 - `src/commands/restore-monster-in-play.ts` puts that monster back after a refresh.
 - `src/presenters/monster-card-presenter.ts` turns a drawn name into a picture. A replayed card has no clip, and `mustFight` decides whether it covers the board.

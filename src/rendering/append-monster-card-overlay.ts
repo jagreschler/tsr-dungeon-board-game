@@ -7,7 +7,7 @@ import type {
 export function appendMonsterCardOverlay(
   host: HTMLElement,
   assets: MonsterCardAssets,
-  combatValues: MonsterCombatValues,
+  combatValues: MonsterCombatValues | undefined,
   blocksBoard = true,
 ): HTMLElement {
   const overlay = document.createElement("div");
@@ -54,7 +54,7 @@ function clipStep(clipHref: string): HTMLElement {
 
 function cardStep(
   assets: MonsterCardAssets,
-  combatValues: MonsterCombatValues,
+  combatValues: MonsterCombatValues | undefined,
   startsHidden: boolean,
 ): HTMLElement {
   const step = document.createElement("div");
@@ -73,11 +73,17 @@ function cardStep(
   if (imageHref !== undefined) {
     const image = document.createElement("img");
     image.src = imageHref;
-    image.alt = combatValues.name;
+    if (combatValues === undefined) {
+      image.alt = "Cage Trap";
+    } else {
+      image.alt = combatValues.name;
+    }
     card.append(image);
   }
 
-  card.append(statsCaption(combatValues, assets.statsBox));
+  if (combatValues !== undefined) {
+    card.append(statsCaption(combatValues, assets.statsBox));
+  }
 
   const roll = document.createElement("button");
   roll.type = "button";
