@@ -28,23 +28,15 @@ export class MonsterCardPresenter {
   private showDrawnCard(monsterName: string): void {
     const query = new MonsterCardAssetsQuery();
     const assets = query.call(monsterName);
-    if (monsterName === "Cage Trap") {
-      this.overlay.show(assets, undefined, true);
-      return;
-    }
     const combatValues = monsterCombatValues(monsterName);
-    this.overlay.show(assets, combatValues, true);
+    this.overlay.show(assets, combatValues, monsterName, true);
   }
 
   private showReplayedCard(monsterName: string, mustFight: boolean): void {
     const query = new MonsterCardAssetsQuery();
     const lookedUp = query.call(monsterName);
     const assets = { ...lookedUp, clipHref: undefined };
-    if (monsterName === "Cage Trap") {
-      this.overlay.show(assets, undefined, mustFight);
-      return;
-    }
     const combatValues = monsterCombatValues(monsterName);
-    this.overlay.show(assets, combatValues, mustFight);
+    this.overlay.show(assets, combatValues, monsterName, mustFight);
   }
 }

@@ -2083,4 +2083,6 @@ The command and event that end a Cage Trap used a vague name built on the word f
 
 ## 2026-12-31 — DUN-236: The Cage Trap card
 
-The Level 2 monster deck now includes Cage Trap, so it holds eight cards. When that card is drawn, the game shows `trap-cage.jpg` and a Roll button, with no combat numbers and no clip. Roll calls `RollCageTrap`, which uses one die and publishes `HeroCaged`. The card then leaves the screen. The roll does not call `HeroAttackMonster`.
+The Level 2 monster deck now includes Cage Trap, so it holds eight cards. When that card is drawn, the game shows `cage-trap.jpg` and a Roll button, with no combat numbers and no clip. Roll calls `RollCageTrap`, which uses one die and publishes `HeroCaged`. The card then leaves the screen. The roll does not call `HeroAttackMonster`.
+
+Whether a card is a trap is decided in one place: `TRAP_CARD_NAMES` and `IsTrapCardQuery`. The card picture uses the same name lookup as the monsters. The overlay shows a card when it has a picture, and the image alt is the card name.

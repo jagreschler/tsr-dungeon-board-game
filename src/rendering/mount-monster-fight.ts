@@ -3,6 +3,7 @@ import { MonsterCardOverlay } from "./monster-card-overlay.ts";
 import { MonsterCardPresenter } from "../presenters/monster-card-presenter.ts";
 import { HeroAttackMonster } from "../commands/hero-attack-monster.ts";
 import { RollCageTrap } from "../commands/roll-cage-trap.ts";
+import { IsTrapCardQuery } from "../queries/is-trap-card-query.ts";
 import { RestoreMonsterInPlay } from "../commands/restore-monster-in-play.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import type { CharacterClass } from "../models/character-class.ts";
@@ -124,7 +125,8 @@ function rollWhenAttackClicked(
     if (card === undefined) {
       return;
     }
-    if (card.monsterName === "Cage Trap") {
+    const isTrapCardQuery = new IsTrapCardQuery();
+    if (isTrapCardQuery.call(card.monsterName) === true) {
       const rollCageTrapCommand = new RollCageTrap(gameContext);
       rollCageTrapCommand.call();
       return;

@@ -17,12 +17,11 @@ export class MonsterCardOverlay {
   show(
     assets: MonsterCardAssets,
     combatValues: MonsterCombatValues | undefined,
+    monsterName: string,
     blocksBoard = true,
   ): void {
-    if (combatValues === undefined) {
-      if (assets.imageHref === undefined) {
-        return;
-      }
+    if (assets.imageHref === undefined) {
+      return;
     }
 
     this.removeOverlay();
@@ -31,6 +30,7 @@ export class MonsterCardOverlay {
       this.host,
       assets,
       combatValues,
+      monsterName,
       blocksBoard,
     );
     this.bindOverlay(overlay);

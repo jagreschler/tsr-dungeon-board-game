@@ -19,6 +19,7 @@ function showCard(monsterName: string): HTMLElement {
     document.body,
     { ...assets, clipHref: undefined },
     values,
+    monsterName,
   );
 }
 

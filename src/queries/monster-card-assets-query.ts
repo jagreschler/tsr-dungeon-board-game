@@ -1,4 +1,6 @@
 import { MONSTER_CARD_NAMES } from "../catalogs/monster-card-names.ts";
+import { TRAP_CARD_NAMES } from "../catalogs/trap-card-names.ts";
+import { IsTrapCardQuery } from "./is-trap-card-query.ts";
 
 export type CaptionInk = "dark" | "parchment";
 
@@ -47,13 +49,10 @@ export function monsterSlug(monsterName: string): string {
 export class MonsterCardAssetsQuery {
   call(monsterName: string): MonsterCardAssets {
     const slug = monsterSlug(monsterName);
-    const entryName = MONSTER_CARD_NAMES.find((name) => {
+    const cardNames = [...MONSTER_CARD_NAMES, ...TRAP_CARD_NAMES];
+    const entryName = cardNames.find((name) => {
       return monsterSlug(name) === slug;
     });
-
-    if (monsterName === "Cage Trap") {
-      return cageTrapCard();
-    }
 
     if (entryName === undefined) {
       const card: UndefinedMonsterCard = {
@@ -68,24 +67,21 @@ export class MonsterCardAssetsQuery {
   }
 }
 
-function cageTrapCard(): ArtMonsterCard {
-  const card: ArtMonsterCard = {
-    imageHref: `${import.meta.env.BASE_URL}cards/trap-cage.jpg`,
-    clipHref: undefined,
-    statsBox: DEFAULT_STATS_BOX,
-  };
-  return card;
-}
-
 function cardFiles(monsterName: string): ArtMonsterCard {
   const slug = monsterSlug(monsterName);
   const basePath = `${import.meta.env.BASE_URL}cards/${slug}`;
   const foundBox = statsBoxBySlug[slug];
   const statsBox = foundBox === undefined ? DEFAULT_STATS_BOX : foundBox;
+  const isTrapCardQuery = new IsTrapCardQuery();
+  const isTrap = isTrapCardQuery.call(monsterName);
+  let clipHref: string | undefined = `${basePath}.mp4`;
+  if (isTrap === true) {
+    clipHref = undefined;
+  }
 
   return {
     imageHref: `${basePath}.jpg`,
-    clipHref: `${basePath}.mp4`,
+    clipHref,
     statsBox,
   };
 }

@@ -35,7 +35,7 @@ describe("a Cage Trap card", () => {
     const image = document.querySelector("[data-monster-card] img");
     expect(image instanceof HTMLImageElement).toBe(true);
     if (image instanceof HTMLImageElement) {
-      expect(image.getAttribute("src")).toContain("cards/trap-cage.jpg");
+      expect(image.getAttribute("src")).toContain("cards/cage-trap.jpg");
     }
     const roll = document.querySelector("[data-roll-attack]");
     expect(roll instanceof HTMLButtonElement).toBe(true);
