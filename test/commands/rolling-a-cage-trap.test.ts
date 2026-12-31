@@ -71,7 +71,7 @@ describe("a Cage Trap", () => {
     const discoverNewTreasureListener = new DiscoverNewTreasureListener(
       gameContext,
     );
-    discoverNewTreasureListener.listenForHeroFreed();
+    discoverNewTreasureListener.listenForHeroReleasedFromCage();
     const rollCageTrapCommand = new RollCageTrap(gameContext);
     rollCageTrapCommand.call();
 
@@ -96,7 +96,7 @@ describe("a Cage Trap", () => {
     const discoverNewTreasureListener = new DiscoverNewTreasureListener(
       gameContext,
     );
-    discoverNewTreasureListener.listenForHeroFreed();
+    discoverNewTreasureListener.listenForHeroReleasedFromCage();
     const eventBus = gameContext.eventBus;
     const wounded = new HeroLightlyWounded("Ghouls", level2Room, 4, 6);
     eventBus.publish(wounded);

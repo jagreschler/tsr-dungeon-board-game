@@ -1,4 +1,4 @@
-import { FreeHero } from "./free-hero.ts";
+import { ReleaseHeroFromCage } from "./release-hero-from-cage.ts";
 import type { GameContext } from "../contexts/game-context.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import { Turn } from "../models/turn.ts";
@@ -21,8 +21,8 @@ export class BeginTurn {
 
     this.createNewTurn();
 
-    const freeHeroCommand = new FreeHero(this.gameContext);
-    freeHeroCommand.call();
+    const releaseHeroFromCageCommand = new ReleaseHeroFromCage(this.gameContext);
+    releaseHeroFromCageCommand.call();
 
     const eventBus = this.gameContext.eventBus;
     const began = new TurnBegan();
