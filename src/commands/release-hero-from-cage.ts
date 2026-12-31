@@ -1,7 +1,7 @@
 import type { GameContext } from "../contexts/game-context.ts";
-import { HeroFreed } from "../events/hero-freed.ts";
+import { HeroReleasedFromCage } from "../events/hero-released-from-cage.ts";
 
-export class FreeHero {
+export class ReleaseHeroFromCage {
   private readonly gameContext: GameContext;
 
   constructor(gameContext: GameContext) {
@@ -17,7 +17,7 @@ export class FreeHero {
 
     player.cagedInSpaceIdentifier = undefined;
     const eventBus = this.gameContext.eventBus;
-    const freed = new HeroFreed(spaceIdentifier);
-    eventBus.publish(freed);
+    const releasedFromCage = new HeroReleasedFromCage(spaceIdentifier);
+    eventBus.publish(releasedFromCage);
   }
 }

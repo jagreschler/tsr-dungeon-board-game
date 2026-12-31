@@ -34,7 +34,7 @@ export function registerEventHandlers(
     gameContext,
   );
   discoverNewTreasureListener.listenForMonsterKilled();
-  discoverNewTreasureListener.listenForHeroFreed();
+  discoverNewTreasureListener.listenForHeroReleasedFromCage();
   const cageHeroListener = new CageHeroListener(gameContext);
   cageHeroListener.listenForHeroCaged();
   const markRoomClearedListener = new MarkRoomClearedListener(gameContext);
