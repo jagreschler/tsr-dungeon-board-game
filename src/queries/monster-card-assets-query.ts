@@ -53,6 +53,9 @@ const statsBoxBySlug: Record<string, MonsterStatsBox> = {
   "purple-worm": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
   vampire: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
   witch: { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  "blue-dragon": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  "evil-wizard": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
+  "red-dragon": { topPercent: 74.8, heightPercent: 16, ink: "parchment" },
 };
 
 export function monsterSlug(monsterName: string): string {
