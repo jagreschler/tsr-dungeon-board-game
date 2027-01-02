@@ -2110,3 +2110,7 @@ Each monster's combat numbers now live in their own file under `src/catalogs/mon
 ## 2027-01-02 — DUN-242: The hero can win the game
 
 A hero wins when they finish a move on Start holding at least their class's gold: Elf 10,000, Hero 10,000, Superhero 20,000, Wizard 30,000. The gold is the existing treasure total. `HeroMoved` runs `ClaimVictory`, which asks `HeroHasWonQuery` and publishes `GameWon` when the hero has won. The overlay says who won and with how much gold. New game stays available.
+
+## 2027-01-02 — DUN-243: A click closes the treasure card
+
+After a room kill the gold card stayed on the board until the next turn or a move. The overlay had no click. A click on that overlay now closes it. The next turn and a move still close it as well. The Next turn button was already above the card, so the game could still go on.
