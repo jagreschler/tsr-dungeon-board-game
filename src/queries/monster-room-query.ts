@@ -8,18 +8,6 @@ export class MonsterRoomQuery {
     if (space.kind !== "room") {
       return false;
     }
-    if (space.level === 1) {
-      return true;
-    }
-    if (space.level === 2) {
-      return true;
-    }
-    if (space.level === 3) {
-      return true;
-    }
-    if (space.level === 4) {
-      return true;
-    }
-    return space.level === 5;
+    return space.level >= 1 && space.level <= 6;
   }
 }
