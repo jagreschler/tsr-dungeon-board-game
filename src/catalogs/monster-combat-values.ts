@@ -34,8 +34,6 @@ export type MonsterCombatValues = {
   elf: number;
 };
 
-export const IMMUNE = 13;
-
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   goblins: goblinsCombatValues,
   hobgoblins: hobgoblinsCombatValues,

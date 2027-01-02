@@ -1,7 +1,5 @@
-import {
-  IMMUNE,
-  type MonsterCombatValues,
-} from "../catalogs/monster-combat-values.ts";
+import { IMMUNE } from "../catalogs/immune.ts";
+import type { MonsterCombatValues } from "../catalogs/monster-combat-values.ts";
 import type {
   MonsterCardAssets,
   MonsterStatsBox,

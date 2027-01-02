@@ -2105,4 +2105,4 @@ Entering an uncleared Level 6 room now draws from the Level 6 monster deck and s
 
 ## 2027-01-02 — DUN-241: Combat values live one file per monster
 
-Each monster's combat numbers now live in their own file under `src/catalogs/monster-combat-values/`. The lookup, the `MonsterCombatValues` type, and `IMMUNE` stay in `src/catalogs/monster-combat-values.ts`, so callers keep the same imports. One file per monster is easier to find and easier to add. The numbers did not change.
+Each monster's combat numbers now live in their own file under `src/catalogs/monster-combat-values/`. The lookup and the `MonsterCombatValues` type stay in `src/catalogs/monster-combat-values.ts`. `IMMUNE` lives in `src/catalogs/immune.ts`, so a per-monster file can use the named constant without importing the lookup module. One file per monster is easier to find and easier to add. The numbers did not change.

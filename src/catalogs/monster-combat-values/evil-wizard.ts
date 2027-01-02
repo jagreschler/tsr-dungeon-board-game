@@ -1,3 +1,4 @@
+import { IMMUNE } from "../immune.ts";
 import type { MonsterCombatValues } from "../monster-combat-values.ts";
 
 export const evilWizardCombatValues: MonsterCombatValues = {
@@ -7,5 +8,5 @@ export const evilWizardCombatValues: MonsterCombatValues = {
   wizard: 7,
   superhero: 11,
   hero: 12,
-  elf: 13,
+  elf: IMMUNE,
 };
