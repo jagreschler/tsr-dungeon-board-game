@@ -6,6 +6,7 @@ import { mountSecretDoorSearch } from "./rendering/mount-secret-door-search.ts";
 import { placeBoard } from "./rendering/place-board.ts";
 import { mountTurnPanel } from "./rendering/turn-panel.ts";
 import { mountNewGamePanel } from "./rendering/new-game-panel.ts";
+import { mountWinOverlay } from "./rendering/win-overlay.ts";
 import { ReloadPageListener } from "./event-handlers/reload-page-listener.ts";
 
 const app = document.querySelector("#app");
@@ -29,6 +30,7 @@ if (debugMode.isOn() === true) {
 }
 placeBoard(app, session);
 mountNewGamePanel(app, session);
+mountWinOverlay(app, session);
 const gameContext = session.gameContext;
 const eventBus = gameContext.eventBus;
 const reloadPageListener = new ReloadPageListener(eventBus, () => {

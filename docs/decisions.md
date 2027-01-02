@@ -2106,3 +2106,7 @@ Entering an uncleared Level 6 room now draws from the Level 6 monster deck and s
 ## 2027-01-02 — DUN-241: Combat values live one file per monster
 
 Each monster's combat numbers now live in their own file under `src/catalogs/monster-combat-values/`. The lookup and the `MonsterCombatValues` type stay in `src/catalogs/monster-combat-values.ts`. `IMMUNE` lives in `src/catalogs/immune.ts`, so a per-monster file can use the named constant without importing the lookup module. One file per monster is easier to find and easier to add. The numbers did not change.
+
+## 2027-01-02 — DUN-242: The hero can win the game
+
+A hero wins when they finish a move on Start holding at least their class's gold: Elf 10,000, Hero 10,000, Superhero 20,000, Wizard 30,000. The gold is the existing treasure total. `HeroMoved` runs `ClaimVictory`, which asks `HeroHasWonQuery` and publishes `GameWon` when the hero has won. The overlay says who won and with how much gold. New game stays available.
