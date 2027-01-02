@@ -51,3 +51,19 @@ export const LEVEL_4_MONSTER_NAMES = [
   "Werewolf",
   "Cage Trap",
 ] as const;
+
+export const LEVEL_5_MONSTER_NAMES = [
+  "Black Pudding",
+  "Black Pudding",
+  "Giant",
+  "Giant",
+  "Green Slime",
+  "Green Slime",
+  "Purple Worm",
+  "Purple Worm",
+  "Troll",
+  "Troll",
+  "Vampire",
+  "Witch",
+  "Witch",
+] as const;
