@@ -2114,3 +2114,7 @@ A hero wins when they finish a move on Start holding at least their class's gold
 ## 2027-01-02 — DUN-243: A click closes the treasure card
 
 After a room kill the gold card stayed on the board until the next turn or a move. The overlay had no click. A click on that overlay now closes it. The next turn and a move still close it as well. The Next turn button was already above the card, so the game could still go on.
+
+## 2027-01-02 — DUN-244: A click closes the monster card after the fight
+
+After a fight the monster card stayed until the next turn, a cage, or a move. A click now closes it once the fight result is showing. The result starts hidden, so a click before the roll leaves Roll and Skip working. A cage trap still needs that roll. The next turn still closes the card.

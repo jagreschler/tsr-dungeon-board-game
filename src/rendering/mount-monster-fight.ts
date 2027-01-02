@@ -19,6 +19,7 @@ import { HeroMoved } from "../events/hero-moved.ts";
 import { TurnBegan } from "../events/turn-began.ts";
 import type { EventBus } from "../events/event-bus.ts";
 import { monsterAttackLabel } from "./monster-attack-words.ts";
+import { dismissMonsterCardAfterFight } from "./dismiss-monster-card-after-fight.ts";
 
 export function mountMonsterFight(input: {
   host: HTMLElement;
@@ -48,6 +49,7 @@ export function mountMonsterFight(input: {
   listen(eventBus, HeroCaged, () => {
     overlay.dismiss();
   });
+  dismissMonsterCardAfterFight(input.host, overlay);
   dealer.listenForTurnBegan();
   presenter.listenForMonsterCardDrawn(eventBus);
   presenter.listenForMonsterCardReplayed(eventBus);
