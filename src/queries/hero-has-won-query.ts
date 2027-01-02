@@ -22,8 +22,10 @@ export class HeroHasWonQuery {
     if (spaceIdentifier !== startSpaceIdentifier) {
       return false;
     }
-    const goldTotal = this.gameContext.heroTreasure.goldTotal();
-    const characterClass = this.gameContext.player.characterClass;
+    const heroTreasure = this.gameContext.heroTreasure;
+    const goldTotal = heroTreasure.goldTotal();
+    const player = this.gameContext.player;
+    const characterClass = player.characterClass;
     const target = winningGold[characterClass];
     return goldTotal >= target;
   }

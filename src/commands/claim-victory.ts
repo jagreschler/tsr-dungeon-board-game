@@ -14,8 +14,10 @@ export class ClaimVictory {
     if (heroHasWonQuery.call(pieceIdentifier) === false) {
       return;
     }
-    const characterClass = this.gameContext.player.characterClass;
-    const goldTotal = this.gameContext.heroTreasure.goldTotal();
+    const player = this.gameContext.player;
+    const characterClass = player.characterClass;
+    const heroTreasure = this.gameContext.heroTreasure;
+    const goldTotal = heroTreasure.goldTotal();
     const won = new GameWon(characterClass, goldTotal);
     const eventBus = this.gameContext.eventBus;
     eventBus.publish(won);
