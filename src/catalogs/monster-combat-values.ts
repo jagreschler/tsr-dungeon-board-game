@@ -1,4 +1,28 @@
 import { monsterSlug } from "../queries/monster-card-assets-query.ts";
+import { blackPuddingCombatValues } from "./monster-combat-values/black-pudding.ts";
+import { blueDragonCombatValues } from "./monster-combat-values/blue-dragon.ts";
+import { evilHeroCombatValues } from "./monster-combat-values/evil-hero.ts";
+import { evilSuperheroCombatValues } from "./monster-combat-values/evil-superhero.ts";
+import { evilWizardCombatValues } from "./monster-combat-values/evil-wizard.ts";
+import { gargoyleCombatValues } from "./monster-combat-values/gargoyle.ts";
+import { ghoulsCombatValues } from "./monster-combat-values/ghouls.ts";
+import { giantCombatValues } from "./monster-combat-values/giant.ts";
+import { giantLizardCombatValues } from "./monster-combat-values/giant-lizard.ts";
+import { giantRatsCombatValues } from "./monster-combat-values/giant-rats.ts";
+import { giantSnakeCombatValues } from "./monster-combat-values/giant-snake.ts";
+import { giantSpiderCombatValues } from "./monster-combat-values/giant-spider.ts";
+import { goblinsCombatValues } from "./monster-combat-values/goblins.ts";
+import { greenSlimeCombatValues } from "./monster-combat-values/green-slime.ts";
+import { hobgoblinsCombatValues } from "./monster-combat-values/hobgoblins.ts";
+import { mummyCombatValues } from "./monster-combat-values/mummy.ts";
+import { ogreCombatValues } from "./monster-combat-values/ogre.ts";
+import { purpleWormCombatValues } from "./monster-combat-values/purple-worm.ts";
+import { redDragonCombatValues } from "./monster-combat-values/red-dragon.ts";
+import { skeletonCombatValues } from "./monster-combat-values/skeleton.ts";
+import { trollCombatValues } from "./monster-combat-values/troll.ts";
+import { vampireCombatValues } from "./monster-combat-values/vampire.ts";
+import { werewolfCombatValues } from "./monster-combat-values/werewolf.ts";
+import { witchCombatValues } from "./monster-combat-values/witch.ts";
 
 export type MonsterCombatValues = {
   name: string;
@@ -8,254 +32,6 @@ export type MonsterCombatValues = {
   superhero: number;
   hero: number;
   elf: number;
-};
-
-export const IMMUNE = 13;
-
-const goblinsCombatValues: MonsterCombatValues = {
-  name: "Goblins",
-  lightning: 6,
-  fireball: 2,
-  wizard: 5,
-  superhero: 2,
-  hero: 4,
-  elf: 3,
-};
-
-// 1981 TSR numbers from the Magister Rex card list:
-// https://magisterrex.wordpress.com/2011/04/11/whats-in-that-game-box-dungeon-fantasy-boardgame/
-const hobgoblinsCombatValues: MonsterCombatValues = {
-  name: "Hobgoblins",
-  lightning: 3,
-  fireball: 3,
-  wizard: 6,
-  superhero: 3,
-  hero: 5,
-  elf: 4,
-};
-
-// 1981 TSR numbers from the Magister Rex card list:
-// https://magisterrex.wordpress.com/2011/04/11/whats-in-that-game-box-dungeon-fantasy-boardgame/
-const giantLizardCombatValues: MonsterCombatValues = {
-  name: "Giant Lizard",
-  lightning: 2,
-  fireball: 2,
-  wizard: 5,
-  superhero: 2,
-  hero: 4,
-  elf: 5,
-};
-
-// 1981 TSR numbers from the Magister Rex card list:
-// https://magisterrex.wordpress.com/2011/04/11/whats-in-that-game-box-dungeon-fantasy-boardgame/
-const giantRatsCombatValues: MonsterCombatValues = {
-  name: "Giant Rats",
-  lightning: 7,
-  fireball: 2,
-  wizard: 6,
-  superhero: 3,
-  hero: 4,
-  elf: 5,
-};
-
-const skeletonCombatValues: MonsterCombatValues = {
-  name: "Skeleton",
-  lightning: 2,
-  fireball: 2,
-  wizard: 6,
-  superhero: 3,
-  hero: 4,
-  elf: 5,
-};
-
-const evilHeroCombatValues: MonsterCombatValues = {
-  name: "Evil Hero",
-  lightning: 4,
-  fireball: 5,
-  wizard: 6,
-  superhero: 5,
-  hero: 7,
-  elf: 8,
-};
-
-const ghoulsCombatValues: MonsterCombatValues = {
-  name: "Ghouls",
-  lightning: 3,
-  fireball: 3,
-  wizard: 6,
-  superhero: 4,
-  hero: 6,
-  elf: 5,
-};
-
-const giantSpiderCombatValues: MonsterCombatValues = {
-  name: "Giant Spider",
-  lightning: 4,
-  fireball: 3,
-  wizard: 5,
-  superhero: 4,
-  hero: 6,
-  elf: 6,
-};
-
-const evilSuperheroCombatValues: MonsterCombatValues = {
-  name: "Evil Superhero",
-  lightning: 7,
-  fireball: 7,
-  wizard: 8,
-  superhero: 7,
-  hero: 9,
-  elf: 10,
-};
-
-const gargoyleCombatValues: MonsterCombatValues = {
-  name: "Gargoyle",
-  lightning: 4,
-  fireball: IMMUNE,
-  wizard: 6,
-  superhero: 5,
-  hero: 6,
-  elf: 7,
-};
-
-const giantSnakeCombatValues: MonsterCombatValues = {
-  name: "Giant Snake",
-  lightning: 5,
-  fireball: 6,
-  wizard: 9,
-  superhero: 6,
-  hero: 8,
-  elf: 10,
-};
-
-const mummyCombatValues: MonsterCombatValues = {
-  name: "Mummy",
-  lightning: IMMUNE,
-  fireball: 3,
-  wizard: 8,
-  superhero: 8,
-  hero: 10,
-  elf: 11,
-};
-
-const ogreCombatValues: MonsterCombatValues = {
-  name: "Ogre",
-  lightning: 5,
-  fireball: 4,
-  wizard: 8,
-  superhero: 6,
-  hero: 9,
-  elf: 8,
-};
-
-const werewolfCombatValues: MonsterCombatValues = {
-  name: "Werewolf",
-  lightning: 9,
-  fireball: 8,
-  wizard: 7,
-  superhero: 7,
-  hero: 9,
-  elf: 9,
-};
-
-const giantCombatValues: MonsterCombatValues = {
-  name: "Giant",
-  lightning: 9,
-  fireball: 6,
-  wizard: 10,
-  superhero: 9,
-  hero: 11,
-  elf: 10,
-};
-
-const greenSlimeCombatValues: MonsterCombatValues = {
-  name: "Green Slime",
-  lightning: 6,
-  fireball: IMMUNE,
-  wizard: 11,
-  superhero: 10,
-  hero: 11,
-  elf: 12,
-};
-
-const trollCombatValues: MonsterCombatValues = {
-  name: "Troll",
-  lightning: IMMUNE,
-  fireball: 7,
-  wizard: 8,
-  superhero: 8,
-  hero: 10,
-  elf: 9,
-};
-
-const blackPuddingCombatValues: MonsterCombatValues = {
-  name: "Black Pudding",
-  lightning: IMMUNE,
-  fireball: 5,
-  wizard: 12,
-  superhero: 12,
-  hero: 12,
-  elf: IMMUNE,
-};
-
-const purpleWormCombatValues: MonsterCombatValues = {
-  name: "Purple Worm",
-  lightning: 6,
-  fireball: 8,
-  wizard: 12,
-  superhero: 10,
-  hero: 11,
-  elf: 12,
-};
-
-const vampireCombatValues: MonsterCombatValues = {
-  name: "Vampire",
-  lightning: 10,
-  fireball: 10,
-  wizard: 9,
-  superhero: 8,
-  hero: 10,
-  elf: 12,
-};
-
-const witchCombatValues: MonsterCombatValues = {
-  name: "Witch",
-  lightning: 10,
-  fireball: 10,
-  wizard: 5,
-  superhero: 9,
-  hero: 11,
-  elf: 11,
-};
-
-const blueDragonCombatValues: MonsterCombatValues = {
-  name: "Blue Dragon",
-  lightning: IMMUNE,
-  fireball: 7,
-  wizard: 12,
-  superhero: 10,
-  hero: 12,
-  elf: IMMUNE,
-};
-
-const evilWizardCombatValues: MonsterCombatValues = {
-  name: "Evil Wizard",
-  lightning: 11,
-  fireball: 11,
-  wizard: 7,
-  superhero: 11,
-  hero: 12,
-  elf: IMMUNE,
-};
-
-const redDragonCombatValues: MonsterCombatValues = {
-  name: "Red Dragon",
-  lightning: 8,
-  fireball: IMMUNE,
-  wizard: 12,
-  superhero: 11,
-  hero: IMMUNE,
-  elf: IMMUNE,
 };
 
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
