@@ -34,6 +34,9 @@ export class TreasureCardOverlay {
     const overlay = document.createElement("div");
     overlay.setAttribute("data-treasure-card-overlay", "true");
     overlay.className = "card-overlay treasure-card-overlay";
+    overlay.addEventListener("click", () => {
+      this.dismiss();
+    });
     this.host.append(overlay);
     return overlay;
   }

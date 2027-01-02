@@ -4,7 +4,7 @@ Killing a monster in a room draws one treasure card from that room's level and g
 
 When a monster strikes back, the hero drops cards into that room. The next kill there gives those cards back and publishes `TreasureReclaimed`. A room kill still draws one new card and publishes `TreasureFound` for that draw only. A chamber kill publishes `TreasureReclaimed` and no `TreasureFound`. The overlay says the hero picked the dropped cards back up and lists them. See the monster fight note.
 
-The picture is that card's name, lowercase, with spaces turned into hyphens: `sack-of-gold.jpg`. The Secret Door Card picture is `secret-door.jpg`. The card has a gold border, and the name and gold value sit on the blank band. The hero's gold total stays in the corner.
+The picture is that card's name, lowercase, with spaces turned into hyphens: `sack-of-gold.jpg`. The Secret Door Card picture is `secret-door.jpg`. The card has a gold border, and the name and gold value sit on the blank band. The hero's gold total stays in the corner. A click on the treasure overlay closes it. The next turn or a move still closes it too.
 
 The hero's cards are saved every time they change, and they are read back when the game loads. `TreasureFound`, `TreasureDropped`, and `TreasureReclaimed` tell a listener to save. `HeroTreasure` does not know about storage.
 
@@ -26,7 +26,8 @@ When a treasure is found, `SaveTreasureDecks` saves the cards still left in each
 - `src/factories/hero-treasure-factory.ts` makes a `HeroTreasure` and has it receive each saved card.
 - `src/repositories/hero-treasure-repository.ts` saves those cards under `dungeon.hero-treasure`. Missing, empty, or corrupt data reads as no cards.
 - `src/commands/save-hero-treasure.ts` writes the cards the hero holds. `src/event-handlers/save-hero-treasure-listener.ts` hears the three treasure events and calls that command.
-- `src/presenters/treasure-card-presenter.ts` shows the new card and the reclaimed-cards message. `src/rendering/hero-gold-total.ts` shows the total.
+- `src/presenters/treasure-card-presenter.ts` shows the new card and the reclaimed-cards message. `src/rendering/treasure-card-overlay.ts` draws that overlay and closes it on a click. `src/rendering/hero-gold-total.ts` shows the total.
+- `test/rendering/clicking-the-treasure-card-closes-it.test.ts` proves a click on the card closes the overlay after a room kill.
 - `test/event-handlers/treasure-card-dealer.test.ts` proves a room kill, a chamber kill, and a card leaving the deck.
 - `test/commands/reclaiming-dropped-cards-gives-them-back.test.ts` proves dropped cards come back.
 - `test/commands/discovering-treasure-in-a-room-draws-a-card.test.ts` proves a room draws one card.
