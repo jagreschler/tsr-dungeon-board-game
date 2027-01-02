@@ -1,5 +1,6 @@
 import type { GameContext } from "../contexts/game-context.ts";
 import { UsableSecretDoorsQuery } from "../queries/usable-secret-doors-query.ts";
+import { ClaimVictoryListener } from "./claim-victory-listener.ts";
 import { CageHeroListener } from "./cage-hero-listener.ts";
 import { DiscoverNewTreasureListener } from "./discover-new-treasure-listener.ts";
 import { EndTurnAfterBattleListener } from "./end-turn-after-battle-listener.ts";
@@ -62,6 +63,8 @@ export function registerEventHandlers(
   skippedTurn.listenForHeroCaged();
   const stopAtUnfoundSecretDoor = new StopAtUnfoundSecretDoor(gameContext);
   stopAtUnfoundSecretDoor.listenForHeroMoved();
+  const claimVictoryListener = new ClaimVictoryListener(gameContext);
+  claimVictoryListener.listenForHeroMoved();
   const sendHeroToStartListener = new SendHeroToStartListener(gameContext);
   sendHeroToStartListener.listenForHeroDefeatEvents(
     eventBus,

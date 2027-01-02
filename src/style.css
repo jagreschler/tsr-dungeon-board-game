@@ -502,6 +502,15 @@ body {
   gap: 0.75rem;
   max-width: 36rem;
   padding: 0 0.5rem;
+  position: relative;
+  z-index: 5;
+}
+
+.win-overlay-message {
+  margin: 0;
+  color: var(--parchment);
+  font-size: 1.6rem;
+  text-align: center;
 }
 
 .new-game-panel p {
