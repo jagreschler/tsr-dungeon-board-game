@@ -1,8 +1,8 @@
 # Monster cards
 
-When the Hero ends a move in an uncleared Level 1, Level 2, Level 3, or Level 4 room, the game draws the top card of that level's monster deck. The Level 1 deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The Level 2 deck is Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, Hobgoblins, and Cage Trap. The Level 3 deck is Evil Superhero twice, Gargoyle, Giant Snake, Giant Spider, Mummy, Ogre twice, and Werewolf twice. The Level 4 deck is Evil Superhero twice, Giant, Giant Snake, Green Slime twice, Mummy twice, Troll twice, Werewolf, and Cage Trap. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. A Cage Trap shows `cage-trap.jpg` and Roll, with no combat numbers and no clip. Roll on that card calls `RollCageTrap`. The fight is in the monster fight note. Level 5 and higher rooms, and chambers, do not draw.
+When the Hero ends a move in an uncleared Level 1, Level 2, Level 3, Level 4, or Level 5 room, the game draws the top card of that level's monster deck. The Level 1 deck is the 1981 list of seven cards, shuffled once: Giant Lizard, Giant Rats twice, Goblins twice, Hobgoblins, and Skeleton. The Level 2 deck is Evil Hero, Ghouls twice, Giant Lizard, Giant Spider twice, Hobgoblins, and Cage Trap. The Level 3 deck is Evil Superhero twice, Gargoyle, Giant Snake, Giant Spider, Mummy, Ogre twice, and Werewolf twice. The Level 4 deck is Evil Superhero twice, Giant, Giant Snake, Green Slime twice, Mummy twice, Troll twice, Werewolf, and Cage Trap. The Level 5 deck is Black Pudding twice, Giant twice, Green Slime twice, Purple Worm twice, Troll twice, Vampire, and Witch twice. The encounter clip plays first, with Skip. Then the card sits on a dimmed board, with the monster name, the six combat numbers, and Roll. A Cage Trap shows `cage-trap.jpg` and Roll, with no combat numbers and no clip. Roll on that card calls `RollCageTrap`. The fight is in the monster fight note. Level 6 rooms, and chambers, do not draw.
 
-Each level has its own monster deck. Levels 5 and 6 are empty. A card drawn in a room goes back into that room's level deck.
+Each level has its own monster deck. Level 6 is empty. A card drawn in a room goes back into that room's level deck.
 
 The picture and the clip are looked up by the card's name. The file is that name in lowercase, with spaces turned into hyphens: `goblins.jpg`, `giant-lizard.mp4`. The same printed card can appear on more than one level, so the file name has no level in it. Every monster in the card list has a clip with that same name. A name that is not in the list has no picture and no clip.
 
@@ -10,7 +10,7 @@ The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room 
 
 ## Files
 
-- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1, Level 2, Level 3, and Level 4 monster names are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
+- `src/models/deck.ts` shuffles, draws, and can remove one matching card. Level 1, Level 2, Level 3, Level 4, and Level 5 monster names are in `src/catalogs/monster-decks.ts`. `src/factories/monster-decks-factory.ts` builds those decks. `src/queries/monster-deck-for-room-query.ts` picks the deck for a room's level.
 - `src/event-handlers/monster-card-dealer.ts` draws on `RoomEntered` and returns the card when it is killed, caged, or left behind.
 - `src/queries/saved-monster-in-play-query.ts` returns the saved monster only when the hero is still in that space.
 - `src/commands/restore-monster-in-play.ts` puts that monster back after a refresh.

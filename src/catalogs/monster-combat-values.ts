@@ -188,6 +188,46 @@ const trollCombatValues: MonsterCombatValues = {
   elf: 9,
 };
 
+const blackPuddingCombatValues: MonsterCombatValues = {
+  name: "Black Pudding",
+  lightning: IMMUNE,
+  fireball: 5,
+  wizard: 12,
+  superhero: 12,
+  hero: 12,
+  elf: IMMUNE,
+};
+
+const purpleWormCombatValues: MonsterCombatValues = {
+  name: "Purple Worm",
+  lightning: 6,
+  fireball: 8,
+  wizard: 12,
+  superhero: 10,
+  hero: 11,
+  elf: 12,
+};
+
+const vampireCombatValues: MonsterCombatValues = {
+  name: "Vampire",
+  lightning: 10,
+  fireball: 10,
+  wizard: 9,
+  superhero: 8,
+  hero: 10,
+  elf: 12,
+};
+
+const witchCombatValues: MonsterCombatValues = {
+  name: "Witch",
+  lightning: 10,
+  fireball: 10,
+  wizard: 5,
+  superhero: 9,
+  hero: 11,
+  elf: 11,
+};
+
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   goblins: goblinsCombatValues,
   hobgoblins: hobgoblinsCombatValues,
@@ -206,6 +246,10 @@ const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   giant: giantCombatValues,
   "green-slime": greenSlimeCombatValues,
   troll: trollCombatValues,
+  "black-pudding": blackPuddingCombatValues,
+  "purple-worm": purpleWormCombatValues,
+  vampire: vampireCombatValues,
+  witch: witchCombatValues,
 };
 
 export function monsterCombatValues(
