@@ -2102,3 +2102,7 @@ Entering an uncleared Level 5 room now draws from the Level 5 monster deck and s
 ## 2027-01-02 — DUN-240: Level 6 rooms have fights
 
 Entering an uncleared Level 6 room now draws from the Level 6 monster deck and starts a fight, the same way Level 1 through Level 5 rooms do. The Level 6 deck holds nine cards: Black Pudding, Blue Dragon twice, Evil Wizard twice, Purple Worm, Red Dragon, and Vampire twice. Chambers stay out, and treasure powers stay gold-value cards. A kill gives a Level 6 treasure from the list already in the treasure catalog. Each monster keeps one set of combat numbers, so Black Pudding, Purple Worm, and Vampire use the same numbers they already had on Level 5. Blue Dragon, Evil Wizard, and Red Dragon art has no parchment stats panel, so those cards use parchment ink on the default caption bounds. A printed '-' means the monster is immune to that attack. MonsterRoomQuery now treats every room on levels 1 through 6 as a fight room, because every printed room is on one of those levels.
+
+## 2027-01-02 — DUN-241: Combat values live one file per monster
+
+Each monster's combat numbers now live in their own file under `src/catalogs/monster-combat-values/`. The lookup, the `MonsterCombatValues` type, and `IMMUNE` stay in `src/catalogs/monster-combat-values.ts`, so callers keep the same imports. One file per monster is easier to find and easier to add. The numbers did not change.

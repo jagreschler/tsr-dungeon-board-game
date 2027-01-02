@@ -17,7 +17,7 @@ The pieces talk with events. `MoveHeroTo` publishes `RoomEntered` with the room 
 - `src/presenters/monster-card-presenter.ts` turns a drawn name into a picture. A replayed card has no clip, and `mustFight` decides whether it covers the board.
 - `src/catalogs/monster-card-names.ts` is the 1981 monster card list.
 - `src/queries/monster-card-assets-query.ts` finds the picture and the clip by name.
-- `src/catalogs/monster-combat-values.ts` holds the 1981 numbers. `test/catalogs/monster-combat-values.test.ts` checks those numbers.
+- `src/catalogs/monster-combat-values.ts` looks up the 1981 numbers. Each monster's numbers live in `src/catalogs/monster-combat-values/`. `test/catalogs/monster-combat-values.test.ts` checks those numbers.
 - `src/rendering/monster-card-overlay.ts` shows the clip, then the card and Roll.
 - `src/event-handlers/monster-card-preview-listener.ts` hears `OverlayDrawn` and binds the debug card preview keys. `test/event-handlers/monster-card-preview-listener.test.ts` proves G opens a preview.
 - Pictures and clips live in `public/cards/`.
