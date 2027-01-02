@@ -76,6 +76,9 @@ describe("monsterCombatValues", () => {
     ["Mummy", 13, 3, 8, 8, 10, 11],
     ["Ogre", 5, 4, 8, 6, 9, 8],
     ["Werewolf", 9, 8, 7, 7, 9, 9],
+    ["Giant", 9, 6, 10, 9, 11, 10],
+    ["Green Slime", 6, 13, 11, 10, 11, 12],
+    ["Troll", 13, 7, 8, 8, 10, 9],
   ])(
     "returns the 1981 %s numbers",
     (name, lightning, fireball, wizard, superhero, hero, elf) => {

@@ -158,6 +158,36 @@ const werewolfCombatValues: MonsterCombatValues = {
   elf: 9,
 };
 
+const giantCombatValues: MonsterCombatValues = {
+  name: "Giant",
+  lightning: 9,
+  fireball: 6,
+  wizard: 10,
+  superhero: 9,
+  hero: 11,
+  elf: 10,
+};
+
+const greenSlimeCombatValues: MonsterCombatValues = {
+  name: "Green Slime",
+  lightning: 6,
+  fireball: IMMUNE,
+  wizard: 11,
+  superhero: 10,
+  hero: 11,
+  elf: 12,
+};
+
+const trollCombatValues: MonsterCombatValues = {
+  name: "Troll",
+  lightning: IMMUNE,
+  fireball: 7,
+  wizard: 8,
+  superhero: 8,
+  hero: 10,
+  elf: 9,
+};
+
 const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   goblins: goblinsCombatValues,
   hobgoblins: hobgoblinsCombatValues,
@@ -173,6 +203,9 @@ const combatValuesBySlug: Record<string, MonsterCombatValues> = {
   mummy: mummyCombatValues,
   ogre: ogreCombatValues,
   werewolf: werewolfCombatValues,
+  giant: giantCombatValues,
+  "green-slime": greenSlimeCombatValues,
+  troll: trollCombatValues,
 };
 
 export function monsterCombatValues(
